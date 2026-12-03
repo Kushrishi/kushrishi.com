@@ -44,6 +44,14 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
         overflow.scroll,
         JSON.stringify({ route, ...overflow }),
       ).toBeLessThanOrEqual(width);
+      if (route === "/") {
+        const heading = await page.locator("h1").boundingBox();
+        const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
+        const action = await page.getByRole("link", { name: "Explore the atlas", exact: true }).boundingBox();
+        expect(projectLinks!.y, "Project links must sit below the headline and actions").toBeGreaterThanOrEqual(
+          Math.max(heading!.y + heading!.height, action!.y + action!.height) - 1,
+        );
+      }
       if (route === "/research/truemargin") {
         await page.getByText("Data and provenance", { exact: true }).click();
         expect(

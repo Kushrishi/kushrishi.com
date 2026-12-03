@@ -21,6 +21,7 @@ export default function Home() {
               <p className={styles.heroDeck}>I’m Kush. I build software to inspect medical images and study how to measure image-processing errors.</p>
               <p className={`hero-statement ${styles.role}`}>GNSS Analyst at Xona</p>
               <p className={styles.educationLine}>Geomatics Engineering · University of Calgary</p>
+              <p className={styles.personalViews}>Views are my own and do not necessarily reflect those of my employer.</p>
               <div className={styles.heroActions}>
                 <a href="#atlas-canvas" className={styles.exploreLink}>Explore the atlas</a>
                 <a href="#work" className={styles.workLink}>See the work</a>

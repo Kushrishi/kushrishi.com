@@ -33,11 +33,13 @@ npm run dev
 ```bash
 npm run lint
 npm run build
-npx playwright install --with-deps chromium webkit
+npx playwright install --with-deps chromium firefox webkit
 npm run test:browser
 ```
 
-Browser checks cover six content routes at 320, 390, 430, 768, 1024, 1440 and 1920 pixels, plot selection, keyboard focus, automated WCAG checks, reduced motion, image loading, zoom, print output and content without JavaScript. Unknown routes and the retired PrairieReach routes have separate status/indexing checks. These checks do not replace physical-device or assistive-technology testing.
+Chromium, Firefox and WebKit checks cover six content routes at 320, 360, 390, 430, 768, 1024, 1440 and 1920 pixels, plot selection, keyboard focus, automated WCAG checks, reduced motion, image loading, CSS zoom, print styles and content without JavaScript. Chromium also checks the reviewed PDF download. Unknown routes and the retired PrairieReach routes have separate status/indexing checks.
+
+Two additional device-emulation projects use touch input in Chromium and WebKit. In portrait and landscape viewports they open, use and close all four Atlas panels, follow a project link, navigate to the CV and retrieve the PDF. These are browser-engine and emulation checks, not certification of every device. Real iOS/Android hardware, Safari/Chrome releases and screen readers require separate manual checks; CSS zoom does not reproduce every browser's zoom behavior.
 
 ## Structure
 
@@ -50,7 +52,7 @@ Browser checks cover six content routes at 320, 390, 430, 768, 1024, 1440 and 19
 - `components/LaunchPage.tsx`: project-page structure and navigation.
 - `components/SocialCard.tsx`: project-specific previews in the shared visual system.
 - `data/registration.json`: numeric display data from the public research record.
-- `tests/browser/`: Chromium and WebKit checks, also run by CI.
+- `tests/browser/`: three browser engines and two touch-emulation projects, also run by CI.
 
 Essential content renders as HTML. The Atlas loads its graphics engine only
 when its area approaches the viewport; the other pages do not load it. A
