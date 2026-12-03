@@ -1,0 +1,54 @@
+{
+  "schema_version": "mrf-public-snapshot/1",
+  "snapshot_date": "2026-12-03",
+  "source": {
+    "repository": "https://github.com/Kushrishi/model-regression-forensics",
+    "commit": "8d72cc3afd07e93d5e3fb6906900c5b1b26078de"
+  },
+  "fixtures": {
+    "examples/deployment_comparison/policy.json": {
+      "sha256": "dd85b5a39066cb0028444c9dde2167ed94af226c008da0c7e1bebe793856e498",
+      "bytes": 584706
+    },
+    "examples/deployment_comparison/predictions.csv": {
+      "sha256": "7347170ba9d8e9be437d53a51a8c4ca1a1b76f506fa672fec6365ba9722a4426",
+      "bytes": 384278
+    },
+    "examples/deployment_comparison/case_inputs.json": {
+      "sha256": "ac31acb8792b4b50a82ab8d6b18e56e3fbeb4344a5cbc14565d0b4ee7a0c3dde",
+      "bytes": 296266
+    }
+  },
+  "generator": {
+    "path": "src/model_forensics/investigation_report.py",
+    "sha256": "b6c03b68d69e621b209d41227dce85f6e9fea4e68cba50fee99e2fd4ad184aff",
+    "generated_report_sha256": "661fd75183e0d3d7cfbe34808abff8f723817440e700b9ff12e52380ddce97c2",
+    "published_report_sha256": "e343af0d9657a2960edbd2d17be1a60b18bdf6204b3ca3fb6866831b484852c4",
+    "published_report_bytes": 1351140,
+    "modifications": [
+      "Caller-supplied Banking77 attribution embedded by the existing renderer",
+      "Added navigation and a visible saved-snapshot notice before the report heading",
+      "Allowed long attribution URLs to wrap on narrow screens",
+      "Embedded original MIT licence in an HTML comment"
+    ]
+  },
+  "reproduction_environment": {
+    "python": "3.12.16",
+    "packages": {
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "PyYAML": "6.0.4"
+    }
+  },
+  "scope": {
+    "model_execution": false,
+    "training": false,
+    "new_predictions": false,
+    "public_fixture_replay": true,
+    "integrity_checked_at_generation": true,
+    "live_integrity_monitor": false,
+    "repairs_evaluated": false,
+    "independent_user_benefit_measured": false
+  },
+  "attribution": "Banking77 text: PolyAI; Casanueva et al. (2020), Efficient Intent Detection with Dual Sentence Encoders. Dataset: https://github.com/PolyAI-LDN/task-specific-datasets. Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: selection of an existing training-partition development split, saved float32 and dynamic INT8 predictions, and report grouping. No official test examples are included. No model was executed to generate this snapshot. Original MRF software is MIT-licensed; dataset terms remain separate."
+}

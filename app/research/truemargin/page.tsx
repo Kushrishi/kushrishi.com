@@ -20,7 +20,7 @@ export default function Page() {
       title="TrueMargin"
       question="Can disagreement between image alignments reveal where they are wrong?"
       summary="I built experiments that align images in several ways and compare their disagreement with known alignment error. Disagreement often tracked error, but sometimes the alignments agreed and were still wrong. A forward-and-back alignment check had a higher median correlation with error: 0.7203 versus 0.6841 for disagreement."
-      status="Completed controlled studies"
+      status="Maintained research software / controlled studies complete"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
         { label: "Code", href: repo },
@@ -103,7 +103,8 @@ export default function Page() {
           title: "Deferred external study",
           content: (
             <>
-              <p>An independent lung-CT protocol and initial image checks were prepared. Two retained Case7 fields were almost identical after a tolerance change; both reached the iteration cap. This establishes neither convergence nor useful ensemble diversity. Numerical landmarks remain sealed and external landmark validation has not run.</p>
+              <p>An independent lung-CT protocol and initial image checks were prepared. The earlier tolerance-only Case7 comparison found almost identical fields, both at the iteration cap. A later retained image-only pilot record is being reconciled with its original artifacts before further execution. These records do not establish convergence, useful uncertainty or external accuracy.</p>
+              <p>External landmark validation remains deferred. The next step is to verify the retained fields, producer identities and completion records, then settle a prospective study design and execution budget.</p>
               <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Historical execution record</a></p>
             </>
           ),

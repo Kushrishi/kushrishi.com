@@ -3,6 +3,8 @@ import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { RegressionVisual, ReleaseInvestigationVisual } from "@/components/ProjectVisual";
 
 const repo = "https://github.com/Kushrishi/model-regression-forensics";
+const sampleReport = "/examples/mrf/report.html";
+const sampleSource = `${repo}/blob/8d72cc3afd07e93d5e3fb6906900c5b1b26078de/docs/deployment-comparison.md`;
 const description = "Compare classifier releases and inspect changed predictions, with a separate completed localization study.";
 export const metadata: Metadata = {
   title: "Model Regression Forensics | Kush Rishi",
@@ -19,9 +21,10 @@ export default function Page() {
       title="Model Regression Forensics"
       question="What changed between two classifier releases?"
       summary="Import saved predictions, compare model versions and inspect changed cases in a local HTML report. A separate study investigates why a newer model makes errors that an older version avoided."
-      status="Comparison tool and completed study"
+      status="Maintenance · comparison tool and completed study"
       stack="Python / release policies / local HTML reports"
       links={[
+        { label: "Open sample report", href: sampleReport },
         { label: "Code", href: repo },
         { label: "MIT licence", href: `${repo}/blob/main/LICENSE` },
         { label: "Technical report", href: `${repo}/blob/main/research/M4_TECHNICAL_REPORT.md` },
@@ -29,6 +32,18 @@ export default function Page() {
       ]}
       visual={<ReleaseInvestigationVisual />}
       sections={[
+        {
+          id: "sample",
+          title: "Try the comparison",
+          content: (
+            <>
+              <p>Open the working report for 1,969 cases with saved baseline and candidate predictions. Start with the eight changed cases, filter to the three new errors, inspect the messages and export the visible case IDs. The candidate still passes its declared policy.</p>
+              <p><a href={sampleReport}>Open sample report</a> · <a href={sampleReport} download="mrf-release-comparison.html">Download report (HTML)</a> · <a href={sampleSource}>Reproduce from source</a></p>
+              <p>This public saved-prediction snapshot runs locally in your browser. The downloaded HTML also works offline. No model is run and no data is uploaded. Source integrity was checked when the report was generated; the snapshot does not continuously verify its source files. Repairs are unevaluated in this example.</p>
+              <p>Banking77 text: PolyAI, Casanueva et al. (2020), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original MRF software: MIT. See the <a href="/examples/mrf/provenance.json">source and fixture identities</a> and <a href="/examples/mrf/README.md">reproduction notes</a>.</p>
+            </>
+          ),
+        },
         {
           id: "question",
           title: "The question",

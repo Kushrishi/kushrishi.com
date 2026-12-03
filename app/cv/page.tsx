@@ -73,17 +73,16 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>Capsule Review · Capsule-endoscopy image selection</h3><p className="cv-date">2026 – present</p></div>
             <ul>
-              <li>Designed a locked retrospective study on <strong>163,161 source-verified Galar images from ten examinations</strong> to test whether model-guided selection reaches more blood-positive annotation runs at a fixed review budget.</li>
-              <li>At a 10% image budget, mean run recall was 49.35% for score-per-bin and 50.62% for uniform sampling across six positive-run examinations. Annotation runs were not clinically adjudicated lesions.</li>
-              <li>At the 10% image budget, highest-score ranking retrieved 305 positive frames spanning 28 of 154 annotated runs; uniform sampling retrieved 170 positive frames across 63 runs. More positive frames did not imply broader coverage.</li>
-              <li>Built a local Python/FastAPI viewer with deterministic review queues, annotations and verified portable <a href="https://github.com/Kushrishi/capsule-review-public/pull/115">project handoff</a>.</li>
+              <li>Built a local Python/FastAPI application for reviewing capsule-endoscopy images, with deterministic review queues, annotations and verified portable <a href="https://github.com/Kushrishi/capsule-review-public/pull/115">project handoff</a>.</li>
+              <li>Designed and ran a locked retrospective comparison of image-selection policies on <strong>163,161 source-verified Galar images from ten examinations</strong>.</li>
+              <li>At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations. Annotation runs were not clinically adjudicated lesions.</li>
             </ul>
             <p className="cv-evidence"><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md">Research synthesis</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/GALAR_UNSEEN_11_20_RESULTS.md">Locked evaluation</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public">Code</a></p>
           </article>
           <article>
             <div className="cv-entry-heading"><h3>TrueMargin · Deformable image registration</h3><p className="cv-date">2026</p></div>
             <ul>
-              <li>Evaluated a nine-setting registration ensemble on 30 synthetic-deformation cases across ten anatomies to test whether registration disagreement tracks known spatial error.</li>
+              <li>Built a reproducible evaluation workflow for a nine-setting registration ensemble; tested whether disagreement tracks known spatial error in 30 synthetic-deformation cases across ten anatomies.</li>
               <li>Compared ensemble spread with inverse-consistency error (median anatomy-level Spearman correlation: 0.6841 vs. 0.7203); identified 39 high-error, low-spread observations across 11 cases.</li>
               <li>Studied error-bound calibration on separate sets of 30 calibration and 30 evaluation anatomies; documented conservative bounds. External landmark validation remains incomplete.</li>
             </ul>

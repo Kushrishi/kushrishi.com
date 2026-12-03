@@ -22,7 +22,7 @@ export default function Page() {
       title="Capsule Review"
       question="Can selecting fewer capsule-endoscopy images still capture distinct blood-positive sequences?"
       summary="I built a local application to inspect capsule-endoscopy images, record review notes and transfer complete review projects. In a locked study at a 10% selected-image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection versus 50.62% for evenly spaced sampling across six examinations with positive runs. The model-guided method did not improve the primary result."
-      status="Research software / locked study complete"
+      status="Active software development / locked study complete"
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
         { label: "Code", href: repo },

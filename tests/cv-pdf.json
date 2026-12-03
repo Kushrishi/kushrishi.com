@@ -1,9 +1,9 @@
 {
   "sources": {
-    "app/cv/page.tsx": "6ea3dcc185fe7407a5df9be52f7acc0c8921158860c2b7cc8a1761774a591b53",
+    "app/cv/page.tsx": "05434324e4657be34fa848ee3eba1b6a1d7f6fc429de6c305450bd45b65f8fd2",
     "app/globals.css": "f462ac4d1c659924c8d9bf1ad6f632a41e5e62e169ac5fd5397c7a1c6c5b4103",
     "app/layout.tsx": "7a64d9b2334655a460a66144524aa337e1844b56eb4315feff949d3013929861",
     "app/fonts/manrope.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
   },
-  "pdf": "cd336283e40bfa6dc990ddefaad0cc9d16834f4259105110a73b0164a5f2bb38"
+  "pdf": "43c9da7da588abebcd8a12ee0818d6ad4bdc0da7eee4d2c8cc041f7ce6912754"
 }

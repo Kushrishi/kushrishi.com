@@ -46,6 +46,7 @@ export default function Home() {
               <h3>Capsule Review</h3>
               <p className="project-question">Can fewer images still capture distinct blood-positive sequences?</p>
               <p>A local image-review application with portable projects, alongside selection experiments for sequences recorded by a swallowed camera.</p>
+              <p className="status">Active development · whole-examination workflow qualification</p>
               <div className="finding"><span>Primary result</span>Selecting 10% of annotated images with model scores did not cover more positive sequences than evenly spaced sampling.</div>
               <div className="project-links">
                 <Link className="button" href="/research/capsule-review">View project</Link>
@@ -61,6 +62,7 @@ export default function Home() {
               <h3>TrueMargin</h3>
               <p className="project-question">Can disagreement between image alignments reveal errors?</p>
               <p>I compared different alignments with known error. Agreement between alignments sometimes hid large errors.</p>
+              <p className="status">Maintained research software · controlled studies complete</p>
               <div className="result-line">
                 <b>0.6841</b>
                 <span>Median anatomy-level Spearman correlation<br />30 controlled cases · 10 anatomies</span>
@@ -80,11 +82,12 @@ export default function Home() {
               <h3>Model Regression<br />Forensics</h3>
               <p className="project-question">What changed between two classifier releases?</p>
               <p>Compare saved predictions, check declared requirements and inspect changed cases in a local report.</p>
+              <p className="status">Maintenance · comparison tool and completed study</p>
               <div className="finding"><span>Research result</span>In two tests with deliberately changed training labels, simple label and word-overlap methods found the planted change first both times; model-based methods did so once.</div>
               <div className="project-links">
                 <Link className="button" href="/research/model-regression-forensics">View project</Link>
                 <a className="text-link" href={`${gh}/model-regression-forensics`}>Code</a>
-                <a className="text-link" href={`${gh}/model-regression-forensics/blob/main/docs/deployment-comparison.md`}>Run the example</a>
+                <a className="text-link" href="/examples/mrf/report.html">Open sample report</a>
               </div>
             </div>
             <ReleaseInvestigationVisual />
@@ -95,6 +98,7 @@ export default function Home() {
               <h3>Autonomy<br />Simulation Lab</h3>
               <p className="project-question">Replay recordings and compare model outputs.</p>
               <p>C++/Python tools process recorded images and compare predictions. A separate browser simulator demonstrates route planning and position estimation.</p>
+              <p className="status">Browser maintenance · native release qualification pending</p>
               <div className="finding"><span>Measured</span>8.97% median paired reduction in whole-process time across three 108-frame trials, with identical recorded model outputs on one Linux host.</div>
               <div className="project-links">
                 <Link className="button" href="/projects/autonomy-simulation-lab">View project</Link>
