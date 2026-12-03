@@ -91,12 +91,12 @@ export function NativeBenchmarkPublication() {
           src="/projects/publication/native-asl-wall-time-publication.png"
           width={1890}
           height={1296}
-          alt="Three paired timing comparisons with an 8.97 percent median reduction in whole-process time"
+          alt="Three paired timing comparisons with an 8.97 percent median paired reduction in whole-process time"
         />
       </a>
       <figcaption>
-        <strong>8.97% median reduction in whole-process time</strong>, with identical recorded model outputs.
-        Three paired runs of the same 108-frame workload on a Linux host using MobileNetV2 and ONNX Runtime CPU.
+        <strong>8.97% median paired reduction in whole-process time</strong>, with identical recorded model outputs.
+        Three paired trials (six executions) of the same 108-frame workload on one Linux host using MobileNetV2 and ONNX Runtime CPU.
       </figcaption>
       <table>
         <caption>Whole-process time (seconds)</caption>
@@ -123,7 +123,7 @@ export function NativeBenchmarkPublication() {
         </dl>
       </details>
       <p>
-        The separately measured preprocessing stage fell by 57.52%. Whole-process timing includes startup;
+        The separately measured preprocessing stage had a 57.52% median paired reduction. Whole-process timing includes startup;
         cache and scheduling were not fully controlled. Results apply to this workload, not to inference systems generally.
       </p>
       <p>

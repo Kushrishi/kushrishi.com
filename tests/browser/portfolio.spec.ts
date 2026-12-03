@@ -141,12 +141,12 @@ test("hero is keyboard operable and links expose four projects", async ({
   await expect(page.locator(".project-row")).toHaveCount(4);
 });
 
-test("visual evidence, image loading, console and zoom", async ({
-  page,
-}, testInfo) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  for (const width of [320, 390, 768, 1440]) {
+for (const width of [320, 390, 768, 1440]) {
+  test(`visual evidence, image loading and console at ${width}px`, async ({
+    page,
+  }, testInfo) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 1000 });
     for (const route of routes) {
       await page.goto(route);
@@ -187,7 +187,13 @@ test("visual evidence, image loading, console and zoom", async ({
         );
       expect(broken).toEqual([]);
     }
-  }
+    expect(errors).toEqual([]);
+  });
+}
+
+test("all pages remain readable at 200 percent zoom", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const route of routes) {
     await page.goto(route);

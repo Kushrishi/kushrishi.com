@@ -20,7 +20,7 @@ export default function Page() {
       title="Autonomy Simulation Lab"
       question="Compare model outputs from the same recording."
       summary="I built C++ and Python tools to process the same recorded images repeatedly and compare model predictions. A separate interactive browser simulator demonstrates route planning and position estimation."
-      status="Browser v1.0.2 / native tool in maintenance"
+      status="Browser v1.0.2 / native release qualification pending"
       stack="C++ / Python / TypeScript / React"
       links={[
         { label: "Live simulator", href: "https://kushrishi.github.io/autonomy-simulation-lab/" },
@@ -74,7 +74,8 @@ export default function Page() {
           content: (
             <>
               <p>The browser uses simplified dynamics and deterministic noise; its covariance is not calibrated to real sensing errors. Gauss–Newton has a finite iteration budget, not a convergence guarantee. Compatibility with assistive technologies has not been established.</p>
-              <p>The native tool has no packaged release. An earlier output-cleanup issue remains unresolved. Installation by a new user and reopening saved viewer sessions still need testing.</p>
+              <p>The native tool has no packaged release. Linux x86_64 and macOS arm64 CPU-inference checks and a relocated installation have passed. The maintainer has inspected both retained recordings in Rerun on Apple Silicon; independent installation and closing and reopening saved sessions remain untested.</p>
+              <p>An earlier candidate run left temporary output and lock files. Later guards detect residue and check lock release, but the historical cause remains unexplained.</p>
               <p><a href={`${repo}/blob/main/native/RELEASE_READINESS_2026_10.md`}>Native release-readiness record</a> · <a href={`${repo}/blob/main/analysis/numerical-audit/README.md`}>Numerical audit</a></p>
             </>
           ),
@@ -94,7 +95,7 @@ export default function Page() {
         {
           id: "next",
           title: "Current scope",
-          content: <p>Both workflows are in maintenance. This project compares software behaviour on recorded or simulated data; it does not validate real-world driving performance.</p>,
+          content: <p>The browser simulator is in maintenance. The remaining native milestone is a documented installation, replay, close-and-reopen and failure-recovery exercise before a release. This project compares software behaviour on recorded or simulated data; it does not validate real-world driving performance.</p>,
         },
       ]}
     />

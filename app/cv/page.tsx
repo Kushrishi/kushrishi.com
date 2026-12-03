@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ThemeSelect } from "@/components/ThemeSelect";
 
+const description = "Academic CV: medical image analysis, spatial estimation, research software and evidence from independent studies.";
+
 export const metadata: Metadata = {
-  title: "CV | Kush Rishi",
-  description: "Engineering experience, education and independent projects.",
+  title: "Academic CV | Kush Rishi",
+  description,
   alternates: { canonical: "/cv" },
   openGraph: {
-    title: "CV | Kush Rishi",
-    description: "Engineering experience, education and independent projects.",
+    title: "Academic CV | Kush Rishi",
+    description,
     url: "/cv",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Kush Rishi | Selected work" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CV | Kush Rishi",
-    description: "Engineering experience, education and independent projects.",
+    title: "Academic CV | Kush Rishi",
+    description,
   },
 };
 
@@ -26,78 +28,148 @@ export default function CVPage() {
         <Link className="wordmark" href="/" prefetch={false}>KR</Link>
         <div className="header-controls"><Link href="/" prefetch={false}>Portfolio</Link><ThemeSelect /></div>
       </header>
-      <h1>Kush Rishi</h1>
-      <p>GNSS Analyst at Xona. BSc in Geomatics Engineering, University of Calgary.</p>
-      <p className="print-contact"><a href="mailto:kushrishi04@gmail.com">kushrishi04@gmail.com</a> · <a href="https://kushrishi.com">kushrishi.com</a> · <a href="https://github.com/Kushrishi">github.com/Kushrishi</a></p>
-      <div className="cv-links web-only">
-        <a className="button" href="/Kush-Rishi-CV.pdf" download>Download CV (PDF)</a>
-        <a href="https://github.com/Kushrishi" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/kushrishi/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:kushrishi04@gmail.com">Email</a>
+
+      <div className="cv-sheet">
+        <div className="cv-intro">
+          <h1>Kush Rishi</h1>
+          <p className="cv-interests">Research interests: Medical image analysis, spatial estimation and ML evaluation</p>
+          <p className="cv-contact print-contact">
+            <a href="mailto:kush.rishi@alumni.ucalgary.ca">kush.rishi@alumni.ucalgary.ca</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://kushrishi.com/">kushrishi.com</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://github.com/Kushrishi">GitHub</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
+          </p>
+          <div className="cv-links web-only">
+            <a className="button" href="/Kush-Rishi-CV.pdf" download>Download CV (PDF)</a>
+          </div>
+        </div>
+
+        <section aria-labelledby="cv-education">
+          <h2 id="cv-education">Education</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>University of Calgary</h3><p className="cv-date">June 2026</p></div>
+            <p>BSc, Geomatics Engineering (With Distinction)</p>
+            <p><strong>GPA:</strong> 3.62/4.00 (final 60 graded credits); 3.94/4.00 (final term).</p>
+            <p><strong>Selected coursework:</strong> Digital Imaging &amp; Applications (A); Data Analysis in Engineering (A); Wireless Location (A); Estimation and Statistical Testing (A−).</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="cv-supervised-research">
+          <h2 id="cv-supervised-research">Supervised research</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>Research Assistant · University of Calgary</h3><p className="cv-date">Dec 2025 – Apr 2026</p></div>
+            <p className="cv-context">Professor Derek Lichti’s research group, Geomatics Engineering</p>
+            <ul>
+              <li>Processed LiDAR and photogrammetric point clouds in CloudCompare, calculated spatial quality measures, and prepared datasets and figures for doctoral research.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section aria-labelledby="cv-biomedical-research">
+          <h2 id="cv-biomedical-research">Independent biomedical research</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>Capsule Review · Capsule-endoscopy image selection</h3><p className="cv-date">2026 – present</p></div>
+            <ul>
+              <li>Designed a locked retrospective study on <strong>163,161 source-verified Galar images from ten examinations</strong> to test whether model-guided selection reaches more blood-positive annotation runs at a fixed review budget.</li>
+              <li>At a 10% image budget, mean run recall was 49.35% for score-per-bin and 50.62% for uniform sampling across six positive-run examinations. Annotation runs were not clinically adjudicated lesions.</li>
+              <li>At the 10% image budget, highest-score ranking retrieved 305 positive frames spanning 28 of 154 annotated runs; uniform sampling retrieved 170 positive frames across 63 runs. More positive frames did not imply broader coverage.</li>
+              <li>Built a local Python/FastAPI viewer with deterministic review queues, annotations and verified portable <a href="https://github.com/Kushrishi/capsule-review-public/pull/115">project handoff</a>.</li>
+            </ul>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md">Research synthesis</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/GALAR_UNSEEN_11_20_RESULTS.md">Locked evaluation</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public">Code</a></p>
+          </article>
+          <article>
+            <div className="cv-entry-heading"><h3>TrueMargin · Deformable image registration</h3><p className="cv-date">2026</p></div>
+            <ul>
+              <li>Evaluated a nine-setting registration ensemble on 30 synthetic-deformation cases across ten anatomies to test whether registration disagreement tracks known spatial error.</li>
+              <li>Compared ensemble spread with inverse-consistency error (median anatomy-level Spearman correlation: 0.6841 vs. 0.7203); identified 39 high-error, low-spread observations across 11 cases.</li>
+              <li>Studied error-bound calibration on separate sets of 30 calibration and 30 evaluation anatomies; documented conservative bounds. External landmark validation remains incomplete.</li>
+            </ul>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/truemargin/blob/main/docs/technical_report.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/truemargin">Code &amp; study records</a></p>
+          </article>
+        </section>
+
+        <section aria-labelledby="cv-professional-experience">
+          <h2 id="cv-professional-experience">Professional experience</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>GNSS Analyst · Xona Space Systems</h3><p className="cv-date">June 2026 – present</p></div>
+            <ul>
+              <li>Develop Python/Linux workflows for GNSS data collection, monitoring and validation; implement data-quality checks and support receiver integration and troubleshooting.</li>
+            </ul>
+          </article>
+        </section>
+        <div className="cv-sheet-footer print-only"><span>Kush Rishi | Academic CV</span><span>1 / 2</span></div>
       </div>
 
-      <section>
-        <h2>Experience</h2>
-        <article>
-          <h3>GNSS Analyst · Xona</h3>
-          <p>June 2026–present</p>
-          <p>Develop Python and Linux workflows for GNSS collection, processing, monitoring and validation. Build data-quality checks, engineering metrics and dashboards; support receiver integration and troubleshooting.</p>
-        </article>
-        <article>
-          <h3>Research Assistant · University of Calgary</h3>
-          <p>December 2025–April 2026</p>
-          <p>Processed LiDAR and photogrammetric point clouds in CloudCompare, calculated spatial quality metrics and prepared documented datasets and visualizations for faculty research.</p>
-        </article>
-        <article>
-          <h3>Geomatics Team Member · Relectric Car Team</h3>
-          <p>September 2023–April 2026</p>
-          <p>Supported electric-vehicle conversion with spatial measurements and geometry models. Worked with GNSS, IMU and LiDAR data and prepared technical outputs for other subteams.</p>
-        </article>
-        <article>
-          <h3>Survey Assistant · McElhanney</h3>
-          <p>May–August 2024</p>
-          <p>Supported control, layout and as-built surveying for the Valley Line West LRT extension using GNSS receivers, total stations and digital levels.</p>
-        </article>
-        <article>
-          <h3>Software Application Developer · Hycroft Chiropractic &amp; Massage</h3>
-          <p>September 2021–June 2022 · Freelance</p>
-          <p>Built and maintained the Stretch2Go application in Dart, including booking, exercise plans, journaling and content updates. Refined user flows through testing and feedback.</p>
-        </article>
-      </section>
+      <div className="cv-sheet">
+        <section aria-labelledby="cv-methods">
+          <h2 id="cv-methods">Technical methods</h2>
+          <p><strong>Imaging and ML:</strong> PyTorch, SimpleITK, NumPy, ONNX Runtime, CloudCompare; image registration and computer vision.</p>
+          <p><strong>Spatial estimation:</strong> GNSS/PNT, least-squares estimation, Kalman filtering, statistical testing and numerical analysis.</p>
+          <p><strong>Research software:</strong> Python, C++, Linux, Git/CI, FastAPI; reproducible evaluation and data validation.</p>
+        </section>
 
-      <section>
-        <h2>Education</h2>
-        <h3>University of Calgary</h3>
-        <p>BSc Geomatics Engineering, With Distinction · 2022–2026</p>
-        <p>President, Geomatics Engineering Students’ Society; Engineering Students’ Society Board of Directors, 2025–2026.</p>
-      </section>
+        <section aria-labelledby="cv-additional-projects">
+          <h2 id="cv-additional-projects">Additional research and engineering projects</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>Model Regression Forensics · Classifier release evaluation</h3><p className="cv-date">2026</p></div>
+            <ul>
+              <li>Built a Python/HTML utility to compare classifier releases, inspect changed predictions and check proposed repairs against declared constraints.</li>
+              <li>On two constructed Banking77 benchmarks, model-based attribution diagnostics did not improve top-1 localization over label-overlap baselines.</li>
+            </ul>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/research/M4_TECHNICAL_REPORT.md">Research report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/model-regression-forensics">Code</a></p>
+          </article>
+          <article>
+            <div className="cv-entry-heading"><h3>Autonomy Simulation Lab · Localization and inference replay</h3><p className="cv-date">2026</p></div>
+            <ul>
+              <li>Built browser-based range estimation and Kalman filtering examples, plus C++/Python tools for comparing recorded inference outputs.</li>
+              <li>Implemented crop-aware preprocessing with median paired reductions of 8.97% in whole-process runtime and 57.52% in preprocessing; three paired 108-frame trials (six executions) on one Linux host, with identical recorded model outputs.</li>
+            </ul>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Performance study</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/autonomy-simulation-lab">Code</a></p>
+          </article>
+          <article>
+            <div className="cv-entry-heading"><h3>High Precision Network · Engineering capstone</h3><p className="cv-date">2025 – 2026</p></div>
+            <p className="cv-context">Advisor: Matthew Sakatch, University of Calgary</p>
+            <ul>
+              <li>Led static-GNSS survey planning, network design and session analysis in a four-person team (grade: A).</li>
+            </ul>
+          </article>
+        </section>
 
-      <section className="print-research">
-        <p className="print-only cv-continuation">Kush Rishi · kushrishi.com · Projects and skills</p>
-        <h2>Selected projects</h2>
-        <article>
-          <h3><a href="https://github.com/Kushrishi/capsule-review-public">Capsule Review</a></h3>
-          <p>Built a local capsule-endoscopy viewer and fixed-budget frame-selection experiments. In a locked study of 163,161 images from ten examinations, mean blood-positive annotation-run recall at 10% workload was 49.35% for score-per-bin selection versus 50.62% for uniform sampling across six positive-run examinations. Annotation runs are not independently adjudicated lesions; the public demo uses synthetic images and scores.</p>
-        </article>
-        <article>
-          <h3><a href="https://kushrishi.com/research/truemargin">TrueMargin</a></h3>
-          <p>Evaluated registration variability against known spatial error in 30 controlled cases across ten anatomies, followed by separate calibration and evaluation cohorts. Median anatomy-level Spearman correlation was 0.6841 for spread versus 0.7203 for inverse-consistency error; six case-level associations were negative. Some calibrated bounds were very large. External landmark testing remains unfinished.</p>
-        </article>
-        <article>
-          <h3><a href="https://kushrishi.com/research/model-regression-forensics">Model Regression Forensics</a></h3>
-          <p>Built a prediction importer, release-policy checks and local reports. In two constructed Banking77 benchmarks, a simple label-overlap baseline ranked the injected change first; learned diagnostics did not consistently match it. A separate example shows how different repairs can fit the same observed regression.</p>
-        </article>
-        <article>
-          <h3><a href="https://github.com/Kushrishi/autonomy-simulation-lab">Autonomy Simulation Lab</a></h3>
-          <p>Built a browser planning/localization simulator and a separate C++/Python recording-replay tool with CPU inference and configuration comparison. A crop-aware optimization reduced median whole-process time by 8.97% across three matched 108-frame pairs with exact recorded output parity on one Linux host. Measurements apply to that host, model and workload.</p>
-          <p><a href="https://kushrishi.github.io/autonomy-simulation-lab/">Interactive demo</a></p>
-        </article>
-      </section>
+        <section aria-labelledby="cv-additional-experience">
+          <h2 id="cv-additional-experience">Additional professional experience</h2>
+          <article>
+            <div className="cv-entry-heading"><h3>Survey Assistant · McElhanney</h3><p className="cv-date">May – Aug 2024</p></div>
+            <ul>
+              <li>Supported survey control, construction layout and as-built measurements for the Valley Line West LRT extension.</li>
+            </ul>
+          </article>
+          <article>
+            <div className="cv-entry-heading"><h3>Software Application Developer · Hycroft Chiropractic &amp; Massage</h3><p className="cv-date">Sep 2021 – June 2022</p></div>
+            <ul>
+              <li>Worked on a Dart application for appointment-booking and exercise-plan workflows.</li>
+            </ul>
+          </article>
+        </section>
 
-      <section>
-        <h2>Technical focus</h2>
-        <p>Python, C++, PyTorch, Linux, Git, CI, data pipelines, numerical evaluation, GNSS/PNT, localization, state estimation and image registration.</p>
-      </section>
+        <section aria-labelledby="cv-leadership">
+          <h2 id="cv-leadership">Leadership and university service</h2>
+          <div className="cv-entry-heading"><h3>Geomatics Engineering Students’ Society</h3><p className="cv-date">2023 – 2026</p></div>
+          <p>President (2025–26); Exposition Commissioner (2024–25); Events Officer (2023–24).</p>
+          <p><strong>University service:</strong> Engineering Students’ Society board member (2025–26); Vice President, Hindu Students Council.</p>
+          <p><strong>Student engineering:</strong> UCalgary Relectric Car Team (2023–26); spatial measurement and sensor geometry.</p>
+        </section>
+
+        <section aria-labelledby="cv-credentials">
+          <h2 id="cv-credentials">Selected credentials</h2>
+          <p>2026 | CBEPS Certificate of Completion of Academic Requirements for Professional Surveyors</p>
+          <p>2025 | Engineering Leadership Certificate, University of Calgary</p>
+          <p>2024 | Engineering Entrepreneurship Certificate, University of Calgary</p>
+        </section>
+        <div className="cv-sheet-footer print-only"><span>Kush Rishi | Academic CV</span><span>2 / 2</span></div>
+      </div>
     </main>
   );
 }
