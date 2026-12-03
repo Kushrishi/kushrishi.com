@@ -1,4 +1,4 @@
-const report = "https://github.com/Kushrishi/capsule-review-public/blob/main/docs/GALAR_UNSEEN_11_20_RESULTS.md";
+const report = "https://github.com/Kushrishi/capsule-review-public/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md";
 
 export function CapsuleEvidence() {
   return (
