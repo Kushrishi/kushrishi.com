@@ -126,7 +126,7 @@ test("retired project and social media return 410 without indexing", async ({
     expect(response.headers()["x-robots-tag"]).toContain("noindex");
   }
 });
-test("hero is keyboard operable and links expose four projects", async ({
+test("hero is keyboard operable and distinguishes biomedical and supporting work", async ({
   page,
 }) => {
   await page.goto("/");
@@ -138,7 +138,11 @@ test("hero is keyboard operable and links expose four projects", async ({
   await firstProject.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#capsule$/);
-  await expect(page.locator(".project-row")).toHaveCount(4);
+  await expect(page.locator("#work article")).toHaveCount(2);
+  const supporting = page.getByRole("region", { name: "Supporting engineering" });
+  await expect(supporting.locator("article")).toHaveCount(2);
+  await expect(supporting.getByRole("link", { name: "Open sample report" })).toHaveAttribute("href", "/examples/mrf/report.html");
+  await expect(supporting.getByRole("link", { name: "Try the simulator" })).toHaveAttribute("href", "https://kushrishi.github.io/autonomy-simulation-lab/");
 });
 
 for (const width of [320, 390, 768, 1440]) {

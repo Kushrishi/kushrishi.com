@@ -20,7 +20,7 @@ export default function Page() {
       number="03"
       title="Model Regression Forensics"
       question="What changed between two classifier releases?"
-      summary="Import saved predictions, compare model versions and inspect changed cases in a local HTML report. A separate study investigates why a newer model makes errors that an older version avoided."
+      summary="Give the tool saved predictions for two classifiers and a release policy; it produces a local HTML report of changed cases, new errors and corrections. The accompanying research study tested attribution methods in two constructed benchmarks."
       status="Maintenance · comparison tool and completed study"
       stack="Python / release policies / local HTML reports"
       links={[

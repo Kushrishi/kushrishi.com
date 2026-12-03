@@ -6,16 +6,16 @@ export function SocialCard({ kind = "home" }: Props) {
   const info = {
     home: {
       name: "Kush Rishi",
-      sub: "Selected work",
+      sub: "Biomedical imaging and engineering.",
       color: "#284bea",
-      label: "SELECTED PROJECTS",
+      label: "BIOMEDICAL WORK",
       foot: "Experience · Projects · CV",
     },
     capsule: {
       name: "Capsule Review",
-      sub: "Frame selection at fixed review budgets.",
+      sub: "Image review and frame-selection research.",
       color: "#284bea",
-      label: "ANNOTATION-RUN RECALL AT 10%",
+      label: "MEAN RUN RECALL · 10% OF IMAGES",
       foot: "Locked Galar study · Six positive-run examinations",
     },
     tm: {
@@ -27,10 +27,10 @@ export function SocialCard({ kind = "home" }: Props) {
     },
     mrf: {
       name: "Model Regression Forensics",
-      sub: "Compare classifier predictions.",
+      sub: "Inspect changed classifier predictions.",
       color: "#a6532e",
-      label: "RANK OF THE PLANTED CHANGE",
-      foot: "Two constructed Banking77 benchmarks",
+      label: "SAVED-PREDICTION COMPARISON",
+      foot: "1,969 Banking77 cases · Local HTML report",
     },
     asl: {
       name: "Autonomy Simulation Lab",
@@ -100,15 +100,15 @@ export function SocialCard({ kind = "home" }: Props) {
         {kind === "home" ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
             {[
-              "Capsule Review",
-              "TrueMargin",
-              "Model Regression Forensics",
-              "Autonomy Simulation Lab",
-            ].map((name) => (
+              ["Capsule Review", "Local image review and annotations"],
+              ["TrueMargin", "Image-registration uncertainty"],
+            ].map(([name, description]) => (
               <div key={name} style={{ display: "flex", flexDirection: "column", padding: "24px 0", borderBottom: "1px solid #8298f4" }}>
                 <span style={{ fontSize: 34, lineHeight: 1.25 }}>{name}</span>
+                <span style={{ fontSize: 19, lineHeight: 1.4, marginTop: 12 }}>{description}</span>
               </div>
             ))}
+            <span style={{ fontSize: 18, lineHeight: 1.4, marginTop: 28 }}>Supporting work: classifier comparisons, simulation and replay</span>
           </div>
         ) : kind === "capsule" ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -138,17 +138,16 @@ export function SocialCard({ kind = "home" }: Props) {
         ) : kind === "mrf" ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
             {[
-              ["Diagnostic", "Benchmark A / B"],
-              ["Label overlap", "1 / 1"],
-              ["Lexical Jaccard", "1 / 1"],
-              ["Grad-Dot", "1 / 5"],
-              ["TracIn", "1 / 5"],
-            ].map(([name, ranks], i) => (
-              <div key={name} style={{ display: "flex", justifyContent: "space-between", fontSize: i === 0 ? 14 : 23, padding: "20px 0", borderBottom: "1px solid #d9a487" }}>
-                <span>{name}</span>
-                <span>{ranks}</span>
+              ["Changed predictions", "8"],
+              ["New errors", "3"],
+              ["Corrections", "3"],
+            ].map(([name, value]) => (
+              <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "22px 0", borderBottom: "1px solid #d9a487" }}>
+                <span style={{ fontSize: 24 }}>{name}</span>
+                <span style={{ fontSize: 44 }}>{value}</span>
               </div>
             ))}
+            <span style={{ fontSize: 16, lineHeight: 1.4, marginTop: 24 }}>Two other changes remained incorrect.</span>
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column" }}>
