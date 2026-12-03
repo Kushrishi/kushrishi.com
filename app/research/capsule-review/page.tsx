@@ -104,7 +104,7 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>This is a retrospective annotation-coverage study, not clinical validation. Examination IDs have not been verified as unique patients, and the sampled annotations are not complete video-event ground truth. No clinician reading-time savings or lesion sensitivity were measured. The evaluated 11–20 examinations are already inspected; the dataset authors’ reserved 61–80 outcomes remain unopened.</p>,
+          content: <p>This is a retrospective annotation-coverage study, not clinical validation. Examination IDs have not been verified as unique patients, and the sampled annotations are not complete video-event ground truth. No clinician reading-time savings or lesion sensitivity were measured. The evaluated 11–20 examinations are already inspected. The authors’ reserved 61–80 labels have not been interpreted or used for model development or evaluation. An earlier archive integrity check decompressed their CSV bytes; the access and correction are <a href={`${repo}/blob/main/docs/GALAR_RUN_COVERAGE_RESULTS.md#technical-integrity-check-correction-disclosed`}>disclosed in the source-run audit</a>.</p>,
         },
         {
           id: "next",

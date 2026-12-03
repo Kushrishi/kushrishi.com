@@ -77,24 +77,3 @@ export function ReleaseInvestigationVisual() {
     </figure>
   );
 }
-
-export function NativeBenchmarkVisual() {
-  return (
-    <figure className="recorded-figure">
-      <div className="plate-heading"><span>C++ preprocessing</span><span>Whole-process time</span></div>
-      <Image
-        src="/projects/native-asl-matched-wall-time.png"
-        width={1890}
-        height={1116}
-        alt="Three paired trials with an 8.97 percent median paired reduction in whole-process time"
-        sizes="(max-width: 800px) 100vw, 900px"
-      />
-      <figcaption>
-        Three paired trials of a 108-frame workload: the median paired reduction in whole-process time was 8.97%, with identical recorded model outputs.
-        These measurements cover one Linux host, model and recording.
-        {" "}<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/docs/assets/performance_data.json">Measurements</a>
-        {" · "}<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Method and limitations</a>.
-      </figcaption>
-    </figure>
-  );
-}

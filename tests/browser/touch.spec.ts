@@ -55,8 +55,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/pdf");
     await page.getByRole("link", { name: "Portfolio", exact: true }).tap();
-    const personalViews = page.getByText("Views are my own and do not necessarily reflect those of my employer.", { exact: true });
-    await expect(personalViews).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Building tools for");
     const heading = await page.locator("h1").boundingBox();
     const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
     expect(projectLinks!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height - 1);

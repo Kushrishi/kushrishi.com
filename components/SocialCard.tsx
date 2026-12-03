@@ -3,6 +3,7 @@ import records from "@/data/registration.json";
 type Props = { kind?: "home" | "capsule" | "tm" | "mrf" | "asl" };
 
 export function SocialCard({ kind = "home" }: Props) {
+  const correlationX = (value: number) => 20 + ((value + 0.5) / 1.5) * 350;
   const info = {
     home: {
       name: "Kush Rishi",
@@ -122,15 +123,26 @@ export function SocialCard({ kind = "home" }: Props) {
           </div>
         ) : kind === "tm" ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <svg width="410" height="330" viewBox="0 0 410 330">
-              {records.map((record, i) => (
-                <g key={record.id}>
-                  <line x1={20 + record.spread * 350} x2={20 + record.ice * 350} y1={20 + i * 29} y2={20 + i * 29} stroke="#dcccf0" />
-                  <circle cx={20 + record.ice * 350} cy={20 + i * 29} r="6" fill="#efb17e" />
-                  <circle cx={20 + record.spread * 350} cy={20 + i * 29} r="6" fill="#fff" />
-                </g>
+            <div style={{ display: "flex", position: "relative", width: 410, height: 330 }}>
+              <svg width="410" height="296" viewBox="0 0 410 296">
+                {[-0.5, 0, 0.5, 1].map((value) => (
+                  <line key={value} x1={correlationX(value)} x2={correlationX(value)} y1="8" y2="292" stroke="#dcccf0" opacity="0.35" />
+                ))}
+                {records.map((record, i) => (
+                  <g key={record.id}>
+                    <line x1={correlationX(record.spread)} x2={correlationX(record.ice)} y1={20 + i * 29} y2={20 + i * 29} stroke="#dcccf0" />
+                    <circle cx={correlationX(record.ice)} cy={20 + i * 29} r="6" fill="#efb17e" />
+                    <circle cx={correlationX(record.spread)} cy={20 + i * 29} r="6" fill="#fff" />
+                  </g>
+                ))}
+              </svg>
+              {[-0.5, 0, 0.5, 1].map((value) => (
+                <div key={value} style={{ display: "flex", justifyContent: "center", position: "absolute", left: correlationX(value) - 18, top: 298, width: 36, fontSize: 13, lineHeight: 1.2 }}>
+                  {value.toFixed(1)}
+                </div>
               ))}
-            </svg>
+              <div style={{ display: "flex", justifyContent: "center", position: "absolute", top: 317, width: 410, fontSize: 12, lineHeight: 1 }}>Rank correlation with error (Spearman ρ)</div>
+            </div>
             <div style={{ display: "flex", fontSize: 15 }}>
               White: ensemble spread · Amber: ICE
             </div>
