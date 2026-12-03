@@ -86,11 +86,11 @@ export function NativeBenchmarkVisual() {
         src="/projects/native-asl-matched-wall-time.png"
         width={1890}
         height={1116}
-        alt="Three paired runs with an 8.97 percent median reduction in whole-process time"
+        alt="Three paired trials with an 8.97 percent median paired reduction in whole-process time"
         sizes="(max-width: 800px) 100vw, 900px"
       />
       <figcaption>
-        Three paired runs of a 108-frame workload: median whole-process time fell by 8.97%, with identical model outputs.
+        Three paired trials of a 108-frame workload: the median paired reduction in whole-process time was 8.97%, with identical recorded model outputs.
         These measurements cover one Linux host, model and recording.
         {" "}<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/docs/assets/performance_data.json">Measurements</a>
         {" · "}<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Method and limitations</a>.

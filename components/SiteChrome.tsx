@@ -25,7 +25,7 @@ export function Footer() {
         <strong>Kush Rishi</strong>
       </div>
       <div className="footer-links">
-        <a href="mailto:kushrishi04@gmail.com">Email</a>
+        <a href="mailto:kush.rishi@alumni.ucalgary.ca">Email</a>
         <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
         <a href="https://github.com/Kushrishi">GitHub</a>
         <Link href="/cv">CV</Link>

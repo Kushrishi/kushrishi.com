@@ -18,8 +18,8 @@ export default function Home() {
             <h1>Kush Rishi<span className="name-period">.</span></h1>
             <p className="hero-statement">GNSS Analyst at Xona</p>
             <p className="hero-deck">
-              I work with positioning data and build Python and C++ tools for
-              measurement and evaluation.
+              I work with positioning data at Xona and build independent research
+              software for medical-image analysis and model evaluation.
             </p>
             <p className="current-role">BSc Geomatics Engineering, University of Calgary</p>
             <div className="hero-actions">
@@ -45,7 +45,7 @@ export default function Home() {
               <p className="eyebrow">01 / Biomedical imaging</p>
               <h3>Capsule Review</h3>
               <p className="project-question">Can fewer images still capture distinct blood-positive sequences?</p>
-              <p>An image viewer and selection experiments for the long sequences recorded by a swallowed camera.</p>
+              <p>A local image-review application with portable projects, alongside selection experiments for sequences recorded by a swallowed camera.</p>
               <div className="finding"><span>Primary result</span>Selecting 10% of annotated images with model scores did not cover more positive sequences than evenly spaced sampling.</div>
               <div className="project-links">
                 <Link className="button" href="/research/capsule-review">View project</Link>
@@ -95,7 +95,7 @@ export default function Home() {
               <h3>Autonomy<br />Simulation Lab</h3>
               <p className="project-question">Replay recordings and compare model outputs.</p>
               <p>C++/Python tools process recorded images and compare predictions. A separate browser simulator demonstrates route planning and position estimation.</p>
-              <div className="finding"><span>Measured</span>8.97% median whole-process time reduction across three matched 108-frame pairs, with identical model outputs on one Linux host.</div>
+              <div className="finding"><span>Measured</span>8.97% median paired reduction in whole-process time across three 108-frame trials, with identical recorded model outputs on one Linux host.</div>
               <div className="project-links">
                 <Link className="button" href="/projects/autonomy-simulation-lab">View project</Link>
                 <a className="text-link" href="https://kushrishi.github.io/autonomy-simulation-lab/">Live demo</a>
