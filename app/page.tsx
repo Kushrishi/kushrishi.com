@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CapsuleEvidence } from "@/components/CapsuleEvidence";
 import Image from "next/image";
 import { TrueMarginHomeSummary } from "@/components/PublicationEvidence";
 import { Header, Footer } from "@/components/SiteChrome";
-import { ReleaseInvestigationVisual, SimulatorVisual } from "@/components/ProjectVisual";
+import viewer from "@/public/images/capsule-review/viewer-desktop.png";
+import styles from "./page.module.css";
 
 const gh = "https://github.com/Kushrishi";
 export default function Home() {
@@ -18,8 +18,8 @@ export default function Home() {
             <h1>Kush Rishi<span className="name-period">.</span></h1>
             <p className="hero-statement">GNSS Analyst at Xona</p>
             <p className="hero-deck">
-              I work with positioning data at Xona and build independent research
-              software for medical-image analysis and model evaluation.
+              At Xona, I work with positioning data. Outside work, I build tools
+              for reviewing medical images and study how to evaluate their outputs.
             </p>
             <p className="current-role">BSc Geomatics Engineering, University of Calgary</p>
             <div className="hero-actions">
@@ -29,39 +29,43 @@ export default function Home() {
             </div>
           </div>
           <nav className="work-index" aria-label="Selected projects">
-            <a href="#capsule"><strong>Capsule Review</strong><span>Evaluate capsule-image selection</span></a>
-            <a href="#truemargin"><strong>TrueMargin</strong><span>Study image-registration uncertainty</span></a>
-            <a href="#mrf"><strong>Model Regression Forensics</strong><span>Compare classifier predictions</span></a>
-            <a href="#autonomy"><strong>Autonomy Simulation Lab</strong><span>Replay recordings and simulate routes</span></a>
+            <a href="#capsule"><strong>Capsule Review</strong><span>Review images and preserve annotations</span></a>
+            <a href="#truemargin"><strong>Image-registration uncertainty</strong><span>TrueMargin methods study</span></a>
+            <a href="#supporting"><strong>Supporting engineering</strong><span>Classifier comparisons, simulation and replay</span></a>
           </nav>
         </section>
         <section className="work-section" id="work">
           <div className="section-heading">
-            <h2>Selected work</h2>
-            <p>Working examples, measured results and documented limitations.</p>
+            <h2>Biomedical imaging</h2>
+            <p>An image-review application and a study of spatial error.</p>
           </div>
           <article className="project-row" id="capsule">
             <div className="project-copy">
-              <p className="eyebrow">01 / Biomedical imaging</p>
+              <p className="eyebrow">Current focus</p>
               <h3>Capsule Review</h3>
-              <p className="project-question">Can fewer images still capture distinct blood-positive sequences?</p>
-              <p>A local image-review application with portable projects, alongside selection experiments for sequences recorded by a swallowed camera.</p>
-              <p className="status">Active development · whole-examination workflow qualification</p>
-              <div className="finding"><span>Primary result</span>Selecting 10% of annotated images with model scores did not cover more positive sequences than evenly spaced sampling.</div>
+              <p className="project-question">Review an image sequence and keep the review together.</p>
+              <p>Import capsule-endoscopy images, inspect proposed review queues, add notes and save a portable project. Unselected images remain available.</p>
+              <p className="status">Active development · larger-examination testing</p>
+              <div className="finding"><span>Separate selection study</span>At a 10% selected-image budget, the tested score-guided policy did not improve average annotation-run coverage over evenly spaced sampling.</div>
               <div className="project-links">
                 <Link className="button" href="/research/capsule-review">View project</Link>
                 <a className="text-link" href={`${gh}/capsule-review-public`}>Code</a>
                 <a className="text-link" href={`${gh}/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md`}>Synthetic demo instructions</a>
               </div>
             </div>
-            <CapsuleEvidence />
+            <figure className={`project-figure ${styles.viewer}`}>
+              <a href="/images/capsule-review/viewer-desktop.png" aria-label="Open the Capsule Review screenshot at full size">
+                <Image unoptimized src={viewer} alt="Capsule Review showing image navigation and human review controls on a synthetic sequence." sizes="(max-width: 760px) 100vw, 55vw" style={{ width: "100%", height: "auto" }} />
+              </a>
+              <figcaption>The local viewer using generated images and demonstration scores. The public walkthrough uses this synthetic sequence.</figcaption>
+            </figure>
           </article>
           <article className="project-row project-tm" id="truemargin">
             <div className="project-copy">
-              <p className="eyebrow">02 / Spatial uncertainty</p>
-              <h3>TrueMargin</h3>
-              <p className="project-question">Can disagreement between image alignments reveal errors?</p>
-              <p>I compared different alignments with known error. Agreement between alignments sometimes hid large errors.</p>
+              <p className="eyebrow">TrueMargin · methods study</p>
+              <h3>Image-registration uncertainty</h3>
+              <p className="project-question">When do apparently consistent alignments hide error?</p>
+              <p>I tested whether disagreement between image alignments tracks known spatial error. Some alignments agreed and were still wrong.</p>
               <p className="status">Maintained research software · controlled studies complete</p>
               <div className="result-line">
                 <b>0.6841</b>
@@ -69,45 +73,43 @@ export default function Home() {
               </div>
               <div className="finding"><span>Comparator</span>A forward-and-back alignment check (inverse-consistency error) had a higher median correlation: 0.7203. External landmark testing is unfinished.</div>
               <div className="project-links">
-                <Link className="button" href="/research/truemargin">View project</Link>
+                <Link className="button" href="/research/truemargin">Read the study</Link>
                 <a className="text-link" href={`${gh}/truemargin`}>Code</a>
                 <a className="text-link" href={`${gh}/truemargin/blob/main/docs/technical_report.md`}>Report</a>
               </div>
             </div>
             <TrueMarginHomeSummary />
           </article>
-          <article className="project-row project-mrf" id="mrf">
-            <div className="project-copy">
-              <p className="eyebrow">03 / ML evaluation</p>
-              <h3>Model Regression<br />Forensics</h3>
-              <p className="project-question">What changed between two classifier releases?</p>
-              <p>Compare saved predictions, check declared requirements and inspect changed cases in a local report.</p>
-              <p className="status">Maintenance · comparison tool and completed study</p>
-              <div className="finding"><span>Research result</span>In two tests with deliberately changed training labels, simple label and word-overlap methods found the planted change first both times; model-based methods did so once.</div>
+        </section>
+        <section className={`work-section ${styles.supporting}`} id="supporting" aria-labelledby="supporting-heading">
+          <div className="section-heading">
+            <h2 id="supporting-heading">Supporting engineering</h2>
+            <p>Smaller tools for comparing software behavior and working with spatial data.</p>
+          </div>
+          <div className={styles.supportingGrid}>
+            <article className={styles.supportingProject} id="mrf">
+              <p className="eyebrow">Model Regression Forensics</p>
+              <h3>Model comparison reports</h3>
+              <p>Turn saved classifier predictions into a local HTML report of changed cases. The sample contains eight changes, including three new errors and three corrections.</p>
+              <p className={styles.scope}>Maintenance · comparison tool and completed study</p>
               <div className="project-links">
-                <Link className="button" href="/research/model-regression-forensics">View project</Link>
-                <a className="text-link" href={`${gh}/model-regression-forensics`}>Code</a>
                 <a className="text-link" href="/examples/mrf/report.html">Open sample report</a>
+                <Link className="text-link" href="/research/model-regression-forensics">Methods and limits</Link>
+                <a className="text-link" href={`${gh}/model-regression-forensics`}>Code</a>
               </div>
-            </div>
-            <ReleaseInvestigationVisual />
-          </article>
-          <article className="project-row reverse project-asl" id="autonomy">
-            <div className="project-copy">
-              <p className="eyebrow">04 / Simulation &amp; replay</p>
-              <h3>Autonomy<br />Simulation Lab</h3>
-              <p className="project-question">Replay recordings and compare model outputs.</p>
-              <p>C++/Python tools process recorded images and compare predictions. A separate browser simulator demonstrates route planning and position estimation.</p>
-              <p className="status">Browser maintenance · native release qualification pending</p>
-              <div className="finding"><span>Measured</span>8.97% median paired reduction in whole-process time across three 108-frame trials, with identical recorded model outputs on one Linux host.</div>
+            </article>
+            <article className={styles.supportingProject} id="autonomy">
+              <p className="eyebrow">Autonomy Simulation Lab</p>
+              <h3>Simulation and recorded inference</h3>
+              <p>A browser simulator for route planning and position estimation, plus a separate C++/Python tool for replaying recorded images and comparing model outputs.</p>
+              <p className={styles.scope}>Browser maintenance · native release checks pending</p>
               <div className="project-links">
-                <Link className="button" href="/projects/autonomy-simulation-lab">View project</Link>
-                <a className="text-link" href="https://kushrishi.github.io/autonomy-simulation-lab/">Live demo</a>
+                <a className="text-link" href="https://kushrishi.github.io/autonomy-simulation-lab/">Try the simulator</a>
+                <Link className="text-link" href="/projects/autonomy-simulation-lab">Engineering case study</Link>
                 <a className="text-link" href={`${gh}/autonomy-simulation-lab`}>Code</a>
               </div>
-            </div>
-            <SimulatorVisual />
-          </article>
+            </article>
+          </div>
         </section>
         <section className="experience-section" id="experience">
           <div>
@@ -126,7 +128,7 @@ export default function Home() {
             <Image className="about-portrait" src="/images/kush-rishi-91.jpg" alt="Kush Rishi" width={1920} height={1280} sizes="360px" />
           </div>
           <div className="about-copy">
-            <p>I work with GNSS and positioning data at Xona and develop independent research software outside work. My earlier experience includes surveying, LiDAR and photogrammetry.</p>
+            <p>My background is in surveying, LiDAR, photogrammetry and GNSS. I’m interested in applying spatial analysis and machine learning to medical imaging, especially how image-processing errors affect the conclusions we draw.</p>
             <div className="education"><span className="eyebrow">Education</span><h3>University of Calgary</h3><p>BSc Geomatics Engineering<br />With Distinction · 2022–2026</p></div>
           </div>
         </section>

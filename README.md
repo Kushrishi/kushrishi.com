@@ -4,12 +4,15 @@ Personal website with independent research and engineering projects.
 
 [Website](https://kushrishi.com) · [Experience and CV](https://kushrishi.com/cv)
 
-## Project pages
+## Featured biomedical work
 
-- **[Capsule Review](https://kushrishi.com/research/capsule-review):** capsule-endoscopy viewer and a locked, negative comparison of fixed-budget frame selection, with links to the scientific summary and synthetic demo.
-- **TrueMargin:** registration uncertainty, recorded correlations, blind spots and calibrated error bounds.
-- **Model Regression Forensics:** saved classification-release comparison and portable reports; completed attribution research, negative results and ambiguous repairs.
-- **Autonomy Simulation Lab:** interactive planning/localization and a separate native replay tool.
+- **[Capsule Review](https://kushrishi.com/research/capsule-review):** local image review, annotations and portable projects. The software walkthrough is separate from the locked frame-selection study, whose primary comparison was negative.
+- **[TrueMargin](https://kushrishi.com/research/truemargin):** a methods study of image-registration uncertainty, known error, blind spots and calibrated bounds.
+
+## Supporting engineering work
+
+- **[Model Regression Forensics](https://kushrishi.com/research/model-regression-forensics):** saved classifier predictions become a portable comparison report. A separate completed study examines attribution and ambiguous repairs.
+- **[Autonomy Simulation Lab](https://kushrishi.com/projects/autonomy-simulation-lab):** an educational planning/localization simulator and a separate native recording-replay tool.
 
 Project entries link to methods, results, limitations, code and reproduction instructions. The interactive plot on the TrueMargin project page uses the retained anatomy comparator CSV. `data/registration.json` preserves its numeric values; rounding is applied only in the display. Comparator failures and valid-case counts remain in the linked source record.
 
