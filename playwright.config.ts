@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/browser",
   fullyParallel: true,
@@ -16,7 +16,10 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
       },
   projects: [
-    { name: "chromium", use: { browserName: "chromium" } },
-    { name: "webkit", use: { browserName: "webkit" } },
+    { name: "chromium", testIgnore: "**/touch.spec.ts", use: { browserName: "chromium" } },
+    { name: "firefox", testIgnore: "**/touch.spec.ts", use: { browserName: "firefox" } },
+    { name: "webkit", testIgnore: "**/touch.spec.ts", use: { browserName: "webkit" } },
+    { name: "touch-chromium", testMatch: "**/touch.spec.ts", use: { ...devices["Pixel 5"] } },
+    { name: "touch-webkit", testMatch: "**/touch.spec.ts", use: { ...devices["iPhone 12"] } },
   ],
 });

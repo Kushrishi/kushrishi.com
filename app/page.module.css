@@ -9,7 +9,8 @@
 .heroCopy h1 em { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; color: #a1ded0; letter-spacing: -.055em; }
 .heroDeck { max-width: 370px; font-size: 1.0625rem; line-height: 1.7; color: #beced2; margin-bottom: 24px; }
 .heroCopy .role { color: #d3e0e1; font-size: .875rem; font-weight: 400; letter-spacing: 0; margin: 0 0 5px; }
-.educationLine { color: #a2b8c3; font-size: .8125rem; line-height: 1.6; margin-bottom: 25px; max-width: 350px; }
+.educationLine { color: #a2b8c3; font-size: .8125rem; line-height: 1.6; margin-bottom: 12px; max-width: 350px; }
+.personalViews { color: #beced2; font-size: .875rem; line-height: 1.6; max-width: 370px; margin: 0 0 25px; }
 .heroActions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
 .heroActions a { min-height: 46px; display: inline-flex; align-items: center; font-size: .875rem; }
 .exploreLink { color: #09272a; background: #a1ded0; border: 1px solid #a1ded0; border-radius: 4px; padding: 10px 18px; font-weight: 600; }
@@ -17,7 +18,7 @@
 .workLink { border-bottom: 1px solid #7b929c; color: #d5e5e3; }
 .workLink:hover { color: #a1ded0; }
 .hero a:focus-visible { outline: 3px solid #a1ded0; outline-offset: 5px; }
-.heroCopy .workIndex { display: flex; flex-wrap: wrap; gap: 6px 18px; border: 0; padding: 25px 0 0; margin: 0; max-width: 380px; background: none; }
+.heroCopy .workIndex { grid-area: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; border: 0; padding: 25px 0 0; margin: 0; max-width: 380px; background: none; }
 .workIndex a { padding: 0; min-height: 32px; color: #a8c0ca; font-size: .8125rem; line-height: 1.5; display: inline-flex; border: 0; background: none; }
 .workIndex a:hover { color: #e5f5ef; background: none; }
 
@@ -53,8 +54,8 @@
   .heroInner { grid-template-columns: 1fr; padding: 0 5%; gap: 28px; }
   .heroCopy { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
   .heroEyebrow { grid-column: 1 / -1; max-width: none; margin-bottom: 22px; }
-  .heroCopy h1 { grid-column: 1; grid-row: 2 / 6; font-size: 3.5rem; margin: 0; max-width: 365px; }
-  .heroDeck, .role, .educationLine, .heroActions { grid-column: 2; }
+  .heroCopy h1 { grid-column: 1; grid-row: 2 / 7; font-size: 3.5rem; margin: 0; max-width: 365px; }
+  .heroDeck, .role, .educationLine, .personalViews, .heroActions { grid-column: 2; }
   .heroDeck { max-width: none; margin-bottom: 18px; }
   .heroCopy .workIndex { grid-column: 1 / -1; max-width: none; padding-top: 26px; gap: 8px 26px; }
   .heroActions { gap: 18px; }
@@ -76,7 +77,7 @@
   .heroEyebrow { font-size: .75rem; letter-spacing: .08em; margin-bottom: 20px; }
   .heroCopy h1 { font-size: clamp(2.7rem, 11.5vw, 3.6rem); max-width: 420px; margin-bottom: 22px; line-height: 1.06; }
   .heroDeck { font-size: 1rem; margin-bottom: 18px; }
-  .educationLine { margin-bottom: 20px; }
+  .personalViews { margin-bottom: 20px; }
   .heroCopy .workIndex { padding-top: 20px; gap: 5px 18px; }
   .workIndex a { font-size: .875rem; min-height: 34px; }
   .heroActions { gap: 22px; }
