@@ -26,7 +26,7 @@ export default function Page() {
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
         { label: "Code", href: repo },
-        { label: "Locked study", href: `${repo}/blob/main/docs/GALAR_UNSEEN_11_20_RESULTS.md` },
+        { label: "Locked study", href: `${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md` },
         { label: "Synthetic demo instructions", href: `${repo}/blob/main/docs/SUPERVISOR_DEMO.md` },
       ]}
       visual={<>
@@ -82,7 +82,7 @@ export default function Page() {
             <MethodChain steps={["Verify original images and chronology", "Select the same exact K frames per policy", "Measure frame retrieval and distinct-run coverage"]} />
             <p>A fixed selected-image budget means selecting the same number of images under each policy. It does not measure clinician reading time. Uniform sampling chooses evenly spaced images; score-per-bin chooses the highest-scoring image within each chronological segment. The compact convolutional neural network (CNN) and four deterministic policies were fixed before the corrected evaluation outcomes were inspected. Policies included uniform midpoint sampling, unrestricted highest-score ranking, score per chronological bin and score with temporal spacing. The prespecified primary compared score-per-bin with uniform selection at 10% of each examination’s annotated frames.</p>
             <p>At the primary 10% budget, mean annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling. The paired difference was −1.27 percentage points across the six positive-run examinations: two improved, two declined and two tied. The 25% secondary comparison was +9.51 points, with substantial variation between examinations; it does not reverse the negative primary result.</p>
-            <p><a href={`${repo}/blob/main/docs/GALAR_UNSEEN_11_20_EVALUATION_LOCK.json`}>Frozen evaluation contract</a> · <a href={`${repo}/blob/main/experiments/galar-unseen-11-20-20261104/aggregate.json`}>Preserved public aggregate</a></p>
+            <p><a href={`${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_EVALUATION_LOCK.json`}>Frozen evaluation contract</a> · <a href={`${repo}/blob/main/research/experiments/galar-unseen-11-20-20261104/aggregate.json`}>Preserved public aggregate</a></p>
           </>,
         },
         {
@@ -104,7 +104,7 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>This is a retrospective annotation-coverage study, not clinical validation. Examination IDs have not been verified as unique patients, and the sampled annotations are not complete video-event ground truth. No clinician reading-time savings or lesion sensitivity were measured. The evaluated 11–20 examinations are already inspected. The authors’ reserved 61–80 labels have not been interpreted or used for model development or evaluation. An earlier archive integrity check decompressed their CSV bytes; the access and correction are <a href={`${repo}/blob/main/docs/GALAR_RUN_COVERAGE_RESULTS.md#technical-integrity-check-correction-disclosed`}>disclosed in the source-run audit</a>.</p>,
+          content: <p>This is a retrospective annotation-coverage study, not clinical validation. Examination IDs have not been verified as unique patients, and the sampled annotations are not complete video-event ground truth. No clinician reading-time savings or lesion sensitivity were measured. The evaluated 11–20 examinations are already inspected. The authors’ reserved 61–80 labels have not been interpreted or used for model development or evaluation. An earlier archive integrity check decompressed their CSV bytes; the access and correction are <a href={`${repo}/blob/main/research/docs/GALAR_RUN_COVERAGE_RESULTS.md#technical-integrity-check-correction-disclosed`}>disclosed in the source-run audit</a>.</p>,
         },
         {
           id: "next",
@@ -112,7 +112,7 @@ export default function Page() {
           content: <>
             <p>Current software work measures resource use and checks the complete save-and-reopen workflow on larger generated examinations. Independent first use of the review workflow remains to be evaluated.</p>
             <p>Later model studies did not establish reliable cross-examination improvement. Further comparison depends on qualified expert interpretation of short events and ambiguous labels. A private blinded pilot is prepared but has not been reviewed or distributed.</p>
-            <p><a href={`${repo}/blob/main/docs/PROJECT_STATUS.md`}>Current status</a> · <a href={`${repo}/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md`}>Scientific synthesis</a> · <a href={`${repo}/blob/main/docs/FROZEN_REPRESENTATION_SHORT_EVENT_RESULTS_20261109.md`}>Later representation study</a></p>
+            <p><a href={`${repo}/blob/main/docs/PROJECT_STATUS.md`}>Current status</a> · <a href={`${repo}/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md`}>Scientific synthesis</a> · <a href={`${repo}/blob/main/research/docs/FROZEN_REPRESENTATION_SHORT_EVENT_RESULTS_20261109.md`}>Later representation study</a></p>
           </>,
         },
       ]}
