@@ -2,6 +2,9 @@
 
 Personal website with independent research and engineering projects.
 
+The homepage's Research Atlas is an original, interactive miniature of that
+work. Every station also has an ordinary project link; the scene is optional.
+
 [Website](https://kushrishi.com) · [Experience and CV](https://kushrishi.com/cv)
 
 ## Featured biomedical work
@@ -40,12 +43,23 @@ Browser checks cover six content routes at 320, 390, 430, 768, 1024, 1440 and 19
 
 - `app/`: static routes, metadata and social images.
 - `components/EvidenceExplorer.tsx`: small client-side recorded-data comparison.
+- `components/atlas/`: accessible scene controls, project panels and descriptions.
+- `public/atlas/`: original procedural scene and small synthetic interactions.
+- `scripts/prepare-atlas.mjs`: copies the pinned Three.js dependency into ignored
+  local assets before development and production builds.
 - `components/LaunchPage.tsx`: project-page structure and navigation.
 - `components/SocialCard.tsx`: project-specific previews in the shared visual system.
 - `data/registration.json`: numeric display data from the public research record.
 - `tests/browser/`: Chromium and WebKit checks, also run by CI.
 
-Essential content renders as HTML. Graphics do not require WebGL. Reduced-motion preferences disable transitions. The site uses no trackers or third-party animation runtime.
+Essential content renders as HTML. The Atlas loads its graphics engine only
+when its area approaches the viewport; the other pages do not load it. A
+Canvas2D renderer supports browsers without WebGL, and ordinary project links
+remain available if the graphics module fails or JavaScript is disabled.
+Reduced-motion preferences pause ambient animation. The pause control and
+offscreen visibility stop the render loop. The site uses no trackers, remote
+graphics CDN, patient images or model inference. See [Atlas design and
+verification](docs/research-atlas.md) for provenance and test scope.
 
 ## CV download
 
@@ -63,10 +77,7 @@ Inspect both PDF pages, check links and commit the PDF and `tests/cv-pdf.json`
 with the source change. Normal CI checks the source fingerprints, served PDF
 bytes and two-page count so the download cannot silently become stale.
 
-## Profile artwork
+## Sharing previews
 
-`public/brand/linkedin-banner.png` is the approved navy “Selected work” master
-image. LinkedIn applies its cover crop when uploading; keep the text on the right
-and the portrait area clear. Project previews use the shared
-`SocialCard` layout with distinct project accents; they do not follow a visitor’s
-light/dark preference.
+Project previews use the shared `SocialCard` layout with distinct project
+accents; they do not follow a visitor’s light/dark preference.

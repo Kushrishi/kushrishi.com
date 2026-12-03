@@ -2,42 +2,42 @@ import Link from "next/link";
 import Image from "next/image";
 import { TrueMarginHomeSummary } from "@/components/PublicationEvidence";
 import { Header, Footer } from "@/components/SiteChrome";
+import { ResearchAtlas } from "@/components/atlas/ResearchAtlas";
 import viewer from "@/public/images/capsule-review/viewer-desktop.png";
 import styles from "./page.module.css";
 
 const gh = "https://github.com/Kushrishi";
 export default function Home() {
   return (
-    <>
+    <div className={styles.page}>
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main">
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">Portfolio</p>
-            <h1>Kush Rishi<span className="name-period">.</span></h1>
-            <p className="hero-statement">GNSS Analyst at Xona</p>
-            <p className="hero-deck">
-              At Xona, I work with positioning data. Outside work, I build tools
-              for reviewing medical images and study how to evaluate their outputs.
-            </p>
-            <p className="current-role">BSc Geomatics Engineering, University of Calgary</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#work">Selected work</a>
-              <a className="text-link" href={gh}>GitHub</a>
-              <Link className="text-link" href="/cv">CV / Résumé</Link>
+        <section className={styles.hero} aria-labelledby="home-title">
+          <div className={styles.heroInner}>
+            <div className={styles.heroCopy}>
+              <p className={styles.heroEyebrow}>Biomedical imaging · Machine learning</p>
+              <h1 id="home-title">Building tools for <em>medical imaging.</em></h1>
+              <p className={styles.heroDeck}>I’m Kush. I build software to inspect medical images and study how to measure image-processing errors.</p>
+              <p className={`hero-statement ${styles.role}`}>GNSS Analyst at Xona</p>
+              <p className={styles.educationLine}>Geomatics Engineering · University of Calgary</p>
+              <div className={styles.heroActions}>
+                <a href="#atlas-canvas" className={styles.exploreLink}>Explore the atlas</a>
+                <a href="#work" className={styles.workLink}>See the work</a>
+              </div>
+              <nav className={`work-index ${styles.workIndex}`} aria-label="Selected projects">
+                <a href="#capsule">Capsule Review</a>
+                <a href="#truemargin">TrueMargin</a>
+                <a href="#supporting">Supporting engineering</a>
+              </nav>
             </div>
+            <ResearchAtlas />
           </div>
-          <nav className="work-index" aria-label="Selected projects">
-            <a href="#capsule"><strong>Capsule Review</strong><span>Review images and preserve annotations</span></a>
-            <a href="#truemargin"><strong>Image-registration uncertainty</strong><span>TrueMargin methods study</span></a>
-            <a href="#supporting"><strong>Supporting engineering</strong><span>Classifier comparisons, simulation and replay</span></a>
-          </nav>
         </section>
         <section className="work-section" id="work">
           <div className="section-heading">
-            <h2>Biomedical imaging</h2>
-            <p>An image-review application and a study of spatial error.</p>
+            <h2>The work behind the atlas</h2>
+            <p>Two biomedical projects: an image-review application and a controlled study of spatial error.</p>
           </div>
           <article className="project-row" id="capsule">
             <div className="project-copy">
@@ -134,6 +134,6 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

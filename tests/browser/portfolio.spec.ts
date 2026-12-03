@@ -102,7 +102,7 @@ test("recorded values and navigation are present without JavaScript", async ({
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(
-    page.getByRole("heading", { name: "Kush Rishi.", exact: true }),
+    page.getByRole("heading", { name: "Building tools for medical imaging.", exact: true }),
   ).toBeVisible();
   await page.goto(
     (process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin",
