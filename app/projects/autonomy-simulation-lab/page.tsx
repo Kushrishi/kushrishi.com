@@ -20,7 +20,7 @@ export default function Page() {
       title="Autonomy Simulation Lab"
       question="Compare model outputs from the same recording."
       summary="I built C++ and Python tools to process the same recorded images repeatedly and compare model predictions. A separate interactive browser simulator demonstrates route planning and position estimation."
-      status="Browser v1.0.2 / native release qualification pending"
+      status="Browser maintenance / native release qualification pending"
       stack="C++ / Python / TypeScript / React"
       links={[
         { label: "Live simulator", href: "https://kushrishi.github.io/autonomy-simulation-lab/" },
@@ -95,7 +95,7 @@ export default function Page() {
         {
           id: "next",
           title: "Current scope",
-          content: <p>The browser simulator is in maintenance. The remaining native milestone is a documented installation, replay, close-and-reopen and failure-recovery exercise before a release. This project compares software behaviour on recorded or simulated data; it does not validate real-world driving performance.</p>,
+          content: <p>The browser simulator is in maintenance. Relocated native installation, generated examples and JSON report reopening are already tested. The remaining release work is independent first installation, graphical saved-session close-and-reopen checks, and a documented disposition of the historical cleanup failure. This project compares software behaviour on recorded or simulated data; it does not validate real-world driving performance.</p>,
         },
       ]}
     />
