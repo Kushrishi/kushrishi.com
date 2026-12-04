@@ -1,10 +1,9 @@
-import { ImageResponse } from "next/og";
-import { SocialCard } from "@/components/SocialCard";
+import { renderSocialCard } from "@/components/SocialCard";
 
-export const alt = "Kush Rishi | Selected work";
+export const alt = "Kush Rishi, GNSS Analyst at Xona — independent engineering projects, professional experience and CV";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return new ImageResponse(<SocialCard kind="home" />, size);
+  return renderSocialCard("home");
 }

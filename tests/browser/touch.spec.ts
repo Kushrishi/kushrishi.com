@@ -16,7 +16,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     const nav = page.getByRole("navigation", { name: "Research stations" });
     const dialog = page.getByRole("dialog");
 
-    for (const station of ["Capsule Review", "TrueMargin", "Model comparison", "Spatial systems"]) {
+    for (const station of ["Capsule Review", "Registration error", "Model comparison", "Spatial systems"]) {
       await nav.getByRole("link", { name: new RegExp(station) }).tap();
       await expect(dialog.locator("[data-demo]")).toBeVisible();
       const dimensions = await dialog.evaluate(element => ({ scroll: element.scrollWidth, width: element.clientWidth }));
@@ -25,7 +25,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
       if (station === "Capsule Review") {
         await dialog.getByRole("button", { name: "Bookmark frame 1", exact: true }).tap();
         await expect(dialog.getByRole("status")).toHaveText("1 bookmarked");
-      } else if (station === "TrueMargin") {
+      } else if (station === "Registration error") {
         await dialog.getByRole("button", { name: "Align contours" }).tap();
         await expect(dialog.getByRole("slider", { name: "Horizontal shift" })).toHaveValue("0");
       } else if (station === "Model comparison") {
@@ -55,7 +55,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/pdf");
     await page.getByRole("link", { name: "Portfolio", exact: true }).tap();
-    await expect(page.locator("h1")).toContainText("Building tools for");
+    await expect(page.locator("h1")).toHaveText("Software, measurement, and applied research.");
     const heading = await page.locator("h1").boundingBox();
     const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
     expect(projectLinks!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height - 1);

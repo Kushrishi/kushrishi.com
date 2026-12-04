@@ -16,10 +16,9 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="home-title">
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
-              <p className={styles.heroEyebrow}>Biomedical imaging · Machine learning</p>
-              <h1 id="home-title">Building tools for <em>medical imaging.</em></h1>
-              <p className={styles.heroDeck}>I’m Kush. I build software to inspect medical images and study how to measure image-processing errors.</p>
-              <p className={`hero-statement ${styles.role}`}>GNSS Analyst at Xona</p>
+              <p className={styles.heroEyebrow}>GNSS Analyst at Xona</p>
+              <h1 id="home-title">Software, measurement, and <em>applied research.</em></h1>
+              <p className={styles.heroDeck}>I’m Kush Rishi. This is a collection of my independent software projects and experiments, with code, measured results and a current CV.</p>
               <p className={styles.educationLine}>Geomatics Engineering · University of Calgary</p>
               <div className={styles.heroActions}>
                 <a href="#atlas-canvas" className={styles.exploreLink}>Explore the atlas</a>
@@ -27,7 +26,7 @@ export default function Home() {
               </div>
               <nav className={`work-index ${styles.workIndex}`} aria-label="Selected projects">
                 <a href="#capsule">Capsule Review</a>
-                <a href="#truemargin">TrueMargin</a>
+                <a href="#truemargin">Registration error</a>
                 <a href="#supporting">Supporting engineering</a>
               </nav>
             </div>
@@ -37,11 +36,11 @@ export default function Home() {
         <section className="work-section" id="work">
           <div className="section-heading">
             <h2>The work behind the atlas</h2>
-            <p>Two biomedical projects: an image-review application and a controlled study of spatial error.</p>
+            <p>Two independent projects: an image-review application and a controlled study of spatial error.</p>
           </div>
           <article className="project-row" id="capsule">
             <div className="project-copy">
-              <p className="eyebrow">Current focus</p>
+              <p className="eyebrow">Independent project</p>
               <h3>Capsule Review</h3>
               <p className="project-question">Review an image sequence and keep the review together.</p>
               <p>Import capsule-endoscopy images, inspect proposed review queues, add notes and save a portable project. Unselected images remain available.</p>
@@ -62,8 +61,8 @@ export default function Home() {
           </article>
           <article className="project-row project-tm" id="truemargin">
             <div className="project-copy">
-              <p className="eyebrow">TrueMargin · methods study</p>
-              <h3>Image-registration uncertainty</h3>
+              <p className="eyebrow">TrueMargin · controlled methods study</p>
+              <h3>Image Registration Error Study</h3>
               <p className="project-question">When do apparently consistent alignments hide error?</p>
               <p>I tested whether disagreement between image alignments tracks known spatial error. Some alignments agreed and were still wrong.</p>
               <p className="status">Maintained research software · controlled studies complete</p>
@@ -128,7 +127,7 @@ export default function Home() {
             <Image className="about-portrait" src="/images/kush-rishi-91.jpg" alt="Kush Rishi" width={1920} height={1280} sizes="360px" />
           </div>
           <div className="about-copy">
-            <p>My background is in surveying, LiDAR, photogrammetry and GNSS. I’m interested in applying spatial analysis and machine learning to medical imaging, especially how image-processing errors affect the conclusions we draw.</p>
+            <p>My background is in surveying, LiDAR, photogrammetry and GNSS. My independent projects explore how software can help inspect data, compare methods and measure error.</p>
             <div className="education"><span className="eyebrow">Education</span><h3>University of Calgary</h3><p>BSc Geomatics Engineering<br />With Distinction · 2022–2026</p></div>
           </div>
         </section>

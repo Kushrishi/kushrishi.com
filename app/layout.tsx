@@ -10,7 +10,7 @@ const manrope = localFont({
 
 const siteTitle = "Kush Rishi";
 const siteDescription =
-  "Kush Rishi, GNSS Analyst at Xona. Independent research software for medical-image analysis and model evaluation, with code, measured results and an academic CV.";
+  "Kush Rishi, GNSS Analyst at Xona. Independent software projects and experiments, with code, measured results, professional experience and a current CV.";
 
 export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fcfcfd" }, { media: "(prefers-color-scheme: dark)", color: "#111827" }],

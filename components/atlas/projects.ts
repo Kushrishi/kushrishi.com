@@ -14,9 +14,9 @@ export const atlasProjects = {
     position: { left: "43%", top: "18%" },
   },
   truemargin: {
-    label: "TrueMargin",
-    category: "Registration uncertainty",
-    title: "TrueMargin",
+    label: "Registration error",
+    category: "TrueMargin · methods study",
+    title: "Image Registration Error Study",
     question: "When alignments agree, can they still be wrong?",
     description: "A controlled study of whether disagreement between image alignments tracks known spatial error, including cases where agreement hides error.",
     status: "Controlled studies complete",
