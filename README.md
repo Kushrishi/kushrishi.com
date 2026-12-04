@@ -41,6 +41,10 @@ Chromium, Firefox and WebKit checks cover six content routes at 320, 360, 390, 4
 
 Two additional device-emulation projects use touch input in Chromium and WebKit. In portrait and landscape viewports they open, use and close all four Atlas panels, follow a project link, navigate to the CV and retrieve the PDF. These are browser-engine and emulation checks, not certification of every device. Real iOS/Android hardware, Safari/Chrome releases and screen readers require separate manual checks; CSS zoom does not reproduce every browser's zoom behavior.
 
+Reading-preference checks double the default font size, apply WCAG text-spacing
+overrides, and exercise keyboard scrolling in wide evidence tables. They include
+the Atlas panels at 320 pixels; table scrolling stays within the table region.
+
 ## Structure
 
 - `app/`: static routes, metadata and social images.

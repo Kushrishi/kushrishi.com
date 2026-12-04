@@ -163,7 +163,7 @@ export function EvidenceExplorer({ compact = false }: { compact?: boolean }) {
       </p>
       <details className="data-details">
         <summary>Data and provenance</summary>
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="Anatomy correlation values" tabIndex={0}>
           <table>
             <caption>Median case correlation within each anatomy</caption>
             <thead>

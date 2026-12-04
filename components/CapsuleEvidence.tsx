@@ -4,6 +4,7 @@ export function CapsuleEvidence() {
   return (
     <figure className="recorded-figure">
       <div className="plate-heading"><span>Locked comparison</span><span>10% of frames</span></div>
+      <div className="table-scroll" role="region" aria-label="Blood-positive sequence comparison" tabIndex={0}>
       <table className="result-table">
         <caption>Blood-positive sequences reached (mean annotation-run recall)</caption>
         <thead><tr><th scope="col">Selection policy</th><th scope="col">Recall</th></tr></thead>
@@ -12,6 +13,7 @@ export function CapsuleEvidence() {
           <tr><th scope="row">Uniform sampling</th><td>50.62%</td></tr>
         </tbody>
       </table>
+      </div>
       <figcaption>A run is a sequence of consecutive positive labels. Each examination contributes equally to this six-examination mean. <a href={report}>Locked study and evidence</a>.</figcaption>
     </figure>
   );

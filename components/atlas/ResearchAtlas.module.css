@@ -3,6 +3,7 @@
   --atlas-muted: #a4b8c2;
   --atlas-accent: #a1ded0;
   position: relative;
+  container-type: inline-size;
   min-width: 0;
   color: var(--atlas-text);
   scroll-margin-top: 24px;
@@ -10,7 +11,8 @@
 
 .topline, .bottomline { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 22px; }
 .topline > p { margin: 0; font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; color: #b0c2ca; }
-.controls { display: flex; gap: 16px; }
+.topline { flex-wrap: wrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px; }
 .controls button { padding: 6px 0; min-height: 44px; border: 0; border-bottom: 1px solid #3d5460; background: none; color: var(--atlas-muted); font-size: .875rem; white-space: nowrap; cursor: pointer; }
 .controls button:hover { color: var(--atlas-accent); }
 .controls button:disabled { opacity: .45; cursor: default; }
@@ -85,4 +87,11 @@
   .demoRoot { padding: 12px; }
 }
 @media (max-width: 360px) { .stage { height: 300px; } .topline { padding: 0 18px; } .station { padding: 8px 6px; } .dialogBody { padding: 20px 14px; } }
+/* Keep station targets separate when the reader increases the default text size. */
+@container (max-width: 18em) {
+  .topline > p { max-width: none; }
+  .stage { min-height: 18em; }
+  .stage .labels { inset: auto 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stage .station { position: static; min-width: 0; transform: none; white-space: normal; }
+}
 @media (prefers-reduced-motion: reduce) { .stage canvas, .outline { transition: none; } }

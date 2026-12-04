@@ -1536,6 +1536,16 @@ a {
   }
 }
 @media screen {
+  body { font-size: 1rem; }
+  p, h1, h2, h3, h4, li, th, td, a:not(.wordmark) { overflow-wrap: anywhere; }
+  .section-heading > *, .experience-section > *, .timeline article > *,
+  .about-section > *, .header-controls, .tm-panel-grid > * { min-width: 0; }
+  .tm-case-count { flex-wrap: wrap; }
+  .tm-method-labels { overflow-wrap: anywhere; }
+  .cv-contact a { min-width: 0; max-width: 100%; }
+  .table-scroll th, .table-scroll td { overflow-wrap: normal; }
+  .table-scroll td { white-space: nowrap; }
+  .table-scroll:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
   .print-only {
     display: none;
   }

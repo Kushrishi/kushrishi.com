@@ -55,6 +55,7 @@ export default function Page() {
           title: "Results",
           content: (
             <>
+              <div className="table-scroll" role="region" aria-label="Registration-error correlations" tabIndex={0}>
               <table className="result-table">
                 <caption>How well each signal ranks known error: median anatomy-level Spearman correlation</caption>
                 <thead><tr><th scope="col">Signal</th><th scope="col">Correlation</th></tr></thead>
@@ -65,6 +66,7 @@ export default function Page() {
                   <tr><th scope="row">Jacobian deviation</th><td>0.1689</td></tr>
                 </tbody>
               </table>
+              </div>
               <p>Spearman correlation measures whether larger signal values tend to accompany larger errors; it is not a percentage accuracy. All ten anatomy-level spread/error associations were positive. The median correlation confidence interval was [0.3048, 0.8284]. The paired spread-minus-ICE difference interval was [-0.0903, 0.0736], spanning zero.</p>
               <TrueMarginOverview />
               <p className="original-evidence"><a href="/projects/truemargin.png">Original technical figure</a>. Calibration results below use a separate cohort.</p>
