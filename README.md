@@ -7,17 +7,17 @@ work. Every station also has an ordinary project link; the scene is optional.
 
 [Website](https://kushrishi.com) · [Experience and CV](https://kushrishi.com/cv)
 
-## Featured biomedical work
+## Selected independent projects
 
 - **[Capsule Review](https://kushrishi.com/research/capsule-review):** local image review, annotations and portable projects. The software walkthrough is separate from the locked frame-selection study, whose primary comparison was negative.
-- **[TrueMargin](https://kushrishi.com/research/truemargin):** a methods study of image-registration uncertainty, known error, blind spots and calibrated bounds.
+- **[Image Registration Error Study (TrueMargin)](https://kushrishi.com/research/truemargin):** a methods study of image-registration uncertainty, known error, blind spots and calibrated bounds.
 
 ## Supporting engineering work
 
 - **[Model Regression Forensics](https://kushrishi.com/research/model-regression-forensics):** saved classifier predictions become a portable comparison report. A separate completed study examines attribution and ambiguous repairs.
 - **[Autonomy Simulation Lab](https://kushrishi.com/projects/autonomy-simulation-lab):** an educational planning/localization simulator and a separate native recording-replay tool.
 
-Project entries link to methods, results, limitations, code and reproduction instructions. The interactive plot on the TrueMargin project page uses the retained anatomy comparator CSV. `data/registration.json` preserves its numeric values; rounding is applied only in the display. Comparator failures and valid-case counts remain in the linked source record.
+Project entries link to methods, results, limitations, code and reproduction instructions. The interactive plot on the registration-study page uses the retained anatomy comparator CSV. `data/registration.json` preserves its numeric values; rounding is applied only in the display. Comparator failures and valid-case counts remain in the linked source record.
 
 ## Run
 
