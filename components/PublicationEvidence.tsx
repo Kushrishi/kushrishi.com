@@ -98,6 +98,7 @@ export function NativeBenchmarkPublication() {
         <strong>8.97% median paired reduction in whole-process time</strong>, with identical recorded model outputs.
         Three paired trials (six executions) of the same 108-frame workload on one Linux host using MobileNetV2 and ONNX Runtime CPU.
       </figcaption>
+      <div className="table-scroll" role="region" aria-label="Recorded inference timings" tabIndex={0}>
       <table>
         <caption>Whole-process time (seconds)</caption>
         <thead><tr><th scope="col">Pair</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead>
@@ -111,6 +112,7 @@ export function NativeBenchmarkPublication() {
           ))}
         </tbody>
       </table>
+      </div>
       <details>
         <summary>Inspect exact recorded timings</summary>
         <dl className="exact-timings">

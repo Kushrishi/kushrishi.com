@@ -90,6 +90,7 @@ export default function Page() {
           title: "Frames are not runs",
           content: <>
             <p>A policy can retrieve many positive frames from relatively few runs. The highest-score policy illustrates this failure at the same 10% budget:</p>
+            <div className="table-scroll" role="region" aria-label="Frame and annotation-run counts" tabIndex={0}>
             <table className="result-table">
               <caption>Pooled counts, separate from the mean-examination primary endpoint</caption>
               <thead><tr><th scope="col">Policy</th><th scope="col">Positive frames</th><th scope="col">Runs reached</th></tr></thead>
@@ -98,6 +99,7 @@ export default function Page() {
                 <tr><th scope="row">Uniform</th><td>170</td><td>63 / 154</td></tr>
               </tbody>
             </table>
+            </div>
             <p>Pooled run counts give more weight to examinations with more runs. The primary result instead gives each positive-run examination equal weight.</p>
           </>,
         },

@@ -2,6 +2,10 @@
 
 Presentation only: no inference, registration, benchmark or source-measurement change.
 
+- Capsule viewer and policy-comparison PNGs are unchanged copies of
+  `docs/images/` at Capsule Review commit `19aa320924f27bdab52f838f6e1e8bbe3da33abf`
+  ([PR #127](https://github.com/Kushrishi/capsule-review-public/pull/127)). They show
+  generated images and demonstration scores, including all six software policies.
 - ASL `native-asl-wall-time-publication.{png,svg}` is a distinct spacing derivative
   of the accepted `docs/assets/performance_data.json` in autonomy-simulation-lab.
   Source SHA-256: `9abbd18cc1009551e02e814eba70a1498c82c50ba8e9d2982d7826c00f3fc23c`.
