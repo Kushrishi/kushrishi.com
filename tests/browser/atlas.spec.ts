@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const stations = [
   ["Capsule Review", "/research/capsule-review"],
-  ["TrueMargin", "/research/truemargin"],
+  ["Registration error", "/research/truemargin"],
   ["Model comparison", "/research/model-regression-forensics"],
   ["Spatial systems", "/projects/autonomy-simulation-lab"],
 ] as const;
@@ -24,7 +24,7 @@ test("Atlas exercises have visible consequences and restore keyboard focus", asy
   await expect(dialog).not.toBeVisible();
   await expect(capsule).toBeFocused();
 
-  await nav.getByRole("link", { name: /TrueMargin/ }).click();
+  await nav.getByRole("link", { name: /Registration error/ }).click();
   await dialog.getByRole("button", { name: "Align contours" }).click();
   await expect(dialog.getByRole("slider", { name: "Horizontal shift" })).toHaveValue("0");
   await page.keyboard.press("Escape");
@@ -60,7 +60,7 @@ test("Atlas starts paused for reduced motion and survives client navigation", as
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   await page.getByRole("link", { name: "KR · Kush Rishi, home" }).click();
   await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
-  await page.getByRole("navigation", { name: "Research stations" }).getByRole("link", { name: /TrueMargin/ }).click();
+  await page.getByRole("navigation", { name: "Research stations" }).getByRole("link", { name: /Registration error/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   expect(errors).toEqual([]);

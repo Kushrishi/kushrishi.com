@@ -2,7 +2,7 @@
   "sources": {
     "app/cv/page.tsx": "0132dc5a322e1ed20c0390852c0c8b53dc6cb5fc1f0fc7b64503cc117bbd65b0",
     "app/globals.css": "fdbd73589b8b39fcf06246bf483a2fd5b05c18205b756a004530c538754f9750",
-    "app/layout.tsx": "7a64d9b2334655a460a66144524aa337e1844b56eb4315feff949d3013929861",
+    "app/layout.tsx": "45135bf2538a9c7a3b31a33854152361dae8d973be0cd89626cbe68e557762f2",
     "app/fonts/manrope.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
   },
   "pdf": "e1df7a7bfc2c0d1875c9e905049662d3d65a57b42e067af619a44d6f5d5e9562"

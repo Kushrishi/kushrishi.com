@@ -21,6 +21,6 @@ test("public pages describe current work without internal process notes", async 
     }
   }
   await page.goto("/");
-  await expect(page.locator(".hero-statement")).toHaveText("GNSS Analyst at Xona");
+  await expect(page.getByText("GNSS Analyst at Xona", { exact: true })).toBeVisible();
   await expect(page.locator("footer")).toContainText("Kush Rishi");
 });

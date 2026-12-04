@@ -6,21 +6,21 @@ import { TrueMarginOverview } from "@/components/PublicationEvidence";
 const description = "Controlled experiments on registration variability, spatial error and calibrated bounds.";
 const repo = "https://github.com/Kushrishi/truemargin";
 export const metadata: Metadata = {
-  title: "TrueMargin | Kush Rishi",
+  title: "Image Registration Error Study (TrueMargin) | Kush Rishi",
   description,
   alternates: { canonical: "/research/truemargin" },
-  openGraph: { title: "TrueMargin | Kush Rishi", description, url: "/research/truemargin", type: "website" },
-  twitter: { card: "summary_large_image", title: "TrueMargin | Kush Rishi", description },
+  openGraph: { title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description, url: "/research/truemargin", type: "website" },
+  twitter: { card: "summary_large_image", title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description },
 };
 
 export default function Page() {
   return (
     <LaunchPage
       number="02"
-      title="TrueMargin"
+      title="Image Registration Error Study"
       question="When image alignments agree and are still wrong."
       summary="I built experiments that align images in several ways and compare their disagreement with known alignment error. Disagreement often tracked error, but sometimes the alignments agreed and were still wrong. A forward-and-back alignment check had a higher median correlation with error: 0.7203 versus 0.6841 for disagreement."
-      status="Maintained research software / controlled studies complete"
+      status="TrueMargin · controlled studies complete / maintained research software"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
         { label: "Code", href: repo },

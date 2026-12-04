@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 for (const orientation of ["portrait", "landscape"] as const) {
-  test(`touch navigation, examples and CV work in ${orientation}`, async ({ page, viewport }, testInfo) => {
+  test(`touch Atlas panels and examples work in ${orientation}`, async ({ page, viewport }) => {
     // Four complete panel interactions and accessibility scans share this test.
     test.setTimeout(60_000);
     const width = orientation === "portrait" ? viewport!.width : viewport!.height;
@@ -16,7 +16,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     const nav = page.getByRole("navigation", { name: "Research stations" });
     const dialog = page.getByRole("dialog");
 
-    for (const station of ["Capsule Review", "TrueMargin", "Model comparison", "Spatial systems"]) {
+    for (const station of ["Capsule Review", "Registration error", "Model comparison", "Spatial systems"]) {
       await nav.getByRole("link", { name: new RegExp(station) }).tap();
       await expect(dialog.locator("[data-demo]")).toBeVisible();
       const dimensions = await dialog.evaluate(element => ({ scroll: element.scrollWidth, width: element.clientWidth }));
@@ -25,7 +25,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
       if (station === "Capsule Review") {
         await dialog.getByRole("button", { name: "Bookmark frame 1", exact: true }).tap();
         await expect(dialog.getByRole("status")).toHaveText("1 bookmarked");
-      } else if (station === "TrueMargin") {
+      } else if (station === "Registration error") {
         await dialog.getByRole("button", { name: "Align contours" }).tap();
         await expect(dialog.getByRole("slider", { name: "Horizontal shift" })).toHaveValue("0");
       } else if (station === "Model comparison") {
@@ -43,6 +43,22 @@ for (const orientation of ["portrait", "landscape"] as const) {
       await expect(dialog).not.toBeVisible();
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
     }
+    expect(errors).toEqual([]);
+  });
+
+  test(`touch project navigation and CV work in ${orientation}`, async ({ page, viewport }, testInfo) => {
+    // Keep navigation and evidence capture independent of the four-panel exercise.
+    test.setTimeout(60_000);
+    const width = orientation === "portrait" ? viewport!.width : viewport!.height;
+    const height = orientation === "portrait" ? viewport!.height : viewport!.width;
+    await page.setViewportSize({ width, height });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto("/");
+    await page.getByRole("link", { name: "Explore the atlas", exact: true }).tap();
+    await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
+    const nav = page.getByRole("navigation", { name: "Research stations" });
+    const dialog = page.getByRole("dialog");
 
     await nav.getByRole("link", { name: /Capsule Review/ }).tap();
     await dialog.getByRole("link", { name: "View project and evidence" }).tap();
@@ -55,7 +71,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/pdf");
     await page.getByRole("link", { name: "Portfolio", exact: true }).tap();
-    await expect(page.locator("h1")).toContainText("Building tools for");
+    await expect(page.locator("h1")).toHaveText("Software, measurement, and applied research.");
     const heading = await page.locator("h1").boundingBox();
     const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
     expect(projectLinks!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height - 1);
