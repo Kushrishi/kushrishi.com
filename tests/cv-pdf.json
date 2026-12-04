@@ -1,7 +1,7 @@
 {
   "sources": {
     "app/cv/page.tsx": "0132dc5a322e1ed20c0390852c0c8b53dc6cb5fc1f0fc7b64503cc117bbd65b0",
-    "app/globals.css": "08353e812c16a90e2acce83a93d66b8e807f4a8aa1af68e6a58d2136365fa39d",
+    "app/globals.css": "fdbd73589b8b39fcf06246bf483a2fd5b05c18205b756a004530c538754f9750",
     "app/layout.tsx": "7a64d9b2334655a460a66144524aa337e1844b56eb4315feff949d3013929861",
     "app/fonts/manrope.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
   },

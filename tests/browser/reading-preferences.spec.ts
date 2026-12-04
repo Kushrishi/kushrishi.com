@@ -54,6 +54,8 @@ test("Atlas panels remain usable with a doubled default font on a narrow screen"
   await page.goto("/");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   const stations = page.getByRole("navigation", { name: "Research stations" });
+  await page.locator("#atlas-canvas").scrollIntoViewIfNeeded();
+  await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
   for (const name of ["Capsule Review", "TrueMargin", "Model comparison", "Spatial systems"]) {
     await stations.getByRole("link", { name: new RegExp(name) }).click();
     const dialog = page.getByRole("dialog");
