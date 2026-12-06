@@ -4,6 +4,8 @@ import { TrueMarginHomeSummary } from "@/components/PublicationEvidence";
 import { Header, Footer } from "@/components/SiteChrome";
 import { ResearchAtlas } from "@/components/atlas/ResearchAtlas";
 import viewer from "@/public/images/capsule-review/viewer-desktop.png";
+import { studies } from "@/data/study-index";
+import field from "@/components/Fieldnotes.module.css";
 import styles from "./page.module.css";
 
 const gh = "https://github.com/Kushrishi";
@@ -13,39 +15,38 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main">
-        <section className={styles.hero} aria-labelledby="home-title">
-          <div className={styles.heroInner}>
-            <div className={styles.heroCopy}>
-              <p className={styles.heroEyebrow}>GNSS Analyst at Xona</p>
-              <h1 id="home-title">Software, measurement, and <em>applied research.</em></h1>
-              <p className={styles.heroDeck}>I’m Kush Rishi. This is a collection of my independent software projects and experiments, with code, measured results and a current CV.</p>
-              <p className={styles.educationLine}>Geomatics Engineering · University of Calgary</p>
-              <div className={styles.heroActions}>
-                <a href="#atlas-canvas" className={styles.exploreLink}>Explore the atlas</a>
-                <a href="#work" className={styles.workLink}>See the work</a>
+        <section className={field.hero} aria-labelledby="home-title">
+          <div className={field.heroGrid}>
+            <div className={field.intro}>
+              <p className={field.kicker}>Kush Rishi · <span>GNSS Analyst at Xona</span></p>
+              <h1 id="home-title">Engineering software <br /><em>and measurement.</em></h1>
+              <p>I work on positioning systems. In my independent projects, I build tools for reviewing images and testing how reliably measurements track a reference.</p>
+              <div className={field.actions}>
+                <Link href="/cv">View my CV</Link>
+                <a href="#work">Explore the work ↓</a>
+                <a href="#atlas-canvas">Explore the atlas</a>
               </div>
-              <nav className={`work-index ${styles.workIndex}`} aria-label="Selected projects">
-                <a href="#capsule">Capsule Review</a>
-                <a href="#truemargin">Registration error</a>
-                <a href="#supporting">Supporting engineering</a>
-              </nav>
             </div>
-            <ResearchAtlas />
+            <nav className={field.directory} aria-label="Principal projects">
+              <h2>Independent projects</h2>
+              {studies.map((study) => (
+                <Link href={study.path} key={study.path}>
+                  <span><strong>{study.name}</strong><small>{study.subtitle}</small></span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
-        <section className="work-section" id="work">
-          <div className="section-heading">
-            <h2>The work behind the atlas</h2>
-            <p>Two independent projects: an image-review application and a controlled study of spatial error.</p>
-          </div>
+        <section id="work" className="work-section" aria-label="Selected work">
           <article className="project-row" id="capsule">
             <div className="project-copy">
               <p className="eyebrow">Independent project</p>
               <h3>Capsule Review</h3>
-              <p className="project-question">Review an image sequence and keep the review together.</p>
+              <p className="project-question">A desktop workspace for capsule endoscopy.</p>
               <p>Import capsule-endoscopy images, inspect proposed review queues, add notes and save a portable project. Unselected images remain available.</p>
               <p className="status">Active development · larger-examination testing</p>
-              <div className="finding"><span>Separate selection study</span>At a 10% selected-image budget, the tested score-guided policy did not improve average annotation-run coverage over evenly spaced sampling.</div>
+              <div className="finding"><span>Separate selection study</span>At a 10% image budget, score-guided selection covered 49.35% of annotated runs on average versus 50.62% for uniform sampling across six positive-run examinations. This endpoint measures annotation coverage. Clinical reader benefit remains untested.</div>
               <div className="project-links">
                 <Link className="button" href="/research/capsule-review">View project</Link>
                 <a className="text-link" href={`${gh}/capsule-review-public`}>Code</a>
@@ -62,7 +63,7 @@ export default function Home() {
           <article className="project-row project-tm" id="truemargin">
             <div className="project-copy">
               <p className="eyebrow">TrueMargin · controlled methods study</p>
-              <h3>Image Registration Error Study</h3>
+              <h3>Registration Error</h3>
               <p className="project-question">When do apparently consistent alignments hide error?</p>
               <p>I tested whether disagreement between image alignments tracks known spatial error. Some alignments agreed and were still wrong.</p>
               <p className="status">Maintained research software · controlled studies complete</p>
@@ -88,7 +89,7 @@ export default function Home() {
           <div className={styles.supportingGrid}>
             <article className={styles.supportingProject} id="mrf">
               <p className="eyebrow">Model Regression Forensics</p>
-              <h3>Model comparison reports</h3>
+              <h3>Prediction Changes</h3>
               <p>Turn saved classifier predictions into a local HTML report of changed cases. The sample contains eight changes, including three new errors and three corrections.</p>
               <p className={styles.scope}>Maintenance · comparison tool and completed study</p>
               <div className="project-links">
@@ -99,7 +100,7 @@ export default function Home() {
             </article>
             <article className={styles.supportingProject} id="autonomy">
               <p className="eyebrow">Autonomy Simulation Lab</p>
-              <h3>Simulation and recorded inference</h3>
+              <h3>Navigation Simulator</h3>
               <p>A browser simulator for route planning and position estimation, plus a separate C++/Python tool for replaying recorded images and comparing model outputs.</p>
               <p className={styles.scope}>Browser maintenance · native release checks pending</p>
               <div className="project-links">
@@ -110,6 +111,7 @@ export default function Home() {
             </article>
           </div>
         </section>
+        <section className={field.atlasWrap} aria-label="Interactive research atlas"><h2 className={field.atlasTitle}>Research Atlas</h2><ResearchAtlas /></section>
         <section className="experience-section" id="experience">
           <div>
             <h2>Experience</h2>

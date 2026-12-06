@@ -46,9 +46,9 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
       ).toBeLessThanOrEqual(width);
       if (route === "/") {
         const heading = await page.locator("h1").boundingBox();
-        const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
+        const projectLinks = await page.getByRole("navigation", { name: "Principal projects" }).boundingBox();
         const action = await page.getByRole("link", { name: "Explore the atlas", exact: true }).boundingBox();
-        expect(projectLinks!.y, "Project links must sit below the headline and actions").toBeGreaterThanOrEqual(
+        if (width <= 760) expect(projectLinks!.y, "Mobile project links follow the headline and actions").toBeGreaterThanOrEqual(
           Math.max(heading!.y + heading!.height, action!.y + action!.height) - 1,
         );
       }
@@ -110,7 +110,7 @@ test("recorded values and navigation are present without JavaScript", async ({
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(
-    page.getByRole("heading", { name: "Software, measurement, and applied research.", exact: true }),
+    page.getByRole("heading", { name: "Engineering software and measurement.", exact: true }),
   ).toBeVisible();
   await page.goto(
     (process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin",
@@ -142,10 +142,11 @@ test("hero is keyboard operable and distinguishes biomedical and supporting work
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
-  const firstProject = page.getByRole("navigation", { name: "Selected projects" }).getByRole("link").first();
+  const firstProject = page.getByRole("navigation", { name: "Principal projects" }).getByRole("link").first();
   await firstProject.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#capsule$/);
+  await expect(page).toHaveURL(/\/research\/capsule-review$/);
+  await page.goBack();
   await expect(page.locator("#work article")).toHaveCount(2);
   const supporting = page.getByRole("region", { name: "Supporting engineering" });
   await expect(supporting.locator("article")).toHaveCount(2);
@@ -295,7 +296,13 @@ test("Capsule project has a reachable overview, evidence and share metadata", as
   const image = await request.get(new URL(imageUrl!).pathname);
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("https://kushrishi.com/research/capsule-review");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const robots = await (await request.get("/robots.txt")).text();
+  if (/^Disallow: \/$/m.test(robots)) {
+    expect(sitemap).not.toContain("<loc>");
+  } else {
+    expect(sitemap).toContain("https://kushrishi.com/research/capsule-review");
+  }
   for (const link of await page.locator('.launch-toc a').all()) {
     const target = await link.getAttribute("href");
     await expect(page.locator(target!)).toHaveCount(1);

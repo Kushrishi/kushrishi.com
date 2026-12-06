@@ -1,0 +1,135 @@
+.hero {
+  background: #132c25;
+  color: #f6f3e8;
+  border-block: 1px solid #315143;
+}
+.kicker {
+  font: 600 0.75rem/1.55 var(--mono);
+  letter-spacing: 0.035em;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.intro h1 {
+  font:
+    normal clamp(3rem, 6.7vw, 6.7rem) / 0.95 Georgia,
+    serif;
+  letter-spacing: -0.066em;
+  margin: 22px 0;
+}
+.intro h1 em {
+  display: block;
+  font-weight: normal;
+  color: #bed3ae;
+}
+.intro > p:not(.kicker) {
+  font-size: 1.07rem;
+  line-height: 1.65;
+  max-width: 46ch;
+  color: #dce5da;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.actions a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  color: inherit;
+}
+.actions a:first-child {
+  color: #172c20;
+  background: #e5edcc;
+  padding: 11px 16px;
+  border-radius: 2px;
+  text-decoration: none;
+}
+.hero a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+.atlasWrap,
+.heroGrid {
+  max-width: 1280px;
+  margin: auto;
+  padding: 42px var(--gutter);
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+}
+.intro h1 {
+  font-size: clamp(2.65rem, 5.2vw, 5.1rem);
+  margin: 16px 0;
+}
+.directory {
+  display: block;
+}
+.directory h2 {
+  font: 600 0.8rem/1.6 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bed3ae;
+}
+.directory a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  padding: 12px 0;
+  border-top: 1px solid #648274;
+}
+.directory strong {
+  display: block;
+  font:
+    normal 1.65rem/1.2 Georgia,
+    serif;
+}
+.directory small {
+  display: block;
+  color: #dce5da;
+  font-size: 0.87rem;
+}
+.directory a:hover strong {
+  text-decoration: underline;
+}
+.atlasTitle {
+  font:
+    normal 2rem/1.15 Georgia,
+    serif;
+  margin: 18px 0;
+}
+.atlasWrap :global(#atlas) {
+  background: #101e26;
+  border-radius: 6px;
+  padding-block: 20px;
+}
+@media (max-width: 760px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .heroGrid {
+    padding-block: 24px;
+  }
+  .directory a {
+    padding: 7px 0;
+  }
+  .directory strong {
+    font-size: 1.25rem;
+  }
+  .actions {
+    margin-top: 12px;
+  }
+  .intro h1 {
+    font-size: clamp(2.4rem, 9vw, 4rem);
+  }
+}

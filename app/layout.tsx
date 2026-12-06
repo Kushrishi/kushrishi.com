@@ -8,6 +8,7 @@ const manrope = localFont({
   weight: "200 800",
 });
 
+const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
 const siteDescription =
   "Kush Rishi, GNSS Analyst at Xona. Independent software projects and experiments, with code, measured results, professional experience and a current CV.";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
   },
-  robots: { index: true, follow: true },
+  robots: { index: indexable, follow: indexable },
 };
 
 export default function RootLayout({
