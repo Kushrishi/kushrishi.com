@@ -1,0 +1,80 @@
+{
+  "pier": {
+    "label": "CV Pier",
+    "dock": [
+      160,
+      446
+    ],
+    "island": [
+      145,
+      383,
+      86,
+      48
+    ]
+  },
+  "imaging": {
+    "label": "Imaging District",
+    "dock": [
+      325,
+      281
+    ],
+    "island": [
+      310,
+      233,
+      78,
+      33
+    ]
+  },
+  "observatory": {
+    "label": "Spatial Observatory",
+    "dock": [
+      585,
+      224
+    ],
+    "island": [
+      570,
+      181,
+      69,
+      28
+    ]
+  },
+  "workshop": {
+    "label": "Engineering Workshop",
+    "dock": [
+      763,
+      342
+    ],
+    "island": [
+      748,
+      289,
+      85,
+      38
+    ]
+  },
+  "arcade": {
+    "label": "Arcade & Radio",
+    "dock": [
+      500,
+      468
+    ],
+    "island": [
+      485,
+      419,
+      75,
+      34
+    ]
+  },
+  "light": {
+    "label": "Lighthouse",
+    "dock": [
+      1015,
+      270
+    ],
+    "island": [
+      1000,
+      218,
+      76,
+      37
+    ]
+  }
+}

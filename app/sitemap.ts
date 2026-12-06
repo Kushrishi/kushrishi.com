@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (process.env.PORTFOLIO_INDEXABLE !== "true") return [];
   return [
     {
       url: "https://kushrishi.com/research/capsule-review",

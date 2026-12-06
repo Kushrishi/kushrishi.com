@@ -1,0 +1,235 @@
+@media screen {
+  .study-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(24px, 5vw, 80px);
+    padding: clamp(34px, 5vw, 80px) var(--gutter);
+    max-width: var(--max);
+    margin: auto;
+    align-items: center;
+    border-block: 1px solid var(--line);
+  }
+  .study-opening .launch-hero {
+    padding: 0;
+    margin: 0;
+  }
+  .study-opening h1 {
+    font:
+      620 clamp(2.8rem, 5.2vw, 5.2rem) / 1.02 var(--font-sans),
+      sans-serif;
+    letter-spacing: -0.065em;
+    margin: 16px 0 20px;
+  }
+  .study-opening .launch-deck {
+    font-size: clamp(1.06rem, 1.55vw, 1.4rem);
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 32ch;
+  }
+  .study-opening .launch-metadata {
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  .study-opening .launch-links {
+    gap: 6px 16px;
+  }
+  .study-opening .launch-links a {
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .study-cover {
+    margin: 0;
+    min-width: 0;
+  }
+  .study-cover img {
+    display: block;
+    background: #c1d5c9;
+    width: 100%;
+    height: clamp(240px, 29vw, 440px);
+    object-fit: contain;
+    padding: clamp(14px, 2.2vw, 36px);
+    border-radius: 0;
+  }
+  [data-study="02"] .study-cover img {
+    background: #e5e9f4;
+  }
+  [data-study="03"] .study-cover img {
+    background: #e9e0d8;
+  }
+  [data-study="04"] .study-cover img {
+    background: #cfddd8;
+  }
+  .study-cover figcaption {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    margin: 10px 0;
+    color: var(--muted);
+  }
+  .launch-visual {
+    padding-block: clamp(24px, 4vw, 52px);
+  }
+  .launch-visual .launch-summary {
+    background: none;
+    padding: 0 0 20px;
+    border: 0;
+    max-width: 780px;
+    margin-bottom: 20px;
+  }
+  .study-section h2 {
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 620;
+    letter-spacing: -0.045em;
+  }
+  @media (max-width: 760px) {
+    .study-opening {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .study-opening h1 {
+      font-size: clamp(2.6rem, 10vw, 3.5rem);
+      margin: 12px 0;
+    }
+    .study-opening .launch-deck,
+    .study-opening .launch-metadata {
+      margin: 8px 0;
+    }
+    .study-cover img {
+      height: auto;
+      max-height: 265px;
+    }
+    .study-opening .launch-links a {
+      min-height: 40px;
+    }
+  }
+}
+
+@media screen {
+  .study-opening {
+    gap: clamp(24px, 4vw, 66px);
+    border-top: 1px solid var(--line);
+  }
+  .study-opening .eyebrow {
+    letter-spacing: 0.09em;
+  }
+  .study-cover {
+    background: var(--surface);
+  }
+  .study-cover figcaption {
+    margin: 0;
+    padding: 12px 18px;
+  }
+  .launch-content {
+    border-top: 1px solid var(--line);
+  }
+  .launch-summary .eyebrow {
+    color: var(--accent);
+  }
+  .evidence-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    border-block: 1px solid var(--line);
+    margin: 28px auto 40px;
+    max-width: var(--max);
+  }
+  .evidence-steps li {
+    padding: 18px 16px;
+    border-inline-start: 1px solid var(--line);
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .evidence-steps strong {
+    display: block;
+    color: var(--text);
+    font-size: 1.08rem;
+    margin-bottom: 5px;
+  }
+  @media (max-width: 650px) {
+    .evidence-steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+@media screen and (min-width: 761px) {
+  .study-opening[data-study="01"] {
+    display: block;
+  }
+  [data-study="01"] .launch-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    column-gap: clamp(32px, 7vw, 110px);
+    align-items: start;
+    margin-bottom: 30px;
+  }
+  [data-study="01"] .launch-hero > .eyebrow {
+    grid-column: 1/-1;
+    margin-bottom: 16px;
+  }
+  [data-study="01"] h1 {
+    grid-column: 1;
+    grid-row: 2/5;
+    align-self: center;
+    font-size: clamp(4rem, 7.9vw, 7.3rem);
+    line-height: 0.98;
+    margin: 0;
+    max-width: 8ch;
+  }
+  [data-study="01"] .launch-deck,
+  [data-study="01"] .launch-metadata,
+  [data-study="01"] .launch-links {
+    grid-column: 2;
+  }
+  [data-study="01"] .launch-deck {
+    margin: 0;
+  }
+  [data-study="01"] .study-cover img {
+    height: clamp(370px, 37vw, 560px);
+    padding: clamp(14px, 2vw, 32px);
+  }
+}
+
+.workflow-film { margin-block: 1.75rem; }
+.workflow-film video { display: block; width: 100%; height: auto; background: #111b24; }
+.workflow-film figcaption { margin-top: .75rem; color: var(--muted); font-size: .93rem; line-height: 1.6; }
+@media print { .workflow-film video { display: none; } }
+
+.workflow-play { position: relative; display: block; }
+.workflow-play img { display: block; width: 100%; height: auto; }
+.workflow-play span {
+  position: absolute;
+  inset-inline-start: clamp(.5rem, 3%, 1.5rem);
+  bottom: clamp(.5rem, 3%, 1.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  padding: .65rem 1rem;
+  border: 1px solid #badacb;
+  border-radius: .3rem;
+  color: #f6fbf8;
+  background: #132b24;
+  font-weight: 650;
+}
+.workflow-play span::before {
+  content: "";
+  border-block: .35em solid transparent;
+  border-inline-start: .55em solid currentColor;
+}
+.workflow-play:hover span, .workflow-play:focus-visible span { background: #204d3b; }
+.capsule-evidence-pair {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,3rem);padding:clamp(1rem,3vw,2.5rem)}
+.capsule-evidence-pair h2 {font-size:clamp(1.35rem,2.5vw,2.4rem);margin-bottom:.55em}
+.capsule-evidence-pair p {color:var(--muted);line-height:1.5;margin:0 0 .7rem}
+[data-study="01"] .capsule-evidence-pair img {height:auto;padding:0;max-height:none;width:100%;background:transparent}
+[data-study="01"] .capsule-evidence-pair div img {max-width:295px}
+.capsule-detail-cover figcaption a {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px) {
+  .capsule-evidence-pair {grid-template-columns:1fr;gap:1rem}
+  [data-study="01"] .capsule-evidence-pair > img {max-height:200px;object-fit:contain;background:#102631}
+}

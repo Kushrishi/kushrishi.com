@@ -1,0 +1,291 @@
+@media screen {
+  :root {
+    --folio-display: var(--font-sans), system-ui, sans-serif;
+    --folio-focus: var(--accent);
+    --folio-danger: #9b422d;
+  }
+  .folio-header.site-header {
+    position: relative;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: 8px var(--gutter);
+    min-height: 64px;
+    border: 0;
+    align-items: center;
+    display: flex;
+    gap: 24px;
+    background: var(--bg);
+    color: var(--text);
+    flex-wrap: nowrap;
+  }
+  .folio-header .signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: auto;
+    min-height: 44px;
+    font: 700 1.14rem/1.1 var(--folio-display);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .monogram {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font: 600 0.7rem var(--mono);
+    letter-spacing: 0;
+    color: var(--accent);
+  }
+  .folio-header .sign-name {
+    font: inherit;
+    color: var(--text);
+  }
+  .folio-header nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+  }
+  .folio-header nav a {
+    font-weight: 650;
+    min-height: 44px;
+    min-width: 28px;
+    justify-content: center;
+    flex: none;
+  }
+  .folio-tools {
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+    gap: 4px;
+  }
+  .folio-tools button,
+  .folio-tools select {
+    font:
+      600 0.82rem/1.2 var(--font-sans),
+      sans-serif;
+    color: var(--text);
+    border: 0;
+    border-radius: 20px;
+    background: transparent;
+    min-height: 40px;
+    padding: 0 12px;
+    cursor: pointer;
+  }
+  .folio-tools select {
+    width: auto;
+    max-width: 90px;
+    padding-inline: 6px;
+  }
+  .folio-tools button:hover,
+  .folio-tools select:hover {
+    background: var(--surface);
+  }
+  .folio-tools button:last-child {
+    border: 1px solid var(--line);
+  }
+  .folio-footer {
+    border-top: 1px solid var(--line);
+    gap: 32px;
+    align-items: start;
+  }
+  .folio-footer strong {
+    font: normal 2.25rem/1.2 var(--folio-display);
+  }
+  .folio-footer p {
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .folio-footer details {
+    max-width: 32ch;
+    font-size: 0.85rem;
+  }
+  .folio-footer summary {
+    cursor: pointer;
+  }
+  .utility-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    width: min(510px, calc(100% - 28px));
+    max-height: 83dvh;
+    padding: clamp(18px, 4vw, 36px);
+    box-shadow: 0 20px 100px #06192255;
+  }
+  .utility-dialog::backdrop {
+    background: #071621b8;
+  }
+  .utility-dialog h2,
+  .utility-dialog h3 {
+    font: normal 2.4rem/1.2 var(--folio-display);
+    margin: 0 48px 12px 0;
+  }
+  .utility-dialog p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin: 10px 0 16px;
+  }
+  .utility-dialog button,
+  .utility-dialog select,
+  .utility-dialog input[type="search"],
+  .biography button {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    max-width: 100%;
+  }
+  .utility-dialog button {
+    cursor: pointer;
+    min-height: 42px;
+  }
+  .utility-dialog label {
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .utility-dialog .close-tool {
+    float: right;
+    font-size: 0.85rem;
+  }
+  .player-actions {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .utility-dialog input[type="range"] {
+    width: 100%;
+  }
+  .utility-dialog a,
+  .biography a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .utility-dialog .harbor-prompts {
+    display: grid;
+    gap: 6px;
+    margin: 16px 0;
+  }
+  .utility-dialog article {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .utility-dialog input[type="search"] {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .biography {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .biography h3 {
+    font: normal 1.8rem/1.15 var(--folio-display);
+  }
+  .biography small {
+    font-size: 0.78rem;
+    color: inherit;
+  }
+  .biography p {
+    margin: 10px 0;
+  }
+  .cv-page .cv-intro h1 {
+    font: 620 clamp(3rem, 6.4vw, 5.5rem) / 1.08 var(--folio-display);
+    letter-spacing: -0.06em;
+  }
+  .cv-page .cv-sheet h2 {
+    font-family: var(--folio-display);
+    letter-spacing: -0.026em;
+  }
+  @media (max-width: 700px) {
+    .folio-header.site-header {
+      gap: 3px 10px;
+      padding: 4px 4%;
+      min-height: 56px;
+      flex-wrap: wrap;
+    }
+    .folio-tools {
+      margin-left: auto;
+    }
+    .folio-header nav {
+      gap: 10px;
+    }
+    .folio-header nav a,
+    .folio-tools button,
+    .folio-tools select {
+      font-size: 0.76rem;
+    }
+    .folio-tools {
+      gap: 0;
+      padding-left: 5px;
+    }
+    .folio-tools button,
+    .folio-tools select {
+      padding-inline: 6px;
+    }
+    .folio-header .signature {
+      font-size: 1rem;
+    }
+    .folio-header .monogram {
+      width: 24px;
+      height: 24px;
+      font-size: 0.6rem;
+    }
+    .folio-header .signature {
+      gap: 5px;
+    }
+    .folio-header nav:has(a:nth-child(4)) a:nth-child(2) {
+      display: none;
+    }
+  }
+  @media (max-width: 370px) {
+    .folio-header.site-header {
+      gap: 5px;
+      padding-inline: 9px;
+    }
+    .folio-header nav {
+      gap: 6px;
+    }
+    .folio-tools button,
+    .folio-tools select {
+      padding-inline: 4px;
+    }
+  }
+}
+@media print {
+  .utility-dialog,
+  .folio-footer,
+  .folio-tools {
+    display: none !important;
+  }
+}
+@media screen {
+  .folio-header.site-header { flex-wrap: wrap; }
+}
+@media screen and (max-width:700px) {
+  .folio-header.site-header {gap:.1rem .55rem}
+  .folio-header .monogram {display:none}
+  .folio-header .signature {font-size:.92rem}
+  .folio-header nav {gap:.5rem}
+  .folio-tools {padding-left:.25rem}
+  .folio-tools select,.folio-tools button {min-height:44px;padding-inline:.32rem}
+}
+@media screen and (max-width:700px) {
+  .folio-tools .ask-name {display:none}
+  .folio-header.site-header {column-gap:.35rem}
+  .folio-header .signature {margin-right:auto}
+  .folio-tools {margin-left:0}
+  .folio-header nav {gap:.3rem}
+}

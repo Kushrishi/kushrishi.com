@@ -1,5 +1,14 @@
+import Link from "next/link";
+import "./study-presentation.css";
+import { StudyCover } from "./StudyCover";
 import { Header, Footer } from "./SiteChrome";
 import type { ReactNode } from "react";
+const studyKind: Record<string, string> = {
+  "01": "Image review software",
+  "02": "Controlled registration study",
+  "03": "Model evaluation tooling",
+  "04": "Spatial simulation",
+};
 export type StudySection = { id: string; title: string; content: ReactNode };
 export function LaunchPage({
   number,
@@ -29,21 +38,26 @@ export function LaunchPage({
       </a>
       <Header />
       <main>
-        <section className="launch-hero">
-          <p className="eyebrow">{number} / Independent work by Kush Rishi</p>
-          <h1>{title}</h1>
-          <p className="launch-deck">{question}</p>
-          <div className="launch-metadata">
-            <span>{status}</span>
-            <span>{stack}</span>
+        <section className="study-opening" data-study={number}>
+          <div className="launch-hero">
+            <p className="eyebrow">
+              <Link href="/#work" prefetch={false}>Selected work</Link> / {studyKind[number]}
+            </p>
+            <h1>{title}</h1>
+            <p className="launch-deck">{question}</p>
+            <div className="launch-metadata">
+              <span>{status}</span>
+              <span>{stack}</span>
+            </div>
+            <div className="launch-links">
+              {links.map((l) => (
+                <a className="text-link" key={l.href} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="launch-links">
-            {links.map((l) => (
-              <a className="text-link" key={l.href} href={l.href}>
-                {l.label} ↗
-              </a>
-            ))}
-          </div>
+          <StudyCover number={number} />
         </section>
         <div className="launch-visual">
           <div className="launch-summary">

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./portfolio.css";
+import { PortfolioTools } from "@/components/PortfolioTools";
 import localFont from "next/font/local";
 const manrope = localFont({
   src: "./fonts/manrope.woff2",
@@ -8,12 +10,13 @@ const manrope = localFont({
   weight: "200 800",
 });
 
+const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
 const siteDescription =
   "Kush Rishi, GNSS Analyst at Xona. Independent software projects and experiments, with code, measured results, professional experience and a current CV.";
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#fcfcfd" }, { media: "(prefers-color-scheme: dark)", color: "#111827" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f6f0" }, { media: "(prefers-color-scheme: dark)", color: "#0c131a" }],
   colorScheme: "light dark",
 };
 
@@ -37,7 +40,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
   },
-  robots: { index: true, follow: true },
+  robots: { index: indexable, follow: indexable },
 };
 
 export default function RootLayout({
@@ -46,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()` }} /></head>
-      <body>{children}</body>
+      <body>{children}<PortfolioTools /></body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ThemeSelect } from "@/components/ThemeSelect";
+
+import { Header, Footer } from "@/components/SiteChrome";
 
 const description = "Academic CV: medical image analysis, spatial estimation, research software and evidence from independent studies.";
 
@@ -24,10 +24,7 @@ export const metadata: Metadata = {
 export default function CVPage() {
   return (
     <main className="cv-page">
-      <header className="site-header compact-header">
-        <Link className="wordmark" href="/" prefetch={false}>KR</Link>
-        <div className="header-controls"><Link href="/" prefetch={false}>Portfolio</Link><ThemeSelect /></div>
-      </header>
+      <Header cv />
 
       <div className="cv-sheet">
         <div className="cv-intro">
@@ -169,6 +166,7 @@ export default function CVPage() {
         </section>
         <div className="cv-sheet-footer print-only"><span>Kush Rishi | Academic CV</span><span>2 / 2</span></div>
       </div>
+    <Footer />
     </main>
   );
 }

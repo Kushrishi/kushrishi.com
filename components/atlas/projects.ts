@@ -6,7 +6,7 @@ export const atlasProjects = {
     question: "Review an image sequence and keep the review together.",
     description: "Import images, inspect a review queue, add annotations and save a portable project. The application keeps unselected images available for review.",
     status: "Active development",
-    evidence: "The separate frame-selection study did not establish an advantage over uniform sampling at its 10% selected-image budget. The project page contains the measured result and its limits.",
+    evidence: "Score-guided selection covered 49.35% of annotated runs on average versus 50.62% for uniform sampling at a 10% image budget across six positive-run examinations. Clinical reader benefit remains untested.",
     href: "/research/capsule-review",
     action: "View project and evidence",
     code: "https://github.com/Kushrishi/capsule-review-public",
@@ -20,7 +20,7 @@ export const atlasProjects = {
     question: "When alignments agree, can they still be wrong?",
     description: "A controlled study of whether disagreement between image alignments tracks known spatial error, including cases where agreement hides error.",
     status: "Controlled studies complete",
-    evidence: "The forward-and-back alignment check had a higher median anatomy-level correlation than ensemble spread. External landmark testing is unfinished. The study page includes the recorded comparisons.",
+    evidence: "Across 30 controlled cases and ten anatomies, median anatomy-level Spearman correlation was 0.6841 for spread and 0.7203 for inverse consistency. External landmark testing is unfinished. The study page includes the recorded comparisons.",
     href: "/research/truemargin",
     action: "Read the study",
     code: "https://github.com/Kushrishi/truemargin",
@@ -59,25 +59,6 @@ export const atlasProjects = {
 
 export type AtlasProjectId = keyof typeof atlasProjects;
 export const atlasProjectIds = Object.keys(atlasProjects) as AtlasProjectId[];
-
-export interface AtlasWorld {
-  goTo: (id: AtlasProjectId) => void;
-  reset: () => void;
-  setMotion: (enabled: boolean) => void;
-  setVisible: (visible: boolean) => void;
-  dispose: () => void;
-}
-
-export interface WorldModule {
-  createWorld: (options: {
-    canvas: HTMLCanvasElement;
-    reducedMotion: boolean;
-    onSelect: (id: AtlasProjectId) => void;
-    onReady: (details: { renderer: "canvas" | "webgl" }) => void;
-    onError: (error: Error) => void;
-    onPosition: (positions: Partial<Record<AtlasProjectId, { x: number; y: number; visible: boolean }>>) => void;
-  }) => AtlasWorld;
-}
 
 export interface DemoModule {
   mountDemo: (id: AtlasProjectId, container: HTMLElement) => () => void;
