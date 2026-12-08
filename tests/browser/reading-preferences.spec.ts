@@ -35,7 +35,7 @@ for (const width of [320, 768]) {
   });
 }
 
-test("large-text evidence tables scroll with the keyboard without widening the page", async ({ page }) => {
+test("large-text evidence tables scroll with the keyboard without widening the page", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/projects/navigation-replay");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
@@ -46,7 +46,52 @@ test("large-text evidence tables scroll with the keyboard without widening the p
   expect(dimensions.scroll).toBeGreaterThan(dimensions.width);
   await page.keyboard.press("ArrowRight");
   await expect.poll(() => timings.evaluate(e => e.scrollLeft)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const pageGeometry = await page.evaluate(() => {
+    const root = document.documentElement;
+    const scroller = document.scrollingElement!;
+    const dimensions = (element: Element) => {
+      const bounds = element.getBoundingClientRect();
+      return {
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        rectX: bounds.x,
+        rectWidth: bounds.width,
+        rectRight: bounds.right,
+        overflowX: getComputedStyle(element).overflowX,
+      };
+    };
+    const sample = () => ({
+      innerWidth,
+      scrollX,
+      scrollY,
+      scrollLeft: scroller.scrollLeft,
+      root: dimensions(root),
+      body: dimensions(document.body),
+      scrollbarGutter: getComputedStyle(root).scrollbarGutter,
+    });
+    const before = sample();
+    // A reserved gutter can reduce content width without creating page overflow.
+    // Probe the actual root scroll range instead of assuming scrollWidth === viewport.
+    const requestedLeft = Math.max(innerWidth, scroller.scrollWidth);
+    let atMaximum;
+    try {
+      window.scrollTo({ left: requestedLeft, top: before.scrollY, behavior: "instant" });
+      atMaximum = sample();
+    } finally {
+      window.scrollTo({ left: before.scrollX, top: before.scrollY, behavior: "instant" });
+    }
+    return { before, requestedLeft, atMaximum, restored: sample() };
+  });
+  await testInfo.attach("large-text-document-scroll-observations", {
+    contentType: "application/json",
+    body: Buffer.from(JSON.stringify(pageGeometry, null, 2)),
+  });
+  expect(pageGeometry.before.root.scrollWidth).toBeLessThanOrEqual(pageGeometry.before.innerWidth);
+  expect(pageGeometry.before.scrollX, "Table keyboard scrolling must not move the document").toBe(0);
+  expect(pageGeometry.atMaximum!.scrollX, "The document has no horizontal scroll range").toBe(0);
+  expect(pageGeometry.atMaximum!.scrollLeft, "The root scrolling element has no horizontal scroll range").toBe(0);
+  expect(pageGeometry.restored.scrollX).toBe(pageGeometry.before.scrollX);
+  expect(pageGeometry.restored.scrollLeft).toBe(pageGeometry.before.scrollLeft);
 });
 
 test("Atlas panels remain usable with a doubled default font on a narrow screen", async ({ page }) => {

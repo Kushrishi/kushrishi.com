@@ -1,7 +1,27 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import sharp from "sharp";
 
-type Marker = { x: number; y: number; width: number; height: number; pixels: number };
+type Marker = { x: number; y: number; width: number; height: number; pixels: number; momentAxisRatio: number };
+type DOMMarker = {
+  x: number; y: number; width: number; height: number;
+  cssWidth: number; cssHeight: number; borderRadius: string; transform: string;
+};
+const maximumMomentAxisRatio = 1.30;
+const pointSelector = "svg[role='img'] + div[aria-hidden='true'] > span";
+const isElliptical = (marker: Marker) => marker.momentAxisRatio > maximumMomentAxisRatio;
+
+async function renderedMarkerGeometry(points: Locator): Promise<DOMMarker[]> {
+  return points.evaluateAll(elements => elements.map(element => {
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      x: box.x + box.width / 2, y: box.y + box.height / 2,
+      width: box.width, height: box.height,
+      cssWidth: parseFloat(style.width), cssHeight: parseFloat(style.height),
+      borderRadius: style.borderRadius, transform: style.transform,
+    };
+  }));
+}
 
 async function paintedMarkers(png: Buffer, color: number[], deviceScale: number) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -18,10 +38,12 @@ async function paintedMarkers(png: Buffer, color: number[], deviceScale: number)
     mask[start] = 0;
     const queue = [start];
     let left = info.width, right = 0, top = info.height, bottom = 0, pixels = 0;
+    let sumX = 0, sumY = 0, sumXX = 0, sumYY = 0, sumXY = 0;
     for (let cursor = 0; cursor < queue.length; cursor++) {
       const index = queue[cursor], x = index % info.width, y = Math.floor(index / info.width);
       left = Math.min(left, x); right = Math.max(right, x);
       top = Math.min(top, y); bottom = Math.max(bottom, y); pixels++;
+      sumX += x; sumY += y; sumXX += x * x; sumYY += y * y; sumXY += x * y;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || nx >= info.width || ny < 0 || ny >= info.height) continue;
@@ -29,10 +51,21 @@ async function paintedMarkers(png: Buffer, color: number[], deviceScale: number)
         if (mask[next]) { mask[next] = 0; queue.push(next); }
       }
     }
-    if (pixels >= 8 * scale * scale) markers.push({
-      x: (left + right + 1) / 2 / scale, y: (top + bottom + 1) / 2 / scale,
-      width: (right - left + 1) / scale, height: (bottom - top + 1) / scale, pixels,
-    });
+    if (pixels >= 8 * scale * scale) {
+      // One antialiased fringe pixel can extend a colour-mask bounding box.
+      // Measure shape from the entire component's principal second moments,
+      // including each raster pixel's 1/12 unit-square area variance.
+      const varianceX = sumXX / pixels - (sumX / pixels) ** 2 + 1 / 12;
+      const varianceY = sumYY / pixels - (sumY / pixels) ** 2 + 1 / 12;
+      const covariance = sumXY / pixels - sumX * sumY / pixels ** 2;
+      const total = varianceX + varianceY;
+      const difference = Math.hypot(varianceX - varianceY, 2 * covariance);
+      markers.push({
+        x: (left + right + 1) / 2 / scale, y: (top + bottom + 1) / 2 / scale,
+        width: (right - left + 1) / scale, height: (bottom - top + 1) / scale, pixels,
+        momentAxisRatio: Math.sqrt((total + difference) / (total - difference)),
+      });
+    }
   }
   return markers.sort((a, b) => a.x - b.x);
 }
@@ -53,6 +86,7 @@ for (const viewport of viewports) {
       const bench = page.locator("#instrument");
       const slider = bench.getByRole("slider", { name: /Sampling rate/ });
       const plot = bench.locator("figure > div").filter({ has: page.locator("svg[role='img']") });
+      const points = bench.locator(pointSelector);
       const legendDot = bench.locator("figure span").filter({ hasText: /^Samples$/ }).locator("i");
       const states = [
         { rate: 5, blind: false }, { rate: 11, blind: false }, { rate: 16, blind: false },
@@ -77,11 +111,20 @@ for (const viewport of viewports) {
           expect(color).toHaveLength(3);
           let screenshot: Buffer = Buffer.alloc(0);
           let markers: Marker[] = [];
+          let domMarkers: DOMMarker[] = [];
           const problems = () => {
             const failures: string[] = [];
             if (markers.length !== state.rate + 1) failures.push(`Painted ${markers.length} observations; expected ${state.rate + 1}`);
+            if (domMarkers.length !== state.rate + 1) failures.push(`Rendered ${domMarkers.length} marker elements; expected ${state.rate + 1}`);
+            const expectedDiameter = state.blind ? 10 : 7.5;
+            domMarkers.forEach((marker, index) => {
+              if (marker.width !== expectedDiameter || marker.height !== expectedDiameter ||
+                marker.cssWidth !== expectedDiameter || marker.cssHeight !== expectedDiameter)
+                failures.push(`Observation ${index} does not have exact ${expectedDiameter}px square DOM geometry`);
+              if (marker.borderRadius !== "50%") failures.push(`Observation ${index} does not have a 50% border radius`);
+            });
             markers.forEach((marker, index) => {
-              if (Math.abs(marker.width - marker.height) > 1.5) failures.push(`Observation ${index} is elliptical`);
+              if (isElliptical(marker)) failures.push(`Observation ${index} is elliptical`);
               if (Math.min(marker.width, marker.height) < 6 || Math.max(marker.width, marker.height) > 11)
                 failures.push(`Observation ${index} has an unexpected screen size`);
               const expectedX = svgBox.x - box.x + index / state.rate * svgBox.width;
@@ -99,6 +142,7 @@ for (const viewport of viewports) {
             await expect.poll(async () => {
               screenshot = await plot.screenshot({ animations: "disabled", scale: "device" });
               markers = await paintedMarkers(screenshot, color, deviceScale);
+              domMarkers = await renderedMarkerGeometry(points);
               return problems();
             }, { timeout: 6000, intervals: [100, 250, 500],
               message: `${scheme}, ${state.rate}/s, ${state.blind ? "samples alone" : "waves visible"}: screen-space circular observations` }).toEqual([]);
@@ -108,7 +152,7 @@ for (const viewport of viewports) {
             await testInfo.attach(`${name}-geometry`, { body: Buffer.from(JSON.stringify({
               rate: state.rate, blind: state.blind, scheme, viewport,
               screenshotScale: "device", devicePixelRatio: deviceScale,
-              color, markers, problems: problems(),
+              maximumMomentAxisRatio, color, markers, domMarkers, problems: problems(),
             }, null, 2)), contentType: "application/json" });
           }
         }
@@ -116,3 +160,55 @@ for (const viewport of viewports) {
     });
   });
 }
+
+test.describe("painted marker shape calibration", () => {
+  test.use({ viewport: { width: 320, height: 900 }, deviceScaleFactor: 1 });
+  test("the paint oracle accepts circles and rejects horizontal and vertical 1.5x stretches", async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    const bench = page.locator("#instrument");
+    const plot = bench.locator("figure > div").filter({ has: page.locator("svg[role='img']") });
+    const points = bench.locator(pointSelector);
+    await expect(bench.getByRole("slider", { name: /Sampling rate/ })).toHaveValue("5");
+    await expect(bench.getByRole("button", { name: "Show samples alone" })).toHaveAttribute("aria-pressed", "false");
+    await expect(points).toHaveCount(6);
+    await plot.scrollIntoViewIfNeeded();
+    const deviceScale = await page.evaluate(() => window.devicePixelRatio);
+    const color = await bench.locator("figure span").filter({ hasText: /^Samples$/ }).locator("i").evaluate(element =>
+      (getComputedStyle(element).backgroundColor.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number));
+    expect(color).toHaveLength(3);
+    const originalTransforms = await points.evaluateAll(elements => elements.map(element => (element as HTMLElement).style.transform));
+    try {
+      for (const control of [
+        { name: "circle", transform: "translate(-50%, -50%)", elliptical: false },
+        { name: "stretch-x", transform: "translate(-50%, -50%) scaleX(1.5)", elliptical: true },
+        { name: "stretch-y", transform: "translate(-50%, -50%) scaleY(1.5)", elliptical: true },
+      ]) {
+        await points.evaluateAll((elements, transform) => {
+          elements.forEach(element => { (element as HTMLElement).style.transform = transform; });
+        }, control.transform);
+        const screenshot = await plot.screenshot({ animations: "disabled", scale: "device" });
+        const markers = await paintedMarkers(screenshot, color, deviceScale);
+        const domMarkers = await renderedMarkerGeometry(points);
+        await testInfo.attach(`marker-oracle-${control.name}`, { body: screenshot, contentType: "image/png" });
+        await testInfo.attach(`marker-oracle-${control.name}-geometry`, {
+          body: Buffer.from(JSON.stringify({
+            control, rate: 5, blind: false, scheme: "light", devicePixelRatio: deviceScale,
+            screenshotScale: "device", maximumMomentAxisRatio, color, markers, domMarkers,
+            scope: "Known test-only transform of the actual plot. Shape acceptance below uses painted pixels, independently of DOM geometry checks.",
+          }, null, 2)),
+          contentType: "application/json",
+        });
+        expect(markers, `${control.name}: all six painted observations remain present`).toHaveLength(6);
+        markers.forEach((marker, index) => {
+          expect(isElliptical(marker), `${control.name}, observation ${index}: painted principal-axis ratio ${marker.momentAxisRatio}`)
+            .toBe(control.elliptical);
+        });
+      }
+    } finally {
+      await points.evaluateAll((elements, transforms) => {
+        elements.forEach((element, index) => { (element as HTMLElement).style.transform = transforms[index]; });
+      }, originalTransforms);
+    }
+  });
+});
