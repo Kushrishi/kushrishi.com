@@ -1,6 +1,6 @@
 import { renderSocialCard } from "@/components/SocialCard";
 
-export const alt = "Registration Error Study — TrueMargin controlled image-registration research";
+export const alt = "TrueMargin. Paired anatomy-level correlations for registration spread and inverse consistency in a controlled study.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

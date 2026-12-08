@@ -1,0 +1,372 @@
+[
+  {
+    "id": "cv",
+    "title": "Kush Rishi · CV",
+    "href": "/cv",
+    "keys": [
+      "gnss",
+      "xona",
+      "degree",
+      "education",
+      "geomatics",
+      "university",
+      "distinction",
+      "current role",
+      "positioning"
+    ],
+    "passages": [
+      {
+        "cue": "job employer occupation career role work professional employed Xona GNSS satellite positioning job title livelihood living day job company employed positioning profession workplace satellite",
+        "text": "Kush Rishi is a GNSS Analyst at Xona Space Systems."
+      },
+      {
+        "cue": "education school college alma mater degree graduate university undergraduate bachelors studied training major distinction qualified background schooling diploma qualifications undergrad first degree university field institution conferred graduation date honour earned qualification",
+        "text": "He graduated with distinction from the University of Calgary with a BSc in Geomatics Engineering in June 2026."
+      },
+      {
+        "cue": "duties receiver workflows responsibilities professional work do at Xona data collection monitoring validation employed",
+        "text": "His public CV describes Python and Linux work on GNSS data collection, monitoring, data-quality checks and receiver integration."
+      },
+      {
+        "cue": "research assistant lidar point clouds photogrammetry supervised supervisor Lichti CloudCompare laser scanning lidar point cloud processing university laboratory assistantship aerial survey spatial quality measures",
+        "text": "In Professor Derek Lichti’s group at the University of Calgary, he processed LiDAR and photogrammetric point clouds in CloudCompare and calculated spatial quality measures."
+      },
+      {
+        "cue": "programming technical stack languages skills tools frameworks methods",
+        "text": "His CV lists Python, C++, Linux, FastAPI, PyTorch, SimpleITK, NumPy, ONNX Runtime and CloudCompare."
+      },
+      {
+        "cue": "grade GPA final term credits academic marks sixty credits grade point average transcript marks academic record",
+        "text": "His GPA was 3.62/4.00 over the final 60 graded credits and 3.94/4.00 in his final term."
+      },
+      {
+        "cue": "leadership student president society volunteer service",
+        "text": "He was president of the Geomatics Engineering Students’ Society in 2025–26."
+      },
+      {
+        "cue": "research interests scientific focus fields independent work",
+        "text": "His research interests include image registration uncertainty, medical image sequence review and spatial estimation."
+      },
+      {
+        "cue": "capstone survey network team",
+        "text": "He led static GNSS survey planning, network design and session analysis in a four-person capstone team."
+      },
+      {
+        "cue": "contact email reach connect correspondence",
+        "text": "His public contact address is kush.rishi@alumni.ucalgary.ca."
+      },
+      {
+        "cue": "resume curriculum vitae download pdf academic cv engineering resume résumé download document PDF",
+        "text": "The CV page offers a two-page academic CV and a one-page engineering résumé as PDF downloads."
+      }
+    ]
+  },
+  {
+    "id": "capsule",
+    "title": "Capsule Review",
+    "href": "/research/capsule-review",
+    "keys": [
+      "capsule",
+      "bookmarks",
+      "bookmark",
+      "endoscopy",
+      "frame selection",
+      "annotated runs",
+      "uniform sampling",
+      "image budget",
+      "review queue"
+    ],
+    "passages": [
+      {
+        "cue": "overview purpose workflow software do use build reviewer frames annotation bookmarks revisit queue unselected handoff export interface",
+        "text": "Capsule Review lets a reviewer inspect image queues, add annotations and revisit unselected images."
+      },
+      {
+        "cue": "recall sampling budget uniform score selection compare did better win outperform percentage result baseline one in ten score-per-bin annotated runs coverage missed",
+        "text": "At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations."
+      },
+      {
+        "cue": "limitation limitation clinical benefit patients health validation accuracy clinically use diagnosis lesions reader safety prove evidence clinical readiness",
+        "text": "Clinical reader benefit remains untested. The measured outcome was recall of blood-positive annotation runs, which were not adjudicated lesions."
+      },
+      {
+        "cue": "dataset source verified Galar total evaluations exams examinations images counts corpus size samples where data",
+        "text": "The locked comparison used 163,161 source-verified Galar images from ten examinations. Six had positive annotation runs for the primary recall comparison."
+      },
+      {
+        "cue": "software demo footage real generated synthetic patient images shared published",
+        "text": "The walkthrough shows the released software running on generated frames. Clinical images are excluded."
+      },
+      {
+        "cue": "portable handoff export import other machine project SQLite fastapi python app stack",
+        "text": "Capsule Review saves the images and review state together so you can reopen your notes and bookmarks in another workspace. It runs locally with Python and FastAPI."
+      },
+      {
+        "cue": "run definition recall contiguous consecutive lesion annotation sequence event endpoint",
+        "text": "An annotation run is a sequence of consecutive blood-positive labels at the sampled image intervals. Run recall is the fraction of these sequences reached by at least one selected image."
+      },
+      {
+        "cue": "save archive limit capacity package size full exam storage",
+        "text": "Portable projects allow up to 25,000 imported images. The default v1 archive limit is 512 MiB; opt-in v2 supports 768 MiB and requires a v2-capable reader. These format limits do not establish whole-examination capacity."
+      },
+      {
+        "cue": "negative result effect primary versus uniform points positive exams tied declined primary failure",
+        "text": "The paired primary difference was −1.27 percentage points across six positive-run examinations. Two improved, two declined and two tied."
+      }
+    ]
+  },
+  {
+    "id": "registration",
+    "title": "TrueMargin",
+    "href": "/research/truemargin",
+    "keys": [
+      "registration",
+      "truemargin",
+      "inverse consistency",
+      "alignment",
+      "spearman",
+      "anatomies",
+      "landmark",
+      "registration spread"
+    ],
+    "passages": [
+      {
+        "cue": "overview purpose what study known error disagreement ensemble controlled method deformable registration spreads agree wrong alignments image alignment",
+        "text": "TrueMargin tested whether disagreement among nine image-registration settings tracked known spatial error in 30 controlled cases across ten anatomies."
+      },
+      {
+        "cue": "Spearman higher correlation median metrics results compare inverse consistency ICE spread association more reliable strongest rank",
+        "text": "Median anatomy-level Spearman correlations with known spatial error were 0.6841 for registration spread and 0.7203 for inverse consistency. These are ranking correlations, not accuracy percentages."
+      },
+      {
+        "cue": "limitation validate validation external testing finished status landmark accuracy clinical patients readiness real-world generalize",
+        "text": "The external lung-CT landmark study is unfinished. The numerical landmark results have not been inspected."
+      },
+      {
+        "cue": "significant difference paired confidence interval spans zero prove better superiority uncertain statistics",
+        "text": "The paired spread-minus-inverse-consistency interval was −0.0903 to 0.0736. It includes zero, so the comparison does not establish that either signal ranks error better."
+      },
+      {
+        "cue": "agreement confidently wrong high error low spread count observations failures misleading",
+        "text": "The study identified 39 high-error, low-spread observations across 11 cases. Agreement among registrations can coexist with spatial error."
+      },
+      {
+        "cue": "calibration radius error bounds coverage mm conservative precise",
+        "text": "On separate evaluation anatomies the two calibrated bounds reached 97.73% and 99.73% mean coverage, with median radii of 3.93 and 4.36 mm."
+      },
+      {
+        "cue": "controlled design method sample observations cases anatomies count deformation ensemble software tools SimpleITK pipeline",
+        "text": "The Python/SimpleITK study used a fixed nine-setting registration ensemble, 30 controlled deformation cases, ten anatomies and 1,500 sampled locations."
+      },
+      {
+        "cue": "definition consistency inverse roundtrip backwards forward reverse",
+        "text": "Inverse consistency measures how far a forward alignment followed by a reverse alignment fails to return to the starting location."
+      }
+    ]
+  },
+  {
+    "id": "predictions",
+    "title": "Prediction Diff",
+    "href": "/research/prediction-diff",
+    "keys": [
+      "predictions",
+      "classifier",
+      "banking77",
+      "regression forensics",
+      "prediction diff",
+      "corrections",
+      "saved outputs",
+      "unchanged accuracy"
+    ],
+    "passages": [
+      {
+        "cue": "overview purpose software artifact forensics compare classifier versions outputs cases releases portable report offline",
+        "text": "Prediction Diff compares saved classifier predictions in a portable report."
+      },
+      {
+        "cue": "result counts eight corrections errors regressions changed predictions Banking77 how many classifications labels hidden",
+        "text": "The published Banking77 report has eight changed predictions among 1,969 cases: three new errors, three corrections and two changes between incorrect labels."
+      },
+      {
+        "cue": "accuracy aggregate stayed same stable unchanged hide silent net score",
+        "text": "Overall accuracy stayed the same. The three corrections offset the three new errors."
+      },
+      {
+        "cue": "limitation attribution localization why causal model weights training outperforming outperformed model-based diagnostics label overlap top-1 localization locating constructed benchmark attribution overlap",
+        "text": "The saved outputs show which predictions changed. In two constructed Banking77 benchmarks, model-based attribution did not improve top-1 localization over the label-overlap baselines."
+      }
+    ]
+  },
+  {
+    "id": "navigation",
+    "title": "Navigation & Replay",
+    "href": "/projects/navigation-replay",
+    "keys": [
+      "autonomy",
+      "autonomy simulation lab",
+      "navigation and replay",
+      "simulator",
+      "path planning",
+      "localization",
+      "replay",
+      "route planning",
+      "spatial simulator"
+    ],
+    "passages": [
+      {
+        "cue": "overview purpose educational browser simulator planning localization spatial navigation simulation path routes Kalman estimation",
+        "text": "Navigation & Replay is an educational browser simulator for planning and localization."
+      },
+      {
+        "cue": "native replay tool does recordings inference performance Linux qualification unfinished measured",
+        "text": "The native replay study compared preprocessing paths on one Linux host. JSON reports were reopened successfully. Setup by a new user and reopening graphical Rerun sessions remain untested."
+      },
+      {
+        "cue": "results speed wall time performance runtime latency preprocessing unchanged outputs improvement faster measurement",
+        "text": "Across three paired 108-frame trials on one Linux host, crop-aware preprocessing reduced median whole-process runtime by 8.97% and preprocessing time by 57.52%, with identical recorded outputs."
+      },
+      {
+        "cue": "path algorithms route planning planners BFS A* Dijkstra weighted terrain costs obstacles",
+        "text": "BFS is an unweighted step-count reference. A* and Dijkstra use terrain-weighted costs."
+      },
+      {
+        "cue": "estimated location localisation Gauss Newton Kalman measurements simulation noisy tracking",
+        "text": "Localization includes Gauss–Newton range estimation and a constant-velocity Kalman filter that uses position measurements."
+      },
+      {
+        "cue": "native cpu model c++ python ONNX Runtime Mobilenet implementation library inputs",
+        "text": "The native C++ replay tool verifies recording identity, decodes bounded PNG images and runs a pinned ONNX Runtime CPU model. Python tools compare the outputs."
+      }
+    ]
+  },
+  {
+    "id": "biography",
+    "title": "Kush Rishi · About",
+    "href": "/#about",
+    "keys": [
+      "hobbies",
+      "lakers",
+      "games",
+      "swimming",
+      "hardware",
+      "smartphones",
+      "first pc",
+      "first computer",
+      "childhood",
+      "personal projects"
+    ],
+    "passages": [
+      {
+        "cue": "hobbies spare time interests fun away outside desk leisure personal interests enjoy pastimes free time personal projects",
+        "text": "Outside work, Kush follows the NBA and supports the Los Angeles Lakers, plays and collects video games, works on personal projects and stays active. He competed in swimming at the provincial level in high school."
+      },
+      {
+        "cue": "basketball NBA favorite favourite team root support Lakers sports fan",
+        "text": "Kush is a Los Angeles Lakers fan."
+      },
+      {
+        "cue": "swim swam swimming sport compete competition level athletics provincial athlete high school",
+        "text": "He competed in swimming at the provincial level in high school."
+      },
+      {
+        "cue": "video games gaming retro collecting consoles play collection",
+        "text": "He enjoys playing and collecting video games."
+      },
+      {
+        "cue": "hardware GPU smartphone computing curiosity interest computer hardware software technology imaging positioning evolution machine learning medical imaging research",
+        "text": "His interest in computer hardware and software has grown into positioning systems and imaging. His independent research explores medical image analysis and machine learning."
+      },
+      {
+        "cue": "first pc computer built build childhood age five 5 young started interest technology",
+        "text": "Kush built his first PC at age five."
+      }
+    ]
+  },
+  {
+    "id": "sampling",
+    "title": "Sampling experiment",
+    "href": "/#instrument",
+    "keys": [
+      "sampling experiment",
+      "signal bench",
+      "alias",
+      "hertz",
+      "cycles"
+    ],
+    "passages": [
+      {
+        "cue": "signal bench sampling alias frequency hertz under sampling slower four cycles five samples 4 hz appear one",
+        "text": "In the signal bench, a 4 Hz cosine sampled five times per second from its initial crest produces points that also fit a 1 Hz cosine."
+      },
+      {
+        "cue": "frequency recover twelve samples nyquist alias experiment 12",
+        "text": "At 12 samples per second, the lowest-frequency fit follows the original 4 Hz signal. These are synthetic, evenly spaced observations."
+      }
+    ]
+  },
+  {
+    "id": "positioning",
+    "title": "Coastal positioning",
+    "href": "/#range-study",
+    "keys": [
+      "coastal positioning",
+      "ranging",
+      "station geometry",
+      "trilateration"
+    ],
+    "passages": [
+      {
+        "cue": "coastal position range distance synthetic planar model geometry least squares track fictional terrain stations",
+        "text": "Coastal positioning fits three horizontal ranges by least squares at each of 25 independent positions. The stations and tracks use planar metres over fictional terrain."
+      },
+      {
+        "cue": "range bias offset station geometry spread clustered position error fix thirteen",
+        "text": "At fix 13 with a +4 m offset at station A, the position error is about 2.3 m with spread stations and 7.5 m with clustered stations."
+      }
+    ]
+  },
+  {
+    "id": "code-correlation",
+    "title": "Code correlation",
+    "href": "/#code-correlation",
+    "keys": [
+      "code correlation",
+      "ranging code",
+      "code delay",
+      "gnss acquisition",
+      "receiver acquisition"
+    ],
+    "passages": [
+      {
+        "cue": "gnss receiver acquisition code correlation ranging delay local replica detect match chips peak",
+        "text": "The code-correlation experiment aligns a local replica with a received 15-chip teaching code. Its unique normalized correlation peak is at six chips of delay."
+      },
+      {
+        "cue": "synthetic teaching code real satellite code doppler tracking noise limitations",
+        "text": "The experiment is noise-free and uses circular correlation of a teaching sequence, not a transmitted satellite code. Real acquisition also searches Doppler frequency, and tracking refines synchronization."
+      }
+    ]
+  },
+  {
+    "id": "imaging-optics",
+    "title": "Imaging optics",
+    "href": "/#imaging-optics",
+    "keys": [
+      "imaging optics",
+      "camera assembly",
+      "optical assembly",
+      "camera components",
+      "iris lens sensor"
+    ],
+    "passages": [
+      {
+        "cue": "imaging optics camera model aerial survey photogrammetry medical imaging capsule endoscopy lens sensor",
+        "text": "Aerial survey cameras and capsule endoscopes both use lenses and sensors to capture images. The optional exhibit illustrates a conceptual camera, not a calibrated optical instrument or GNSS receiver."
+      },
+      {
+        "cue": "iris glass pixel array aperture optical components light image sensor",
+        "text": "The exhibit shows the aperture, lens elements and pixel array of a general imaging assembly."
+      }
+    ]
+  }
+]

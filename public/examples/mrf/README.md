@@ -1,18 +1,18 @@
-# MRF public saved-prediction example
+# Prediction Diff example report
 
 [Open report](https://kushrishi.com/examples/mrf/report.html) · [Project](https://kushrishi.com/research/model-regression-forensics) · [Provenance](https://kushrishi.com/examples/mrf/provenance.json)
 
-This is the actual standalone HTML produced by Model Regression Forensics from
-its public Banking77 deployment-comparison fixture. It contains 1,969 cases and
-eight changed predictions: three new errors, three corrections and two changes
-between incorrect labels. The candidate passes the declared policy; repairs
-are unevaluated. No model was run and no new predictions were generated for this
-snapshot. These development examples are not the official Banking77 test split.
+The report compares two classifier releases on the same 1,969 Banking77 messages.
+The messages come from the development selection rather than the official Banking77 test split.
+Overall accuracy stayed the same. Three corrections offset three new errors,
+and two messages changed between incorrect labels. Choose **Correct → incorrect**
+to inspect the three regressions. The candidate passed the example release
+policy. The example did not evaluate repairs.
 
-Filtering, search and case-ID export work without a server or network connection.
-Download `report.html` and open it locally. Source hashes and record agreement
-were checked by MRF during generation. An existing HTML file is a snapshot, not
-a live integrity check or an authenticated record of the original producer.
+The HTML works offline with saved predictions. It runs no model and uploads no
+data. Source hashes were checked when the report was generated. Opening the
+saved HTML does not authenticate the original producer or recheck the source files.
+The original software and its package use the name Model Regression Forensics.
 
 ## Source and reproduction
 
@@ -53,7 +53,6 @@ include the existing development-case selection, saved predictions and grouping.
 The report retains the dataset attribution. Original MRF software is covered by
 the accompanying [MIT licence](LICENSE.txt); dataset terms remain separate.
 
-A complete ordinary prediction diff with the same policy reaches the same
-decision. This sample demonstrates the inspection workflow; it does not
-establish causal identification, clinical use, statistical significance,
-production safety or independent-user benefit.
+A direct comparison of the saved predictions with the same policy reaches the
+same decision. The report shows which predictions changed. The changes alone
+cannot identify their cause.

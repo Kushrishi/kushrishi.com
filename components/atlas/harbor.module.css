@@ -1,0 +1,244 @@
+.atlas {
+  color-scheme: dark;
+  background: #101d2a;
+  color: #eef4f4;
+  border-radius: 8px;
+  overflow: clip;
+}
+.map {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1200/520;
+  background: #577e92;
+}
+.map img,
+.map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.map canvas {
+  touch-action: pan-y;
+}
+.map canvas:focus-visible {
+  outline: 3px solid #f8cf93;
+  outline-offset: -4px;
+}
+.poster::after {content:"";position:absolute;inset:0;pointer-events:none;background-size:100% 100%}
+@media(prefers-color-scheme:light){:global(html[data-theme="dark"]) .poster::after{background-image:url("/harbor/evening-1440.webp")}}
+@media(prefers-color-scheme:dark){:global(html[data-theme="light"]) .poster::after{background-image:url("/harbor/day-1440.webp")}}
+@media(prefers-color-scheme:light) and (max-width:760px){:global(html[data-theme="dark"]) .poster::after{background-image:url("/harbor/evening-720.webp")}}
+@media(prefers-color-scheme:dark) and (max-width:760px){:global(html[data-theme="light"]) .poster::after{background-image:url("/harbor/day-720.webp")}}
+.pin {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -22%);
+  width: 44px;
+  height: 44px;
+  color: #fff;
+}
+.pin span {
+  font: 600 0.7rem/1 var(--mono);
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 22px;
+  background: #142632;
+  border: 1px solid #a7d7cf;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #172c3955;
+}
+.pin[data-lit] span {
+  background: #765022;
+  border-color: #fff4a1;
+}
+.pin:hover span,
+.pin:focus span {
+  background: #234fe5;
+  color: white;
+}
+.chartTitle {
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  font: 700 1rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: #fff;
+  background: #192c3aed;
+  padding: 9px 12px;
+  border-left: 3px solid #a1ded0;
+  pointer-events: none;
+}
+.chartTitle span {
+  display: block;
+  font: 400 0.65rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: #b9d6d9;
+  margin-top: 5px;
+}
+.boatStill {
+  position: absolute;
+  left: 13.3%;
+  top: 84%;
+  color: #fff1c7;
+  font-size: 1.2rem;
+}
+.console {
+  display: flex;
+  gap: 12px 26px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 13px 20px;
+  border-bottom: 1px solid #354550;
+}
+.console div:first-child {
+  min-width: 190px;
+}
+.console label,
+.console div > span {
+  display: block;
+  font: 0.67rem/1.5 var(--mono);
+  color: #afc9ce;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.console strong {
+  font: 500 0.9rem/1.5 var(--mono);
+}
+.console select,
+.console button,
+.controls button {
+  color: #f6faf9;
+  background: #192e3d;
+  border: 1px solid #5b7480;
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.console select {
+  max-width: 100%;
+  padding: 4px;
+  min-height: 44px;
+}
+.console button:first-of-type {
+  margin-left: auto;
+  background: #a1ded0;
+  color: #102b2e;
+}
+.controls,
+.guide,
+.shortcuts {
+  padding: 4px 20px;
+  color: #c5d5d8;
+}
+.controls,
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.controls button {
+  font-size: 0.78rem;
+  background: #192e3d;
+  border: 1px solid #5b7480;
+  border-radius: 6px;
+}
+.controls button:not(:disabled):is(:hover, :active) { border-color: #a1ded0; background: #20414b; }
+.controls button:disabled { opacity: .5; cursor: default; }
+.guide summary,
+.shortcuts a {
+  cursor: pointer;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.guide p {
+  max-width: 80ch;
+}
+.shortcuts {
+  border-top: 1px solid #314555;
+}
+.shortcuts a {
+  font-size: 0.8rem;
+  color: #bde7e0;
+}
+.atlas :focus-visible {
+  outline: 3px solid #fac889;
+  outline-offset: 1px;
+}
+@media (max-width: 760px) {
+  .console {
+    padding: 12px;
+    gap: 6px 12px;
+  }
+  .console div:first-child {
+    min-width: 0;
+  }
+  .console button:first-of-type {
+    margin-left: 0;
+  }
+  .map {
+    aspect-ratio: 1.9;
+  }
+  .chartTitle {
+    left: 8px;
+    top: 7px;
+    font-size: 0.7rem;
+    padding: 5px 7px;
+  }
+  .chartTitle span {
+    display: none;
+  }
+  .guide,
+  .controls,
+  .shortcuts {
+    padding-inline: 12px;
+  }
+}
+.compass {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  color: #f4fff8;
+  background: #213747dd;
+  line-height: 1.2;
+  text-align: center;
+  font: 600 0.75rem/1.3 var(--mono);
+  padding: 6px 9px;
+  border-radius: 24px;
+  pointer-events: none;
+}
+.atlas{position:relative;border-radius:16px;box-shadow:0 6px 24px #07192a18}
+.pin span{width:max-content;min-width:0;height:auto;padding:4px 8px;border-color:#b9d6d6bb;background:#102738ed;font:650 .73rem/1.25 var(--font-sans),sans-serif;letter-spacing:.01em}
+.chartTitle{border:0;border-radius:0;background:transparent;text-shadow:0 1px 5px #07192a;color:white;font:700 .86rem/1.1 var(--font-sans);left:12px}
+.chartTitle span{color:white;font:500 .65rem/1.2 var(--font-sans);letter-spacing:.07em}
+.ask{background:#19313e;color:#fff;display:block;margin:12px 20px 12px auto;min-height:44px;padding:0 16px;border:1px solid #66848c;border-radius:22px;cursor:pointer}
+.console{background:#142735}.console button,.console select{border-radius:7px}
+.console button:hover,.ask:hover{border-color:#e8e7ba}.pin:hover span{transform:translateY(-2px)}@media(prefers-reduced-motion:no-preference){.pin span{transition:transform 140ms ease,background 140ms ease}}
+@media(max-width:760px){.pin span{font-size:.61rem;padding:3px 4px}.ask{margin:8px 12px}.atlas{border-radius:11px}.chartTitle{top:2px;left:4px}.console{gap:5px 10px}}
+
+/* Compact chart markers correspond to the numbered destination menu. */
+.pin span.pinNumber { display: none; }
+.pin[data-selected] span { border-color: #f8cf93; box-shadow: 0 0 0 2px #f8cf93; }
+.shortcuts { gap: 8px 12px; padding-block: 10px; }
+.shortcuts a { border: 1px solid #5b7480; border-radius: 6px; padding: 8px 12px; overflow-wrap: anywhere; }
+.shortcuts a:hover { background: #192e3d; color: #f6faf9; border-color: #a1ded0; }
+@media (max-width: 760px) {
+  .console { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .console > div { grid-column: 1 / -1; min-width: 0; }
+  .console select { width: 100%; }
+  .console button { min-width: 0; overflow-wrap: anywhere; }
+  .controls { gap: 8px; padding-block: 8px; }
+  .shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+}
+@media (max-width: 600px) {
+  .pin { width: 36px; height: 36px; transform: translate(-50%, -50%); }
+  .pin span.pinName { display: none; }
+  .pin span.pinNumber { display: grid; place-items: center; min-width: 24px; min-height: 24px; padding: 2px 4px; font-size: .7rem; }
+}

@@ -1,35 +1,15 @@
 import Image from "next/image";
 import benchmark from "@/data/native-performance-publication.json";
 import timingLabels from "@/data/native-performance-timing-labels.json";
-import values from "@/data/truemargin-publication.json";
-
-export function TrueMarginHomeSummary() {
+export function RegistrationExceptions() {
   return (
-    <figure className="recorded-figure tm-home-summary">
-      <div className="plate-heading"><span>Controlled study</span><span>30 cases</span></div>
-      <h4>Correlations varied by case</h4>
-      <p className="tm-case-count"><strong>6 of 30</strong><span>cases had negative spread/error correlations</span></p>
-      <div
-        className="tm-case-groups"
-        role="img"
-        aria-label="Ten anatomy groups, each with three synthetic deformation cases. Six cases have negative spread/error correlations."
-      >
-        {values.anatomy_ids.map((id, i) => (
-          <div className="tm-case-group" key={id}>
-            {values.case_spread.slice(i * 3, i * 3 + 3).map((value, j) => (
-              <span key={j} className={value < 0 ? "negative" : "nonnegative"} />
-            ))}
-          </div>
-        ))}
-      </div>
-      <p className="tm-case-legend">
-        <span><i className="negative" />Negative correlation</span>
-        <span><i className="nonnegative" />Nonnegative</span>
-      </p>
-      <figcaption>
-        Three synthetic deformations per anatomy. <a href="/research/truemargin#results">Results and methods</a>.
-      </figcaption>
-    </figure>
+      <figure className="tm-count failure-plate">
+        <div><p className="figure-kicker">Controlled deformation study</p><h2><strong>39</strong> of 1,500</h2><p>Amber diamonds mark locations where low spread coincided with high spatial error across 11 cases. Each mark is one sampled location.</p></div>
+        <svg viewBox="0 0 502 302" role="img" aria-label="Aggregate tally: 39 amber marks among 1,500 sampled locations. Marks are ordered by category and do not show anatomy.">
+          <defs><pattern id="tm-tally" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#95b0a4"/></pattern><pattern id="tm-alert" width="10" height="10" patternUnits="userSpaceOnUse"><path d="m5 1 4 4-4 4-4-4z" fill="#ffc084"/></pattern></defs>
+          <rect width="500" height="300" fill="url(#tm-tally)"/><rect width="390" height="10" fill="#243d36"/><rect width="390" height="10" fill="url(#tm-alert)"/>
+        </svg>
+      </figure>
   );
 }
 
@@ -53,7 +33,7 @@ export function TrueMarginOverview() {
             <span>Registration spread<br /><strong>Median 0.6841</strong></span>
             <span>Inverse-consistency error<br /><strong>Median 0.7203</strong></span>
           </div>
-          <p>The median correlation was 0.6841 for spread and 0.7203 for inverse-consistency error. The comparator’s valid-case counts vary by anatomy.</p>
+          <p>The number of cases with a usable inverse-consistency result varies by anatomy.</p>
         </div>
         <div>
           <h4>Case-level correlations</h4>
@@ -65,14 +45,14 @@ export function TrueMarginOverview() {
             alt="Thirty case correlations, including six below zero"
           />
           <p><strong>Six correlations were negative.</strong></p>
-          <p><strong>39 of 1,500 sampled locations</strong> had high error despite low spread. Locations are not independent patients.</p>
+          <p>Locations are nested within cases and anatomies.</p>
         </div>
       </div>
       <figcaption>
         A separate calibration study produced conservative, sometimes very large error bounds. These are controlled experiments, not clinical validation.
       </figcaption>
       <details>
-        <summary>Exact retained values and sampling units</summary>
+        <summary>Source tables and sampling units</summary>
         <p>Ten anatomies × three deformations × 50 locations. The source tables preserve exact values and case ordering.</p>
         <a href="https://github.com/Kushrishi/truemargin/blob/main/results/m5/m5_anatomy_comparator_table.csv">Anatomy-level results and valid-case counts</a>
         {" · "}
@@ -86,14 +66,15 @@ export function NativeBenchmarkPublication() {
   return (
     <figure className="recorded-figure publication-evidence">
       <div className="plate-heading"><span>C++ preprocessing</span><span>Whole-process time</span></div>
-      <a href="/projects/publication/native-asl-wall-time-publication.svg" aria-label="Open the benchmark figure at full resolution">
-        <Image
-          src="/projects/publication/native-asl-wall-time-publication.png"
-          width={1890}
-          height={1296}
-          alt="Three paired timing comparisons with an 8.97 percent median paired reduction in whole-process time"
-        />
-      </a>
+      <div className="native-traces">
+        <header><p className="figure-kicker">Measured native replay</p><h2>Same outputs.<br /><i>Less preprocessing.</i></h2><p>108 frames · one Linux host</p></header>
+        <div className="timing-pairs" aria-label="Paired whole-process times in seconds">{benchmark.pairs.map(pair =>
+          <div key={pair.pair} className="timing-pair"><strong>Pair {pair.pair}</strong>
+            {([["Baseline",pair.baseline_wall_seconds],["Crop-aware",pair.candidate_wall_seconds]] as const).map(([label,time])=>
+              <div className="timing-row" key={label}><span>{label}</span><div><i style={{width:`${time/4.5*100}%`}} /></div><b>{time.toFixed(2)} s</b></div>
+            )}
+          </div>)}</div>
+      </div>
       <figcaption>
         <strong>8.97% median paired reduction in whole-process time</strong>, with identical recorded model outputs.
         Three paired trials (six executions) of the same 108-frame workload on one Linux host using MobileNetV2 and ONNX Runtime CPU.

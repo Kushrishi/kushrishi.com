@@ -1,34 +1,65 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ThemeSelect } from "./ThemeSelect";
+import { ToolButton } from "./PortfolioTools";
+
 export function Header() {
   return (
-    <header className="site-header">
-      <Link className="wordmark" href="/" aria-label="KR · Kush Rishi, home">
-        KR<span>Kush Rishi</span>
+    <header className="ob-header">
+      <Link href="/" aria-label="Kush Rishi, home" className="ob-sign">
+        <span className="ob-mark" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        Kush Rishi
       </Link>
-      <div className="header-controls">
       <nav aria-label="Primary navigation">
         <Link href="/#work">Work</Link>
         <Link href="/#about">About</Link>
-        <Link href="/cv">CV</Link>
-        <a href="https://github.com/Kushrishi">GitHub</a>
+        <Link href="/cv">Academic CV</Link>
+        <a href="#contact">Contact</a>
       </nav>
-      <ThemeSelect />
+      <div className="ob-tools">
+        <ThemeSelect />
+        <ToolButton tool="sound">Sound</ToolButton>
+        <ToolButton tool="ask">Search</ToolButton>
       </div>
     </header>
   );
 }
 export function Footer() {
   return (
-    <footer>
-      <div>
-        <strong>Kush Rishi</strong>
-      </div>
-      <div className="footer-links">
-        <a href="mailto:kush.rishi@alumni.ucalgary.ca">Email</a>
-        <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
-        <a href="https://github.com/Kushrishi">GitHub</a>
-        <Link href="/cv">CV</Link>
+    <footer id="contact" className="ob-footer">
+      <Image className="coast-colophon" unoptimized src="/range/coast-lines.webp" alt="" width={840} height={210} loading="lazy" />
+      <div className="ob-container">
+
+        <div className="ob-contact">
+          <h2>
+            Get in <i>touch.</i>
+          </h2>
+          <a href="mailto:kush.rishi@alumni.ucalgary.ca">
+            kush.rishi@alumni.ucalgary.ca
+          </a>
+        </div>
+        <div className="ob-colophon">
+          <span className="ob-rights">
+            © 2026 Kush Rishi. All rights reserved.
+            <small>Third-party materials and open-source software retain their respective licences.</small>
+          </span>
+          <nav aria-label="Contact and credits">
+            <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
+            <a href="https://github.com/Kushrishi">GitHub</a>
+            <Link href="/cv">Academic CV</Link>
+            <a href="/audio/NOTICE.txt">Music credits</a>
+          </nav>
+          <details>
+            <summary>Privacy</summary>
+            <p>
+              Theme and sound preferences are stored in this browser. Portfolio search runs locally; its search terms are not sent to a server.
+            </p>
+          </details>
+        </div>
       </div>
     </footer>
   );

@@ -1,38 +1,46 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type records from "@/data/registration.json";
 import type { Metadata } from "next";
 import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { EvidenceExplorer } from "@/components/EvidenceExplorer";
-import { TrueMarginOverview } from "@/components/PublicationEvidence";
+import { RegistrationExceptions, TrueMarginOverview } from "@/components/PublicationEvidence";
 
-const description = "Controlled experiments on registration variability, spatial error and calibrated bounds.";
+// Parsing the retained file preserves the source decimals in the rendered exact-value table.
+const rows: typeof records = JSON.parse(readFileSync(join(process.cwd(), "data", "registration.json"), "utf8"));
+
+const description = "Can several image registrations agree on the wrong location? Compare nine alignments with known spatial error under controlled deformations.";
 const repo = "https://github.com/Kushrishi/truemargin";
 export const metadata: Metadata = {
-  title: "Image Registration Error Study (TrueMargin) | Kush Rishi",
+  title: "TrueMargin | Image registration error and uncertainty | Kush Rishi",
   description,
   alternates: { canonical: "/research/truemargin" },
-  openGraph: { title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description, url: "/research/truemargin", type: "website" },
-  twitter: { card: "summary_large_image", title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description },
+  openGraph: { title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description, url: "/research/truemargin", type: "website" },
+  twitter: { card: "summary_large_image", title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description },
 };
 
 export default function Page() {
   return (
     <LaunchPage
-      number="02"
-      title="Image Registration Error Study"
-      question="When image alignments agree and are still wrong."
-      summary="I built experiments that align images in several ways and compare their disagreement with known alignment error. Disagreement often tracked error, but sometimes the alignments agreed and were still wrong. A forward-and-back alignment check had a higher median correlation with error: 0.7203 versus 0.6841 for disagreement."
-      status="TrueMargin · controlled studies complete / maintained research software"
+      project="truemargin"
+      question="Can several image alignments agree about a location and still be wrong?"
+      contribution="I applied known deformations to images and compared nine ways of aligning them. Because I knew where each location belonged, I could see when the alignments agreed on the wrong place."
+      summary="Across ten controlled anatomies, median rank correlation with known error was 0.6841 for registration spread and 0.7203 for inverse-consistency error. The interval for their paired difference included zero. The comparison did not establish that one indicator ranked error better."
+      status="Controlled studies complete · external study unfinished"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
         { label: "Code", href: repo },
         { label: "MIT licence", href: `${repo}/blob/main/LICENSE` },
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
       ]}
-      visual={<EvidenceExplorer />}
+      cover={<><RegistrationExceptions /><EvidenceExplorer rows={rows} /></>}
+      visual={<TrueMarginOverview />}
+      evidenceBefore="results"
       sections={[
         {
           id: "question",
           title: "The question",
-          content: <p>Image registration aligns two scans so corresponding structures can be compared. Repeating it with different settings produces a range of alignments, called ensemble spread. The question is whether larger spread identifies larger errors and whether small spread can falsely suggest a reliable alignment.</p>,
+          content: <p>Image registration aligns two scans so corresponding structures can be compared. Repeating registration with different settings produces multiple alignments. Ensemble spread measures how much their displacement estimates differ locally. The question is whether larger spread identifies larger errors and whether small spread can falsely suggest a reliable alignment.</p>,
         },
         {
           id: "method",
@@ -48,7 +56,7 @@ export default function Page() {
         {
           id: "experiments",
           title: "Experiments",
-          content: <p>The first study measured associations and failure cases. A separate calibration study used 30 calibration and 30 evaluation anatomies across two sources. The interactive plot shows retained comparator data, not simulated results.</p>,
+          content: <p>The interactive plot shows measurements from the controlled deformation study. A separate study used 30 anatomies to calibrate error bounds and another 30 to evaluate them across two sources.</p>,
         },
         {
           id: "results",
@@ -68,7 +76,7 @@ export default function Page() {
               </table>
               </div>
               <p>Spearman correlation measures whether larger signal values tend to accompany larger errors; it is not a percentage accuracy. All ten anatomy-level spread/error associations were positive. The median correlation confidence interval was [0.3048, 0.8284]. The paired spread-minus-ICE difference interval was [-0.0903, 0.0736], spanning zero.</p>
-              <TrueMarginOverview />
+
               <p className="original-evidence"><a href="/projects/truemargin.png">Original technical figure</a>. Calibration results below use a separate cohort.</p>
             </>
           ),
@@ -78,7 +86,7 @@ export default function Page() {
           title: "Failures and bounds",
           content: (
             <>
-              <p>Six of 30 case-level correlations were negative. Thirty-nine of 1,500 observations had high error despite low spread; these failures remain in the analysis.</p>
+              <p>Six of 30 case-level correlations were negative. At 39 of 1,500 locations, the alignments agreed closely even though the spatial error was high.</p>
               <p>Calibration uses separate examples to set an error-bound radius. Coverage is the fraction of sampled errors within that radius; a very large radius can achieve high coverage while providing little precision. At nominal 90% coverage, the separate evaluation reached 97.73% and 99.73% mean anatomy-level coverage, with median anatomy radii of 3.93 mm and 4.36 mm. One anatomy had a 70.69 mm median radius. The 95% thresholds were infinite with fifteen calibration groups per source. Reverse-registration failures prevented the planned full-cohort calibrated baseline comparison.</p>
             </>
           ),
@@ -86,7 +94,7 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>The experiments used controlled deformations; external landmark testing is unfinished. Calibration-only follow-up effects differed by source, and some error bounds were very large. Results are documented in a technical report and have not been peer reviewed.</p>,
+          content: <p>The 30 deformation cases came from ten anatomies. Repeated deformations and sampled locations are not independent patients. Calibration results varied by source, and some bounds were too wide to localize an error precisely. The technical report has not been peer reviewed.</p>,
         },
         {
           id: "reproduce",
@@ -105,9 +113,8 @@ export default function Page() {
           title: "Study status",
           content: (
             <>
-              <p>The controlled studies are complete and the software is maintained. External landmark validation is deferred. Initial lung-CT image checks did not establish convergence or alignment accuracy; numerical landmark outcomes remain unopened.</p>
-              <p>The original pilot records and unresolved artifact reconciliation remain in the study history. They do not provide an external accuracy result.</p>
-              <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Historical execution record</a></p>
+              <p>The external lung-CT study is unfinished. Early runs did not establish that registration converged or aligned the scans accurately. I have not inspected the numerical landmark results.</p>
+              <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Study history</a></p>
             </>
           ),
         },

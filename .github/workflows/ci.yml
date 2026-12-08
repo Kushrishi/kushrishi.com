@@ -12,7 +12,9 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A cold Ubuntu dependency install can take five minutes before the
+    # roughly ten-minute browser suite. Leave room to retain its evidence.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,14 +23,31 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs tests/portfolio-search.test.mjs
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
-      - uses: actions/upload-artifact@v4
+        timeout-minutes: 15
+      - name: Retain browser report
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portfolio-browser-report
           path: playwright-report/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain immediate browser diagnostics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-browser-diagnostics
+          # The report already contains traces and videos. Keep the immediate
+          # PNG/JSON evidence separately without uploading those large files twice.
+          path: |
+            test-results/**/*.png
+            test-results/**/*.json
+            test-results/**/*.md
+          if-no-files-found: error
           retention-days: 14
