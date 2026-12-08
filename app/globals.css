@@ -493,14 +493,6 @@ select {
   font: 12px var(--mono);
   fill: var(--muted);
 }
-circle {
-  transition:
-    cx var(--fast) var(--ease),
-    r var(--fast) var(--ease);
-}
-line {
-  transition: x2 var(--fast) var(--ease);
-}
 .plot-legend {
   display: flex;
   gap: 24px;

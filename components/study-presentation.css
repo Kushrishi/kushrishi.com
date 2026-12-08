@@ -57,13 +57,19 @@
 .registration-graph { background: light-dark(#d8e2cc,#112422); padding: clamp(.7rem,2vw,2.1rem); }
 .registration-graph > p { margin: 0; font-size: .86rem; font-weight: 700; }
 .registration-graph svg { width:100%; height:clamp(7.5rem,13vw,15rem); display:block; overflow:visible; }
-.rho-axis { display: flex; justify-content: space-between; padding: 0 2%; font: .74rem/1.6 var(--mono); }
+.rho-plot { position:relative; }
+.rho-markers { position:absolute; inset:0; pointer-events:none; }
+.rho-axis { position:relative; height:1.6em; font: .74rem/1.6 var(--mono); }
+.rho-axis span { position:absolute; transform:translateX(-50%); }
 .rho-grid { stroke: currentColor; opacity:.18; stroke-dasharray: 2 5; }
 .rho-rail { stroke: currentColor; opacity:.5; }
 .rho-other, .rho-active { fill: none; }
 .rho-other { stroke: currentColor; opacity:.60; stroke-width:1.5; }
 .rho-active { stroke: var(--rho-accent); stroke-width:4; }
-.rho-dot, .rho-square { fill: var(--rho-accent); }
+.rho-dot, .rho-square { position:absolute; width:14px; height:14px; background:var(--rho-accent); transform:translate(-50%,-50%); }
+.rho-dot { border-radius:50%; }
+.rho-square { width:12px; height:12px; }
+@media (forced-colors:active) { .rho-dot, .rho-square { background:CanvasText; forced-color-adjust:none; } }
 .rho-reading { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem; margin-top:.8rem; border-top:1px solid color-mix(in srgb,currentColor 35%,transparent); padding-top:.6rem; }
 .rho-reading span { font-size:.82rem; }
 .rho-reading b { color:var(--rho-accent); font: 400 clamp(1.8rem,3vw,3rem)/1.2 var(--case-serif); letter-spacing:-.03em; font-variant-numeric:tabular-nums; }

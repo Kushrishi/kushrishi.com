@@ -45,18 +45,22 @@ export function EvidenceExplorer({ rows }: { rows: typeof records }) {
       </div>
       <div className="registration-graph">
         <p>Ensemble spread</p>
-        <div className="rho-axis" aria-hidden="true">{ticks.map(t => <span key={t}>{String(t).replace("-", "−")}</span>)}</div>
-        <svg viewBox="0 0 700 205" preserveAspectRatio="none" role="img"
-          aria-label={'Each line joins measurements for one anatomy. For ' + row.id + ', spread is ' + row.spread.toFixed(4) + ' and ' + names[comparator] + ' is ' + row[comparator].toFixed(4) + '.'}>
-          {ticks.map(tick => <line key={tick} x1={x(tick)} x2={x(tick)} y1={top} y2={bottom} className="rho-grid" />)}
-          <line x1="22" x2="678" y1={top} y2={top} className="rho-rail" />
-          <line x1="22" x2="678" y1={bottom} y2={bottom} className="rho-rail" />
-          {rows.map(r => <path className="rho-other" key={r.id} d={path(r.spread, r[comparator])} />)}
-          <path className="rho-active" d={path(row.spread, row[comparator])} />
-          <circle cx={x(row.spread)} cy={top} r="7" className="rho-dot" />
-          <rect x={x(row[comparator])-6} y={bottom-6} width="12" height="12" className="rho-square" />
-        </svg>
-        <div className="rho-axis" aria-hidden="true">{ticks.map(t => <span key={t}>{String(t).replace("-", "−")}</span>)}</div>
+        <div className="rho-axis" aria-hidden="true">{ticks.map(t => <span key={t} style={{ left: `${x(t) / 700 * 100}%` }}>{String(t).replace("-", "−")}</span>)}</div>
+        <div className="rho-plot">
+          <svg viewBox="0 0 700 205" preserveAspectRatio="none" role="img"
+            aria-label={'Each line joins measurements for one anatomy. For ' + row.id + ', spread is ' + row.spread.toFixed(4) + ' and ' + names[comparator] + ' is ' + row[comparator].toFixed(4) + '.'}>
+            {ticks.map(tick => <line key={tick} x1={x(tick)} x2={x(tick)} y1={top} y2={bottom} className="rho-grid" />)}
+            <line x1="22" x2="678" y1={top} y2={top} className="rho-rail" />
+            <line x1="22" x2="678" y1={bottom} y2={bottom} className="rho-rail" />
+            {rows.map(r => <path className="rho-other" key={r.id} d={path(r.spread, r[comparator])} />)}
+            <path className="rho-active" d={path(row.spread, row[comparator])} />
+          </svg>
+          <div className="rho-markers" aria-hidden="true">
+            <span className="rho-dot" style={{ left: `${x(row.spread) / 700 * 100}%`, top: `${top / 205 * 100}%` }} />
+            <span className="rho-square" style={{ left: `${x(row[comparator]) / 700 * 100}%`, top: `${bottom / 205 * 100}%` }} />
+          </div>
+        </div>
+        <div className="rho-axis" aria-hidden="true">{ticks.map(t => <span key={t} style={{ left: `${x(t) / 700 * 100}%` }}>{String(t).replace("-", "−")}</span>)}</div>
         <p>{names[comparator]}</p>
         <div className="rho-reading" aria-live="polite">
           <span><b>{row.spread.toFixed(3)}</b> Spread</span><span className="rho-arrow" aria-hidden="true">↔</span>

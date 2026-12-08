@@ -69,13 +69,16 @@
 .fitKey { border-top: 3px dashed var(--trace-fit); }
 .pointKey { width: .45rem; height: .45rem; border-radius: 50%; background: var(--trace-point); }
 .plot { padding-inline: .4rem; border-block: 1px solid var(--trace-edge); background: var(--trace-field); }
+.plotArea { position: relative; }
 .plot svg { width: 100%; height: clamp(10.25rem, 15.75vw, 16rem); display: block; overflow: visible; }
 .plot path { fill: none; vector-effect: non-scaling-stroke; }
 .grid path { stroke: var(--trace-line); stroke-width: 1; }
 .ruler { stroke: var(--trace-edge); stroke-width: 1; }
 .source { stroke: var(--trace-source); stroke-width: 2; }
 .fit { stroke: var(--trace-fit); stroke-width: 3; stroke-dasharray: 8 5; }
-.points { stroke: var(--trace-point); stroke-width: 7.5; stroke-linecap: round; }
+.points { position: absolute; inset: 0; pointer-events: none; }
+.points span { position: absolute; width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--trace-point); transform: translate(-50%, -50%); }
+.plate[data-blind="true"] .points span { width: 10px; height: 10px; }
 .axis, .endpoints { display: flex; justify-content: space-between; color: var(--muted, currentColor); font-size: .75rem; }
 .axis { margin-top: .25rem; font-variant-numeric: tabular-nums; }
 .plate figcaption { margin-top: .9rem; font-size: .875rem; line-height: 1.5; color: var(--muted, currentColor); }
@@ -111,10 +114,10 @@
   .result strong { flex-shrink: 0; }
 }
 @media (forced-colors: active) {
-  .source, .fit, .points, .ruler { stroke: CanvasText; }
+  .source, .fit, .ruler { stroke: CanvasText; }
   .grid path { stroke: GrayText; }
   .sourceKey, .fitKey { border-color: CanvasText; }
-  .pointKey { background: CanvasText; forced-color-adjust: none; }
+  .pointKey, .points span { background: CanvasText; forced-color-adjust: none; }
 }
 
 .intro h2{font:400 clamp(3.5rem,6.4vw,7.8rem)/.91 var(--display);letter-spacing:-.045em}
@@ -122,4 +125,4 @@
 .exposure button{background:transparent;color:var(--ink);border:0;min-height:44px;text-decoration:underline;text-underline-offset:.25em;cursor:pointer;font:600 .86rem var(--sans)}
 .plate[data-blind="true"] .source,.plate[data-blind="true"] .fit{visibility:hidden}
 .plate[data-blind="true"] .legend span:not(:nth-child(2)){text-decoration:line-through}
-@media(prefers-reduced-motion:no-preference){.points{transition:stroke-width .2s ease}.plate[data-blind="true"] .points{stroke-width:10}}
+@media(prefers-reduced-motion:no-preference){.points span{transition:width .2s ease,height .2s ease}}

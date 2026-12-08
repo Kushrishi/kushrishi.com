@@ -35,7 +35,6 @@ export function SignalBench() {
     const time = i / sampleRate;
     return { x: time * 100, y: heightAt(sourceHz, time) };
   });
-  const sampleMarks = observations.map(({ x, y }) => `M${x} ${y}h0`).join(" ");
   const explanation =
     aliasHz === 0
       ? "Every sample lands on a crest. A constant signal fits the same points."
@@ -91,23 +90,31 @@ export function SignalBench() {
             </span>
           </div>
           <div className={styles.plot}>
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              focusable="false"
-              role="img"
-              aria-label={`One second of a synthetic cosine, sampled ${sampleRate} times per second. ${explanation}`}
-            >
-              <g className={styles.grid}>
-                <path d={grid} />
-                <path d="M0 11H100M0 89H100" strokeDasharray="1 5" />
-                <path d="M0 50H100" />
-              </g>
-              <path className={styles.ruler} d={timeTicks} />
-              <path className={styles.source} d={sourceTrace} />
-              <path className={styles.fit} d={trace(aliasHz)} />
-              <path className={styles.points} d={sampleMarks} />
-            </svg>
+            <div className={styles.plotArea}>
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                focusable="false"
+                role="img"
+                aria-label={`One second of a synthetic cosine, sampled ${sampleRate} times per second. ${explanation}`}
+              >
+                <g className={styles.grid}>
+                  <path d={grid} />
+                  <path d="M0 11H100M0 89H100" strokeDasharray="1 5" />
+                  <path d="M0 50H100" />
+                </g>
+                <path className={styles.ruler} d={timeTicks} />
+                <path className={styles.source} d={sourceTrace} />
+                <path className={styles.fit} d={trace(aliasHz)} />
+              </svg>
+              {/* Screen-space circles avoid stretched zero-length SVG line caps
+                  in affected Safari releases (WebKit bug 249265). */}
+              <div className={styles.points} aria-hidden="true">
+                {observations.map(({ x, y }, index) => (
+                  <span key={index} style={{ left: `${x}%`, top: `${y}%` }} />
+                ))}
+              </div>
+            </div>
           </div>
           <div className={styles.axis} aria-hidden="true">
             <span>0 s</span>
