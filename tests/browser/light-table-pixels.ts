@@ -52,8 +52,8 @@ export const lightTableCases: LightTableCase[] = [
       { label: "comparison table", x: 280, y: 155, width: 360, height: 175, tone: "ink", minimum: .008 },
     ],
     details: [
-      { name: "Case text", caption: "any ATM", probe: { label: "magnified case", x: 100, y: 169, width: 50, height: 50, tone: "ink", minimum: .008 } },
-      { name: "Prediction", caption: "atm_support", probe: { label: "magnified prediction", x: 535, y: 145, width: 50, height: 50, tone: "ink", minimum: .008 } },
+      { name: "Case text", caption: "any ATM", probe: { label: "magnified case", x: 118, y: 173, width: 50, height: 50, tone: "ink", minimum: .008 } },
+      { name: "Prediction", caption: "atm_support", probe: { label: "magnified prediction", x: 553, y: 150, width: 50, height: 50, tone: "ink", minimum: .008 } },
     ],
   },
   {
@@ -64,7 +64,7 @@ export const lightTableCases: LightTableCase[] = [
       { label: "position readings", x: 510, y: 95, width: 135, height: 235, tone: "dark", minimum: .6 },
     ],
     details: [
-      { name: "Route", caption: "destination is marked E", probe: { label: "magnified route", x: 342, y: 224, width: 50, height: 50, tone: "dark", minimum: .5 } },
+      { name: "Route", caption: "destination is marked E", probe: { label: "magnified destination E", x: 391, y: 244, width: 24, height: 24, tone: "light", minimum: .02, maximum: .4 } },
       { name: "Position", caption: "(8.31, 13.87)", probe: { label: "magnified position numbers", x: 624, y: 88, width: 50, height: 50, tone: "light", minimum: .015, maximum: .4 } },
     ],
   },

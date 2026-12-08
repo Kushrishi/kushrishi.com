@@ -75,14 +75,14 @@ const specimens: Specimen[] = [
     details: [
       {
         name: "Case text",
-        x: 125,
-        y: 194,
+        x: 143,
+        y: 198,
         note: "The first changed case asks whether a card will work at any ATM.",
       },
       {
         name: "Prediction",
-        x: 560,
-        y: 170,
+        x: 578,
+        y: 175,
         note: "The candidate corrected card_acceptance to atm_support. Across the sample, three corrections were offset by three new errors.",
       },
     ],
@@ -98,8 +98,8 @@ const specimens: Specimen[] = [
     details: [
       {
         name: "Route",
-        x: 367,
-        y: 249,
+        x: 403,
+        y: 256,
         note: "The highlighted path crosses terrain with different movement costs. Its destination is marked E.",
       },
       {
