@@ -254,6 +254,31 @@ figcaption a {
   width: 100%;
   margin-top: 24px;
 }
+.simulator-launch {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.simulator-launch-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  min-height: 48px;
+  padding: .8rem 1rem;
+  background: #173d42;
+  color: #fff9e8;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.simulator-launch:hover .simulator-launch-label {
+  background: #24545a;
+}
+.simulator-launch:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
 .diagnostic-flow {
   display: grid;
   grid-template-columns: 1fr 1fr;

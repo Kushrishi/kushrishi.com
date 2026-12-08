@@ -74,6 +74,10 @@
   margin-bottom: 1.4rem;
 }
 
+.bio p:not(.intro) + p {
+  margin-top: 1rem;
+}
+
 .offDuty {
   grid-template-columns: minmax(0, .70fr) minmax(0, 1.3fr);
   margin-top: clamp(2rem, 5vw, 5rem);
