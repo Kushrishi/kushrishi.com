@@ -3,9 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 const stations = [
   ["Capsule Review", "/research/capsule-review"],
-  ["Registration error", "/research/truemargin"],
-  ["Model comparison", "/research/prediction-diff"],
-  ["Spatial systems", "/projects/navigation-replay"],
+  ["TrueMargin", "/research/truemargin"],
+  ["Prediction Diff", "/research/prediction-diff"],
+  ["Navigation & Replay", "/projects/navigation-replay"],
 ] as const;
 
 test("Atlas exercises have visible consequences and restore keyboard focus", async ({ page }) => {
@@ -25,18 +25,18 @@ test("Atlas exercises have visible consequences and restore keyboard focus", asy
   await expect(dialog).not.toBeVisible();
   await expect(capsule).toBeFocused();
 
-  await nav.getByRole("link", { name: /Registration error/ }).click();
+  await nav.getByRole("link", { name: /TrueMargin/ }).click();
   await dialog.getByRole("button", { name: "Align contours" }).click();
   await expect(dialog.getByRole("slider", { name: "Horizontal shift" })).toHaveValue("0");
   await page.keyboard.press("Escape");
 
-  await nav.getByRole("link", { name: /Model comparison/ }).click();
+  await nav.getByRole("link", { name: /Prediction Diff/ }).click();
   await dialog.getByRole("button", { name: "Changed 4" }).click();
   await expect(dialog.getByRole("status")).toHaveText("4 shown");
   await expect(dialog.getByRole("listitem")).toHaveCount(4);
   await page.keyboard.press("Escape");
 
-  await nav.getByRole("link", { name: /Spatial systems/ }).click();
+  await nav.getByRole("link", { name: /Navigation & Replay/ }).click();
   await dialog.getByRole("gridcell", { name: "Row 4, column 4", exact: true }).click();
   await expect(dialog.getByRole("status")).toHaveText("No route");
   await dialog.getByRole("button", { name: "Reset route" }).click();
@@ -64,7 +64,7 @@ test("Atlas starts paused for reduced motion and survives client navigation", as
   await expect(page.locator("#range-study")).toBeVisible();
   await page.goto("/#harbor-title");
   await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
-  await page.getByRole("navigation", { name: "Research stations" }).getByRole("link", { name: /Registration error/ }).click();
+  await page.getByRole("navigation", { name: "Research stations" }).getByRole("link", { name: /TrueMargin/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   expect(errors).toEqual([]);
@@ -165,3 +165,72 @@ test("saved Harbor links still open the requested experiment", async ({ page }) 
   await expect(canvas).toBeInViewport();
   await expect(page.getByRole("button",{name:"Close the spatial map"})).toHaveAttribute("aria-expanded","true");
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`Workshop choices and chart controls are spaced at ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width, height: width === 320 ? 640 : width === 390 ? 844 : width === 768 ? 1024 : 900 });
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/#harbor-title");
+      await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
+      const atlas = page.locator("#atlas");
+      if (width <= 600) {
+        const pins = await atlas.getByRole("link", { name: /^Chart:/ }).evaluateAll(elements =>
+          elements.map(element => { const { x, y, width, height } = element.getBoundingClientRect(); return { x, y, width, height }; }),
+        );
+        expect(pins).toHaveLength(6);
+        for (const [i, a] of pins.entries()) {
+          expect(a.width).toBeGreaterThanOrEqual(36);
+          expect(a.height).toBeGreaterThanOrEqual(36);
+          for (const b of pins.slice(i + 1)) {
+            expect(a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height).toBe(false);
+          }
+        }
+      }
+      const destination = atlas.getByLabel("Destination");
+      await destination.selectOption("workshop");
+      await testInfo.attach(`map-${width}-${colorScheme}`, { body: await atlas.screenshot(), contentType: "image/png" });
+      const fast = atlas.getByRole("button", { name: "Fast travel", exact: true });
+      const dialog = page.getByRole("dialog");
+      await fast.press("Enter");
+      await expect(dialog.getByRole("heading", { name: "Engineering Workshop" })).toBeVisible();
+      const prediction = dialog.getByRole("button", { name: /^Prediction Diff/ });
+      const navigation = dialog.getByRole("button", { name: /^Navigation & Replay/ });
+      const a = await prediction.boundingBox();
+      const b = await navigation.boundingBox();
+      expect(a).not.toBeNull();
+      expect(b).not.toBeNull();
+      expect(a!.height).toBeGreaterThanOrEqual(44);
+      expect(b!.height).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(a!.width - b!.width)).toBeLessThan(1);
+      expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(11.5);
+      expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+      const result = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      expect(result.violations).toEqual([]);
+      await testInfo.attach(`workshop-${width}-${colorScheme}`, { body: await dialog.screenshot(), contentType: "image/png" });
+      await prediction.click();
+      await expect(dialog.getByRole("heading", { name: "Prediction Diff", exact: true })).toBeVisible();
+      await expect(dialog.locator("[data-demo]")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(fast).toBeFocused();
+      await fast.press("Enter");
+      await dialog.getByRole("button", { name: /^Navigation & Replay/ }).press("Enter");
+      await expect(dialog.getByRole("heading", { name: "Navigation & Replay", exact: true })).toBeVisible();
+      await expect(dialog.locator("[data-demo]")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(fast).toBeFocused();
+      await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await atlas.getByRole("button", { name: "Search portfolio" }).click();
+      await dialog.getByRole("searchbox").fill("MRF");
+      await expect(dialog.getByRole("link", { name: /Prediction Diff/ }).first()).toBeVisible();
+      const searchA11y = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+      expect(searchA11y.violations).toEqual([]);
+      await page.keyboard.press("Escape");
+    }
+    expect(errors).toEqual([]);
+  });
+}

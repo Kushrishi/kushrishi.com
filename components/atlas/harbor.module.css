@@ -1,4 +1,5 @@
 .atlas {
+  color-scheme: dark;
   background: #101d2a;
   color: #eef4f4;
   border-radius: 8px;
@@ -220,3 +221,23 @@
 .console{background:#142735}.console button,.console select{border-radius:7px}
 .console button:hover,.ask:hover{border-color:#e8e7ba}.pin:hover span{transform:translateY(-2px)}@media(prefers-reduced-motion:no-preference){.pin span{transition:transform 140ms ease,background 140ms ease}}
 @media(max-width:760px){.pin span{font-size:.61rem;padding:3px 4px}.ask{float:none;margin:8px 12px 0}.atlas{border-radius:11px}.chartTitle{top:2px;left:4px}.console{gap:5px 10px}}
+
+/* Compact chart markers correspond to the numbered destination menu. */
+.pin span.pinNumber { display: none; }
+.pin[data-selected] span { border-color: #f8cf93; box-shadow: 0 0 0 2px #f8cf93; }
+.shortcuts { gap: 8px 12px; padding-block: 10px; }
+.shortcuts a { border: 1px solid #5b7480; border-radius: 6px; padding: 8px 12px; overflow-wrap: anywhere; }
+.shortcuts a:hover { background: #192e3d; color: #f6faf9; border-color: #a1ded0; }
+@media (max-width: 760px) {
+  .console { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .console > div { grid-column: 1 / -1; min-width: 0; }
+  .console select { width: 100%; }
+  .console button { min-width: 0; overflow-wrap: anywhere; }
+  .controls { gap: 4px 12px; }
+  .shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+}
+@media (max-width: 600px) {
+  .pin { width: 36px; height: 36px; transform: translate(-50%, -50%); }
+  .pin span.pinName { display: none; }
+  .pin span.pinNumber { display: grid; place-items: center; min-width: 24px; min-height: 24px; padding: 2px 4px; font-size: .7rem; }
+}

@@ -15,7 +15,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     const nav = page.getByRole("navigation", { name: "Research stations" });
     const dialog = page.getByRole("dialog");
 
-    for (const station of ["Capsule Review", "Registration error", "Model comparison", "Spatial systems"]) {
+    for (const station of ["Capsule Review", "TrueMargin", "Prediction Diff", "Navigation & Replay"]) {
       await nav.getByRole("link", { name: new RegExp(station) }).tap();
       await expect(dialog.locator("[data-demo]")).toBeVisible();
       const dimensions = await dialog.evaluate(element => ({ scroll: element.scrollWidth, width: element.clientWidth }));
@@ -24,10 +24,10 @@ for (const orientation of ["portrait", "landscape"] as const) {
       if (station === "Capsule Review") {
         await dialog.getByRole("button", { name: "Bookmark frame 1", exact: true }).tap();
         await expect(dialog.getByRole("status")).toHaveText("1 bookmarked");
-      } else if (station === "Registration error") {
+      } else if (station === "TrueMargin") {
         await dialog.getByRole("button", { name: "Align contours" }).tap();
         await expect(dialog.getByRole("slider", { name: "Horizontal shift" })).toHaveValue("0");
-      } else if (station === "Model comparison") {
+      } else if (station === "Prediction Diff") {
         await dialog.getByRole("button", { name: "Changed 4" }).tap();
         await expect(dialog.getByRole("status")).toHaveText("4 shown");
       } else {
@@ -94,4 +94,27 @@ test("the light table offers touch controls for a saved navigation measurement",
   await expect(position).toHaveAttribute("aria-pressed","true");
   await expect(work.locator("figcaption")).toContainText("(8.31, 13.87)");
   await expect(work.getByRole("link",{name:/Open Navigation & Replay/})).toHaveAttribute("href","/projects/navigation-replay");
+});
+
+test("Workshop choices are separated and selectable by touch", async ({ page }) => {
+  await page.goto("/#harbor-title");
+  const atlas = page.locator("#atlas");
+  await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
+  await atlas.getByLabel("Destination").selectOption("workshop");
+  const fast = atlas.getByRole("button", { name: "Fast travel", exact: true });
+  await fast.tap();
+  const dialog = page.getByRole("dialog");
+  const prediction = dialog.getByRole("button", { name: /^Prediction Diff/ });
+  const navigation = dialog.getByRole("button", { name: /^Navigation & Replay/ });
+  const a = (await prediction.boundingBox())!;
+  const b = (await navigation.boundingBox())!;
+  expect(b.y - (a.y + a.height)).toBeGreaterThanOrEqual(11.5);
+  await prediction.tap();
+  await expect(dialog.locator("[data-demo]")).toBeVisible();
+  await dialog.getByRole("button", { name: "Close project" }).tap();
+  await fast.tap();
+  await navigation.tap();
+  await expect(dialog.getByRole("heading", { name: "Navigation & Replay", exact: true })).toBeVisible();
+  await dialog.getByRole("button", { name: "Close project" }).tap();
+  await expect(dialog).not.toBeVisible();
 });

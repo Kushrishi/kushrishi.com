@@ -38,7 +38,15 @@
 .sceneNote { color: #98afb9; font-size: .75rem; margin: 10px 22px 0; }
 .fallbackStatus { margin: 16px 22px 0; font-size: .875rem; color: #b9d4d8; }
 
-.dialog { width: 570px; max-width: calc(100% - 32px); max-height: calc(100dvh - 48px); margin: auto 24px auto auto; padding: 0; overflow: auto; border: 1px solid #57707c; border-radius: 10px; background: #111e29; color: #e1eae8; box-shadow: 0 24px 80px #0008; scrollbar-color: #67828d #111e29; }
+.dialog {
+  color-scheme: dark;
+  --ink: #e1eae8;
+  --paper: #111e29;
+  --muted: #b8cbd2;
+  --rule: #3b505e;
+  --accent: #a1ded0;
+  overscroll-behavior: contain;
+  width: 570px; max-width: calc(100% - 32px); max-height: calc(100dvh - 48px); margin: auto 24px auto auto; padding: 0; overflow: auto; border: 1px solid #57707c; border-radius: 10px; background: #111e29; color: #e1eae8; box-shadow: 0 24px 80px #0008; scrollbar-color: #67828d #111e29; }
 .dialog::backdrop { background: #030b13bb; backdrop-filter: blur(6px); }
 .dialogHead { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 28px; background: #111e29f7; border-bottom: 1px solid #3b505e; z-index: 2; }
 .dialogHead > span { color: #a7d8d1; font-size: .8125rem; letter-spacing: .04em; }
@@ -53,6 +61,29 @@
 .projectLinks a { transition: border-color var(--fast); display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px; font-size: .875rem; border: 1px solid #698590; border-radius: 4px; color: #d3e6e7; }
 .projectLinks a:first-child { background: #a1ded0; border-color: #a1ded0; color: #09272a; font-weight: 600; }
 .projectLinks a:hover { background: #d7f2e9; color: #09272a; }
+/* The workshop offers two equal choices, not a primary/secondary action pair. */
+.workshopChoices { display: grid; gap: 12px; }
+.workshopChoices button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #698590;
+  border-radius: 6px;
+  background: #182e3a;
+  color: #e1eae8;
+  text-align: left;
+  cursor: pointer;
+}
+.workshopChoices strong, .workshopChoices small { display: block; overflow-wrap: anywhere; }
+.workshopChoices strong { font-size: 1rem; line-height: 1.4; }
+.workshopChoices small { margin-top: 4px; color: #b8cbd2; font-size: .875rem; line-height: 1.5; }
+.workshopChoices button > span:last-child { color: #a1ded0; }
+.workshopChoices button:hover, .workshopChoices button:active { border-color: #a1ded0; background: #20414b; }
+.dialog :focus-visible { outline: 3px solid #a1ded0; outline-offset: 3px; }
 .exercise { margin-top: 28px; }
 .exercise h3, .evidence h3 { font-size: 1rem; line-height: 1.5; letter-spacing: -.015em; }
 .exerciseNote { color: #b2c6ce; font-size: .875rem; line-height: 1.5; margin: 7px 0 14px; }

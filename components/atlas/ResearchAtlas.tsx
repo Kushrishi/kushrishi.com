@@ -230,10 +230,11 @@ export function ResearchAtlas() {
           tabIndex={ready ? 0 : -1}
           aria-label="Map helm. Steer with arrow keys or WASD. Enter docks nearby. R resets."
         />
-        {destinations.map((d) => (
+        {destinations.map((d, i) => (
           <a
             key={d}
             data-lit={(d === "light" && lit) || undefined}
+            data-selected={goal === d || undefined}
             className={harbor.pin}
             href={routeFor[d]}
             aria-label={"Chart: " + chart[d].label}
@@ -247,7 +248,8 @@ export function ResearchAtlas() {
               select(d);
             }}
           >
-            <span>{({pier:"CV Pier",imaging:"Imaging",observatory:"Observatory",workshop:"Workshop",arcade:"Arcade",light:"Lighthouse"})[d]}</span>
+            <span className={harbor.pinNumber} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <span className={harbor.pinName} aria-hidden="true">{({pier:"CV Pier",imaging:"Imaging",observatory:"Observatory",workshop:"Workshop",arcade:"Arcade",light:"Lighthouse"})[d]}</span>
           </a>
         ))}
         <div className={harbor.compass} aria-hidden="true">
@@ -339,7 +341,7 @@ export function ResearchAtlas() {
               show(id);
             }}
           >
-            {atlasProjects[id].label}
+            {atlasProjects[id].title}
           </a>
         ))}
       </nav>
@@ -408,20 +410,20 @@ export function ResearchAtlas() {
                 </>
               ) : panel === "workshop" ? (
                 <>
-                  <p>
-                    Inspect changes between two sets of predictions or try a
-                    route in the simulator.
-                  </p>
-                  <button onClick={() => show("mrf")}>
-                    Prediction Changes
-                  </button>{" "}
-                  <button onClick={() => show("spatial")}>
-                    Navigation Simulator
-                  </button>
+                  <p>Choose a project to try its interactive example.</p>
+                  <div className={styles.workshopChoices}>
+                    <button type="button" onClick={() => show("mrf")}>
+                      <span><strong>{atlasProjects.mrf.title}</strong><small>Compare saved classifier predictions.</small></span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" onClick={() => show("spatial")}>
+                      <span><strong>{atlasProjects.spatial.title}</strong><small>Explore a route-planning example.</small></span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </>
               ) : panel === "light" ? (
                 <>
-                  <p>{lit && "The lighthouse lamp is lit for this visit."}</p>
                   <Search onFollow={dismiss} />
                 </>
               ) : (
