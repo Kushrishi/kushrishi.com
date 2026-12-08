@@ -3,9 +3,10 @@ import sharp from "sharp";
 
 type Marker = { x: number; y: number; width: number; height: number; pixels: number };
 
-async function paintedMarkers(png: Buffer, color: number[], cssWidth: number) {
+async function paintedMarkers(png: Buffer, color: number[], deviceScale: number) {
   const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const scale = info.width / cssWidth;
+  // Raster clipping rounds image dimensions; it does not change the device scale.
+  const scale = deviceScale;
   const mask = new Uint8Array(info.width * info.height);
   for (let index = 0; index < mask.length; index++) {
     const offset = index * info.channels;
@@ -48,6 +49,7 @@ for (const viewport of viewports) {
     test("paint separate circular observations in both display modes", async ({ page }, testInfo) => {
       test.setTimeout(90_000);
       await page.goto("/");
+      const deviceScale = await page.evaluate(() => window.devicePixelRatio);
       const bench = page.locator("#instrument");
       const slider = bench.getByRole("slider", { name: /Sampling rate/ });
       const plot = bench.locator("figure > div").filter({ has: page.locator("svg[role='img']") });
@@ -95,8 +97,8 @@ for (const viewport of viewports) {
           };
           try {
             await expect.poll(async () => {
-              screenshot = await plot.screenshot({ animations: "disabled" });
-              markers = await paintedMarkers(screenshot, color, box.width);
+              screenshot = await plot.screenshot({ animations: "disabled", scale: "device" });
+              markers = await paintedMarkers(screenshot, color, deviceScale);
               return problems();
             }, { timeout: 6000, intervals: [100, 250, 500],
               message: `${scheme}, ${state.rate}/s, ${state.blind ? "samples alone" : "waves visible"}: screen-space circular observations` }).toEqual([]);
@@ -104,7 +106,9 @@ for (const viewport of viewports) {
             const name = `sampling-${viewport.width}-${scheme}-${state.rate}-${state.blind ? "samples" : "waves"}`;
             if (screenshot.length) await testInfo.attach(name, { body: screenshot, contentType: "image/png" });
             await testInfo.attach(`${name}-geometry`, { body: Buffer.from(JSON.stringify({
-              rate: state.rate, blind: state.blind, scheme, viewport, color, markers, problems: problems(),
+              rate: state.rate, blind: state.blind, scheme, viewport,
+              screenshotScale: "device", devicePixelRatio: deviceScale,
+              color, markers, problems: problems(),
             }, null, 2)), contentType: "application/json" });
           }
         }

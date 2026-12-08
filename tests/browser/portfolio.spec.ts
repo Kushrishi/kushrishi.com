@@ -215,12 +215,15 @@ for (const width of [320, 390, 768, 1440]) {
   });
 }
 
-test("all pages remain readable at 200 percent zoom", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.setViewportSize({ width: 1280, height: 900 });
-  for (const route of routes) {
-    await page.goto(route);
+// Each route gets an isolated document. Replacing a live Next.js page can
+// interrupt its prefetches, which WebKit reports as access-control pageerrors.
+for (const route of routes) {
+  test(`${route} remains readable at 200 percent zoom`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
     await page.evaluate(() => {
       document.documentElement.style.zoom = "2";
     });
@@ -228,9 +231,9 @@ test("all pages remain readable at 200 percent zoom", async ({ page }) => {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(1280);
     await expect(page.locator("h1")).toBeVisible();
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
+}
 
 test("Letter resume PDF and current icon metadata", async ({
   page,
