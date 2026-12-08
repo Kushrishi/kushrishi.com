@@ -51,6 +51,7 @@ async function inspectRegressions(page: Page) {
 }
 
 test("MRF sample supports real case inspection and an offline downloaded workflow", async ({ page, browser }, testInfo) => {
+  test.setTimeout(120_000); // Includes a second 1,969-row report inspection and offline file export.
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/research/model-regression-forensics");

@@ -1,36 +1,8 @@
 import type { MetadataRoute } from "next";
+import { atlasProjects } from "@/components/atlas/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://kushrishi.com/research/capsule-review",
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://kushrishi.com/projects/autonomy-simulation-lab",
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://kushrishi.com",
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: "https://kushrishi.com/cv",
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: "https://kushrishi.com/research/model-regression-forensics",
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://kushrishi.com/research/truemargin",
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  if (process.env.PORTFOLIO_INDEXABLE !== "true") return [];
+  return ["/", "/cv", ...Object.values(atlasProjects).map(project => project.href)]
+    .map(path => ({url: new URL(path, "https://kushrishi.com").href}));
 }

@@ -1,89 +1,30 @@
 # Kush Rishi
 
-Personal website with independent research and engineering projects.
+I studied Geomatics Engineering at the University of Calgary and work as a GNSS Analyst at Xona Space Systems. This portfolio collects my independent software and research.
 
-The homepage's Research Atlas is an original, interactive miniature of that
-work. Every station also has an ordinary project link; the scene is optional.
+[Explore the synthetic coastal survey](https://kushrishi.com/) · [Academic CV](https://kushrishi.com/cv) · [Contact](https://kushrishi.com/#contact)
 
-[Website](https://kushrishi.com) · [Experience and CV](https://kushrishi.com/cv)
+| Project | What you can inspect |
+| --- | --- |
+| [Capsule Review](https://kushrishi.com/research/capsule-review) | A recorded, generated-image review workflow and the negative result of a locked frame-selection comparison. |
+| [TrueMargin](https://kushrishi.com/research/truemargin) | Known spatial error, registration disagreement and the cases where agreement conceals error. |
+| [Prediction Diff](https://kushrishi.com/research/model-regression-forensics) | Eight changed classifier decisions behind unchanged accuracy. |
+| [Navigation & Replay](https://kushrishi.com/projects/autonomy-simulation-lab) | A weighted route simulator and a separate native CPU replay comparison. |
 
-## Selected independent projects
+## Run locally
 
-- **[Capsule Review](https://kushrishi.com/research/capsule-review):** local image review, annotations and portable projects. The software walkthrough is separate from the locked frame-selection study, whose primary comparison was negative.
-- **[Image Registration Error Study (TrueMargin)](https://kushrishi.com/research/truemargin):** a methods study of image-registration uncertainty, known error, blind spots and calibrated bounds.
+Use Node 22.13 or later. Install the locked dependencies with `npm ci`. Run `npm run dev` for development. For the optimized application run `npm run build` followed by `npm run start -- --hostname 127.0.0.1`.
 
-## Supporting engineering work
+The opening uses a synthetic two-dimensional survey. At each of 25 survey positions, the least-squares fit responds to station geometry and range offset. The original terrain can be rebuilt with scripts/art/range-relief.py. The optional optical study loads its 3D model on demand. All project links, research findings and the biography render as HTML. The signal bench illustrates sampling with a synthetic 4 Hz source. The light table enlarges details in released software captures and measured evidence. The optional spatial map preserves earlier links.
 
-- **[Model Regression Forensics](https://kushrishi.com/research/model-regression-forensics):** saved classifier predictions become a portable comparison report. A separate completed study examines attribution and ambiguous repairs.
-- **[Autonomy Simulation Lab](https://kushrishi.com/projects/autonomy-simulation-lab):** an educational planning/localization simulator and a separate native recording-replay tool.
+The conventional site, sample report, approved PDF, captions, and music are served locally. Public search matches words in the approved sources entirely in the browser. To inspect the held conversational application on loopback, visit /?guide=local and choose Search. That private interface uses /api/harbor/ask with up to two prior topics. Its metered Vercel Gateway path is locked until an explicitly approved release. Local fixture responses are labelled. Completed questions stay in memory for the open dialog. The counter is off. No credentials are needed. Audio licenses are in `public/audio/NOTICE.txt`, and fonts have their notices in `app/fonts`.
 
-Project entries link to methods, results, limitations, code and reproduction instructions. The interactive plot on the registration-study page uses the retained anatomy comparator CSV. `data/registration.json` preserves its numeric values; rounding is applied only in the display. Comparator failures and valid-case counts remain in the linked source record.
+## Update content
 
-## Run
+Edit project titles and destinations in `components/atlas/projects.ts`. The work index, spatial map and production sitemap consume that register. Edit study text in the corresponding `app/research/` or `app/projects/` page. For a new conventional case study, add a registry entry with a unique anchor, thumbnail, exhibit destination and evidence. Leave `exercise` empty when there is no custom map demo. Add an App Router page with its canonical and social metadata, using `LaunchPage project="…"` and the released figure or download. The work index, map link, transitions and sitemap read the registry. A bespoke magnifier is optional. The homepage layout needs no change.
 
-Node.js 22 or later:
-
-```bash
-npm ci
-npm run dev
-```
+Keep measurements with their source and unit. Update `data/` and the relevant study figure together when a released aggregate changes. Only after a source has public approval, update its passages in `server/harbor/sources.json`. Biography lives in `data/biography.json`. The CV page links the coordinated academic CV and engineering résumé. The previously approved academic PDF remains at /Kush-Rishi-CV.pdf for existing links. Include publications with verified bibliographic details in the CV and link the associated study. Regenerate the affected social image in the profile kit. Verify the changed link, claim, responsive presentation and local search before release.
 
 ## Verify
 
-```bash
-npm run lint
-npm run build
-npx playwright install --with-deps chromium firefox webkit
-npm run test:browser
-```
-
-Chromium, Firefox and WebKit checks cover six content routes at 320, 360, 390, 430, 768, 1024, 1440 and 1920 pixels, plot selection, keyboard focus, automated WCAG checks, reduced motion, image loading, CSS zoom, print styles and content without JavaScript. Chromium also checks the reviewed PDF download. Unknown routes and the retired PrairieReach routes have separate status/indexing checks.
-
-Two additional device-emulation projects use touch input in Chromium and WebKit. In portrait and landscape viewports they open, use and close all four Atlas panels, follow a project link, navigate to the CV and retrieve the PDF. These are browser-engine and emulation checks, not certification of every device. Real iOS/Android hardware, Safari/Chrome releases and screen readers require separate manual checks; CSS zoom does not reproduce every browser's zoom behavior.
-
-Reading-preference checks double the default font size, apply WCAG text-spacing
-overrides, and exercise keyboard scrolling in wide evidence tables. They include
-the Atlas panels at 320 pixels; table scrolling stays within the table region.
-
-## Structure
-
-- `app/`: static routes, metadata and social images.
-- `components/EvidenceExplorer.tsx`: small client-side recorded-data comparison.
-- `components/atlas/`: accessible scene controls, project panels and descriptions.
-- `public/atlas/`: original procedural scene and small synthetic interactions.
-- `scripts/prepare-atlas.mjs`: copies the pinned Three.js dependency into ignored
-  local assets before development and production builds.
-- `components/LaunchPage.tsx`: project-page structure and navigation.
-- `components/SocialCard.tsx`: project-specific previews in the shared visual system.
-- `data/registration.json`: numeric display data from the public research record.
-- `tests/browser/`: three browser engines and two touch-emulation projects, also run by CI.
-
-Essential content renders as HTML. The Atlas loads its graphics engine only
-when its area approaches the viewport; the other pages do not load it. A
-Canvas2D renderer supports browsers without WebGL, and ordinary project links
-remain available if the graphics module fails or JavaScript is disabled.
-Reduced-motion preferences pause ambient animation. The pause control and
-offscreen visibility stop the render loop. The site uses no trackers, remote
-graphics CDN, patient images or model inference. See [Atlas design and
-verification](docs/research-atlas.md) for provenance and test scope.
-
-## CV download
-
-`/cv` is the maintained CV source. `/Kush-Rishi-CV.pdf` is its reviewed two-page
-export. Download the PDF to view, save or print the reviewed layout. Browser
-printing of the web page can vary with browser and paper settings.
-After changing CV content, styles, layout or its font, rebuild and regenerate the PDF:
-
-```bash
-npm run build
-UPDATE_CV_PDF=1 npx playwright test --project=chromium -g "Letter resume PDF"
-```
-
-Inspect both PDF pages, check links and commit the PDF and `tests/cv-pdf.json`
-with the source change. Normal CI checks the source fingerprints, served PDF
-bytes and two-page count so the download cannot silently become stale.
-
-## Sharing previews
-
-Project previews use the shared `SocialCard` layout with distinct project
-accents; they do not follow a visitor’s light/dark preference.
+Run `npm run lint`, `npm run build`, `node tests/alignment.test.mjs` and `node scripts/harbor/route-check.mjs`. To run the browser suite, install its engines with `npx playwright install --with-deps` and run `npm run test:browser` after a build. An existing local build may be supplied through `BASE_URL`.

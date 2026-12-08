@@ -1,0 +1,13 @@
+.harbor-prompts{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}.harbor-prompts button{font:inherit;font-size:.83rem;border:1px solid currentColor;background:transparent;color:inherit;border-radius:1.25rem;padding:.4rem .75rem;cursor:pointer}.harbor-bio{padding:1rem 0;border-block:1px solid #80939477}.harbor-bio small{color:#bed3d4}dialog audio{max-width:100%}.harbor-meter{max-width:1440px;margin:2rem auto 0;padding-inline:var(--gutter);color:var(--muted);font-size:.8rem}.harbor-meter button {
+  appearance: none;
+  margin-inline-start: .4rem;
+  padding: .35rem .65rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  cursor: pointer;
+}
+/* Keep touch targets stationary when jumping from the intro to the helm. */
+html:has(#atlas){scroll-behavior:auto}

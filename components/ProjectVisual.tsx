@@ -41,9 +41,9 @@ export function RegressionVisual() {
 export function SimulatorVisual() {
   return (
     <figure className="simulator-plate">
-      <div className="plate-heading"><span>Autonomy Simulation Lab</span><span>Browser demo</span></div>
+      <div className="plate-heading"><span>Navigation & Replay</span><span>Browser demo</span></div>
       <Image
-        src="/projects/asl-v1-current.webp"
+        unoptimized src="/projects/asl-v1-current.webp"
         width={1280}
         height={900}
         alt="An A-star route through weighted terrain beside position-estimation results"
@@ -57,10 +57,12 @@ export function SimulatorVisual() {
 export function ReleaseInvestigationVisual() {
   return (
     <figure className="recorded-figure">
-      <div className="plate-heading"><span>Model Regression Forensics</span><span>HTML report</span></div>
+      <div className="plate-heading"><span>Banking77</span><span>1,969 matched predictions</span></div>
+      <h3>Eight decisions changed.</h3>
+      <ul className="change-counts"><li><b>3</b><span>Corrections</span></li><li><b>3</b><span>New errors</span></li><li><b>2</b><span>Different wrong labels</span></li></ul>
       <a href="/projects/mrf-release-investigation-real.png" aria-label="Open the MRF report screenshot at full resolution">
         <Image
-          src="/projects/mrf-case-inspection-detail.png"
+          unoptimized src="/projects/mrf-case-inspection-detail.png"
           width={1440}
           height={725}
           alt="Detail of the classifier report showing the filter controls and eight changed predictions"
@@ -68,7 +70,7 @@ export function ReleaseInvestigationVisual() {
         />
       </a>
       <figcaption>
-        Eight of 1,969 predictions changed while overall accuracy stayed the same: three new errors, three corrections and two changes between incorrect labels.
+        The corrections and new errors cancel out in overall accuracy. The report preserves which individual predictions moved.
         {" "}Banking77: PolyAI, Casanueva et al. (2020), <a href="https://github.com/PolyAI-LDN/task-specific-datasets">source</a>,
         {" "}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         Case selection, predictions and grouping were added for this example.

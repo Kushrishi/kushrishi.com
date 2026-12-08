@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PredictionExhibit } from "@/components/PredictionExhibit";
 import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { RegressionVisual, ReleaseInvestigationVisual } from "@/components/ProjectVisual";
 
@@ -7,20 +8,20 @@ const sampleReport = "/examples/mrf/report.html";
 const sampleSource = `${repo}/blob/8d72cc3afd07e93d5e3fb6906900c5b1b26078de/docs/deployment-comparison.md`;
 const description = "Compare classifier releases and inspect changed predictions, with a separate completed localization study.";
 export const metadata: Metadata = {
-  title: "Model Regression Forensics | Kush Rishi",
+  title: "Prediction Diff | Kush Rishi",
   description,
   alternates: { canonical: "/research/model-regression-forensics" },
-  openGraph: { title: "Model Regression Forensics | Kush Rishi", description, url: "/research/model-regression-forensics", type: "website" },
-  twitter: { card: "summary_large_image", title: "Model Regression Forensics | Kush Rishi", description },
+  openGraph: { title: "Prediction Diff | Kush Rishi", description, url: "/research/model-regression-forensics", type: "website" },
+  twitter: { card: "summary_large_image", title: "Prediction Diff | Kush Rishi", description },
 };
 
 export default function Page() {
   return (
     <LaunchPage
-      number="03"
-      title="Model Regression Forensics"
+      project="mrf"
       question="What changed between two classifier releases?"
-      summary="Give the tool saved predictions for two classifiers and a release policy; it produces a local HTML report of changed cases, new errors and corrections. The accompanying research study tested attribution methods in two constructed benchmarks."
+      contribution="I built a comparison tool that traces a release decision back to the individual predictions that changed."
+      summary="The local report reconciles two classifier releases against the same expected labels. Across 1,969 Banking77 cases, three corrections offset three new errors. Two more cases moved between incorrect labels. The saved predictions show which decisions changed. They cannot establish the cause. The repository and historical records use the name Model Regression Forensics."
       status="Maintenance · comparison tool and completed study"
       stack="Python / release policies / local HTML reports"
       links={[
@@ -30,7 +31,9 @@ export default function Page() {
         { label: "Technical report", href: `${repo}/blob/main/research/M4_TECHNICAL_REPORT.md` },
         { label: "Run the example", href: `${repo}/blob/main/docs/deployment-comparison.md` },
       ]}
+      cover={<PredictionExhibit />}
       visual={<ReleaseInvestigationVisual />}
+      evidenceBefore="engineering"
       sections={[
         {
           id: "sample",

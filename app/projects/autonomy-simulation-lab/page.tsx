@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PositionExhibit } from "@/components/PositionExhibit";
 import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { SimulatorVisual } from "@/components/ProjectVisual";
 import { NativeBenchmarkPublication } from "@/components/PublicationEvidence";
@@ -6,20 +7,20 @@ import { NativeBenchmarkPublication } from "@/components/PublicationEvidence";
 const repo = "https://github.com/Kushrishi/autonomy-simulation-lab";
 const description = "C++/Python recording replay and CPU inference, alongside an educational browser simulator.";
 export const metadata: Metadata = {
-  title: "Autonomy Simulation Lab | Kush Rishi",
+  title: "Navigation & Replay | Kush Rishi",
   description,
   alternates: { canonical: "/projects/autonomy-simulation-lab" },
-  openGraph: { title: "Autonomy Simulation Lab | Kush Rishi", description, url: "/projects/autonomy-simulation-lab", type: "website" },
-  twitter: { card: "summary_large_image", title: "Autonomy Simulation Lab | Kush Rishi", description },
+  openGraph: { title: "Navigation & Replay | Kush Rishi", description, url: "/projects/autonomy-simulation-lab", type: "website" },
+  twitter: { card: "summary_large_image", title: "Navigation & Replay | Kush Rishi", description },
 };
 
 export default function Page() {
   return (
     <LaunchPage
-      number="04"
-      title="Autonomy Simulation Lab"
-      question="Compare model outputs from the same recording."
-      summary="I built C++ and Python tools to process the same recorded images repeatedly and compare model predictions. A separate interactive browser simulator demonstrates route planning and position estimation."
+      project="spatial"
+      question="Inspect a navigation estimate against simulated truth, then compare software runs on the same recording."
+      contribution="I implemented and measured a crop-aware preprocessing path for native image replay. A separate browser simulator makes planning and localization inspectable."
+      summary="The browser simulator shows how positions are estimated on a map. In a separate native replay experiment, crop-aware preprocessing reduced median whole-process time by 8.97% over three paired trials on one Linux host, with identical recorded model outputs. Independent first-use qualification remains unfinished. The repository and historical records use the name Autonomy Simulation Lab."
       status="Browser maintenance / native release qualification pending"
       stack="C++ / Python / TypeScript / React"
       links={[
@@ -27,7 +28,9 @@ export default function Page() {
         { label: "Code", href: repo },
         { label: "MIT licence", href: `${repo}/blob/main/LICENSE` },
       ]}
-      visual={<NativeBenchmarkPublication />}
+      cover={<NativeBenchmarkPublication />}
+      visual={<PositionExhibit />}
+      evidenceBefore="question"
       sections={[
         {
           id: "native",

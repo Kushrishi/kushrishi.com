@@ -51,7 +51,7 @@ test("large-text evidence tables scroll with the keyboard without widening the p
 
 test("Atlas panels remain usable with a doubled default font on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/");
+  await page.goto("/#harbor-title");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   const stations = page.getByRole("navigation", { name: "Research stations" });
   await page.locator("#atlas-canvas").scrollIntoViewIfNeeded();

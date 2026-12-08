@@ -1,25 +1,31 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type records from "@/data/registration.json";
 import type { Metadata } from "next";
 import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { EvidenceExplorer } from "@/components/EvidenceExplorer";
-import { TrueMarginOverview } from "@/components/PublicationEvidence";
+import { RegistrationExceptions, TrueMarginOverview } from "@/components/PublicationEvidence";
+
+// Parsing the retained file preserves the source decimals in the rendered exact-value table.
+const rows: typeof records = JSON.parse(readFileSync(join(process.cwd(), "data", "registration.json"), "utf8"));
 
 const description = "Controlled experiments on registration variability, spatial error and calibrated bounds.";
 const repo = "https://github.com/Kushrishi/truemargin";
 export const metadata: Metadata = {
-  title: "Image Registration Error Study (TrueMargin) | Kush Rishi",
+  title: "TrueMargin | Image registration error and uncertainty | Kush Rishi",
   description,
   alternates: { canonical: "/research/truemargin" },
-  openGraph: { title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description, url: "/research/truemargin", type: "website" },
-  twitter: { card: "summary_large_image", title: "Image Registration Error Study (TrueMargin) | Kush Rishi", description },
+  openGraph: { title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description, url: "/research/truemargin", type: "website" },
+  twitter: { card: "summary_large_image", title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description },
 };
 
 export default function Page() {
   return (
     <LaunchPage
-      number="02"
-      title="Image Registration Error Study"
-      question="When image alignments agree and are still wrong."
-      summary="I built experiments that align images in several ways and compare their disagreement with known alignment error. Disagreement often tracked error, but sometimes the alignments agreed and were still wrong. A forward-and-back alignment check had a higher median correlation with error: 0.7203 versus 0.6841 for disagreement."
+      project="truemargin"
+      question="Can several image alignments agree about a location and still be wrong?"
+      contribution="I built a registration pipeline that compares estimated alignment uncertainty against errors we can measure in controlled deformations."
+      summary="Across ten anatomies, inverse-consistency error had a median rank correlation of 0.7203 with known error, compared with 0.6841 for registration spread. The paired difference interval included zero. Several alignments could agree and still be wrong. External landmark validation is unfinished."
       status="TrueMargin · controlled studies complete / maintained research software"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
@@ -27,7 +33,9 @@ export default function Page() {
         { label: "MIT licence", href: `${repo}/blob/main/LICENSE` },
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
       ]}
-      visual={<EvidenceExplorer />}
+      cover={<><RegistrationExceptions /><EvidenceExplorer rows={rows} /></>}
+      visual={<TrueMarginOverview />}
+      evidenceBefore="results"
       sections={[
         {
           id: "question",
@@ -68,7 +76,7 @@ export default function Page() {
               </table>
               </div>
               <p>Spearman correlation measures whether larger signal values tend to accompany larger errors; it is not a percentage accuracy. All ten anatomy-level spread/error associations were positive. The median correlation confidence interval was [0.3048, 0.8284]. The paired spread-minus-ICE difference interval was [-0.0903, 0.0736], spanning zero.</p>
-              <TrueMarginOverview />
+
               <p className="original-evidence"><a href="/projects/truemargin.png">Original technical figure</a>. Calibration results below use a separate cohort.</p>
             </>
           ),

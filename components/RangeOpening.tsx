@@ -1,0 +1,80 @@
+"use client";
+
+import { useMemo, useState, type ReactNode, type PointerEvent } from "react";
+import { layouts, locate, traverse, type Point } from "./ranging";
+import styles from "./RangeOpening.module.css";
+
+function coord(point: Point) {
+  return `${(point.x * 10).toFixed(2)},${(point.y * 10).toFixed(2)}`;
+}
+const knownTrack = traverse.map(coord).join(" ");
+
+export function RangeOpening({ children }: { children: ReactNode }) {
+  const [configuration, setConfiguration] = useState<keyof typeof layouts>("spread");
+  const [bias, setBias] = useState(4);
+  const [sample, setSample] = useState(12);
+  const stations = layouts[configuration];
+  const fixes = useMemo(() => traverse.map(point => locate(stations, bias, point)), [stations, bias]);
+  const { estimate, error, ranges } = fixes[sample];
+  const estimatedTrack = fixes.map(fix => coord(fix.estimate)).join(" ");
+  const known = traverse[sample];
+  function selectOnMap(event: PointerEvent<SVGSVGElement>) {
+    const matrix = event.currentTarget.getScreenCTM();
+    if (!matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    setSample(Math.max(0, Math.min(traverse.length - 1, Math.round((point.x / 10 - traverse[0].x) / 2))));
+  }
+
+  return (
+    <section className={styles.opening} aria-labelledby="home-title">
+      <figure id="range-study" className={styles.instrument}>
+        <div className={styles.plate}>
+          {children}
+          <header className={styles.identity}>
+            <h1 id="home-title">Kush <i>Rishi</i></h1>
+            <p>GNSS Analyst at Xona Space Systems</p>
+            <a className={styles.research} href="#work">Independent research &amp; software <span aria-hidden="true">↓</span></a>
+            <div className={styles.mapLabel}>Synthetic coastal survey <span>Tap or drag along the track</span></div>
+          </header>
+          <svg className={styles.chart} viewBox="0 0 1000 608" role="img"
+            aria-label={`Three range circles at fix ${sample + 1}. Estimated position is ${error.toFixed(1)} metres from the known point.`}
+            onPointerDown={event => { if (event.button === 0) { event.currentTarget.setPointerCapture(event.pointerId); selectOnMap(event); } }}
+            onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) selectOnMap(event); }}>
+            <g className={styles.lines}>
+              {stations.map((s,i) => <g key={i} transform={`translate(${coord(s)})`}>
+                <circle className={i === 0 ? styles.activeRing : styles.ring} r={ranges[i] * 10} />
+                <path d="M0 -7 7 6H-7Z" className={styles.beacon} />
+                <text x="11" y="-8">{String.fromCharCode(65+i)}</text>
+              </g>)}
+              <polyline points={knownTrack} className={styles.referenceLine} />
+              <polyline points={estimatedTrack} className={styles.estimateLine} />
+              {traverse.map((p,i) => i % 3 === 0 && <circle key={i} cx={p.x*10} cy={p.y*10} r="2.9" fill="#f9f5dd" />)}
+              <line x1={known.x*10} y1={known.y*10} x2={estimate.x*10} y2={estimate.y*10} stroke="#ffd285" strokeWidth="3"/>
+              <g transform={`translate(${coord(known)})`}><path d="M-10 0H10M0 -10V10" className={styles.cross}/></g>
+              <g transform={`translate(${coord(estimate)})`}><circle r="8" className={styles.fix}/></g>
+            </g>
+          </svg>
+          <div className={styles.legend}><span>Known track</span><span>Estimated track</span></div>
+          <div className={styles.folio}><span>Fix {String(sample+1).padStart(2,"0")} / 25</span><output aria-live="polite">{error.toFixed(1)} <small>m</small></output><span>Position error</span></div>
+        </div>
+        <figcaption className={styles.controls}>
+          <div className={styles.intro}><h2>Coastal <i>traverse.</i></h2><p>Choose a position on the map or use the slider. Offset one range to see the two tracks separate.</p></div>
+          <div className={styles.parameters}>
+            <label htmlFor="range-position">Survey position <output htmlFor="range-position">{sample + 1} / 25</output></label>
+            <input id="range-position" type="range" aria-valuetext={`Fix ${sample + 1} of ${traverse.length}`} min="0" max="24" value={sample} onChange={event=>setSample(+event.target.value)} />
+            <label htmlFor="range-bias">Station A range offset <output htmlFor="range-bias">{bias > 0 ? "+" : ""}{bias} m</output></label>
+            <input id="range-bias" type="range" aria-valuetext={`${bias} metres`} min="-6" max="6" value={bias} onChange={event=>setBias(+event.target.value)} />
+          </div>
+          <div className={styles.geometry}><fieldset><legend>Station geometry</legend>
+            {(["spread","clustered"] as const).map(v=><button type="button" key={v} aria-pressed={configuration===v} onClick={()=>setConfiguration(v)}>{v==="spread"?"Spread":"Clustered"}</button>)}
+          </fieldset></div>
+        </figcaption>
+        <details className={styles.explain}><summary>How the fix works</summary>
+          <p>This two-dimensional synthetic survey fits three horizontal ranges at each of 25 positions by least squares. Select a position on the map or use the slider. Change the offset at station A or move the stations closer together to compare the tracks. At zero offset the tracks coincide.</p>
+          <p>The relief is fictional. The calculation omits elevation, satellite orbits and clock error. It uses no employer data.</p>
+        </details>
+      </figure>
+      <div className={styles.directory}><p>My independent work explores signals, images, spatial data and machine learning.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
+    </section>
+  );
+}

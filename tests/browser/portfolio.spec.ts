@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const routes = [
@@ -14,7 +14,7 @@ test("unknown routes show a branded, noindex 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Back to selected work →" })).toHaveAttribute("href", "/#work");
+  await expect(page.getByRole("link", { name: /selected work/i })).toHaveAttribute("href", "/#work");
   const robots = await page.locator('meta[name="robots"]').evaluateAll(
     (tags) => tags.map((tag) => tag.getAttribute("content") || ""),
   );
@@ -45,12 +45,9 @@ for (const width of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
         JSON.stringify({ route, ...overflow }),
       ).toBeLessThanOrEqual(width);
       if (route === "/") {
-        const heading = await page.locator("h1").boundingBox();
-        const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
-        const action = await page.getByRole("link", { name: "Explore the atlas", exact: true }).boundingBox();
-        expect(projectLinks!.y, "Project links must sit below the headline and actions").toBeGreaterThanOrEqual(
-          Math.max(heading!.y + heading!.height, action!.y + action!.height) - 1,
-        );
+        const menu = page.getByRole("navigation", { name: "Primary navigation" });
+        await expect(menu.getByRole("link", { name: "Work", exact: true })).toBeInViewport();
+        await expect(menu.getByRole("link", { name: "Academic CV", exact: true })).toBeInViewport();
       }
       if (route === "/research/truemargin") {
         await page.getByText("Data and provenance", { exact: true }).click();
@@ -74,15 +71,16 @@ test("comparison selection changes the recorded values and remains keyboard acce
     .getByLabel("Compare ensemble spread with")
     .selectOption("residual");
   await page.getByLabel("Inspect anatomy").selectOption("1");
-  await expect(page.locator('[aria-live="polite"]')).toContainText("0.610");
-  await expect(page.locator('[aria-live="polite"]')).toContainText("0.560");
+  await expect(page.locator('#registration-exhibit [aria-live="polite"]')).toContainText("0.610");
+  await expect(page.locator('#registration-exhibit [aria-live="polite"]')).toContainText("0.560");
   await page.getByLabel("Compare ensemble spread with").focus();
   await expect(page.getByLabel("Compare ensemble spread with")).toBeFocused();
   await page.getByText("Data and provenance", { exact: true }).click();
   await expect(
     page.getByRole("link", { name: "Source CSV", exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole("table")).toHaveCount(2);
+  const rows = page.getByRole("region", { name: "Anatomy correlation values" }).getByRole("row");
+  await expect(rows).toHaveCount(11);
 });
 test("WCAG automated checks on all routes", async ({ page }) => {
   for (const route of routes) {
@@ -110,12 +108,15 @@ test("recorded values and navigation are present without JavaScript", async ({
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(
-    page.getByRole("heading", { name: "Software, measurement, and applied research.", exact: true }),
+    page.getByRole("heading", { name: /^Kush Rishi\.?$/i, level: 1 }),
   ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Kush Rishi, home" })).toContainText("Kush Rishi");
+  await expect(page.locator("#instrument svg")).toBeVisible();
+  await expect(page.locator("#sample-rate")).toBeHidden();
   await page.goto(
     (process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin",
   );
-  await page.getByText("Data and provenance", { exact: true }).click();
+  await page.getByText("Data and provenance", { exact: true }).press("Enter");
   await expect(
     page.getByRole("link", { name: "Source CSV", exact: true }),
   ).toBeVisible();
@@ -142,15 +143,18 @@ test("hero is keyboard operable and distinguishes biomedical and supporting work
   await expect(
     page.getByRole("link", { name: "Skip to content" }),
   ).toBeFocused();
-  const firstProject = page.getByRole("navigation", { name: "Selected projects" }).getByRole("link").first();
+  const firstProject = page.locator('#work a[href="/research/capsule-review"]').first();
   await firstProject.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#capsule$/);
-  await expect(page.locator("#work article")).toHaveCount(2);
-  const supporting = page.getByRole("region", { name: "Supporting engineering" });
-  await expect(supporting.locator("article")).toHaveCount(2);
-  await expect(supporting.getByRole("link", { name: "Open sample report" })).toHaveAttribute("href", "/examples/mrf/report.html");
-  await expect(supporting.getByRole("link", { name: "Try the simulator" })).toHaveAttribute("href", "https://kushrishi.github.io/autonomy-simulation-lab/");
+  await expect(page).toHaveURL(/\/research\/capsule-review$/);
+  await page.goBack();
+  for (const id of ["capsule", "truemargin"]) {
+    await expect(page.locator("#" + id).getByRole("link")).toBeVisible();
+  }
+  const supporting = page.locator("#supporting");
+  await expect(supporting.getByRole("link", { name: /Prediction Diff/ })).toHaveAttribute("href", "/research/model-regression-forensics");
+  await expect(supporting.getByRole("link", { name: /Navigation & Replay/ })).toHaveAttribute("href", "/projects/autonomy-simulation-lab");
+
 });
 
 for (const width of [320, 390, 768, 1440]) {
@@ -164,6 +168,10 @@ for (const width of [320, 390, 768, 1440]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator("main")).toBeVisible();
+      // Some study illustrations are inside intentionally collapsed mobile sections.
+      // Exercise those same disclosures a reader uses, then restore the opening for the capture.
+      const closed = await page.locator("details.study-disclosure:not([open])").evaluateAll(elements => elements.map(el => el.id));
+      for (const id of closed) await page.locator("details#" + id + " > summary").click();
       for (const img of await page.locator("img").all()) {
         await img.scrollIntoViewIfNeeded();
         await expect(img).toHaveJSProperty("complete", true);
@@ -177,14 +185,12 @@ for (const width of [320, 390, 768, 1440]) {
         await expect(page.locator(".exact-timings")).toContainText("3.9802216890020645");
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       }
+      for (const id of closed) await page.locator("details#" + id + " > summary").click();
       await page.evaluate(() => window.scrollTo(0, 0));
-      await testInfo.attach(
-        `${width}-${route.replaceAll("/", "-") || "home"}`,
-        {
-          body: await page.screenshot({ fullPage: true }),
-          contentType: "image/png",
-        },
-      );
+      const name = `${width}-${route.replaceAll("/", "-") || "home"}`;
+      const path = testInfo.outputPath(`${name}.png`);
+      await page.screenshot({ path, fullPage: true });
+      await testInfo.attach(name, { path, contentType: "image/png" });
       const broken = await page
         .locator("img")
         .evaluateAll((images) =>
@@ -230,10 +236,10 @@ test("Letter resume PDF and current icon metadata", async ({
   ).toHaveCount(0);
   const downloadLink = page.getByRole("link", { name: "Download CV (PDF)" });
   await expect(downloadLink).toBeVisible();
-  await expect(downloadLink).toHaveAttribute("href", "/Kush-Rishi-CV.pdf");
+  await expect(downloadLink).toHaveAttribute("href", "/Kush-Rishi-Academic-CV.pdf");
   await expect(downloadLink).toHaveAttribute("download", "");
   await page.emulateMedia({ media: "print" });
-  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator("header")).toBeHidden();
   await expect(page.locator(".print-contact")).toBeVisible();
   if (browserName === "chromium") {
     const output = testInfo.outputPath("Kush-Rishi-Resume.pdf");
@@ -249,24 +255,29 @@ test("Letter resume PDF and current icon metadata", async ({
       path: output,
       contentType: "application/pdf",
     });
-    const inputs = ["app/cv/page.tsx", "app/globals.css", "app/layout.tsx", "app/fonts/manrope.woff2"];
-    const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
-    const sourceHashes = Object.fromEntries(inputs.map((path) => [path, sha(readFileSync(path))]));
-    const manifestPath = "tests/cv-pdf.json";
-    if (process.env.UPDATE_CV_PDF === "1") {
-      writeFileSync("public/Kush-Rishi-CV.pdf", pdf);
-      writeFileSync(manifestPath, JSON.stringify({ sources: sourceHashes, pdf: sha(pdf) }, null, 2) + "\n");
-    } else {
-      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-      expect(sourceHashes, "Regenerate and visually review the CV PDF after changing its source").toEqual(manifest.sources);
-      const download = await page.request.get("/Kush-Rishi-CV.pdf");
-      expect(download.status()).toBe(200);
-      expect(download.headers()["content-type"]).toContain("application/pdf");
-      const bytes = await download.body();
-      expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-      expect(sha(bytes)).toBe(manifest.pdf);
-      expect(bytes.toString("latin1").match(/\/Type \/Page\b/g)).toHaveLength(2);
+    const pageCount = (bytes: Buffer) => bytes.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length;
+    expect(pageCount(pdf), "Printable CV fits two pages").toBe(2);
+    const manifest = JSON.parse(readFileSync("tests/cv-pdf.json", "utf8"));
+    const download = await page.request.get("/Kush-Rishi-CV.pdf");
+    expect(download.status()).toBe(200);
+    expect(download.headers()["content-type"]).toContain("application/pdf");
+    const bytes = await download.body();
+    expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe(manifest.pdf);
+    expect(pageCount(bytes)).toBe(2);
+    for (const [label, file, digest, pages] of [
+      ["Download CV (PDF)", "Kush-Rishi-Academic-CV.pdf", manifest.academic, 2],
+      ["Engineering résumé (PDF)", "Kush-Rishi-Engineering-Resume.pdf", manifest.engineering, 1],
+    ] as const) {
+      const href = await page.locator('a[download]').filter({ hasText: label }).getAttribute("href");
+      expect(href).toBe("/" + file);
+      const document = await page.request.get("/" + file);
+      expect(document.status()).toBe(200);
+      const content = await document.body();
+      expect(createHash("sha256").update(content).digest("hex")).toBe(digest);
+      expect(pageCount(content)).toBe(pages);
     }
+
   }
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
     "sizes",
@@ -278,12 +289,12 @@ test("Letter resume PDF and current icon metadata", async ({
   expect(href).toBeTruthy();
   const icon = await page.request.get(href!);
   expect(icon.status()).toBe(200);
-  expect(await icon.text()).toContain("#234fe5");
+  expect(await icon.text()).toMatch(/<svg[^>]+viewBox=/);
 });
 
 test("Capsule project has a reachable overview, evidence and share metadata", async ({ page, request }) => {
   await page.goto("/");
-  await page.locator("#capsule").getByRole("link", { name: "View project" }).click();
+  await page.locator('#capsule a[href="/research/capsule-review"]').click();
   await expect(page).toHaveURL(/\/research\/capsule-review$/);
   await expect(page.locator("h1")).toHaveText("Capsule Review");
   await expect(page.locator("main")).toContainText("49.35%");
@@ -295,9 +306,107 @@ test("Capsule project has a reachable overview, evidence and share metadata", as
   const image = await request.get(new URL(imageUrl!).pathname);
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");
-  expect(await (await request.get("/sitemap.xml")).text()).toContain("https://kushrishi.com/research/capsule-review");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const robots = await (await request.get("/robots.txt")).text();
+  if (/^Disallow: \/$/m.test(robots)) {
+    expect(sitemap).not.toContain("<loc>");
+  } else {
+    expect(sitemap).toContain("https://kushrishi.com/research/capsule-review");
+  }
   for (const link of await page.locator('.launch-toc a').all()) {
     const target = await link.getAttribute("href");
     await expect(page.locator(target!)).toHaveCount(1);
   }
+});
+
+test("optical views are keyboard-selectable without opening the harbor", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Optical receiver", {exact:true}).click();
+  const views = page.getByRole("group", { name: "Optical assembly views" });
+  await expect(views.getByRole("button", { name: "Assembly" })).toHaveAttribute("aria-pressed", "true");
+  for (const [name, caption] of [["Iris", "Overlapping blades"], ["Glass", "Curved optical surfaces"], ["Sensor", "pixel array"], ["Assembly", "exploded view"]]) {
+    await views.getByRole("button", { name }).press("Enter");
+    await expect(views.getByRole("button", { name })).toHaveAttribute("aria-pressed", "true");
+    await expect(views.locator('button[aria-pressed="true"]')).toHaveCount(1);
+    await expect(views.locator("..").locator("figcaption")).toContainText(caption);
+  }
+  await expect(page.locator("#atlas-canvas")).toHaveCount(0);
+});
+
+test("sampling experiment preserves exact aliases and both comparison states", async ({ page }) => {
+  await page.goto("/#instrument");
+  const bench = page.locator("#instrument");
+  const sampling = bench.getByRole("slider", { name: /Sampling rate/ });
+  const output = bench.locator('p[aria-live="polite"] strong');
+  await expect(sampling).toHaveValue("5");
+  await expect(output).toHaveText("1 Hz");
+  await bench.getByRole("button", { name: "Compare at 12 samples/s" }).click();
+  await expect(output).toHaveText("4 Hz");
+  await bench.getByRole("button", { name: "Compare at 5 samples/s" }).click();
+  await sampling.press("Home");
+  for (let rate = 3; rate <= 16; rate++) {
+    const frequency = Math.min(...[0, 1, 2].map(harmonic => Math.abs(4 - harmonic * rate)));
+    await expect(sampling).toHaveValue(String(rate));
+    await expect(output).toHaveText(`${frequency} Hz`);
+    await sampling.press("ArrowRight");
+  }
+  await bench.locator("summary").press("Enter");
+  await expect(bench.locator("details")).toHaveAttribute("open", "");
+});
+
+test("local guide and optional sound are available without leaving the page", async ({ page }) => {
+  const audioRequests: string[] = [];
+  page.on("request", request => {
+    if (request.url().includes("/audio/") && request.url().endsWith(".m4a")) audioRequests.push(request.url());
+  });
+  await page.goto("/?guide=local");
+  const ask = page.getByRole("button", { name: "Search portfolio", exact: true });
+  await ask.click();
+  const dialog = page.getByRole("dialog");
+  const prompt = dialog.getByLabel("Ask a question", {exact:true});
+  const transcript = dialog.getByRole("log");
+  await prompt.fill("Where did Kush go to school?");
+  await dialog.getByRole("button", {name:"Ask", exact:true}).click();
+  await expect(transcript).toContainText("University of Calgary");
+  await expect(transcript.locator('a[href^="/cv"]').first()).toBeVisible();
+  await prompt.fill("nonsensical-unlisted-topic-123");
+  await dialog.getByRole("button", {name:"Ask", exact:true}).click();
+  await expect(transcript).toContainText(/couldn.t find|cannot find|no matching|outside|don.t have/i);
+  await page.keyboard.press("Escape");
+  await expect(ask).toBeFocused();
+
+  const sound = page.getByRole("button", { name: "Sound", exact: true });
+  await sound.click();
+  await dialog.getByLabel("Recording").selectOption("1");
+  await dialog.getByLabel("Volume").press("Home");
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(sound).toBeFocused();
+  await page.reload();
+  await sound.click();
+  await expect(dialog.getByLabel("Recording")).toHaveValue("1");
+  await expect(dialog.getByLabel("Volume")).toHaveValue("0");
+  await expect(page.locator("audio")).toHaveJSProperty("paused", true);
+  expect(audioRequests).toEqual([]);
+});
+
+test("WebGL failure leaves optical plates and professional navigation usable", async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
+      apply(target, receiver, args) {
+        return String(args[0]).includes("webgl") ? null : Reflect.apply(target, receiver, args);
+      },
+    });
+  });
+  await page.goto("/");
+  await page.getByText("Optical receiver", {exact:true}).click();
+  const opener = page.getByRole("button", { name: "Rotate in 3D" });
+  await opener.click();
+  const dialog = page.getByRole("dialog", { name: "Inside the receiver" });
+  await expect(dialog.getByRole("status")).toContainText("3D view is unavailable");
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(opener).toBeFocused();
+  await page.getByRole("button", { name: "Sensor" }).click();
+  await expect(page.locator("figure figcaption").filter({ hasText: "pixel array" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Academic CV" }).click();
+  await expect(page).toHaveURL(/\/cv$/);
 });

@@ -1,0 +1,189 @@
+.chapter {
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  padding-block: clamp(3.75rem, 8vw, 8.5rem) clamp(3.25rem, 6vw, 6rem);
+  scroll-margin-block-start: 1.5rem;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-bottom: clamp(1.25rem, 2.7vw, 3rem);
+}
+
+.heading h2,
+.personal h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.048em;
+}
+
+.heading h2 {
+  font-size: clamp(3.5rem, 8.5vw, 9.25rem);
+}
+
+.heading i,
+.personal i {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.spread,
+.offDuty {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 7rem);
+}
+
+.portrait,
+.water {
+  margin: 0;
+}
+
+.portrait picture {
+  display: block;
+  overflow: hidden;
+  background: #172022;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bio p,
+.personal p {
+  max-width: 46ch;
+  margin: 0;
+  text-wrap: pretty;
+  line-height: 1.65;
+}
+
+.bio .intro {
+  font: 400 clamp(1.7rem, 2.38vw, 3rem) / 1.18 var(--display);
+  letter-spacing: -.021em;
+  max-width: 28ch;
+  margin-bottom: 1.4rem;
+}
+
+.offDuty {
+  grid-template-columns: minmax(0, .70fr) minmax(0, 1.3fr);
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.personal h3 {
+  font-size: clamp(2.65rem, 4.6vw, 5rem);
+  margin-bottom: 1rem;
+}
+
+.print {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 2.65;
+  background: #0c565a;
+}
+.print img,
+.still {
+  grid-area: 1 / 1;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.still {
+  display: none;
+}
+.water:has(input:checked) .still {
+  display: block;
+  background: center / cover no-repeat url("/personal/lane-still.webp");
+}
+.water:has(input:checked) .waves {
+  visibility: hidden;
+}
+.water figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  color: var(--ink);
+  font-size: .83rem;
+  min-height: 44px;
+}
+.water label {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .46em;
+  cursor: pointer;
+}
+.water input {
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+.medium {
+  color: var(--muted);
+}
+.experience {
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  border-block: 1px solid var(--rule);
+}
+.experience summary {
+  padding: .9rem 0;
+  color: var(--ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.experience dl {
+  margin: 0 0 .75rem;
+}
+.experience dl > div {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr .7fr;
+  gap: .5rem 1rem;
+  padding-block: .72rem;
+  border-top: 1px solid var(--rule);
+}
+.experience dt {
+  font-weight: 650;
+}
+.experience dd {
+  margin: 0;
+}
+.experience dd:last-child {
+  text-align: end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  .chapter { padding-block: 3rem; }
+  .spread,
+  .offDuty { grid-template-columns: 1fr; gap: 1.15rem; }
+  .heading { row-gap: .45rem; }
+  .bio .intro { max-width: 31ch; margin-bottom: 1rem; }
+  .offDuty { margin-top: 2.3rem; }
+  .print { aspect-ratio: 2.05; }
+  .experience dl > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .experience dd:first-of-type { grid-column: 1; }
+  .experience dd:last-child { grid-area: 1 / 2; }
+}
+
+@media print {
+  .water label { display: none; }
+  .heading h2 { font-size: 3rem; }
+}
+
+/* Keep the original photograph. The tighter editorial frame omits the sign above it. */
+.portrait picture{aspect-ratio:1.2}
+.portrait img{width:100%;height:111%;object-fit:cover;object-position:49% 54%;transform:translateY(-8%)}
+@media(min-width:900px){.spread{grid-template-columns:minmax(0,.88fr) minmax(0,1fr)}.bio .intro{font-size:clamp(1.65rem,2.45vw,2.7rem);line-height:1.17;max-width:28ch}.offDuty{border-top:1px solid var(--rule);padding-top:2.1rem}.offDuty .print{aspect-ratio:3.1}}

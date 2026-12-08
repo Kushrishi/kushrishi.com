@@ -1,236 +1,436 @@
 "use client";
-
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { atlasProjects, atlasProjectIds, type AtlasProjectId, type AtlasWorld, type DemoModule, type WorldModule } from "./projects";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import chart from "@/public/harbor/chart.json";
+import {
+  atlasProjects,
+  atlasProjectIds,
+  type AtlasProjectId,
+  type DemoModule,
+} from "./projects";
+import dynamic from "next/dynamic";
+const PersonalDock=dynamic(()=>import("./PersonalDock").then(m=>m.PersonalDock));
+const Search=dynamic(()=>import("./PortfolioSearch").then(m=>m.PortfolioSearch));
+
 import styles from "./ResearchAtlas.module.css";
+import harbor from "./harbor.module.css";
 
-const worldModule = "/atlas/world.js";
-const demoModule = "/atlas/demos.js";
-const motionQuery = "(prefers-reduced-motion: reduce)";
-function subscribeMotion(callback: () => void) {
-  const query = matchMedia(motionQuery);
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
+type Dock = keyof typeof chart;
+type Panel = Dock | AtlasProjectId;
+type Reading = {
+  distance: number;
+  bearing: number | null;
+  x: number;
+  y: number;
+};
+type World = {
+  select: (id: Dock) => void;
+  travel: (instant: boolean) => void;
+  reset: () => void;
+  quality: (high: boolean) => Promise<boolean>;
+  setMotion: (v: boolean) => void;
+  setVisible: (v: boolean) => void;
+  dispose: () => void;
+};
+const worldUrl = "/atlas/world.js",
+  demoUrl = "/atlas/demos.js",
+  mq = "(prefers-reduced-motion: reduce)";
+function subscribe(cb: () => void) {
+  const m = matchMedia(mq);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
 }
-function prefersReducedMotion() { return matchMedia(motionQuery).matches; }
-function serverMotion() { return true; }
-
-function AtlasOutline() {
-  return (
-    <svg viewBox="0 0 720 530" aria-hidden="true" className={styles.outline}>
-      <path d="M72 284 333 130 655 290 390 462Z" fill="#213145" stroke="#5b7181" />
-      <path d="M72 284v28l318 178 265-172v-28L390 462Z" fill="#101c2a" />
-      <g fill="none" stroke="#7b939e" strokeWidth="1.5">
-        <path d="m185 214 315 165m-84-202L228 388" strokeDasharray="6 12" />
-        <path d="m153 290 94-54 100 51-96 57Zm226-121 97-54 106 54-97 57Zm1 169 96-54 107 54-98 58Z" opacity=".45" />
-      </g>
-      <g transform="translate(320 195) rotate(-28)">
-        <rect x="-67" y="-24" width="130" height="48" rx="24" fill="#dce5df" />
-        <ellipse cx="51" cy="0" rx="14" ry="22" fill="#1b3541" />
-        <ellipse cx="54" cy="0" rx="7" ry="13" fill="#89d6ce" />
-      </g>
-      <g fill="#72ccc7" fillOpacity=".2" stroke="#75c8c4">
-        <path d="m465 210 60-34 66 35-61 36Z" /><path d="m465 187 60-34 66 35-61 36Z" /><path d="m465 164 60-34 66 35-61 36Z" />
-      </g>
-      <g fill="#182536" stroke="#a99dc7"><path d="m186 271 43-25v-56l-43 25Z" /><path d="m242 300 43-25v-56l-43 25Z" /></g>
-      <g fill="none" stroke="#d5b779" strokeWidth="3"><path d="m450 348 25 15 22-13-21-12 31-18" /><path d="M465 341v-48m-24 0 24-13 26 14-25 14Z" /></g>
-      <ellipse cx="390" cy="312" rx="22" ry="12" fill="#dce5df" /><circle cx="407" cy="309" r="7" fill="#81d8cc" />
-    </svg>
-  );
-}
-
+const destinations = Object.keys(chart) as Dock[];
+const routeFor: Record<Dock, string> = {
+  pier: "/cv",
+  imaging: atlasProjects.capsule.href,
+  observatory: atlasProjects.truemargin.href,
+  workshop: "#supporting",
+  arcade: "#harbor-guide",
+  light: "#contact",
+};
+const panelFor: Partial<Record<Dock, AtlasProjectId>> = {
+  imaging: "capsule",
+  observatory: "truemargin",
+};
 export function ResearchAtlas() {
-  const reducedMotion = useSyncExternalStore(subscribeMotion, prefersReducedMotion, serverMotion);
-  const [motionChoice, setMotionChoice] = useState<boolean | null>(null);
-  const [ready, setReady] = useState(false);
-  const [labelsProjected, setLabelsProjected] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
-  const [active, setActive] = useState<AtlasProjectId | null>(null);
-  const motionEnabled = motionChoice ?? !reducedMotion;
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const worldRef = useRef<AtlasWorld | null>(null);
-  const labelRefs = useRef<Partial<Record<AtlasProjectId, HTMLAnchorElement>>>({});
-  const labelNavRef = useRef<HTMLElement>(null);
-  const sceneReady = useRef(false);
-  const stationUsedDuringLoading = useRef(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const demoRef = useRef<HTMLDivElement>(null);
-  const previousFocus = useRef<HTMLElement | null>(null);
-  const currentMotion = useRef(motionEnabled);
-  const activeRef = useRef(active);
-
-  const openProject = useCallback((id: AtlasProjectId) => {
-    if (!atlasProjects[id]) return;
-    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setActive(id);
-    worldRef.current?.goTo(id);
+  const reduced = useSyncExternalStore(
+    subscribe,
+    () => matchMedia(mq).matches,
+    () => true,
+  );
+  const [choice, setChoice] = useState<boolean | null>(null),
+    motion = choice ?? !reduced;
+  const [ready, setReady] = useState(false),
+    [failed, setFailed] = useState(false),
+    [high, setHigh] = useState(false);
+  const [goal, setGoal] = useState<Dock>("pier"),
+    [panel, setPanel] = useState<Panel | null>(null),
+    [lit, setLit] = useState(false);
+  const [reading, setReading] = useState<Reading>({
+    x: 160,
+    y: 446,
+    distance: 0,
+    bearing: null,
+  });
+  const canvas = useRef<HTMLCanvasElement>(null),
+    world = useRef<World | null>(null),
+    dialog = useRef<HTMLDialogElement>(null);
+  const previous = useRef<HTMLElement | null>(null),
+    demo = useRef<HTMLDivElement>(null),
+    close = useRef<HTMLButtonElement>(null);
+  const state = useRef({ motion, panel }),
+    mounted = useRef(false);
+  const show = useCallback((p: Panel) => {
+    if (!dialog.current?.open)
+      previous.current = document.activeElement as HTMLElement;
+    if (p === "light") setLit(true);
+    setPanel(p);
   }, []);
-
   useEffect(() => {
-    currentMotion.current = motionEnabled;
-    activeRef.current = active;
-    worldRef.current?.setMotion(motionEnabled && !active);
-  }, [motionEnabled, active]);
-
+    state.current = { motion, panel };
+    world.current?.setMotion(motion && !panel);
+  }, [motion, panel]);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const stage = stageRef.current;
-    if (!canvas || !stage) return;
-    let cancelled = false;
-    let started = false;
-    let visible = true;
-
-    function fail() {
-      if (cancelled) return;
-      setUnavailable(true);
-      canvas!.tabIndex = -1;
-    }
-    async function start() {
-      if (started || cancelled) return;
-      started = true;
-      try {
-        // Runtime modules keep the 3D engine out of the page's initial React bundle.
-        const { createWorld } = await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ worldModule) as WorldModule;
+    const c = canvas.current;
+    if (!c) return;
+    let cancelled = false,
+      visible = false;
+    mounted.current = true;
+    // This lightweight renderer initializes even in reduced motion. Visibility gates frames, not readiness.
+    import(/* webpackIgnore: true */ /* turbopackIgnore: true */ worldUrl)
+      .then((module) => {
         if (cancelled) return;
-        const world = createWorld({
-          canvas: canvas!,
-          reducedMotion: !currentMotion.current,
-          onSelect: openProject,
-          onReady: ({ renderer }) => {
-            if (cancelled) return;
-            canvas!.dataset.renderer = renderer;
-            sceneReady.current = true;
+        const instance: World = module.createWorld({
+          canvas: c,
+          chart,
+          reducedMotion: !state.current.motion,
+          onReady: ({ renderer }: { renderer: string }) => {
+            c.dataset.renderer = renderer;
             setReady(true);
-            // Keep the grid for this visit if interaction began before the scene loaded.
-            // Moving targets on pointer-up can lose the click, especially on touch screens.
-            if (!stationUsedDuringLoading.current && !labelNavRef.current?.matches(":hover, :focus-within, :active")) setLabelsProjected(true);
           },
-          onError: fail,
-          onPosition: (positions) => {
-            for (const id of atlasProjectIds) {
-              const position = positions[id];
-              const label = labelRefs.current[id];
-              if (!label || !position) continue;
-              const halfWidth = label.offsetWidth / 2 + 8;
-              label.style.left = `${Math.max(halfWidth, Math.min(stage!.clientWidth - halfWidth, position.x))}px`;
-              label.style.top = `${Math.max(label.offsetHeight + 8, Math.min(stage!.clientHeight - 20, position.y))}px`;
-            }
+          onQuality: setHigh,
+          onTelemetry: (r: Reading & { destination: Dock }) => {
+            setReading(r);
+            setGoal(r.destination);
+          },
+          onDock: (d: Dock) => {
+            setGoal(d);
+            show(panelFor[d] ?? d);
           },
         });
-        worldRef.current = world;
-        world.setVisible(visible);
-        world.setMotion(currentMotion.current && !activeRef.current);
-      } catch { fail(); }
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      worldRef.current?.setVisible(visible);
-      if (visible) void start();
-    }, { rootMargin: "120px" });
-    observer.observe(stage);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      worldRef.current?.dispose();
-      worldRef.current = null;
-    };
-  }, [openProject]);
-
-  useEffect(() => {
-    if (!active) return;
-    const dialog = dialogRef.current;
-    const container = demoRef.current;
-    if (!dialog || !container) return;
-    let cancelled = false;
-    let disposeDemo: (() => void) | undefined;
-    const previousOverflow = document.body.style.overflow;
-    dialog.showModal();
-    document.body.style.overflow = "hidden";
-    dialog.scrollTop = 0;
-    closeRef.current?.focus();
-    import(/* webpackIgnore: true */ /* turbopackIgnore: true */ demoModule).then((module: DemoModule) => {
-      if (!cancelled) disposeDemo = module.mountDemo(active, container);
-    }).catch(() => {
-      if (!cancelled) container.textContent = "The small example could not load. The project and evidence links above remain available.";
+        world.current = instance;
+        instance.setVisible(visible);
+        instance.setMotion(state.current.motion && !state.current.panel);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    const obs = new IntersectionObserver(() => {
+      const bounds = c.getBoundingClientRect();
+      visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      world.current?.setVisible(visible);
     });
+    obs.observe(c);
     return () => {
       cancelled = true;
-      disposeDemo?.();
-      dialog.close();
-      document.body.style.overflow = previousOverflow;
+      mounted.current = false;
+      obs.disconnect();
+      world.current?.dispose();
+      world.current = null;
     };
-  }, [active]);
-
-  function closeProject() {
-    dialogRef.current?.close();
-    setActive(null);
-    previousFocus.current?.focus({ preventScroll: true });
+  }, [show]);
+  useEffect(() => {
+    const d = dialog.current;
+    if (!panel || !d) return;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    const overflow = document.body.style.overflow;
+    d.showModal();
+    document.body.style.overflow = "hidden";
+    close.current?.focus();
+    d.scrollTop = 0;
+    if (panel in atlasProjects && demo.current) {
+      const container = demo.current;
+      import(/* webpackIgnore: true */ /* turbopackIgnore: true */ demoUrl)
+        .then((m: DemoModule) => {
+          if (!cancelled)
+            cleanup = m.mountDemo(panel as AtlasProjectId, container);
+        })
+        .catch(() => {
+          if (!cancelled)
+            container.textContent =
+              "Example unavailable. The evidence page remains accessible.";
+        });
+    }
+    return () => {
+      cancelled = true;
+      cleanup?.();
+      d.close();
+      document.body.style.overflow = overflow;
+    };
+  }, [panel]);
+  function dismiss() {
+    dialog.current?.close();
+    setPanel(null);
+    previous.current?.focus({ preventScroll: true });
   }
-  const project = active ? atlasProjects[active] : null;
-
+  function select(d: Dock) {
+    setGoal(d);
+    world.current?.select(d);
+  }
+  function move(instant: boolean) {
+    const engine = world.current;
+    if (!engine) {
+      show(panelFor[goal] ?? goal);
+      return;
+    }
+    if (!instant && motion && canvas.current) {
+      // The helm can be visible while the map is offscreen on a phone.
+      // A deliberate sailing action brings the boat into view before starting its clock.
+      const map = canvas.current;
+      const bounds = map.getBoundingClientRect();
+      if (bounds.bottom < 48 || bounds.top > window.innerHeight - 48) {
+        map.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+      const visible = map.getBoundingClientRect();
+      engine.setVisible(visible.bottom > 0 && visible.top < window.innerHeight);
+    }
+    engine.travel(instant);
+  }
+  const project =
+    panel && panel in atlasProjects
+      ? atlasProjects[panel as AtlasProjectId]
+      : null;
   return (
-    <div id="atlas" className={styles.atlas}>
-      <div className={styles.topline}>
-        <p>Research atlas</p>
-        <div className={styles.controls}>
-          <button type="button" disabled={!ready || unavailable} aria-pressed={!motionEnabled} onClick={() => setMotionChoice(!motionEnabled)}>{motionEnabled ? "Pause motion" : "Resume motion"}</button>
-          <button type="button" disabled={!ready || unavailable} onClick={() => worldRef.current?.reset()}>Reset</button>
+    <section id="atlas" className={harbor.atlas} aria-label="Spatial map">
+      <div
+        className={harbor.map}
+        aria-label="Illustrated coastal chart with six destinations"
+      >
+        <picture className={harbor.poster}>
+          <source media="(prefers-color-scheme: dark)" srcSet="/harbor/evening-720.webp 720w, /harbor/evening-1440.webp 1440w" sizes="(max-width:760px) 100vw, 92vw"/>
+          {/* Precompressed local chart sheet; source selection precedes hydration. */}
+          <img loading="lazy" src="/harbor/day-720.webp" srcSet="/harbor/day-720.webp 720w, /harbor/day-1440.webp 1440w" sizes="(max-width:760px) 100vw, 92vw" width="1200" height="520" alt="An illustrated harbor with a marina, imaging pavilion, dish observatory, workshop, arcade and lighthouse." decoding="async"/>
+        </picture>
+        {!ready && (
+          <span className={harbor.boatStill} aria-hidden="true">
+            ◈
+          </span>
+        )}
+        <canvas
+          ref={canvas}
+          id="atlas-canvas"
+          tabIndex={ready ? 0 : -1}
+          aria-label="Map helm. Steer with arrow keys or WASD. Enter docks nearby. R resets."
+        />
+        {destinations.map((d) => (
+          <a
+            key={d}
+            data-lit={(d === "light" && lit) || undefined}
+            className={harbor.pin}
+            href={routeFor[d]}
+            aria-label={"Chart: " + chart[d].label}
+            style={{
+              left: chart[d].island[0] / 12 + "%",
+              top: (chart[d].island[1] + chart[d].island[3] * .70) / 5.2 + "%",
+            }}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey) return;
+              e.preventDefault();
+              select(d);
+            }}
+          >
+            <span>{({pier:"CV Pier",imaging:"Imaging",observatory:"Observatory",workshop:"Workshop",arcade:"Arcade",light:"Lighthouse"})[d]}</span>
+          </a>
+        ))}
+        <div className={harbor.compass} aria-hidden="true">
+          N<br />↑
+        </div>
+        <div className={harbor.chartTitle}>
+          RISHI HARBOR <span>Fictional coastal chart</span>
         </div>
       </div>
-      <div ref={stageRef} className={`${styles.stage} ${ready && !unavailable ? styles.ready : ""} ${labelsProjected && !unavailable ? styles.projected : ""}`}>
-        <AtlasOutline />
-        <canvas ref={canvasRef} id="atlas-canvas" tabIndex={ready && !unavailable ? 0 : -1} aria-label="Research atlas. Click a station to open its project. With this view focused, use arrow keys or WASD to move the capsule, Enter near a station to open it, and R to reset." aria-describedby="atlas-help" />
-        <nav ref={labelNavRef} className={styles.labels} aria-label="Research stations" onPointerEnter={() => {
-          if (!sceneReady.current) stationUsedDuringLoading.current = true;
-        }} onPointerDownCapture={() => {
-          if (!sceneReady.current) stationUsedDuringLoading.current = true;
-        }} onFocusCapture={() => {
-          if (!sceneReady.current) stationUsedDuringLoading.current = true;
-        }}>
-          {atlasProjectIds.map((id) => (
-            <a key={id} ref={(element) => { if (element) labelRefs.current[id] = element; }} href={atlasProjects[id].href} className={`${styles.station} ${styles[id]}`} style={atlasProjects[id].position} onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-              event.preventDefault();
-              openProject(id);
-            }}>
-              <span>{atlasProjects[id].label}</span>
-              <small>{atlasProjects[id].category}</small>
-            </a>
-          ))}
-        </nav>
+      <button id="ask-kush-trigger" className={harbor.ask} onClick={()=>{select("light");show("light")}}>Search portfolio →</button>
+      <div className={harbor.console}>
+        <div>
+          <label htmlFor="destination">Destination</label>
+          <select
+            id="destination"
+            value={goal}
+            onChange={(e) => select(e.target.value as Dock)}
+          >
+            {destinations.map((d, i) => (
+              <option key={d} value={d}>
+                {String(i + 1).padStart(2, "0")} · {chart[d].label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <span>Chart course</span>
+          <strong>
+            {reading.distance} su ·{" "}
+            {reading.bearing === null ? "Docked" : reading.bearing + "°"}
+          </strong>
+        </div>
+        <button onClick={() => move(false)}>
+          {motion ? "Sail to dock" : "Dock instantly"}
+        </button>
+        <button onClick={() => move(true)}>Fast travel</button>
       </div>
-      <div className={styles.bottomline}>
-        <p id="atlas-help">Select a station to explore a project.</p>
-        <span className={styles.keyboardHint}>WASD / arrow keys to move</span>
+      <details id="harbor-guide" className={harbor.guide}>
+        <summary>Helm controls &amp; chart notes</summary>
+        <p>
+          Choose a numbered dock, then sail or fast travel. Focus the chart to
+          steer with arrow keys or WASD. Enter opens a nearby dock. Distances
+          follow the buoyed channel in simulated units; bearing points along its
+          next leg.
+        </p>
+      </details>
+      <div className={harbor.controls}>
+        <button
+          disabled={!ready}
+          aria-pressed={!motion}
+          onClick={() => setChoice(!motion)}
+        >
+          {motion ? "Pause motion" : "Resume motion"}
+        </button>
+        <button
+          disabled={!ready}
+          onClick={() => {
+            setGoal("pier");
+            world.current?.reset();
+          }}
+        >
+          Reset
+        </button>
+        <button
+          aria-pressed={high}
+          disabled={!ready}
+          onClick={async () => {
+            const ok = await world.current?.quality(!high);
+            if (mounted.current) setHigh(Boolean(ok));
+          }}
+        >
+          {high ? "Use chart graphics" : "Enable water glints"}
+        </button>
       </div>
-      <p className={styles.sceneNote}>Schematic instruments. Project pages contain the actual work.</p>
-      {unavailable && <p className={styles.fallbackStatus} role="status">The interactive view is unavailable. Each station still opens its project.</p>}
-      <noscript><p className={styles.fallbackStatus}>Select a station or use the work links below. The moving atlas needs JavaScript.</p></noscript>
-      <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="atlas-project-title" onCancel={(event) => { event.preventDefault(); closeProject(); }} onClick={(event) => {
-        if (event.target !== event.currentTarget) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeProject();
-      }}>
-        {project && <>
-          <div className={styles.dialogHead}><span>{project.category}</span><button ref={closeRef} type="button" aria-label="Close project" onClick={closeProject}>Close <span aria-hidden="true">×</span></button></div>
-          <div className={styles.dialogBody}>
-            <p className={styles.projectStatus}>{project.status}</p>
-            <h2 id="atlas-project-title">{project.title}</h2>
-            <p className={styles.question}>{project.question}</p>
-            <div className={styles.projectLinks}><Link href={project.href}>{project.action}</Link><a href={project.code}>Code</a></div>
-            <p>{project.description}</p>
-            <section className={styles.exercise} aria-label="Synthetic interactive example">
-              <h3>{project.exercise}</h3>
-              <p className={styles.exerciseNote}>Synthetic example. No clinical images or model inference.</p>
-              <div ref={demoRef} className={styles.demoRoot}><p>Loading the example…</p></div>
-            </section>
-            <section className={styles.evidence}><h3>What the project shows</h3><p>{project.evidence}</p></section>
-          </div>
-        </>}
+      {failed && (
+        <p role="status">
+          The interactive view is unavailable. Direct station links and fast
+          travel remain available.
+        </p>
+      )}
+      <nav aria-label="Research stations" className={harbor.shortcuts}>
+        {atlasProjectIds.map((id) => (
+          <a
+            key={id}
+            href={atlasProjects[id].href}
+            onClick={(e) => {
+              if (!atlasProjects[id].exercise || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              show(id);
+            }}
+          >
+            {atlasProjects[id].label}
+          </a>
+        ))}
+      </nav>
+      <noscript><p>Use the chart and project links to read the portfolio. Boat controls, local search and sound need JavaScript.</p></noscript>
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-labelledby="atlas-project-title"
+        onCancel={(e) => {
+          e.preventDefault();
+          dismiss();
+        }}
+        onClick={(e) => {
+          if (e.target === dialog.current) {
+            const r = dialog.current.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            )
+              dismiss();
+          }
+        }}
+      >
+        {panel && (
+          <>
+            <div className={styles.dialogHead}>
+              <span>Map guide</span>
+              <button ref={close} aria-label="Close project" onClick={dismiss}>
+                Close ×
+              </button>
+            </div>
+            <div className={styles.dialogBody}>
+              <h2 id="atlas-project-title">
+                {project?.title ?? chart[panel as Dock]?.label}
+              </h2>
+              {project ? (
+                <>
+                  <p className={styles.question}>{project.question}</p>
+                  <p>{project.description}</p>
+                  <div className={styles.projectLinks}>
+                    <Link href={project.href}>{project.action}</Link>
+                    <a href={project.code}>Code</a>
+                  </div>
+                  <h3>{project.exercise}</h3>
+                  <p className={styles.exerciseNote}>
+                    Synthetic example. No clinical images or model inference.
+                  </p>
+                  <div ref={demo} className={styles.demoRoot} />
+                  <section className={styles.evidence}>
+                    <h3>What the project shows</h3>
+                    <p>{project.evidence}</p>
+                  </section>
+                </>
+              ) : panel === "pier" ? (
+                <>
+                  <p>
+                    Kush Rishi · GNSS Analyst at Xona. Geomatics Engineering,
+                    University of Calgary.
+                  </p>
+                  <Link href="/cv">Open CV and chronology →</Link>
+                  <p>
+                    <a href="/Kush-Rishi-Academic-CV.pdf">Download CV (PDF)</a>
+                  </p>
+                </>
+              ) : panel === "workshop" ? (
+                <>
+                  <p>
+                    Inspect changes between two sets of predictions or try a
+                    route in the simulator.
+                  </p>
+                  <button onClick={() => show("mrf")}>
+                    Prediction Changes
+                  </button>{" "}
+                  <button onClick={() => show("spatial")}>
+                    Navigation Simulator
+                  </button>
+                </>
+              ) : panel === "light" ? (
+                <>
+                  <p>{lit && "The lighthouse lamp is lit for this visit."}</p>
+                  <Search onFollow={dismiss} />
+                </>
+              ) : (
+                <PersonalDock />
+              )}
+            </div>
+          </>
+        )}
       </dialog>
-    </div>
+    </section>
   );
 }

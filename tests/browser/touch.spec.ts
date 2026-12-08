@@ -10,8 +10,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     await page.setViewportSize({ width, height });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto("/");
-    await page.getByRole("link", { name: "Explore the atlas", exact: true }).tap();
+    await page.goto("/#harbor-title");
     await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
     const nav = page.getByRole("navigation", { name: "Research stations" });
     const dialog = page.getByRole("dialog");
@@ -54,8 +53,7 @@ for (const orientation of ["portrait", "landscape"] as const) {
     await page.setViewportSize({ width, height });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto("/");
-    await page.getByRole("link", { name: "Explore the atlas", exact: true }).tap();
+    await page.goto("/#harbor-title");
     await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
     const nav = page.getByRole("navigation", { name: "Research stations" });
     const dialog = page.getByRole("dialog");
@@ -63,20 +61,33 @@ for (const orientation of ["portrait", "landscape"] as const) {
     await nav.getByRole("link", { name: /Capsule Review/ }).tap();
     await dialog.getByRole("link", { name: "View project and evidence" }).tap();
     await expect(page.locator("h1")).toHaveText("Capsule Review");
-    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "CV", exact: true }).tap();
+    await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Academic CV", exact: true }).tap();
     await expect(page).toHaveURL(/\/cv$/);
     const download = page.getByRole("link", { name: "Download CV (PDF)" });
     await expect(download).toBeVisible();
     const response = await page.request.get((await download.getAttribute("href"))!);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("application/pdf");
-    await page.getByRole("link", { name: "Portfolio", exact: true }).tap();
-    await expect(page.locator("h1")).toHaveText("Software, measurement, and applied research.");
-    const heading = await page.locator("h1").boundingBox();
-    const projectLinks = await page.getByRole("navigation", { name: "Selected projects" }).boundingBox();
-    expect(projectLinks!.y).toBeGreaterThanOrEqual(heading!.y + heading!.height - 1);
+    await page.getByRole("link", { name: "Kush Rishi, home", exact: true }).tap();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("h1")).toHaveAccessibleName(/^Kush Rishi\.?$/i);
+    await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Work" })).toBeInViewport();
+    await page.getByText("Optical receiver", { exact:true }).tap();
+    await page.getByRole("button", { name: "Glass", exact: true }).tap();
+    await expect(page.getByRole("button", { name: "Glass", exact: true })).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await testInfo.attach(`home-${orientation}`, { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
     expect(errors).toEqual([]);
   });
 }
+
+test("the light table offers touch controls for a saved navigation measurement", async ({page}) => {
+  await page.goto("/#work");
+  const work = page.locator("#work");
+  await work.getByRole("button",{name:"Inspect Navigation & Replay on the light table"}).tap();
+  const position = work.getByRole("button",{name:"Position",exact:true});
+  await position.tap();
+  await expect(position).toHaveAttribute("aria-pressed","true");
+  await expect(work.locator("figcaption")).toContainText("(8.31, 13.87)");
+  await expect(work.getByRole("link",{name:/Open Navigation & Replay/})).toHaveAttribute("href","/projects/autonomy-simulation-lab");
+});
