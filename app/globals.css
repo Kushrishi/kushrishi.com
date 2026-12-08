@@ -33,6 +33,7 @@
 html {
   scroll-behavior: auto;
   scroll-padding-top: 32px;
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
