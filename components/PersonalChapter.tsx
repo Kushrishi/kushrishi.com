@@ -25,12 +25,13 @@ export function PersonalChapter() {
           <div className={styles.bio}>
             <p className={styles.intro}>{biography[0]}</p>
             <p>{biography[1]}</p>
+            <p>{biography[2]}</p>
           </div>
         </div>
         <div className={styles.offDuty}>
           <div className={styles.personal}>
             <h3>Off the <i>clock.</i></h3>
-            <p>{biography[2]}</p>
+            <p>{biography[3]}</p>
           </div>
           <figure className={styles.water}>
             <div className={styles.print}>

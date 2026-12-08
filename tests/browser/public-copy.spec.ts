@@ -38,9 +38,10 @@ test("public pages describe current work without internal process notes", async 
   await page.getByText("How the fix works", { exact: true }).click();
   await expect(page.locator("#range-study")).not.toContainText("It uses no employer data.");
   const about = page.locator("#about");
-  await expect(about).toContainText("I’m a GNSS Analyst at Xona Space Systems and a Geomatics Engineering graduate of the University of Calgary.");
-  await expect(about).toContainText("I built my first PC at five. Over the years, that interest in technology has grown from computer hardware and software to positioning systems and imaging. My independent research draws on that background to explore medical image analysis and machine learning.");
-  await expect(about).toContainText("Outside work, I follow the NBA (Lakers fan), play and collect video games, and work on personal projects. I swam competitively at the provincial level in high school and still enjoy staying active.");
+  await expect(about).toContainText("I’m a GNSS Analyst at Xona Space Systems.");
+  await expect(about).toContainText("I earned my BSc in Geomatics Engineering with distinction from the University of Calgary.");
+  await expect(about).toContainText("I built my first PC at five. Outside work, I build software to explore signals, images and spatial data.");
+  await expect(about).toContainText("I’m a Lakers fan and collect retro games. I swam competitively at the provincial level in high school and still enjoy staying active.");
   await expect(page.locator("#code-correlation > summary")).toHaveText("How a receiver finds a signal");
   await expect(page.locator("#imaging-optics > summary")).toHaveText("Imaging optics");
   await expect(page.locator("footer")).toContainText("Kush Rishi");

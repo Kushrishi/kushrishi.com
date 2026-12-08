@@ -61,8 +61,7 @@ export default function Page() {
           content: (
             <>
               <SimulatorVisual />
-              <p>Choose a scenario, compare planners with terrain costs, add an obstacle during motion and inspect the resulting route. Use arrow keys to move between grid cells and Enter or Space to apply the selected editor tool.</p>
-              <p><a href="https://kushrishi.github.io/autonomy-simulation-lab/">Open the live simulator</a></p>
+              <p>In the simulator, choose a scenario, compare planners with terrain costs, add an obstacle during motion and inspect the resulting route. Use arrow keys to move between grid cells and Enter or Space to apply the selected editor tool.</p>
             </>
           ),
         },

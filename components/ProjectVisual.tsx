@@ -42,14 +42,17 @@ export function SimulatorVisual() {
   return (
     <figure className="simulator-plate">
       <div className="plate-heading"><span>Navigation & Replay</span><span>Browser demo</span></div>
-      <Image
-        unoptimized src="/projects/asl-v1-current.webp"
-        width={1280}
-        height={900}
-        alt="An A-star route through weighted terrain beside position-estimation results"
-        sizes="(max-width: 800px) 100vw, 55vw"
-      />
-      <figcaption>A completed A* run with simulated measurements. This is the browser simulator, not the native replay tool.</figcaption>
+      <a className="simulator-launch" href="https://kushrishi.github.io/autonomy-simulation-lab/">
+        <Image
+          unoptimized src="/projects/asl-v1-current.webp"
+          width={1280}
+          height={900}
+          alt="Preview of an A-star route through weighted terrain beside position-estimation results"
+          sizes="(max-width: 800px) 100vw, 55vw"
+        />
+        <span className="simulator-launch-label">Open the live simulator <span aria-hidden="true">↗</span></span>
+      </a>
+      <figcaption>Preview of a completed A* run with simulated measurements. Select the image to open the interactive browser simulator.</figcaption>
     </figure>
   );
 }

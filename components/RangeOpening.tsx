@@ -70,7 +70,8 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           </fieldset></div>
         </figcaption>
         <details className={styles.explain}><summary>How the fix works</summary>
-          <p>Each circle shows a measured distance from one station. At each of 25 points, a least-squares fit finds the position that best matches the three ranges. Set the offset to zero and the tracks coincide.</p>
+          <p>Each circle shows a measured distance from one station. The orange line connects 25 positions fitted separately by nonlinear least squares. Moving the track-position control selects a fix; it does not extend the line.</p>
+          <p>With biased ranges, especially when the stations are clustered, the solver can settle on different local solutions at neighbouring points. That can create a sharp bend in the line. The short connector shows the selected position’s error. Set the offset to zero and the tracks coincide.</p>
           <p>The terrain is an illustration. Only the overlaid stations, tracks and circles share model coordinates. Distances are planar metres. A GNSS solution would also account for satellite motion and clock errors.</p>
         </details>
       </figure>
