@@ -642,7 +642,6 @@ select {
 .cv-page .cv-date {
   margin: 0;
   font-size: 0.875rem;
-  white-space: nowrap;
 }
 .cv-page .cv-contact {
   display: flex;
@@ -987,6 +986,7 @@ a {
     flex: 1 1 auto;
   }
   .cv-page .cv-date {
+    white-space: nowrap;
     flex-shrink: 0;
     font-size: 10.5pt;
     margin: 0;

@@ -4,7 +4,7 @@ import timingLabels from "@/data/native-performance-timing-labels.json";
 export function RegistrationExceptions() {
   return (
       <figure className="tm-count failure-plate">
-        <div><p className="figure-kicker">Controlled deformation study</p><h2><strong>39</strong> of 1,500</h2><p>Low spread coincided with high spatial error at these sampled locations, across 11 cases. Each mark is one location.</p></div>
+        <div><p className="figure-kicker">Controlled deformation study</p><h2><strong>39</strong> of 1,500</h2><p>Amber diamonds mark locations where low spread coincided with high spatial error across 11 cases. Each mark is one sampled location.</p></div>
         <svg viewBox="0 0 502 302" role="img" aria-label="Aggregate tally: 39 amber marks among 1,500 sampled locations. Marks are ordered by category and do not show anatomy.">
           <defs><pattern id="tm-tally" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#95b0a4"/></pattern><pattern id="tm-alert" width="10" height="10" patternUnits="userSpaceOnUse"><path d="m5 1 4 4-4 4-4-4z" fill="#ffc084"/></pattern></defs>
           <rect width="500" height="300" fill="url(#tm-tally)"/><rect width="390" height="10" fill="#243d36"/><rect width="390" height="10" fill="url(#tm-alert)"/>

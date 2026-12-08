@@ -140,16 +140,17 @@
     font-size: 1.5rem;
   }
 }
-@container (max-width:18rem) {
+@container (max-width: 18rem) {
+  .annotation {
+    position: static;
+    padding: 10px 4% 0;
+  }
   .console {
-    grid-template-columns: 1fr 1.6fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
   }
-  .commands {
-    grid-column: 2;
-  }
+  .commands,
   .legend {
-    grid-column: 1;
-    grid-row: 2;
     flex-wrap: wrap;
   }
 }

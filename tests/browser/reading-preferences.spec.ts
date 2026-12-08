@@ -217,3 +217,31 @@ test("Atlas panels remain usable with a doubled default font on a narrow screen"
     await expect(dialog).not.toBeVisible();
   }
 });
+
+test("expanded scientific controls and dates reflow with combined reading preferences", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const route of ["/", "/research/capsule-review", "/cv"]) {
+    await page.goto(route);
+    await page.addStyleTag({ content: `
+      html { font-size: 200%; }
+      * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
+      p { margin-bottom: 2em !important; }
+    ` });
+    await page.evaluate(() => document.fonts.ready);
+    if (route === "/") {
+      await page.getByText("Explore spatial alignment", { exact: true }).click();
+      const figure = page.getByRole("figure", { name: "Spatial alignment" });
+      const box = await figure.boundingBox();
+      expect(box).not.toBeNull();
+      for (const control of await figure.locator("input, button").all()) {
+        const bounds = await control.boundingBox();
+        expect(bounds).not.toBeNull();
+        expect(bounds!.x).toBeGreaterThanOrEqual(box!.x);
+        expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(box!.x + box!.width);
+      }
+      await figure.getByRole("button", { name: "Align", exact: true }).click();
+      await expect(figure.getByRole("slider")).toHaveValue("0");
+    }
+    expect((await documentScrollObservations(page)).atMaximum!.scrollX, route).toBe(0);
+  }
+});

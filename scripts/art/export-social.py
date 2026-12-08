@@ -1,6 +1,6 @@
 """Rebuild the coordinated social layouts from exact public source assets.
 
-Usage: python export.py WEBSITE_CHECKOUT OUTPUT_DIRECTORY
+Usage: python scripts/art/export-social.py WEBSITE_CHECKOUT OUTPUT_DIRECTORY
 This edits the established code-native artwork system, not its raster exports.
 Research values and recorded application images are never synthesized.
 """
@@ -13,7 +13,7 @@ import subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 if len(sys.argv) != 3:
-    raise SystemExit("Usage: python export.py WEBSITE_CHECKOUT OUTPUT_DIRECTORY")
+    raise SystemExit("Usage: python scripts/art/export-social.py WEBSITE_CHECKOUT OUTPUT_DIRECTORY")
 site = Path(sys.argv[1]).resolve()
 kit = Path(sys.argv[2]).resolve()
 public = site / "public"
@@ -39,53 +39,114 @@ def full_plate(size,filename,box,focus=(.5,.5)):
     if box:image=image.crop(box)
     return ImageOps.fit(image,size,resample,centering=focus)
 
-def identity(width,height,banner=False,footer="kushrishi.com",code=False):
-    im = full_plate((width,height), "range/relief-1200.webp", None)
-    # Set the name on the dark water and keep the survey geometry in a square local frame.
-    tint = Image.new("RGBA",im.size,(0,0,0,0))
-    fade = ImageDraw.Draw(tint)
-    for x in range(width):
-        fade.line((x,0,x,height),fill=(5,28,39,round(207 * max(0,1-x/(width*.81))**.6)))
-    im = Image.alpha_composite(im.convert("RGBA"),tint).convert("RGB")
+@lru_cache(maxsize=1)
+def survey():
+    script = """import {layouts,locate,traverse} from './components/ranging.ts';
+    console.log(JSON.stringify({stations:layouts.spread,track:traverse,fixes:traverse.map(p=>locate(layouts.spread,4,p))}));"""
+    return json.loads(subprocess.check_output(["node","--disable-warning=MODULE_TYPELESS_PACKAGE_JSON",
+        "--experimental-strip-types","--input-type=module","-e",script],cwd=site))
+
+
+def survey_marks(im, origin, scale, colour, highlight, line):
     d = ImageDraw.Draw(im)
-    js = """import {layouts,locate,traverse} from './components/ranging.ts';
-    console.log(JSON.stringify({s:layouts.spread,k:traverse,f:traverse.map(p=>locate(layouts.spread,4,p))}));"""
-    survey = json.loads(subprocess.check_output(["node","--disable-warning=MODULE_TYPELESS_PACKAGE_JSON",
-        "--experimental-strip-types","--input-type=module","-e",js],cwd=site))
-    scale = min(width*(.003 if banner else .0057),height*(.009 if banner else .014))
-    centre = .90 if banner else (.84 if code else .72)
-    def xy(p):return (round(width*centre + (p["x"]-54)*scale), round(height*.52 + (p["y"]-33)*scale))
-    for i,(p,r) in enumerate(zip(survey["s"],survey["f"][12]["ranges"])):
-        x,y=xy(p);r*=scale
-        d.ellipse((x-r,y-r,x+r,y+r),outline=("#efb981" if i==0 else "#b0c3aa"),width=2)
-        d.polygon([(x,y-5),(x+5,y+4),(x-5,y+4)],fill=bone)
-    d.line([xy(p) for p in survey["k"]],fill=bone,width=3)
-    est=[xy(f["estimate"]) for f in survey["f"]]
-    for i in range(0,len(est)-1,2):d.line(est[i:i+2],fill=citron,width=4)
-    left=round(width*.055)
-    if banner:
-        face=font("regular",112)
-        bounds=d.textbbox((0,0),"Kush Rishi",font=face,anchor="lt")
-        # Centre the visible ink, not the font's ascent box. The lower-left
-        # avatar region remains empty; range geometry stays beyond the name.
-        x=(width-(bounds[2]-bounds[0]))/2-bounds[0]
-        y=(height-(bounds[3]-bounds[1]))/2-bounds[1]
-        write(d,x,y,"Kush Rishi","regular",112,bone)
-    elif code:
-        write(d,left,height*.105,"Kush Rishi","sans",int(height*.053),bone)
-        write(d,left,height*.27,"Code &","regular",int(height*.205),bone)
-        write(d,left,height*.48,"research.","regular",int(height*.205),bone)
-        write(d,left,height*.76,"Source · examples · study results","sans",int(height*.046),bone)
-        write(d,left,height*.90,footer,"sans",int(height*.037),bone)
+    data = survey()
+    def xy(p):
+        return (round(origin[0] + (p["x"]-54)*scale), round(origin[1] + (p["y"]-33)*scale))
+    for station,r in zip(data["stations"],data["fixes"][12]["ranges"]):
+        x,y = xy(station)
+        radius = r*scale
+        d.ellipse((x-radius,y-radius,x+radius,y+radius),outline=colour,width=line)
+        d.polygon([(x,y-6),(x+6,y+5),(x-6,y+5)],fill=colour)
+    d.line([xy(p) for p in data["track"]],fill=bone,width=line+2)
+    est=[xy(f["estimate"]) for f in data["fixes"]]
+    for i in range(0,len(est)-1,2):
+        d.line(est[i:i+2],fill=highlight,width=line+2)
+    x,y=est[12]
+    d.ellipse((x-8,y-8,x+8,y+8),outline=highlight,width=line+1)
+
+
+def identity(w,h):
+    # The site share image identifies its owner when viewed outside a profile.
+    im = full_plate((w,h), "range/relief-1200.webp", None)
+    mask = Image.new("L",(w,1))
+    mask.putdata([round(207*max(0,1-x/(w*.81))**.6) for x in range(w)])
+    im.paste((5,28,39),(0,0,w,h),mask.resize((w,h)))
+    survey_marks(im,(w*.72,h*.52),min(w*.0057,h*.014),"#b0c3aa",citron,2)
+    d=ImageDraw.Draw(im)
+    write(d,w*.055,h*.13,"Kush Rishi","regular",int(h*.195),bone)
+    write(d,w*.055,h*.40,"Geomatics & computing","sans",int(h*.043),bone)
+    write(d,w*.055,h*.88,"kushrishi.com","sans",int(h*.032),bone)
+    return im
+
+
+def banner():
+    # The footer's contour plate uses source rows 243..543 from the same terrain.
+    # Both halves of this panoramic strip therefore meet at the same coordinates.
+    size=(1584,396)
+    relief=full_plate(size,"range/relief-1200.webp",(0,243,1200,543))
+    lines=full_plate(size,"range/coast-lines.webp",None).convert("L")
+    lines=lines.point(lambda v: min(255,max(0,(v-37)*5)))
+    contours=ImageOps.colorize(lines,"#102c35","#779a85")
+    split=round(size[0]*.46)
+    im=contours.copy()
+    im.paste(relief.crop((split,0,size[0],size[1])),(split,0))
+    survey_marks(im,(size[0]*.70,size[1]*.49),9,"#d9dfc2","#f8ba6d",3)
+    return im
+
+
+def featured(w,h,destination):
+    # Keep the only words at the optical centre of the phone and desktop crops.
+    if destination=="portfolio":
+        im=full_plate((w,h),"range/relief-1200.webp",None)
+        survey_marks(im,(w*.88,h*.35),h*.013,"#b5c2a2","#f8bd7e",2)
+        im=Image.blend(im,Image.new("RGB",(w,h),"#0b2530"),.57)
+        word,colour="Portfolio",bone
     else:
-        write(d,left,height*.13,"Kush Rishi","regular",int(height*.195),bone)
-        write(d,left,height*.40,"Geomatics & computing","sans",int(height*.043),bone)
-        write(d,left,height*.88,footer,"sans",int(height*.032),bone)
+        im=Image.new("RGB",(w,h),"#e4e5d7")
+        d=ImageDraw.Draw(im)
+        script="import {code,replica} from './components/code-correlation.ts'; console.log(JSON.stringify(code.map((_,i)=>replica(i))));"
+        rows=json.loads(subprocess.check_output(["node","--disable-warning=MODULE_TYPELESS_PACKAGE_JSON",
+            "--experimental-strip-types","--input-type=module","-e",script],cwd=site))
+        # Set two of the actual cyclic shifts as a small printer's device.
+        # Both complete 15-chip rows fit within the measured card crop.
+        cell=round(h*.048)
+        start=(w-15*cell)//2
+        for row, chips in enumerate([rows[2],rows[6]]):
+            y=round(h*.69)+row*cell
+            for col,chip in enumerate(chips):
+                x=start+col*cell
+                d.rectangle((x,y,x+cell-3,y+cell-3),fill="#365d54" if chip>0 else "#bbcab9")
+        word,colour="Source code","#163936"
+    d=ImageDraw.Draw(im)
+    size=int(h*(.24 if destination=="portfolio" else .22))
+    d.text((w*.5,h*.51),word,font=font("regular",size),fill=colour,anchor="mm",stroke_width=0)
+    return im
+
+
+def capsule_card(w,h):
+    source=Image.open(public/"precision/restored-frame.webp").convert("RGB")
+    # Keep the complete source frame number and target, omitting the duplicate
+    # status banner. The adjacent caption identifies this as generated data.
+    frame=source.crop((0,85,550,424))
+    bg=frame.getpixel((2,2))
+    im=Image.new("RGB",(w,h),bg)
+    width=round(w*.54)
+    height=round(width*frame.height/frame.width)
+    field=frame.resize((width,height),resample)
+    x,y=round(w*.045),round((h-height)*.54)
+    im.paste(field,(x,y))
+    d=ImageDraw.Draw(im)
+    left=round(w*.56)
+    write(d,left,h*.255,"Capsule","regular",int(h*.170),bone)
+    write(d,left,h*.417,"Review","italic",int(h*.170),bone)
+    write(d,left,h*.705,"Generated test image","sans",int(h*.060),"#cee2d5")
     return im
 
 def project(key,w,h):
     """Keep the subject legible in a small link preview; all numbers come from published records."""
-    colors={"capsule":("#112825","#f6f2df","#b6d984"),"tm":("#ebeee2","#172c27","#276351"),
+    if key=="capsule":
+        return capsule_card(w,h)
+    colors={"tm":("#ebeee2","#172c27","#276351"),
             "mrf":("#3a242d","#fff1de","#f3b6a4"),"asl":("#122d3e","#f7efdd","#9bd8dc")}
     bg,fg,accent=colors[key]
     im=Image.new("RGB",(w,h),bg);d=ImageDraw.Draw(im);left=int(.05*w)
@@ -95,28 +156,7 @@ def project(key,w,h):
     write(d,left,h*.075,caption[key],"sans",int(h*.047),accent)
     write(d,left,h*.18,titles[key],"regular",int(h*(.146 if key=="asl" else .17)),fg)
     y=int(h*.46)
-    if key=="capsule":
-        # Two actual captures from the reopened workspace. The source frame
-        # retains its generated-data notice; the note retains exact UI text.
-        write(d,left,h*.365,"Review. Save. Reopen.","sans",int(h*.052),fg)
-        fh=int(h*.48); fw=round(fh*640/480)
-        frame=Image.open(public/"precision/restored-frame.webp").convert("RGB")
-        im.paste(frame.resize((fw,fh),resample),(left,int(h*.465)))
-        nh=int(h*.62); nw=round(nh*295/310)
-        nx=w-left-nw; ny=int(h*.325)
-        # A restrained border distinguishes the real white application panel
-        # from the dark editorial canvas without adding invented UI chrome.
-        d.rectangle((nx-2,ny-2,nx+nw+1,ny+nh+1),outline=accent,width=2)
-        note=Image.open(public/"precision/restored-note.webp").convert("RGB")
-        im.paste(note.resize((nw,nh),resample),(nx,ny))
-        mid=left+fw+int(w*.045)
-        cy=int(h*.69)
-        d.line((mid,cy,nx-int(w*.035),cy),fill=accent,width=3)
-        ax=nx-int(w*.035)
-        d.line((ax-12,cy-9,ax,cy,ax-12,cy+9),fill=accent,width=3)
-        write(d,mid,h*.74,"Frame, bookmark","sans",int(h*.038),accent)
-        write(d,mid,h*.80,"and note retained","sans",int(h*.038),accent)
-    elif key=="tm":
+    if key=="tm":
         data=json.loads((site/"data/truemargin-publication.json").read_text())
         x0,x1=int(w*.095),int(w*.94);y0,y1=int(h*.46),int(h*.81)
         def yy_value(v):return round(y1-(v+.2)*(y1-y0)/1.2)
@@ -161,10 +201,10 @@ def save(im,path):
     path.parent.mkdir(parents=True,exist_ok=True);im.save(path,optimize=True)
     if path.parent.name=="github" and path.stat().st_size>1000000:raise ValueError(path)
 for directory,w,h in [("site",1200,630),("github",1280,640),("linkedin",1200,627)]:
-    save(identity(w,h),kit/directory/"home.png")
-    for key in ("capsule","tm","mrf","asl"):save(project(key,w,h),kit/directory/(key+".png"))
-save(identity(1584,396,banner=True),kit/"linkedin/banner.png")
-
-# The GitHub destination has its own hierarchy rather than a pasted-on label.
-save(identity(1200,627,footer="github.com/Kushrishi",code=True),kit/"linkedin/github.png")
-save(identity(1280,640,footer="github.com/Kushrishi",code=True),kit/"github/profile.png")
+    home=featured(w,h,"portfolio") if directory=="linkedin" else identity(w,h)
+    save(home,kit/directory/"home.png")
+    for key in ("capsule","tm","mrf","asl"):
+        save(project(key,w,h),kit/directory/(key+".png"))
+save(banner(),kit/"linkedin/banner.png")
+save(featured(1200,627,"code"),kit/"linkedin/github.png")
+save(featured(1280,640,"code"),kit/"github/profile.png")
