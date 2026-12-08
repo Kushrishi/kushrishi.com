@@ -12,7 +12,9 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A cold Ubuntu dependency install can take five minutes before the
+    # roughly ten-minute browser suite. Leave room to retain its evidence.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,9 +29,13 @@ jobs:
           NEXT_TELEMETRY_DISABLED: 1
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
+        timeout-minutes: 15
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portfolio-browser-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: error
           retention-days: 14

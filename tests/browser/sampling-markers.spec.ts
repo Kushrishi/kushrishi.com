@@ -1,4 +1,6 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect, type Locator, type TestInfo } from "@playwright/test";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import sharp from "sharp";
 
 type Marker = { x: number; y: number; width: number; height: number; pixels: number; momentAxisRatio: number };
@@ -9,6 +11,30 @@ type DOMMarker = {
 const maximumMomentAxisRatio = 1.30;
 const pointSelector = "svg[role='img'] + div[aria-hidden='true'] > span";
 const isElliptical = (marker: Marker) => marker.momentAxisRatio > maximumMomentAxisRatio;
+
+async function attachDiagnosticFile(testInfo: TestInfo, name: string, body: Buffer, contentType: "image/png" | "application/json") {
+  const extension = contentType === "image/png" ? "png" : "json";
+  const path = testInfo.outputPath(`${name}.${extension}`);
+  await mkdir(dirname(path), { recursive: true });
+  await writeFile(path, body);
+  await testInfo.attach(name, { path, contentType });
+}
+
+function logMarkerFailure(context: Record<string, unknown>, problems: string[], markers: Marker[], domMarkers: DOMMarker[]) {
+  const limit = 20;
+  console.error("SAMPLING_MARKER_DIAGNOSTIC " + JSON.stringify({
+    context, maximumMomentAxisRatio,
+    problems: problems.slice(0, limit),
+    paintedCount: markers.length, domCount: domMarkers.length,
+    painted: markers.slice(0, limit).map((marker, index) => ({ index, ...marker })),
+    dom: domMarkers.slice(0, limit).map((marker, index) => ({ index, ...marker })),
+    omitted: {
+      problems: Math.max(0, problems.length - limit),
+      painted: Math.max(0, markers.length - limit),
+      dom: Math.max(0, domMarkers.length - limit),
+    },
+  }));
+}
 
 async function renderedMarkerGeometry(points: Locator): Promise<DOMMarker[]> {
   return points.evaluateAll(elements => elements.map(element => {
@@ -146,14 +172,21 @@ for (const viewport of viewports) {
               return problems();
             }, { timeout: 6000, intervals: [100, 250, 500],
               message: `${scheme}, ${state.rate}/s, ${state.blind ? "samples alone" : "waves visible"}: screen-space circular observations` }).toEqual([]);
+          } catch (error) {
+            const failures = problems();
+            if (failures.length) logMarkerFailure({
+              project: testInfo.project.name, retry: testInfo.retry,
+              viewport, scheme, ...state, devicePixelRatio: deviceScale,
+            }, failures, markers, domMarkers);
+            throw error;
           } finally {
             const name = `sampling-${viewport.width}-${scheme}-${state.rate}-${state.blind ? "samples" : "waves"}`;
-            if (screenshot.length) await testInfo.attach(name, { body: screenshot, contentType: "image/png" });
-            await testInfo.attach(`${name}-geometry`, { body: Buffer.from(JSON.stringify({
+            if (screenshot.length) await attachDiagnosticFile(testInfo, name, screenshot, "image/png");
+            await attachDiagnosticFile(testInfo, `${name}-geometry`, Buffer.from(JSON.stringify({
               rate: state.rate, blind: state.blind, scheme, viewport,
               screenshotScale: "device", devicePixelRatio: deviceScale,
               maximumMomentAxisRatio, color, markers, domMarkers, problems: problems(),
-            }, null, 2)), contentType: "application/json" });
+            }, null, 2)), "application/json");
           }
         }
       }
@@ -190,15 +223,22 @@ test.describe("painted marker shape calibration", () => {
         const screenshot = await plot.screenshot({ animations: "disabled", scale: "device" });
         const markers = await paintedMarkers(screenshot, color, deviceScale);
         const domMarkers = await renderedMarkerGeometry(points);
-        await testInfo.attach(`marker-oracle-${control.name}`, { body: screenshot, contentType: "image/png" });
-        await testInfo.attach(`marker-oracle-${control.name}-geometry`, {
-          body: Buffer.from(JSON.stringify({
-            control, rate: 5, blind: false, scheme: "light", devicePixelRatio: deviceScale,
-            screenshotScale: "device", maximumMomentAxisRatio, color, markers, domMarkers,
-            scope: "Known test-only transform of the actual plot. Shape acceptance below uses painted pixels, independently of DOM geometry checks.",
-          }, null, 2)),
-          contentType: "application/json",
+        const failures: string[] = [];
+        if (markers.length !== 6) failures.push(`${control.name}: painted ${markers.length} observations; expected 6`);
+        markers.forEach((marker, index) => {
+          if (isElliptical(marker) !== control.elliptical)
+            failures.push(`${control.name}, observation ${index}: painted principal-axis ratio ${marker.momentAxisRatio}; expected elliptical=${control.elliptical}`);
         });
+        if (failures.length) logMarkerFailure({
+          project: testInfo.project.name, retry: testInfo.retry, control,
+          rate: 5, blind: false, scheme: "light", devicePixelRatio: deviceScale,
+        }, failures, markers, domMarkers);
+        await attachDiagnosticFile(testInfo, `marker-oracle-${control.name}`, screenshot, "image/png");
+        await attachDiagnosticFile(testInfo, `marker-oracle-${control.name}-geometry`, Buffer.from(JSON.stringify({
+          control, rate: 5, blind: false, scheme: "light", devicePixelRatio: deviceScale,
+          screenshotScale: "device", maximumMomentAxisRatio, color, markers, domMarkers,
+          scope: "Known test-only transform of the actual plot. Shape acceptance below uses painted pixels, independently of DOM geometry checks.",
+        }, null, 2)), "application/json");
         expect(markers, `${control.name}: all six painted observations remain present`).toHaveLength(6);
         markers.forEach((marker, index) => {
           expect(isElliptical(marker), `${control.name}, observation ${index}: painted principal-axis ratio ${marker.momentAxisRatio}`)
