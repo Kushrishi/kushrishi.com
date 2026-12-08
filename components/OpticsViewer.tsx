@@ -62,7 +62,7 @@ export function OpticsViewer({ close }: { close: () => void }) {
       <header>
         <div>
           <p className="ob-label">Optical assembly</p>
-          <h2 id="optics-title">Inside the receiver</h2>
+          <h2 id="optics-title">Inside the imaging assembly</h2>
         </div>
         <button type="button" onClick={() => dialog.current?.close()}>
           Close
@@ -71,7 +71,7 @@ export function OpticsViewer({ close }: { close: () => void }) {
       <div className={styles.viewport} data-state={state}>
         <canvas
           ref={canvas}
-          aria-label="Interactive model of a conceptual optical receiver"
+          aria-label="Interactive model of a conceptual imaging assembly"
           onPointerDown={(e) => {
             if (state !== "ready") return;
             pointer.current = { x: e.clientX, y: e.clientY, angle, pitch };

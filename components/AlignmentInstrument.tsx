@@ -89,7 +89,7 @@ export function AlignmentInstrument() {
           <span>Reference</span>
           <span>Displaced</span>
         </div>
-        <p className={styles.explanation}>Shift 17 contours along one axis in model units. Align restores overlap at zero. Reset restores +0.42. <a href="#truemargin">Can agreement hide error?</a></p>
+        <p className={styles.explanation}>Whether comparing aerial images or medical scans, alignment places corresponding structures in a common coordinate system. Here two identical synthetic contour fields differ only by a translation. Slide one until they coincide. <a href="#truemargin">Can agreement hide error?</a></p>
       </figcaption>
       </figure>}
     </details>

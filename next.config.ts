@@ -7,6 +7,12 @@ const indexable = process.env.VERCEL_ENV === "production" ||
 
 const nextConfig: NextConfig = {
   env: { PORTFOLIO_INDEXABLE: String(indexable) },
+  async redirects() {
+    return [
+      { source: "/research/model-regression-forensics/:path*", destination: "/research/prediction-diff/:path*", permanent: true },
+      { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/navigation-replay/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return indexable ? [] : [
       {

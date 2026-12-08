@@ -9,8 +9,8 @@ const description = "C++/Python recording replay and CPU inference, alongside an
 export const metadata: Metadata = {
   title: "Navigation & Replay | Kush Rishi",
   description,
-  alternates: { canonical: "/projects/autonomy-simulation-lab" },
-  openGraph: { title: "Navigation & Replay | Kush Rishi", description, url: "/projects/autonomy-simulation-lab", type: "website" },
+  alternates: { canonical: "/projects/navigation-replay" },
+  openGraph: { title: "Navigation & Replay | Kush Rishi", description, url: "/projects/navigation-replay", type: "website" },
   twitter: { card: "summary_large_image", title: "Navigation & Replay | Kush Rishi", description },
 };
 
@@ -20,8 +20,8 @@ export default function Page() {
       project="spatial"
       question="Inspect a navigation estimate against simulated truth, then compare software runs on the same recording."
       contribution="I implemented and measured a crop-aware preprocessing path for native image replay. A separate browser simulator makes planning and localization inspectable."
-      summary="The browser simulator shows how positions are estimated on a map. In a separate native replay experiment, crop-aware preprocessing reduced median whole-process time by 8.97% over three paired trials on one Linux host, with identical recorded model outputs. Independent first-use qualification remains unfinished. The repository and historical records use the name Autonomy Simulation Lab."
-      status="Browser maintenance / native release qualification pending"
+      summary="The browser simulator shows how positions are estimated on a map. In a separate native replay experiment, crop-aware preprocessing reduced median whole-process time by 8.97% over three paired trials on one Linux host, with identical recorded model outputs. An independent installation of the native tool has yet to be verified. The repository and historical records use the name Autonomy Simulation Lab."
+      status="Browser simulator · experimental native replay"
       stack="C++ / Python / TypeScript / React"
       links={[
         { label: "Live simulator", href: "https://kushrishi.github.io/autonomy-simulation-lab/" },

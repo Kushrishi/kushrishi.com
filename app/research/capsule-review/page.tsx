@@ -31,9 +31,9 @@ export default function Page() {
     <LaunchPage
       project="capsule"
       question="Follow one frame from a generated image sequence into a saved, reopened review."
-      contribution="I built the local image-review software and evaluated whether score-guided frame selection could reach more blood-positive sequences."
-      summary="The software lets a reviewer revisit omitted frames and carry notes between workspaces. In a separate six-exam comparison at a 10% image budget, score-per-bin selection reached 49.35% of positive annotation runs and uniform sampling reached 50.62%. Clinical reader benefit remains untested."
-      status="Active software development / locked study complete"
+      contribution="I built a local capsule-endoscopy review tool and tested whether score-guided selection reaches more blood-positive annotation runs than uniform sampling."
+      summary="Reviewers can revisit omitted frames and carry notes between workspaces. The study covered ten examinations. At a 10% image budget, mean annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across the six examinations with positive runs. Clinical reader benefit remains untested."
+      status="Local viewer · ten-examination study"
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
         { label: "Code", href: repo },
@@ -66,15 +66,16 @@ export default function Page() {
                 Portable projects preserve the images, their identities and the
                 review state so a project can be saved, closed and reopened
                 elsewhere. Generated browser checks verify restored state and
-                image-byte hashes. Current packages are limited to 25,000 images
-                and 512 MiB; whole-examination capacity is still being
-                qualified.
+                image-byte hashes. The default archive supports up to 512 MiB;
+                the opt-in version 2 supports up to 768 MiB and requires a
+                compatible reader. Both allow up to 25,000 imported images.
+                These are format limits, not a claim of whole-examination capacity.
               </p>
               <p>
                 <a href={`${repo}/tree/main/src/capsule_review`}>
                   Viewer and selection code
                 </a>{" "}
-                · <a href={`${repo}/pull/115`}>Portable-project verification</a>{" "}
+                · <a href={`${repo}/pull/134`}>Portable-project verification</a>{" "}
                 · <a href={`${repo}/tree/main/tests`}>Tests</a>
               </p>
               <figure className="project-figure">
@@ -117,7 +118,7 @@ export default function Page() {
               >
                 <code>
                   {
-                    "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install -e .\ncapsule-review serve"
+                    "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install -e .\ncapsule-review --data-dir ./demo-workspace serve"
                   }
                 </code>
               </pre>

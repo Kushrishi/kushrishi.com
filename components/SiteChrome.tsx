@@ -53,7 +53,7 @@ export function Footer() {
           <details>
             <summary>Privacy</summary>
             <p>
-              Theme and sound preferences are stored in this browser. Search uses public portfolio sources. Questions are not saved.
+              Theme and sound preferences are stored in this browser. Portfolio search runs locally; its search terms are not sent to a server.
             </p>
           </details>
         </div>

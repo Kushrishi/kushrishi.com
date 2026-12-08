@@ -33,7 +33,7 @@ test("dark pages remain accessible and fit mobile and desktop", async ({ browser
     const context = await browser.newContext({ baseURL, colorScheme: "dark", viewport: { width, height: 900 } });
     const page = await context.newPage();
     try {
-      for (const route of ["/", "/cv", "/research/capsule-review", "/research/truemargin", "/research/model-regression-forensics", "/projects/autonomy-simulation-lab"]) {
+      for (const route of ["/", "/cv", "/research/capsule-review", "/research/truemargin", "/research/prediction-diff", "/projects/navigation-replay"]) {
         await page.goto(route);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
@@ -60,7 +60,7 @@ test("mobile overview introduces biomedical work and links to supporting project
   await workLink.click();
   const work = page.locator("#work");
   await expect(work).toBeInViewport();
-  for (const path of ["/research/capsule-review", "/research/truemargin", "/research/model-regression-forensics", "/projects/autonomy-simulation-lab"]) {
+  for (const path of ["/research/capsule-review", "/research/truemargin", "/research/prediction-diff", "/projects/navigation-replay"]) {
     await expect(work.locator(`a[href="${path}"]`).first()).toBeVisible();
   }
 });

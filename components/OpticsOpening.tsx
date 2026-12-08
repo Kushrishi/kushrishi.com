@@ -2,24 +2,25 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { OpticsViewer } from "./OpticsViewer";
+import { useLinkedDisclosure } from "./useLinkedDisclosure";
 import styles from "./OpticsOpening.module.css";
 
 const views = [
   {
     label: "Assembly",
-    note: "An exploded view of a conceptual optical receiver.",
+    note: "An exploded view of a conceptual imaging assembly.",
   },
   {
     label: "Iris",
-    note: "Overlapping blades change the clear opening through which light can pass.",
+    note: "Overlapping blades change the aperture, controlling how much light enters the camera.",
   },
   {
     label: "Glass",
-    note: "Curved optical surfaces bend the light that passes through the assembly.",
+    note: "Curved optical surfaces bend light to form an image on the sensor.",
   },
   {
     label: "Sensor",
-    note: "The pixel array at the focal plane samples arriving light across its surface.",
+    note: "The pixel array samples light at discrete positions. Those measurements become image pixel values.",
   },
 ];
 
@@ -28,6 +29,7 @@ function subscribeTheme(update: () => void) {
   return () => window.removeEventListener("theme-change", update);
 }
 export function OpticsOpening() {
+  const disclosure = useLinkedDisclosure();
   const theme = useSyncExternalStore(
     subscribeTheme,
     () => document.documentElement.dataset.theme || "system",
@@ -44,11 +46,11 @@ export function OpticsOpening() {
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
-    <details className="alignment-extra ob-container" onToggle={e => setOpen(e.currentTarget.open)}><summary>Optical receiver</summary>
+    <details ref={disclosure} id="imaging-optics" className="alignment-extra ob-container" onToggle={e => setOpen(e.currentTarget.open)}><summary>Imaging optics</summary>
     {open && <section
       className={styles.hero}
       data-optic={view}
-      aria-label="Optical receiver study"
+      aria-label="Conceptual imaging assembly"
     >
       <div className={styles.stage} aria-hidden="true">
         <picture className={styles.image}>
@@ -73,8 +75,8 @@ export function OpticsOpening() {
         {view > 0 && <div className={styles.macro} key={view} />}
       </div>
       <div className={styles.copy}>
-        <h2>Inside the receiver</h2>
-        <p className={styles.intro}>Inspect the iris, glass and sensor of a conceptual optical assembly. Rotate the model to see how the parts fit together.</p>
+        <h2>Inside the imaging assembly</h2>
+        <p className={styles.intro}>Aerial survey cameras and capsule endoscopes both use lenses and sensors to capture images. This conceptual camera shows how the parts of a general imaging system fit together.</p>
       </div>
       <figure className={styles.inspector}>
         <div
@@ -117,6 +119,8 @@ export function OpticsOpening() {
           }}
         />
       )}
-    </section>}</details>
+    </section>}
+    <noscript><p>The iris, lenses and sensor are shown in the <a href="/optics/light-pocket.webp">imaging assembly illustration</a>.</p></noscript>
+    </details>
   );
 }

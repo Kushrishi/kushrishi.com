@@ -21,6 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs tests/portfolio-search.test.mjs
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1

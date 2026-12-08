@@ -72,7 +72,11 @@ for (const orientation of ["portrait", "landscape"] as const) {
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator("h1")).toHaveAccessibleName(/^Kush Rishi\.?$/i);
     await expect(page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Work" })).toBeInViewport();
-    await page.getByText("Optical receiver", { exact:true }).tap();
+    await page.getByText("How a receiver finds a signal", { exact:true }).tap();
+    await page.getByRole("button", { name: "Find peak", exact: true }).tap();
+    await expect(page.getByRole("slider", { name: /Trial delay/ })).toHaveValue("6");
+    await page.getByText("How a receiver finds a signal", { exact:true }).tap();
+    await page.getByText("Imaging optics", { exact:true }).tap();
     await page.getByRole("button", { name: "Glass", exact: true }).tap();
     await expect(page.getByRole("button", { name: "Glass", exact: true })).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -89,5 +93,5 @@ test("the light table offers touch controls for a saved navigation measurement",
   await position.tap();
   await expect(position).toHaveAttribute("aria-pressed","true");
   await expect(work.locator("figcaption")).toContainText("(8.31, 13.87)");
-  await expect(work.getByRole("link",{name:/Open Navigation & Replay/})).toHaveAttribute("href","/projects/autonomy-simulation-lab");
+  await expect(work.getByRole("link",{name:/Open Navigation & Replay/})).toHaveAttribute("href","/projects/navigation-replay");
 });

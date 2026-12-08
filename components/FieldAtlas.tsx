@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { FieldAtlasArt, type Plate } from "./FieldAtlasArt";
+import { FieldAtlasArt, correlationEndpoint, type Plate } from "./FieldAtlasArt";
 import styles from "./FieldAtlas.module.css";
 
 import { atlasProjects, atlasProjectIds } from "./atlas/projects";
@@ -54,14 +54,12 @@ const specimens: Specimen[] = [
     details: [
       {
         name: "Agreement",
-        x: 555,
-        y: 123,
+        ...correlationEndpoint("aaa0053"),
         note: "For anatomy aaa0053, both registration spread (0.890) and inverse consistency (0.917) tracked the known error closely.",
       },
       {
         name: "Exception",
-        x: 555,
-        y: 326,
+        ...correlationEndpoint("aaa0069"),
         note: "For anatomy aaa0069, both associations were weak. Spread was 0.033 and inverse consistency was −0.098.",
       },
     ],
@@ -122,6 +120,11 @@ const plateHeight = 430;
 const lensRadius = 66;
 const bound = (v: number, limit: number) => Math.max(2, Math.min(limit - 2, v));
 
+// Percentage transforms use the circular hit target's own diameter.
+function gripTransform(x: number, y: number) {
+  return `translate(${(x / (2 * lensRadius) - .5) * 100}%, ${(y / (2 * lensRadius) - .5) * 100}%)`;
+}
+
 function MagnifierIcon() {
   return (
     <svg
@@ -146,17 +149,23 @@ function MagnifierIcon() {
 function PlateViewer({ specimen }: { specimen: Specimen }) {
   const { details } = specimen;
   const [detail, setDetail] = useState(0);
-  const [point, setPoint] = useState({ x: details[0].x, y: details[0].y });
+  const [onDetail, setOnDetail] = useState(true);
+  const point = useRef({ x: details[0].x, y: details[0].y });
+  const lens = useRef<SVGGElement>(null);
+  const magnified = useRef<SVGUseElement>(null);
+  const grip = useRef<HTMLSpanElement>(null);
+  const frame = useRef(0);
+  const atDetail = useRef(true);
   const [ready, setReady] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
-  const drag = useRef<number | null>(null);
+  const drag = useRef<{ id: number; rect: DOMRect; startX: number; startY: number; offsetX: number; offsetY: number; moving: boolean } | null>(null);
   const serial = useId().replace(/[^A-Za-z0-9_-]/g, "");
   const art = serial + "-slide",
     aperture = serial + "-aperture",
     rim = serial + "-rim";
   const chosen = details[detail];
-  const atDetail =
-    Math.abs(chosen.x - point.x) < 1 && Math.abs(chosen.y - point.y) < 1;
+  const initial = details[0];
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   useEffect(() => {
     const element = svg.current;
@@ -178,26 +187,56 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
     return () => observer.disconnect();
   }, []);
 
+  function paint() {
+    frame.current = 0;
+    const { x, y } = point.current;
+    lens.current?.setAttribute("transform", `translate(${x} ${y})`);
+    magnified.current?.setAttribute("transform", `scale(2.2) translate(${-x} ${-y})`);
+    if (grip.current) grip.current.style.transform = gripTransform(x, y);
+  }
+  function move(x: number, y: number, active = chosen) {
+    point.current = { x: bound(x, plateWidth), y: bound(y, plateHeight) };
+    const match = Math.abs(active.x - point.current.x) < 1 && Math.abs(active.y - point.current.y) < 1;
+    if (match !== atDetail.current) {
+      atDetail.current = match;
+      setOnDetail(match);
+    }
+    if (!frame.current) frame.current = requestAnimationFrame(paint);
+  }
   function selectDetail(index: number) {
     setDetail(index);
-    setPoint({ x: details[index].x, y: details[index].y });
+    move(details[index].x, details[index].y, details[index]);
   }
-  function positionAt(event: PointerEvent<SVGSVGElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    setPoint({
-      x: bound(
-        ((event.clientX - rect.left) * plateWidth) / rect.width,
-        plateWidth,
-      ),
-      y: bound(
-        ((event.clientY - rect.top) * plateHeight) / rect.height,
-        plateHeight,
-      ),
-    });
+  function positionAt(event: PointerEvent<HTMLDivElement>, gesture: NonNullable<typeof drag.current>) {
+    const { rect, offsetX, offsetY } = gesture;
+    move((event.clientX - rect.left) * plateWidth / rect.width + offsetX,
+      (event.clientY - rect.top) * plateHeight / rect.height + offsetY);
+  }
+  function startGesture(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary) { drag.current = null; return; }
+    if (event.button !== 0 || !svg.current) return;
+    const moving = event.pointerType !== "touch" || event.target === grip.current;
+    const rect = svg.current.getBoundingClientRect();
+    const onGrip = event.target === grip.current;
+    drag.current = { id: event.pointerId, rect, startX: event.clientX, startY: event.clientY, moving,
+      offsetX: onGrip ? point.current.x - (event.clientX - rect.left) * plateWidth / rect.width : 0,
+      offsetY: onGrip ? point.current.y - (event.clientY - rect.top) * plateHeight / rect.height : 0,
+    };
+    if (moving) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      positionAt(event, drag.current);
+    }
+  }
+  function endGesture(event: PointerEvent<HTMLDivElement>) {
+    const current = drag.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (current.moving || Math.hypot(event.clientX - current.startX, event.clientY - current.startY) < 8)
+      positionAt(event, current);
+    drag.current = null;
   }
   function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
     const step = event.shiftKey ? 30 : 10;
-    let { x, y } = point;
+    let { x, y } = point.current;
     switch (event.key) {
       case "ArrowUp":
         y -= step;
@@ -219,7 +258,7 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
         return;
     }
     event.preventDefault();
-    setPoint({ x: bound(x, plateWidth), y: bound(y, plateHeight) });
+    move(x, y);
   }
 
   return (
@@ -233,6 +272,16 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
         role="group"
         tabIndex={0}
         onKeyDown={handleKeys}
+        onPointerDown={startGesture}
+        onPointerMove={event => {
+          const current = drag.current;
+          if (current?.id === event.pointerId && current.moving) positionAt(event, current);
+        }}
+        onPointerUp={endGesture}
+        onPointerCancel={() => { drag.current = null; }}
+        onLostPointerCapture={event => {
+          if (event.target === event.currentTarget && drag.current?.id === event.pointerId) drag.current = null;
+        }}
         aria-label={`${specimen.name} magnifier. Use the arrow keys to move or Home to return to the selected detail.`}
       >
         <svg
@@ -240,18 +289,6 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
           viewBox="0 0 760 430"
           role="img"
           aria-label={specimen.alt}
-          onPointerDown={(event) => {
-            if (event.button !== 0 || !event.isPrimary) return;
-            drag.current = event.pointerId;
-            event.currentTarget.setPointerCapture(event.pointerId);
-            positionAt(event);
-          }}
-          onPointerMove={(event) => {
-            if (drag.current === event.pointerId) positionAt(event);
-          }}
-          onLostPointerCapture={() => {
-            drag.current = null;
-          }}
         >
           <defs>
             <g id={art}>
@@ -263,7 +300,7 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
               <FieldAtlasArt plate={specimen.id} loadImages={ready} />
             </g>
             <clipPath id={aperture}>
-              <circle cx={point.x} cy={point.y} r={lensRadius - 5} />
+              <circle r={lensRadius - 5} />
             </clipPath>
             <linearGradient
               id={rim}
@@ -282,35 +319,30 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
             </linearGradient>
           </defs>
           <use href={`#${art}`} />
-          <g aria-hidden="true">
+          <g ref={lens} transform={`translate(${initial.x} ${initial.y})`} aria-hidden="true">
             <circle
-              cx={point.x + 3}
-              cy={point.y + 6}
+              cx="3"
+              cy="6"
               r={lensRadius + 2}
               fill="#071a1c"
               opacity=".28"
             />
             <circle
-              cx={point.x}
-              cy={point.y}
               r={lensRadius + 1}
               fill="#302d25"
             />
             <circle
-              cx={point.x}
-              cy={point.y}
               r={lensRadius - 1}
               fill={`url(#${rim})`}
             />
             <g clipPath={`url(#${aperture})`}>
               <use
                 href={`#${art}`}
-                transform={`translate(${point.x} ${point.y}) scale(2.2) translate(${-point.x} ${-point.y})`}
+                ref={magnified}
+                transform={`scale(2.2) translate(${-initial.x} ${-initial.y})`}
               />
             </g>
             <circle
-              cx={point.x}
-              cy={point.y}
               r={lensRadius - 5}
               stroke="#d7cbaa"
               strokeWidth="1.2"
@@ -318,15 +350,19 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
             />
           </g>
         </svg>
+        <span aria-hidden="true" className={styles.grip} ref={grip} style={{
+          width: `${2 * lensRadius / plateWidth * 100}%`,
+          transform: gripTransform(initial.x, initial.y),
+        }} />
       </div>
       <div className={styles.bar}>
-        <span>Move the loupe or choose a detail</span>
+        <span>Drag the lens, tap the image or choose a detail.</span>
         <div role="group" aria-label="Loupe details">
           {details.map((item, index) => (
             <button
               key={item.name}
               type="button"
-              aria-pressed={atDetail && index === detail}
+              aria-pressed={onDetail && index === detail}
               onClick={() => selectDetail(index)}
             >
               {item.name}
@@ -339,7 +375,7 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
         aria-live="polite"
         aria-atomic="true"
       >
-        <p>{atDetail ? chosen.note : specimen.alt}</p>
+        <p>{onDetail ? chosen.note : specimen.alt}</p>
         <span>
           {specimen.source}
           {specimen.id === "mrf" && (

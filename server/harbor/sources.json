@@ -107,7 +107,7 @@
       },
       {
         "cue": "save archive limit capacity package size full exam storage",
-        "text": "Portable projects currently support up to 25,000 images and 512 MiB. Whole-examination capacity is still being qualified."
+        "text": "Portable projects allow up to 25,000 imported images. The default v1 archive limit is 512 MiB; opt-in v2 supports 768 MiB and requires a v2-capable reader. These format limits do not establish whole-examination capacity."
       },
       {
         "cue": "negative result effect primary versus uniform points positive exams tied declined primary failure",
@@ -167,7 +167,7 @@
   {
     "id": "predictions",
     "title": "Prediction Diff",
-    "href": "/research/model-regression-forensics",
+    "href": "/research/prediction-diff",
     "keys": [
       "predictions",
       "classifier",
@@ -200,7 +200,7 @@
   {
     "id": "navigation",
     "title": "Navigation & Replay",
-    "href": "/projects/autonomy-simulation-lab",
+    "href": "/projects/navigation-replay",
     "keys": [
       "autonomy",
       "autonomy simulation lab",
@@ -219,7 +219,7 @@
       },
       {
         "cue": "native replay tool does recordings inference performance Linux qualification unfinished measured",
-        "text": "The separate native replay tool has a measured comparison on one Linux host. Its first-use release checks remain unfinished."
+        "text": "The separate native replay study reports timings on one Linux host. An independent installation of the native tool has yet to be verified."
       },
       {
         "cue": "results speed wall time performance runtime latency preprocessing unchanged outputs improvement faster measurement",
@@ -249,12 +249,16 @@
       "games",
       "swimming",
       "hardware",
-      "smartphones"
+      "smartphones",
+      "first pc",
+      "first computer",
+      "childhood",
+      "personal projects"
     ],
     "passages": [
       {
-        "cue": "hobbies spare time interests fun away outside desk leisure personal interests enjoy pastimes free time",
-        "text": "Outside work, Kush follows the Lakers, plays and collects retro games, and stays active. He competed in swimming at the provincial level in high school."
+        "cue": "hobbies spare time interests fun away outside desk leisure personal interests enjoy pastimes free time personal projects",
+        "text": "Outside work, Kush follows the NBA and supports the Los Angeles Lakers, plays and collects video games, works on personal projects and stays active. He competed in swimming at the provincial level in high school."
       },
       {
         "cue": "basketball NBA favorite favourite team root support Lakers sports fan",
@@ -269,8 +273,12 @@
         "text": "He enjoys playing and collecting retro games."
       },
       {
-        "cue": "hardware GPU smartphone computing curiosity interest computer hardware software",
-        "text": "He is interested in how hardware and software shape computing, from GPUs and smartphones to machine learning."
+        "cue": "hardware GPU smartphone computing curiosity interest computer hardware software technology imaging positioning evolution machine learning medical imaging research",
+        "text": "His interest in computer hardware and software has grown into positioning systems and imaging. His independent research explores medical image analysis and machine learning."
+      },
+      {
+        "cue": "first pc computer built build childhood age five 5 young started interest technology",
+        "text": "Kush built his first PC at age five."
       }
     ]
   },
@@ -288,11 +296,76 @@
     "passages": [
       {
         "cue": "signal bench sampling alias frequency hertz under sampling slower four cycles five samples 4 hz appear one",
-        "text": "In the signal bench, a 4 Hz cosine sampled five times per second produces points that also fit a 1 Hz cosine."
+        "text": "In the signal bench, a 4 Hz cosine sampled five times per second from its initial crest produces points that also fit a 1 Hz cosine."
       },
       {
         "cue": "frequency recover twelve samples nyquist alias experiment 12",
         "text": "At 12 samples per second, the lowest-frequency fit follows the original 4 Hz signal. These are synthetic, evenly spaced observations."
+      }
+    ]
+  },
+  {
+    "id": "positioning",
+    "title": "Coastal positioning",
+    "href": "/#range-study",
+    "keys": [
+      "coastal positioning",
+      "ranging",
+      "station geometry",
+      "trilateration"
+    ],
+    "passages": [
+      {
+        "cue": "coastal position range distance synthetic planar model geometry least squares track fictional terrain stations",
+        "text": "Coastal positioning fits three horizontal ranges by least squares at each of 25 independent positions. The stations and tracks use planar metres over fictional terrain."
+      },
+      {
+        "cue": "range bias offset station geometry spread clustered position error fix thirteen",
+        "text": "At fix 13 with a +4 m offset at station A, the position error is about 2.3 m with spread stations and 7.5 m with clustered stations."
+      }
+    ]
+  },
+  {
+    "id": "code-correlation",
+    "title": "Code correlation",
+    "href": "/#code-correlation",
+    "keys": [
+      "code correlation",
+      "ranging code",
+      "code delay",
+      "gnss acquisition",
+      "receiver acquisition"
+    ],
+    "passages": [
+      {
+        "cue": "gnss receiver acquisition code correlation ranging delay local replica detect match chips peak",
+        "text": "The code-correlation experiment aligns a local replica with a received 15-chip teaching code. Its unique normalized correlation peak is at six chips of delay."
+      },
+      {
+        "cue": "synthetic teaching code real satellite code doppler tracking noise limitations",
+        "text": "The experiment is noise-free and uses circular correlation of a teaching sequence, not a transmitted satellite code. Real acquisition also searches Doppler frequency, and tracking refines synchronization."
+      }
+    ]
+  },
+  {
+    "id": "imaging-optics",
+    "title": "Imaging optics",
+    "href": "/#imaging-optics",
+    "keys": [
+      "imaging optics",
+      "camera assembly",
+      "optical assembly",
+      "camera components",
+      "iris lens sensor"
+    ],
+    "passages": [
+      {
+        "cue": "imaging optics camera model aerial survey photogrammetry medical imaging capsule endoscopy lens sensor",
+        "text": "Aerial survey cameras and capsule endoscopes both use lenses and sensors to capture images. The optional exhibit illustrates a conceptual camera, not a calibrated optical instrument or GNSS receiver."
+      },
+      {
+        "cue": "iris glass pixel array aperture optical components light image sensor",
+        "text": "The exhibit shows the aperture, lens elements and pixel array of a general imaging assembly."
       }
     ]
   }

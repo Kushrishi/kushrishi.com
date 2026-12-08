@@ -3,6 +3,7 @@ import { Header, Footer } from "@/components/SiteChrome";
 import { ViewMeter } from "@/components/atlas/ViewMeter";
 import { RangeOpening } from "@/components/RangeOpening";
 import { OpticsOpening } from "@/components/OpticsOpening";
+import { CodeAcquisition } from "@/components/CodeAcquisition";
 import { FieldAtlas } from "@/components/FieldAtlas";
 import { SignalBench } from "@/components/SignalBench";
 import { PersonalChapter } from "@/components/PersonalChapter";
@@ -37,8 +38,9 @@ export default function Home() {
         <FieldAtlas />
         <section className="instrument-room" aria-label="Experiments">
           <SignalBench />
-          <AlignmentInstrument />
+          <CodeAcquisition />
           <OpticsOpening />
+          <AlignmentInstrument />
           <HarborArchive />
         </section>
         <PersonalChapter />

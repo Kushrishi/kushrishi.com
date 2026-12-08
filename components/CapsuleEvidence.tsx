@@ -34,7 +34,7 @@ export function CapsuleEvidence() {
       <figcaption>
         A run is a sequence of consecutive positive labels. Each of the six
         examinations with positive runs has equal weight. The score-guided
-        policy missed its primary comparison.{" "}
+        policy had lower mean run recall at the primary budget.{" "}
         <a href={report}>Read the locked result</a>.
       </figcaption>
     </figure>

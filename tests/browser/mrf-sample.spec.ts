@@ -54,7 +54,7 @@ test("MRF sample supports real case inspection and an offline downloaded workflo
   test.setTimeout(120_000); // Includes a second 1,969-row report inspection and offline file export.
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/research/model-regression-forensics");
+  await page.goto("/research/prediction-diff");
   await expect(page.locator(".launch-metadata")).toContainText("Maintenance");
   await expect(page.getByRole("link", { name: "Reproduce from source", exact: true })).toHaveAttribute("href", /8d72cc3afd07e93d5e3fb6906900c5b1b26078de/);
 

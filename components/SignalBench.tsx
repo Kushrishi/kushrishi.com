@@ -59,8 +59,7 @@ export function SignalBench() {
             or one?
           </h2>
           <p>
-            The source is a steady 4 Hz wave. Change how often you observe it
-            and see which slower waves can pass for the original.
+            A 4 Hz cosine starts at its crest. Take evenly spaced samples and see how a slower wave can leave the same measurements.
           </p>
         </div>
 

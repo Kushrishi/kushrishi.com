@@ -4,8 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 const stations = [
   ["Capsule Review", "/research/capsule-review"],
   ["Registration error", "/research/truemargin"],
-  ["Model comparison", "/research/model-regression-forensics"],
-  ["Spatial systems", "/projects/autonomy-simulation-lab"],
+  ["Model comparison", "/research/prediction-diff"],
+  ["Spatial systems", "/projects/navigation-replay"],
 ] as const;
 
 test("Atlas exercises have visible consequences and restore keyboard focus", async ({ page }) => {

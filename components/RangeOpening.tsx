@@ -34,7 +34,7 @@ export function RangeOpening({ children }: { children: ReactNode }) {
             <h1 id="home-title">Kush <i>Rishi</i></h1>
             <p>GNSS Analyst at Xona Space Systems</p>
             <a className={styles.research} href="#work">Independent research &amp; software <span aria-hidden="true">↓</span></a>
-            <div className={styles.mapLabel}>Synthetic coastal survey <span>Tap or drag along the track</span></div>
+            <div className={styles.mapLabel}>Fictional coast · planar model <span>Tap or drag along the track</span></div>
           </header>
           <svg className={styles.chart} viewBox="0 0 1000 608" role="img"
             aria-label={`Three range circles at fix ${sample + 1}. Estimated position is ${error.toFixed(1)} metres from the known point.`}
@@ -58,9 +58,9 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           <div className={styles.folio}><span>Fix {String(sample+1).padStart(2,"0")} / 25</span><output aria-live="polite">{error.toFixed(1)} <small>m</small></output><span>Position error</span></div>
         </div>
         <figcaption className={styles.controls}>
-          <div className={styles.intro}><h2>Coastal <i>traverse.</i></h2><p>Choose a position on the map or use the slider. Offset one range to see the two tracks separate.</p></div>
+          <div className={styles.intro}><h2>Coastal <i>positioning.</i></h2><p>Three stations measure the distance to a moving point. Change one range to see how far the estimated position moves.</p></div>
           <div className={styles.parameters}>
-            <label htmlFor="range-position">Survey position <output htmlFor="range-position">{sample + 1} / 25</output></label>
+            <label htmlFor="range-position">Track position <output htmlFor="range-position">{sample + 1} / 25</output></label>
             <input id="range-position" type="range" aria-valuetext={`Fix ${sample + 1} of ${traverse.length}`} min="0" max="24" value={sample} onChange={event=>setSample(+event.target.value)} />
             <label htmlFor="range-bias">Station A range offset <output htmlFor="range-bias">{bias > 0 ? "+" : ""}{bias} m</output></label>
             <input id="range-bias" type="range" aria-valuetext={`${bias} metres`} min="-6" max="6" value={bias} onChange={event=>setBias(+event.target.value)} />
@@ -70,11 +70,11 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           </fieldset></div>
         </figcaption>
         <details className={styles.explain}><summary>How the fix works</summary>
-          <p>This two-dimensional synthetic survey fits three horizontal ranges at each of 25 positions by least squares. Select a position on the map or use the slider. Change the offset at station A or move the stations closer together to compare the tracks. At zero offset the tracks coincide.</p>
-          <p>The relief is fictional. The calculation omits elevation, satellite orbits and clock error. It uses no employer data.</p>
+          <p>Each circle shows a measured distance from one station. At each of 25 points, a least-squares fit finds the position that best matches the three ranges. Set the offset to zero and the tracks coincide.</p>
+          <p>The terrain is an illustration. Only the overlaid stations, tracks and circles share model coordinates. Distances are planar metres. A GNSS solution would also account for satellite motion and clock errors.</p>
         </details>
       </figure>
-      <div className={styles.directory}><p>My independent work explores signals, images, spatial data and machine learning.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
+      <div className={styles.directory}><p>Explore independent projects in image analysis, spatial measurement and machine learning.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
     </section>
   );
 }

@@ -117,14 +117,24 @@
 .ground {
   fill: var(--specimen-ground);
 }
-.stage svg {
+.stage > svg {
   display: block;
   width: 100%;
   height: auto;
   user-select: none;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: crosshair;
 }
+.grip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+.grip:active { cursor: grabbing; }
 .stage:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
@@ -291,7 +301,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stage svg {
+  .stage > svg {
     animation: place-print 280ms ease-out both;
   }
   @keyframes place-print {

@@ -10,8 +10,8 @@ const description = "Compare classifier releases and inspect changed predictions
 export const metadata: Metadata = {
   title: "Prediction Diff | Kush Rishi",
   description,
-  alternates: { canonical: "/research/model-regression-forensics" },
-  openGraph: { title: "Prediction Diff | Kush Rishi", description, url: "/research/model-regression-forensics", type: "website" },
+  alternates: { canonical: "/research/prediction-diff" },
+  openGraph: { title: "Prediction Diff | Kush Rishi", description, url: "/research/prediction-diff", type: "website" },
   twitter: { card: "summary_large_image", title: "Prediction Diff | Kush Rishi", description },
 };
 

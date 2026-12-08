@@ -2,31 +2,40 @@ import cases from "@/data/registration.json";
 
 export type Plate = "capsule" | "truemargin" | "mrf" | "autonomy";
 
+const correlationY = (rho: number) => 305 - rho * 195;
+
+export function correlationEndpoint(id: string) {
+  const sample = cases.find(row => row.id === id);
+  if (!sample) throw new Error("Unknown registration case");
+  return { x: 558, y: correlationY(sample.ice) };
+}
+
 function RegistrationPlate() {
-  const y = (correlation: number) => 306 - correlation * 200;
+  const y = correlationY;
   return (
     <g>
       <path fill="#d8d5bc" d="M73 34 679 44 673 410 67 397z" />
       <path fill="#f5f0d8" d="M80 27 688 35 679 402 73 390z" />
       <g fill="#243c36" fontFamily="Arial, sans-serif">
         <text x="116" y="74" fontSize="16">
-          Association with known spatial error
+          Spearman ρ with known spatial error
         </text>
-        <text x="207" y="366" fontSize="15" textAnchor="middle">
+        <text x="116" y="94" fontSize="12">Within each anatomy · negative values indicate an inverse association</text>
+        <text x="207" y="374" fontSize="15" textAnchor="middle">
           Registration spread
         </text>
-        <text x="558" y="366" fontSize="15" textAnchor="middle">
+        <text x="558" y="374" fontSize="15" textAnchor="middle">
           Inverse consistency
         </text>
-        {[0, 0.5, 1].map((value) => (
+        {[-0.2, 0, 0.5, 1].map((value) => (
           <g key={value}>
             <path
               d={`M146 ${y(value)}h454`}
-              stroke="#bec2ae"
+              stroke={value === 0 ? "#758377" : "#bec2ae"}
               strokeDasharray="2 5"
             />
             <text x="130" y={y(value) + 4} fontSize="12" textAnchor="end">
-              {value.toFixed(1)}
+              {value.toFixed(1).replace("-", "−")}
             </text>
           </g>
         ))}

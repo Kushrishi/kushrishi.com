@@ -119,7 +119,7 @@ const unpublishedDetail =
 const publicDownload =
   /\b(download|downloads)\b.{0,32}\b(cv|resume|résumé|pdf|report)\b/i;
 const foreign =
-  /\b(?:restaurant|pizza|marine biology|crypto|wife|mortgage|recipe|scholarship|phone number|home town|birthday|proprietary|patents?|awards? won)\b/i;
+  /\b(?:anime|restaurant|pizza|marine biology|crypto|wife|mortgage|recipe|scholarship|phone number|home town|birthday|proprietary|patents?|awards? won)\b/i;
 const explicit: Record<string, RegExp> = {
   capsule: /capsule|endoscop|galar/,
   registration:
@@ -129,6 +129,8 @@ const explicit: Record<string, RegExp> = {
   navigation:
     /autonomy|native replay|replay (?:tool|navigation)|navigation (?:output|replay)|spatial simulator/,
   sampling: /signal bench|sampling experiment|aliasing|\d\s*hz/,
+  "imaging-optics": /imaging optics|optical (?:assembly|receiver)|camera (?:model|assembly|components)|conceptual camera|\bcamera\b.{0,50}\breceiver\b|aerial (?:survey )?cameras?/,
+  "code-correlation": /code correlation|code delay|ranging code|receiver acquisition/,
 };
 // Only canonical terms from the approved corpus may be emitted. Sorting eliminates original phrasing;
 // words outside that vocabulary, visitor identifiers and unmatched numbers are never transmitted.

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const routes = [
   "/", "/cv", "/research/capsule-review", "/research/truemargin",
-  "/research/model-regression-forensics", "/projects/autonomy-simulation-lab",
+  "/research/prediction-diff", "/projects/navigation-replay",
 ];
 
 for (const width of [320, 1280]) {
@@ -37,7 +37,7 @@ for (const width of [320, 768]) {
 
 test("large-text evidence tables scroll with the keyboard without widening the page", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  await page.goto("/projects/autonomy-simulation-lab");
+  await page.goto("/projects/navigation-replay");
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   const timings = page.getByRole("region", { name: "Recorded inference timings" });
   await timings.focus();

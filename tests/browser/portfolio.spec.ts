@@ -7,8 +7,8 @@ const routes = [
   "/cv",
   "/research/capsule-review",
   "/research/truemargin",
-  "/research/model-regression-forensics",
-  "/projects/autonomy-simulation-lab",
+  "/research/prediction-diff",
+  "/projects/navigation-replay",
 ];
 test("unknown routes show a branded, noindex 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
@@ -152,8 +152,8 @@ test("hero is keyboard operable and distinguishes biomedical and supporting work
     await expect(page.locator("#" + id).getByRole("link")).toBeVisible();
   }
   const supporting = page.locator("#supporting");
-  await expect(supporting.getByRole("link", { name: /Prediction Diff/ })).toHaveAttribute("href", "/research/model-regression-forensics");
-  await expect(supporting.getByRole("link", { name: /Navigation & Replay/ })).toHaveAttribute("href", "/projects/autonomy-simulation-lab");
+  await expect(supporting.getByRole("link", { name: /Prediction Diff/ })).toHaveAttribute("href", "/research/prediction-diff");
+  await expect(supporting.getByRole("link", { name: /Navigation & Replay/ })).toHaveAttribute("href", "/projects/navigation-replay");
 
 });
 
@@ -179,7 +179,7 @@ for (const width of [320, 390, 768, 1440]) {
           await img.evaluate((i) => (i as HTMLImageElement).naturalWidth),
         ).toBeGreaterThan(0);
       }
-      if (route === "/projects/autonomy-simulation-lab") {
+      if (route === "/projects/navigation-replay") {
         await page.getByText("Inspect exact recorded timings", { exact: true }).click();
         await expect(page.locator(".exact-timings")).toBeVisible();
         await expect(page.locator(".exact-timings")).toContainText("3.9802216890020645");
@@ -319,9 +319,25 @@ test("Capsule project has a reachable overview, evidence and share metadata", as
   }
 });
 
+test("code correlation supports keyboard and direct peak selection", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("How a receiver finds a signal", { exact: true }).click();
+  const exhibit = page.getByRole("region", { name: "Find the match." });
+  const delay = exhibit.getByRole("slider", { name: /Trial delay/ });
+  await expect(delay).toHaveValue("2");
+  await expect(exhibit.locator('p[aria-live="polite"]')).toContainText("-0.07");
+  await delay.press("Home");
+  await expect(delay).toHaveValue("0");
+  await exhibit.getByRole("button", { name: "Find peak" }).press("Enter");
+  await expect(delay).toHaveValue("6");
+  await expect(exhibit.locator('p[aria-live="polite"]')).toContainText("15/15 chips agree");
+  await expect(exhibit.locator('p[aria-live="polite"] strong')).toHaveText("1.00");
+  await expect(page.locator("#atlas-canvas")).toHaveCount(0);
+});
+
 test("optical views are keyboard-selectable without opening the harbor", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("Optical receiver", {exact:true}).click();
+  await page.getByText("Imaging optics", {exact:true}).click();
   const views = page.getByRole("group", { name: "Optical assembly views" });
   await expect(views.getByRole("button", { name: "Assembly" })).toHaveAttribute("aria-pressed", "true");
   for (const [name, caption] of [["Iris", "Overlapping blades"], ["Glass", "Curved optical surfaces"], ["Sensor", "pixel array"], ["Assembly", "exploded view"]]) {
@@ -398,10 +414,10 @@ test("WebGL failure leaves optical plates and professional navigation usable", a
     });
   });
   await page.goto("/");
-  await page.getByText("Optical receiver", {exact:true}).click();
+  await page.getByText("Imaging optics", {exact:true}).click();
   const opener = page.getByRole("button", { name: "Rotate in 3D" });
   await opener.click();
-  const dialog = page.getByRole("dialog", { name: "Inside the receiver" });
+  const dialog = page.getByRole("dialog", { name: "Inside the imaging assembly" });
   await expect(dialog.getByRole("status")).toContainText("3D view is unavailable");
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(opener).toBeFocused();

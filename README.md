@@ -2,20 +2,20 @@
 
 I studied Geomatics Engineering at the University of Calgary and work as a GNSS Analyst at Xona Space Systems. This portfolio collects my independent software and research.
 
-[Explore the synthetic coastal survey](https://kushrishi.com/) · [Academic CV](https://kushrishi.com/cv) · [Contact](https://kushrishi.com/#contact)
+[Explore coastal positioning](https://kushrishi.com/) · [Academic CV](https://kushrishi.com/cv) · [Contact](https://kushrishi.com/#contact)
 
 | Project | What you can inspect |
 | --- | --- |
 | [Capsule Review](https://kushrishi.com/research/capsule-review) | A recorded, generated-image review workflow and the negative result of a locked frame-selection comparison. |
 | [TrueMargin](https://kushrishi.com/research/truemargin) | Known spatial error, registration disagreement and the cases where agreement conceals error. |
-| [Prediction Diff](https://kushrishi.com/research/model-regression-forensics) | Eight changed classifier decisions behind unchanged accuracy. |
-| [Navigation & Replay](https://kushrishi.com/projects/autonomy-simulation-lab) | A weighted route simulator and a separate native CPU replay comparison. |
+| [Prediction Diff](https://kushrishi.com/research/prediction-diff) | Eight changed classifier decisions behind unchanged accuracy. |
+| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | A weighted route simulator and a separate native CPU replay comparison. |
 
 ## Run locally
 
 Use Node 22.13 or later. Install the locked dependencies with `npm ci`. Run `npm run dev` for development. For the optimized application run `npm run build` followed by `npm run start -- --hostname 127.0.0.1`.
 
-The opening uses a synthetic two-dimensional survey. At each of 25 survey positions, the least-squares fit responds to station geometry and range offset. The original terrain can be rebuilt with scripts/art/range-relief.py. The optional optical study loads its 3D model on demand. All project links, research findings and the biography render as HTML. The signal bench illustrates sampling with a synthetic 4 Hz source. The light table enlarges details in released software captures and measured evidence. The optional spatial map preserves earlier links.
+The opening fits three modelled distances at each of 25 independent planar positions. For each fix, the least-squares fit responds to station geometry and range offset. The original terrain can be rebuilt with scripts/art/range-relief.py. An optional code-correlation exercise illustrates how a receiver can align a short, synthetic ranging code. A separate conceptual camera illustrates common imaging components and loads its 3D model on demand; the alignment experiment demonstrates a simple synthetic translation. All project links, research findings and the biography render as HTML. The signal bench illustrates sampling with a synthetic 4 Hz source. The light table enlarges details in released software captures and measured evidence. The optional spatial map preserves earlier links.
 
 The conventional site, sample report, approved PDF, captions, and music are served locally. Public search matches words in the approved sources entirely in the browser. To inspect the held conversational application on loopback, visit /?guide=local and choose Search. That private interface uses /api/harbor/ask with up to two prior topics. Its metered Vercel Gateway path is locked until an explicitly approved release. Local fixture responses are labelled. Completed questions stay in memory for the open dialog. The counter is off. No credentials are needed. Audio licenses are in `public/audio/NOTICE.txt`, and fonts have their notices in `app/fonts`.
 
@@ -27,4 +27,4 @@ Keep measurements with their source and unit. Update `data/` and the relevant st
 
 ## Verify
 
-Run `npm run lint`, `npm run build`, `node tests/alignment.test.mjs` and `node scripts/harbor/route-check.mjs`. To run the browser suite, install its engines with `npx playwright install --with-deps` and run `npm run test:browser` after a build. An existing local build may be supplied through `BASE_URL`.
+Run `npm run lint`, `npm run build`, `node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs` and `node scripts/harbor/route-check.mjs`. To run the browser suite, install its engines with `npx playwright install --with-deps` and run `npm run test:browser` after a build. An existing local build may be supplied through `BASE_URL`.

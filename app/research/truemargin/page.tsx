@@ -24,7 +24,7 @@ export default function Page() {
     <LaunchPage
       project="truemargin"
       question="Can several image alignments agree about a location and still be wrong?"
-      contribution="I built a registration pipeline that compares estimated alignment uncertainty against errors we can measure in controlled deformations."
+      contribution="I built a registration evaluation pipeline to test whether disagreement between alignments reflects known spatial error."
       summary="Across ten anatomies, inverse-consistency error had a median rank correlation of 0.7203 with known error, compared with 0.6841 for registration spread. The paired difference interval included zero. Several alignments could agree and still be wrong. External landmark validation is unfinished."
       status="TrueMargin · controlled studies complete / maintained research software"
       stack="Python / SimpleITK / numerical evaluation"
@@ -40,7 +40,7 @@ export default function Page() {
         {
           id: "question",
           title: "The question",
-          content: <p>Image registration aligns two scans so corresponding structures can be compared. Repeating it with different settings produces a range of alignments, called ensemble spread. The question is whether larger spread identifies larger errors and whether small spread can falsely suggest a reliable alignment.</p>,
+          content: <p>Image registration aligns two scans so corresponding structures can be compared. Repeating registration with different settings produces multiple alignments. Ensemble spread measures how much their displacement estimates differ locally. The question is whether larger spread identifies larger errors and whether small spread can falsely suggest a reliable alignment.</p>,
         },
         {
           id: "method",
@@ -113,8 +113,7 @@ export default function Page() {
           title: "Study status",
           content: (
             <>
-              <p>The controlled studies are complete and the software is maintained. External landmark validation is deferred. Initial lung-CT image checks did not establish convergence or alignment accuracy; numerical landmark outcomes remain unopened.</p>
-              <p>The original pilot records and unresolved artifact reconciliation remain in the study history. They do not provide an external accuracy result.</p>
+              <p>The controlled studies are complete. Initial lung-CT experiments did not establish convergence or alignment accuracy. External landmark validation remains incomplete; numerical landmark outcomes have not been inspected.</p>
               <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Historical execution record</a></p>
             </>
           ),

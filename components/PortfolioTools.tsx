@@ -17,7 +17,7 @@ const defaults: Preferences = {
   enabled: false,
   muted: false,
   volume: 0.35,
-  track: 0,
+  track: 1,
 };
 const key = "harbor-radio-v1";
 type Tool = "ask" | "sound" | "search";
@@ -114,7 +114,7 @@ export function PortfolioTools() {
           typeof saved.volume === "number" && Number.isFinite(saved.volume)
             ? Math.min(1, Math.max(0, saved.volume))
             : defaults.volume,
-        track: saved.track === 1 ? 1 : 0,
+        track: saved.track === 0 || saved.track === 1 ? saved.track : defaults.track,
       });
       void play(false);
     });

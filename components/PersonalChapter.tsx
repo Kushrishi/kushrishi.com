@@ -17,7 +17,7 @@ export function PersonalChapter() {
               <source
                 type="image/webp"
                 srcSet="/personal/portrait-640.webp 640w, /personal/portrait-1050.webp 1050w"
-                sizes="(max-width: 680px) 91vw, 47vw"
+                sizes="(max-width: 680px) 91vw, (min-width: 1440px) 600px, 44vw"
               />
               <Image unoptimized src="/images/kush-rishi-91.jpg" alt="Kush Rishi" width={2048} height={1365} loading="lazy" />
             </picture>
@@ -42,7 +42,7 @@ export function PersonalChapter() {
               />
             </div>
             <figcaption>
-              <span><strong>Lane light</strong> <span className={styles.medium}>· optical study</span></span>
+              <span><strong>Lane light</strong> <span className={styles.medium}>· rendered illustration</span></span>
               <label>
                 <input type="checkbox" />
                 Show still water
