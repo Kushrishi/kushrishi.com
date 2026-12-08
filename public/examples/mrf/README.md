@@ -1,6 +1,6 @@
 # MRF public saved-prediction example
 
-[Open report](https://kushrishi.com/examples/mrf/report.html) · [Project](https://kushrishi.com/research/model-regression-forensics) · [Provenance](https://kushrishi.com/examples/mrf/provenance.json)
+[Open report](https://kushrishi.com/examples/mrf/report.html) · [Project](https://kushrishi.com/research/prediction-diff) · [Provenance](https://kushrishi.com/examples/mrf/provenance.json)
 
 This is the actual standalone HTML produced by Model Regression Forensics from
 its public Banking77 deployment-comparison fixture. It contains 1,969 cases and

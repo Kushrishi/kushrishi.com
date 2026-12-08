@@ -24,7 +24,7 @@ export function AlignmentInstrument() {
           aria-label={
             "A fixed blue reference and a mint copy translated " +
             printed +
-            " synthetic units along the x axis."
+            " model units along the x axis."
           }
         >
           <image href="/precision/plate.svg" width="680" height="410" />
@@ -59,9 +59,9 @@ export function AlignmentInstrument() {
       </div>
       <figcaption className={styles.console}>
         <div className={styles.reading}>
-          <span>Translation</span>
+          <span>Translation (model units)</span>
           <strong data-offset-value>
-            {printed} <small>u</small>
+            {printed}
           </strong>
         </div>
         <div className={styles.adjust}>
@@ -73,7 +73,7 @@ export function AlignmentInstrument() {
             max={extent}
             step=".01"
             value={value}
-            aria-valuetext={printed + " synthetic units"}
+            aria-valuetext={printed + " model units"}
             onChange={(e) => setValue(Number(e.target.value))}
           />
         </div>

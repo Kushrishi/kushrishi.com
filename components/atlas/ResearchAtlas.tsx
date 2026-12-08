@@ -352,6 +352,13 @@ export function ResearchAtlas() {
         ref={dialog}
         className={styles.dialog}
         aria-labelledby="atlas-project-title"
+        onKeyDownCapture={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            dismiss();
+          }
+        }}
         onCancel={(e) => {
           e.preventDefault();
           dismiss();
@@ -410,7 +417,7 @@ export function ResearchAtlas() {
                       <span><strong>Academic CV</strong><small>Explore education, research and experience.</small></span>
                       <span aria-hidden="true">→</span>
                     </Link>
-                    <a href="/Kush-Rishi-Academic-CV.pdf">
+                    <a href="/Kush-Rishi-Academic-CV.pdf" download>
                       <span><strong>Download CV (PDF)</strong><small>Keep a copy of the academic document.</small></span>
                       <span aria-hidden="true">↓</span>
                     </a>

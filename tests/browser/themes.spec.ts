@@ -39,6 +39,23 @@ test("dark pages remain accessible and fit mobile and desktop", async ({ browser
         const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
         expect(result.violations).toEqual([]);
         if (width !== 320) {
+          await page.evaluate(() => document.fonts.ready);
+          for (const image of await page.locator("img").all()) {
+            if (!await image.isVisible()) continue;
+            await image.scrollIntoViewIfNeeded();
+            await image.evaluate(element => (element as HTMLImageElement).decode());
+          }
+          if (route === "/") {
+            await page.locator("#work [data-specimen]").scrollIntoViewIfNeeded();
+            const sourceImages = page.locator("#work svg image");
+            await expect(sourceImages.first()).toHaveAttribute("href", /\S+/);
+            await sourceImages.evaluateAll(elements => Promise.all(elements.map(element => {
+              const image = new Image();
+              image.src = (element as SVGImageElement).href.baseVal;
+              return image.decode();
+            })));
+          }
+          await page.evaluate(() => window.scrollTo(0, 0));
           const name = `dark-${width}-${route.replaceAll("/", "-")}`;
           const path = testInfo.outputPath(`${name}.png`);
           await page.screenshot({ path, fullPage: true });

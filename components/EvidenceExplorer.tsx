@@ -27,11 +27,21 @@ export function EvidenceExplorer({ rows }: { rows: typeof records }) {
             {rows.map((item, index) => <option value={index} key={item.id}>{item.id}</option>)}
           </select>
         </label>
-        <label>Compare ensemble spread with
-          <select value={comparator} onChange={event => setComparator(event.target.value as Comparator)}>
-            {Object.entries(names).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        </label>
+        <fieldset className="registration-comparators">
+          <legend>Compare ensemble spread with</legend>
+          {Object.entries(names).map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="registration-comparator"
+                value={value}
+                checked={comparator === value}
+                onChange={() => setComparator(value as Comparator)}
+              />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
       </div>
       <div className="registration-graph">
         <p>Ensemble spread</p>

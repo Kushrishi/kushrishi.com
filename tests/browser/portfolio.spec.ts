@@ -67,14 +67,17 @@ test("comparison selection changes the recorded values and remains keyboard acce
   page,
 }) => {
   await page.goto("/research/truemargin");
-  await page
-    .getByLabel("Compare ensemble spread with")
-    .selectOption("residual");
+  const residual = page.getByRole("radio", { name: "Image residual", exact: true });
+  await residual.check();
   await page.getByLabel("Inspect anatomy").selectOption("1");
   await expect(page.locator('#registration-exhibit [aria-live="polite"]')).toContainText("0.610");
   await expect(page.locator('#registration-exhibit [aria-live="polite"]')).toContainText("0.560");
-  await page.getByLabel("Compare ensemble spread with").focus();
-  await expect(page.getByLabel("Compare ensemble spread with")).toBeFocused();
+  await residual.focus();
+  await expect(residual).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Jacobian deviation", exact: true })).toBeChecked();
+  await page.keyboard.press("ArrowLeft");
+  await expect(residual).toBeChecked();
   await page.getByText("Data and provenance", { exact: true }).click();
   await expect(
     page.getByRole("link", { name: "Source CSV", exact: true }),
@@ -186,6 +189,16 @@ for (const width of [320, 390, 768, 1440]) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       }
       for (const id of closed) await page.locator("details#" + id + " > summary").click();
+      if (route === "/") {
+        await page.locator("#work [data-specimen]").scrollIntoViewIfNeeded();
+        const sourceImages = page.locator("#work svg image");
+        await expect(sourceImages.first()).toHaveAttribute("href", /\S+/);
+        await sourceImages.evaluateAll(elements => Promise.all(elements.map(element => {
+          const image = new Image();
+          image.src = (element as SVGImageElement).href.baseVal;
+          return image.decode();
+        })));
+      }
       await page.evaluate(() => window.scrollTo(0, 0));
       const name = `${width}-${route.replaceAll("/", "-") || "home"}`;
       const path = testInfo.outputPath(`${name}.png`);

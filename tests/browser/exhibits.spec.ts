@@ -26,7 +26,7 @@ test("the four research openings expose the released workflow and measured examp
   await expect(film.getByRole("link", { name: "Play the review walkthrough" })).toHaveAttribute("href", /capsule-workflow\.mp4#t=13/);
   await page.goto("/research/truemargin");
   await page.getByLabel("Inspect anatomy").selectOption("1");
-  await page.getByLabel("Compare ensemble spread with").selectOption("residual");
+  await page.getByRole("radio", { name: "Image residual", exact: true }).check();
   await expect(page.locator(".rho-reading")).toContainText("0.610");
   await page.goto("/research/prediction-diff");
   await page.getByRole("button", { name: "New error", exact:true }).click();
@@ -51,6 +51,45 @@ test("phone disclosures keep limitations visible and expand the linked evidence 
   await page.goto("/research/truemargin#method");
   await expect(method).toHaveJSProperty("open",true);
   await expect(method.locator(".study-section")).toBeInViewport();
+});
+
+test("TrueMargin comparator choices remain legible on narrow screens", async ({ page }, testInfo) => {
+  await page.goto("/research/truemargin");
+  await page.evaluate(() => document.fonts.ready);
+  const comparison = page.getByRole("group", { name: "Compare ensemble spread with" });
+  for (const [width, fontSize] of [[320, 100], [390, 100], [430, 100], [600, 100], [320, 200]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(size => { document.documentElement.style.fontSize = `${size}%`; }, fontSize);
+    await comparison.scrollIntoViewIfNeeded();
+    for (const name of ["Inverse-consistency error", "Image residual", "Jacobian deviation"]) {
+      const choice = comparison.getByRole("radio", { name, exact: true });
+      await choice.check();
+      await expect(choice).toBeChecked();
+      await expect(page.locator(".registration-graph > p").last()).toHaveText(name);
+    }
+    const labels = await comparison.locator("label").evaluateAll(elements => elements.map(element => {
+      const bounds = element.getBoundingClientRect();
+      const text = element.querySelector("span")!;
+      const textBounds = text.getBoundingClientRect();
+      return {
+        height: bounds.height,
+        contained: textBounds.left >= bounds.left && textBounds.right <= bounds.right + .5 &&
+          textBounds.top >= bounds.top && textBounds.bottom <= bounds.bottom + .5 &&
+          text.scrollWidth <= text.clientWidth,
+      };
+    }));
+    for (const label of labels) {
+      expect(label.height).toBeGreaterThanOrEqual(44);
+      expect(label.contained, `Comparator label clipped at ${width}px / ${fontSize}% text`).toBe(true);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if (width === 390 || fontSize === 200) {
+      await testInfo.attach(`registration-controls-${width}-${fontSize}`, {
+        body: await comparison.screenshot(),
+        contentType: "image/png",
+      });
+    }
+  }
 });
 
 test("the conversational guide cancels an in-flight request and falls back to the public corpus offline", async ({page}) => {

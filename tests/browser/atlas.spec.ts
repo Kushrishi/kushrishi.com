@@ -246,6 +246,7 @@ for (const width of [320, 390, 768, 1440]) {
       await expectActionPair(cv, pdf);
       await expect(cv).toHaveAttribute("href", "/cv");
       await expect(pdf).toHaveAttribute("href", "/Kush-Rishi-Academic-CV.pdf");
+      await expect(pdf).toHaveAttribute("download", "");
       expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
       expect((await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
       await testInfo.attach(`pier-${width}-${colorScheme}`, { body: await dialog.screenshot(), contentType: "image/png" });
@@ -280,6 +281,9 @@ for (const width of [320, 390, 768, 1440]) {
       const searchA11y = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(searchA11y.violations).toEqual([]);
       await page.keyboard.press("Escape");
+      await expect(dialog).not.toBeVisible();
+      await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+      await expect(atlas.getByRole("button", { name: "Search portfolio" })).toBeFocused();
     }
     expect(errors).toEqual([]);
   });
