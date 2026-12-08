@@ -49,7 +49,8 @@ for (const study of studies) {
         expect(item.markerGutter, `No room for the number inside the column: ${context}`).toBeGreaterThanOrEqual(2);
         expect(item.wrapsAligned, `Wrapped lines lose their hanging indent: ${context}`).toBe(true);
         expect(item.textContained, `Step text escapes the column: ${context}`).toBe(true);
-        if (index > 0) expect(item.top, context).toBeGreaterThanOrEqual(layout[index - 1].bottom);
+        // Firefox serializes adjacent fractional DOMRect edges about 0.00003px apart.
+        if (index > 0) expect(item.top, context).toBeGreaterThanOrEqual(layout[index - 1].bottom - 0.01);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       if (width === 320 || (study.name === "capsule" && width === 390)) {
