@@ -43,6 +43,8 @@ test("dark pages remain accessible and fit mobile and desktop", async ({ browser
           for (const image of await page.locator("img").all()) {
             if (!await image.isVisible()) continue;
             await image.scrollIntoViewIfNeeded();
+            await expect(image).toHaveJSProperty("complete", true);
+            await expect.poll(() => image.evaluate(element => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
             await image.evaluate(element => (element as HTMLImageElement).decode());
           }
           if (route === "/") {
