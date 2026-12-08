@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -14,9 +15,10 @@ import {
   type AtlasProjectId,
   type DemoModule,
 } from "./projects";
-import dynamic from "next/dynamic";
-const PersonalDock=dynamic(()=>import("./PersonalDock").then(m=>m.PersonalDock));
-const Search=dynamic(()=>import("./PortfolioSearch").then(m=>m.PortfolioSearch));
+// Keep dock content inside the already-lazy harbour bundle: another unbounded
+// lazy import would replace the whole map with its outer loading fallback.
+import { PersonalDock } from "./PersonalDock";
+import { PortfolioSearch as Search } from "./PortfolioSearch";
 
 import styles from "./ResearchAtlas.module.css";
 import harbor from "./harbor.module.css";
@@ -146,16 +148,28 @@ export function ResearchAtlas() {
       world.current = null;
     };
   }, [show]);
-  useEffect(() => {
+  const panelOpen = panel !== null;
+  useLayoutEffect(() => {
     const d = dialog.current;
-    if (!panel || !d) return;
+    if (!panelOpen || !d) return;
+    const overflow = document.body.style.overflow;
+    // Lock the page and establish the modal before the browser can paint it.
+    document.body.style.overflow = "hidden";
+    d.showModal();
+    return () => {
+      d.close();
+      document.body.style.overflow = overflow;
+    };
+  }, [panelOpen]);
+  useLayoutEffect(() => {
+    if (!panel) return;
+    close.current?.focus({ preventScroll: true });
+    if (dialog.current) dialog.current.scrollTop = 0;
+  }, [panel]);
+  useEffect(() => {
+    if (!panel) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
-    const overflow = document.body.style.overflow;
-    d.showModal();
-    document.body.style.overflow = "hidden";
-    close.current?.focus();
-    d.scrollTop = 0;
     if (panel in atlasProjects && demo.current) {
       const container = demo.current;
       import(/* webpackIgnore: true */ /* turbopackIgnore: true */ demoUrl)
@@ -172,8 +186,6 @@ export function ResearchAtlas() {
     return () => {
       cancelled = true;
       cleanup?.();
-      d.close();
-      document.body.style.overflow = overflow;
     };
   }, [panel]);
   function dismiss() {
