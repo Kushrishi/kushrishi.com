@@ -30,12 +30,24 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
         timeout-minutes: 15
-      - uses: actions/upload-artifact@v4
+      - name: Retain browser report
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portfolio-browser-report
+          path: playwright-report/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain immediate browser diagnostics
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-browser-diagnostics
+          # The report already contains traces and videos. Keep the immediate
+          # PNG/JSON evidence separately without uploading those large files twice.
           path: |
-            playwright-report/
-            test-results/
+            test-results/**/*.png
+            test-results/**/*.json
+            test-results/**/*.md
           if-no-files-found: error
           retention-days: 14
