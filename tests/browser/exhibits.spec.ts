@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { lightTableRenderingTests } from "./light-table-rendering";
+
+lightTableRenderingTests(false);
 
 test("the light table inspects the selected project, responds to keys and preserves its destination", async ({ page }) => {
   await page.goto("/#work");

@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { lightTableRenderingTests } from "./light-table-rendering";
+
+lightTableRenderingTests(true);
 
 for (const orientation of ["portrait", "landscape"] as const) {
   test(`touch Atlas panels and examples work in ${orientation}`, async ({ page, viewport }) => {

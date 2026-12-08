@@ -38,7 +38,7 @@ const specimens: Specimen[] = [
       {
         name: "Saved note",
         x: 571,
-        y: 217,
+        y: 273,
         note: "After reopening the portable project, the note still points to the circle in frame 8.",
       },
     ],
@@ -104,8 +104,8 @@ const specimens: Specimen[] = [
       },
       {
         name: "Position",
-        x: 585,
-        y: 91,
+        x: 649,
+        y: 113,
         note: "The simulated position is (8.00, 14.00). The noisy measurement is (8.31, 13.87).",
       },
     ],
@@ -152,7 +152,7 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
   const [onDetail, setOnDetail] = useState(true);
   const point = useRef({ x: details[0].x, y: details[0].y });
   const lens = useRef<SVGGElement>(null);
-  const magnified = useRef<SVGUseElement>(null);
+  const magnified = useRef<SVGGElement>(null);
   const grip = useRef<HTMLSpanElement>(null);
   const frame = useRef(0);
   const atDetail = useRef(true);
@@ -160,8 +160,7 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ id: number; rect: DOMRect; startX: number; startY: number; offsetX: number; offsetY: number; moving: boolean } | null>(null);
   const serial = useId().replace(/[^A-Za-z0-9_-]/g, "");
-  const art = serial + "-slide",
-    aperture = serial + "-aperture",
+  const aperture = serial + "-aperture",
     rim = serial + "-rim";
   const chosen = details[detail];
   const initial = details[0];
@@ -291,14 +290,6 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
           aria-label={specimen.alt}
         >
           <defs>
-            <g id={art}>
-              <rect
-                width={plateWidth}
-                height={plateHeight}
-                className={styles.ground}
-              />
-              <FieldAtlasArt plate={specimen.id} loadImages={ready} />
-            </g>
             <clipPath id={aperture}>
               <circle r={lensRadius - 5} />
             </clipPath>
@@ -318,7 +309,12 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
               <stop offset="1" stopColor="#5b564b" />
             </linearGradient>
           </defs>
-          <use href={`#${art}`} />
+          {/* Directly render both copies: delayed image hrefs in <use> shadows
+              stay blank in affected Safari releases (WebKit bug 320438). */}
+          <g>
+            <rect width={plateWidth} height={plateHeight} className={styles.ground} />
+            <FieldAtlasArt plate={specimen.id} loadImages={ready} />
+          </g>
           <g ref={lens} transform={`translate(${initial.x} ${initial.y})`} aria-hidden="true">
             <circle
               cx="3"
@@ -336,11 +332,13 @@ function PlateViewer({ specimen }: { specimen: Specimen }) {
               fill={`url(#${rim})`}
             />
             <g clipPath={`url(#${aperture})`}>
-              <use
-                href={`#${art}`}
+              <g
                 ref={magnified}
                 transform={`scale(2.2) translate(${-initial.x} ${-initial.y})`}
-              />
+              >
+                <rect width={plateWidth} height={plateHeight} className={styles.ground} />
+                <FieldAtlasArt plate={specimen.id} loadImages={ready} />
+              </g>
             </g>
             <circle
               r={lensRadius - 5}

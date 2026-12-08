@@ -191,13 +191,6 @@ for (const width of [320, 390, 768, 1440]) {
       for (const id of closed) await page.locator("details#" + id + " > summary").click();
       if (route === "/") {
         await page.locator("#work [data-specimen]").scrollIntoViewIfNeeded();
-        const sourceImages = page.locator("#work svg image");
-        await expect(sourceImages.first()).toHaveAttribute("href", /\S+/);
-        await sourceImages.evaluateAll(elements => Promise.all(elements.map(element => {
-          const image = new Image();
-          image.src = (element as SVGImageElement).href.baseVal;
-          return image.decode();
-        })));
       }
       await page.evaluate(() => window.scrollTo(0, 0));
       const name = `${width}-${route.replaceAll("/", "-") || "home"}`;

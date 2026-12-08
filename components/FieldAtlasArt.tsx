@@ -74,9 +74,8 @@ export function FieldAtlasArt({
   plate: Plate;
   loadImages: boolean;
 }) {
-  // The plate and the loupe render the same drawing through SVG <use>.
-  // Keep the photographs out of the first viewport's network budget.
-  const local = (path: string) => (loadImages ? path : undefined);
+  // Mount images with their final href when the plate approaches the viewport.
+  // The plate and loupe each draw this component directly for Safari compatibility.
   switch (plate) {
     case "capsule":
       return (
@@ -84,24 +83,24 @@ export function FieldAtlasArt({
           <g transform="rotate(-5 300 207)">
             <rect x="60" y="45" width="453" height="343" fill="#061e25" />
             <rect x="58" y="40" width="453" height="342" fill="#d3e3d8" />
-            <image
-              href={local("/precision/restored-frame.webp")}
+            {loadImages && <image
+              href="/precision/restored-frame.webp"
               x="65"
               y="47"
               width="439"
               height="329.25"
-            />
+            />}
           </g>
           <g transform="rotate(6 566 240)">
             <rect x="473" y="135" width="202" height="216" fill="#071c21" />
             <rect x="469" y="130" width="202" height="216" fill="#fbf8ea" />
-            <image
-              href={local("/precision/restored-note.webp")}
+            {loadImages && <image
+              href="/precision/restored-note.webp"
               x="476"
               y="138"
               width="188"
               height="197.6"
-            />
+            />}
           </g>
         </>
       );
@@ -121,11 +120,11 @@ export function FieldAtlasArt({
               viewBox="0 80 1440 630"
               preserveAspectRatio="xMidYMid meet"
             >
-              <image
-                href={local("/projects/mrf-case-inspection-detail.png")}
+              {loadImages && <image
+                href="/projects/mrf-case-inspection-detail.png"
                 width="1440"
                 height="725"
-              />
+              />}
             </svg>
           </g>
         </>
@@ -143,25 +142,25 @@ export function FieldAtlasArt({
             viewBox="31 180 700 570"
             preserveAspectRatio="xMidYMid slice"
           >
-            <image
-              href={local("/projects/asl-v1-current.webp")}
+            {loadImages && <image
+              href="/projects/asl-v1-current.webp"
               width="1280"
               height="900"
-            />
+            />}
           </svg>
           <svg
             x="484"
             y="47"
             width="196"
             height="329"
-            viewBox="801 90 448 518"
-            preserveAspectRatio="xMidYMin slice"
+            viewBox="801 75 448 565"
+            preserveAspectRatio="xMidYMid meet"
           >
-            <image
-              href={local("/projects/asl-v1-current.webp")}
+            {loadImages && <image
+              href="/projects/asl-v1-current.webp"
               width="1280"
               height="900"
-            />
+            />}
           </svg>
         </g>
       );

@@ -49,13 +49,6 @@ test("dark pages remain accessible and fit mobile and desktop", async ({ browser
           }
           if (route === "/") {
             await page.locator("#work [data-specimen]").scrollIntoViewIfNeeded();
-            const sourceImages = page.locator("#work svg image");
-            await expect(sourceImages.first()).toHaveAttribute("href", /\S+/);
-            await sourceImages.evaluateAll(elements => Promise.all(elements.map(element => {
-              const image = new Image();
-              image.src = (element as SVGImageElement).href.baseVal;
-              return image.decode();
-            })));
           }
           await page.evaluate(() => window.scrollTo(0, 0));
           const name = `dark-${width}-${route.replaceAll("/", "-")}`;
