@@ -6,8 +6,8 @@ import { flushSync } from "react-dom";
 
 const film = "/precision/capsule-workflow.mp4";
 const scenes = [
-  { title: "Inspect", stamp: "00:00", start: 0, image: "sequence", caption: "Open the generated sequence. The current frame keeps its place among all 24 images." },
-  { title: "Annotate", stamp: "00:05", start: 5.15, image: "annotation", caption: "Bookmark frame 8 and record a human review note. Model scores stay separate." },
+  { title: "Inspect", stamp: "00:00", start: 0, image: "sequence", caption: "Open a sequence of 24 generated images and inspect a frame in its original order." },
+  { title: "Annotate", stamp: "00:05", start: 5.15, image: "annotation", caption: "Bookmark frame 8 and add a review note. Model scores appear separately." },
   { title: "Reopen", stamp: "00:10", start: 10.4, image: "reopen", caption: "Open the exported ZIP in an empty second workspace and inspect the import summary." },
   { title: "Verify", stamp: "00:13", start: 13.568, image: "restored", caption: "Frame 8, the note and the selected queue are present after reopening the project." },
 ] as const;
@@ -70,7 +70,7 @@ export function WorkflowFilm() {
         <p className="film-annotation" aria-live="polite">{scene.caption}</p>
       </div>
       <figcaption id="workflow-caption">
-        Actual software, generated test images. <a href={film} download>Download the recording</a> · <a href="/images/capsule-review/viewer-desktop.png">Full viewer capture</a> · <a href="/precision/restored-note.webp">Saved note</a>
+        Recorded in Capsule Review with generated test images. <a href={film} download>Download the recording</a> · <a href="/images/capsule-review/viewer-desktop.png">Full viewer capture</a> · <a href="/precision/restored-note.webp">Saved note</a>
       </figcaption>
     </figure>
   );

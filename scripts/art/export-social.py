@@ -136,23 +136,48 @@ def capsule_card(w,h):
     x,y=round(w*.045),round((h-height)*.54)
     im.paste(field,(x,y))
     d=ImageDraw.Draw(im)
-    left=round(w*.56)
-    write(d,left,h*.255,"Capsule","regular",int(h*.170),bone)
-    write(d,left,h*.417,"Review","italic",int(h*.170),bone)
-    write(d,left,h*.705,"Generated test image","sans",int(h*.060),"#cee2d5")
+    left=round(w*.532)
+    write(d,left,h*.171,"Capsule","regular",int(h*.170),bone)
+    write(d,left,h*.334,"Review","italic",int(h*.170),bone)
+    write(d,left,h*.589,"Review. Save. Reopen.","bold",int(h*.069),bone)
+    write(d,left,h*.772,"Generated test image","sans",int(h*.060),"#cee2d5")
+    return im
+
+def prediction_card(w,h):
+    bg,fg,accent="#3a242d","#fff1de","#f3b6a4"
+    im=Image.new("RGB",(w,h),bg)
+    d=ImageDraw.Draw(im)
+    left=round(w*.080)
+    write(d,left,h*.064,"Prediction Diff","regular",int(h*.153),fg)
+    d.text((w-left,h*.09),"Banking77",font=font("sans",int(h*.058)),fill=accent,anchor="rt")
+    write(d,left,h*.285,"Example correction","bold",int(h*.061),accent)
+    # These are the original intent identifiers in the saved Banking77 report.
+    write(d,left,h*.374,"card_acceptance","regular",int(h*.092),fg)
+    edge=round(w*.507)
+    cy=round(h*.420)
+    length=round(h*.09)
+    tip=round(h*.018)
+    d.line((edge-length,cy,edge,cy),fill=accent,width=3)
+    d.line([(edge-tip,cy-tip),(edge,cy),(edge-tip,cy+tip)],fill=accent,width=3)
+    write(d,w*.555,h*.374,"atm_support","regular",int(h*.092),fg)
+    d.line((left,h*.53,w-left,h*.53),fill="#9c7378",width=2)
+    write(d,left,h*.577,"8 changed decisions","bold",int(h*.090),fg)
+    write(d,left,h*.718,"Overall accuracy unchanged across 1,969 cases","sans",int(h*.069),fg)
+    write(d,left,h*.867,"3 corrections · 3 regressions · 2 other changes","sans",int(h*.065),accent)
     return im
 
 def project(key,w,h):
     """Keep the subject legible in a small link preview; all numbers come from published records."""
     if key=="capsule":
         return capsule_card(w,h)
+    if key=="mrf":
+        return prediction_card(w,h)
     colors={"tm":("#ebeee2","#172c27","#276351"),
-            "mrf":("#3a242d","#fff1de","#f3b6a4"),"asl":("#122d3e","#f7efdd","#9bd8dc")}
+            "asl":("#122d3e","#f7efdd","#9bd8dc")}
     bg,fg,accent=colors[key]
     im=Image.new("RGB",(w,h),bg);d=ImageDraw.Draw(im);left=int(.05*w)
-    titles={"capsule":"Capsule Review","tm":"TrueMargin","mrf":"Prediction Diff","asl":"Navigation & Replay"}
-    caption={"capsule":"Recorded software · generated test images","tm":"Median Spearman correlation with known error",
-             "mrf":"Banking77 · saved classifier outputs","asl":"Whole-process time · one Linux host"}
+    titles={"tm":"TrueMargin","asl":"Navigation & Replay"}
+    caption={"tm":"Median Spearman correlation with known error","asl":"Whole-process time · one Linux host"}
     write(d,left,h*.075,caption[key],"sans",int(h*.047),accent)
     write(d,left,h*.18,titles[key],"regular",int(h*(.146 if key=="asl" else .17)),fg)
     y=int(h*.46)
@@ -177,14 +202,6 @@ def project(key,w,h):
         d.rectangle((kx,ky-7,kx+18,ky+11),fill="#a3492f")
         write(d,kx+29,ky-11,"Inverse consistency","sans",int(h*.043),fg)
         write(d,int(w*.76),ky-11,"10 anatomies","sans",int(h*.043),fg)
-    elif key=="mrf":
-        for i,(term,idx,color) in enumerate([("card_acceptance","Earlier prediction",accent),("atm_support","Corrected prediction",fg)]):
-            xx=left if not i else int(w*.56)
-            write(d,xx,y+5,idx,"sans",int(h*.047),color)
-            write(d,xx,y+int(h*.12),term,"regular",int(h*.092),fg)
-        d.line((left,y-12,w-left,y-12),fill=accent,width=2)
-        write(d,left,int(h*.81),"8 changed decisions","sans",int(h*.066),fg)
-        write(d,int(w*.56),int(h*.825),"across 1,969 cases","sans",int(h*.049),fg)
     else:
         pairs=json.loads((site/"data/native-performance-publication.json").read_text())["pairs"]
         for i,v in enumerate(pairs):

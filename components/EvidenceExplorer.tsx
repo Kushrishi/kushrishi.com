@@ -73,7 +73,7 @@ export function EvidenceExplorer({ rows }: { rows: typeof records }) {
       <figcaption>Each line connects two measurements on the same anatomy. The upper and lower scales both run from −1 to +1. Values near +1 indicate stronger agreement in rank with known error. <a href="https://github.com/Kushrishi/truemargin/blob/main/results/m5/m5_anatomy_comparator_table.csv">Source CSV</a></figcaption>
       <details className="registration-source"><summary>Data and provenance</summary>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Anatomy correlation values"><table>
-          <caption>Retained anatomy-level median Spearman correlations</caption>
+          <caption>Median Spearman correlations by anatomy</caption>
           <thead><tr><th scope="col">Anatomy</th><th scope="col">Spread</th><th scope="col">Inverse consistency</th><th scope="col">Residual</th><th scope="col">Jacobian</th></tr></thead>
           <tbody>{rows.map(item => <tr key={item.id}><th scope="row">{item.id}</th>
             {[item.spread, item.ice, item.residual, item.jacobian].map((v,i) => <td key={i}>{v}</td>)}</tr>)}</tbody>

@@ -1,30 +1,45 @@
 # Kush Rishi
 
-I studied Geomatics Engineering at the University of Calgary and work as a GNSS Analyst at Xona Space Systems. This portfolio collects my independent software and research.
+I studied Geomatics Engineering at the University of Calgary and work as a GNSS Analyst at Xona Space Systems. This is the source for my personal website and independent work.
 
-[Explore coastal positioning](https://kushrishi.com/) · [Academic CV](https://kushrishi.com/cv) · [Contact](https://kushrishi.com/#contact)
+[Try coastal positioning](https://kushrishi.com/) · [Academic CV and engineering résumé](https://kushrishi.com/cv) · [Contact](https://kushrishi.com/#contact)
 
-| Project | What you can inspect |
+| Project | Explore the work |
 | --- | --- |
-| [Capsule Review](https://kushrishi.com/research/capsule-review) | A recorded, generated-image review workflow and the negative result of a locked frame-selection comparison. |
-| [TrueMargin](https://kushrishi.com/research/truemargin) | Known spatial error, registration disagreement and the cases where agreement conceals error. |
-| [Prediction Diff](https://kushrishi.com/research/prediction-diff) | Eight changed classifier decisions behind unchanged accuracy. |
-| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | A weighted route simulator and a separate native CPU replay comparison. |
+| [Capsule Review](https://kushrishi.com/research/capsule-review) | Follow a generated test image through a saved and reopened review. In a separate annotation study, score-guided selection did not improve on uniform sampling at the primary budget. |
+| [TrueMargin](https://kushrishi.com/research/truemargin) | Compare image alignments with known spatial error and inspect locations where the alignments agreed on the wrong place. |
+| [Prediction Diff](https://kushrishi.com/research/model-regression-forensics) | Inspect eight changed classifier decisions behind unchanged accuracy, including three corrections and three regressions. |
+| [Navigation & Replay](https://kushrishi.com/projects/autonomy-simulation-lab) | Plan a route in a browser simulator, then compare a separate C++ replay experiment on one Linux host. |
 
-## Run locally
+## Run the site
 
-Use Node 22.13 or later. Install the locked dependencies with `npm ci`. Run `npm run dev` for development. For the optimized application run `npm run build` followed by `npm run start -- --hostname 127.0.0.1`.
+Use Node 22.13 or later.
 
-The opening fits three modelled distances at each of 25 independent planar positions. For each fix, the least-squares fit responds to station geometry and range offset. The original terrain can be rebuilt with scripts/art/range-relief.py. An optional code-correlation exercise illustrates how a receiver can align a short, synthetic ranging code. A separate conceptual camera illustrates common imaging components and loads its 3D model on demand; the alignment experiment demonstrates a simple synthetic translation. All project links, research findings and the biography render as HTML. The signal bench illustrates sampling with a synthetic 4 Hz source. The light table enlarges details in released software captures and measured evidence. The optional spatial map preserves earlier links.
+```sh
+npm ci
+npm run dev
+```
 
-The conventional site, sample report, approved PDF, captions, and music are served locally. Public search matches words in the approved sources entirely in the browser. To inspect the held conversational application on loopback, visit /?guide=local and choose Search. That private interface uses /api/harbor/ask with up to two prior topics. Its metered Vercel Gateway path is locked until an explicitly approved release. Local fixture responses are labelled. Completed questions stay in memory for the open dialog. The counter is off. No credentials are needed. Audio licenses are in `public/audio/NOTICE.txt`, and fonts have their notices in `app/fonts`.
+For the production build, run `npm run build` followed by `npm run start -- --hostname 127.0.0.1`.
+
+The opening estimates a position from three distances at each of 25 points on a fictional coast. Move a station’s range offset or change the station geometry and watch the estimate move. The sampling and code-correlation experiments use short synthetic signals. The imaging assembly is a conceptual camera. The case studies link to software captures, measured results and their sources.
+
+Navigation, the CV, the research summaries and project links work as HTML. Search runs entirely in the browser. The optional map, music and 3D view load when opened. Audio credits are in [the music notice](public/audio/NOTICE.txt). Font licences are in [app/fonts](app/fonts).
 
 ## Update content
 
-Edit project titles and destinations in `components/atlas/projects.ts`. The work index, spatial map and production sitemap consume that register. Edit study text in the corresponding `app/research/` or `app/projects/` page. For a new conventional case study, add a registry entry with a unique anchor, thumbnail, exhibit destination and evidence. Leave `exercise` empty when there is no custom map demo. Add an App Router page with its canonical and social metadata, using `LaunchPage project="…"` and the released figure or download. The work index, map link, transitions and sitemap read the registry. A bespoke magnifier is optional. The homepage layout needs no change.
+- Edit a title, thumbnail or destination in [the project registry](components/atlas/projects.ts). The homepage, map and sitemap read it. For a new case study, add a registry entry and a page under `app/research/` or `app/projects/` with its canonical URL, social metadata and evidence. Custom map exercises and magnified details are optional.
+- Keep measured values with their units and sources. Update the relevant study page, figure, `data/` entry and approved search passages in [sources.json](server/harbor/sources.json) together. Edit the [biography](data/biography.json) and [CV page](app/cv/page.tsx) when professional facts change. Keep the historical PDF at `/Kush-Rishi-CV.pdf` for existing links.
+- To regenerate share artwork, run `python scripts/art/export-social.py /absolute/path/to/checkout /absolute/path/to/output` with Pillow, FreeType WOFF2 support and Node. Inspect the exports at their display sizes and copy the website images to `app/harbor-cards/`. The script also produces LinkedIn and GitHub sizes.
 
-Keep measurements with their source and unit. Update `data/` and the relevant study figure together when a released aggregate changes. Only after a source has public approval, update its passages in `server/harbor/sources.json`. Biography lives in `data/biography.json`. The CV page links the coordinated academic CV and engineering résumé. The previously approved academic PDF remains at /Kush-Rishi-CV.pdf for existing links. Include publications with verified bibliographic details in the CV and link the associated study. Regenerate social artwork with `python scripts/art/export-social.py /absolute/path/to/checkout /absolute/path/to/output` (Pillow with FreeType WOFF2 support and Node are required). Inspect the affected exports at thumbnail size, then copy only the reviewed site images into `app/harbor-cards/`; LinkedIn and GitHub exports have separate dimensions. The renderer uses the bundled fonts, public research data and recorded Capsule captures. Verify the changed link, claim, responsive presentation and local search before release.
+## Verify changes
 
-## Verify
+```sh
+npm run lint
+node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs tests/portfolio-search.test.mjs
+npm run build
+npx playwright install --with-deps
+npm run test:browser
+```
 
-Run `npm run lint`, `npm run build`, `node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs` and `node scripts/harbor/route-check.mjs`. To run the browser suite, install its engines with `npx playwright install --with-deps` and run `npm run test:browser` after a build. An existing local build may be supplied through `BASE_URL`.
+To check an already-running build, set `BASE_URL` when running the browser tests. [Service checks](scripts/harbor/route-check.mjs) run locally with `node scripts/harbor/route-check.mjs`. The conversational test interface is restricted to loopback at `/?guide=local`. Fixture replies are labelled, external inference is held and the visitor counter is off.

@@ -435,7 +435,7 @@ export function FieldAtlas() {
           <h2 id="work-title">
             Selected <i>work.</i>
           </h2>
-          <p>Independent software and research. Use the magnifier to inspect a source detail.</p>
+          <p>Choose a project to inspect its software or measurements with the magnifier.</p>
         </div>
         <div className={styles.layout}>
           <div className={styles.index}>

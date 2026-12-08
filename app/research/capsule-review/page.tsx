@@ -8,7 +8,7 @@ import { CapsuleEvidence } from "@/components/CapsuleEvidence";
 
 const repo = "https://github.com/Kushrishi/capsule-review-public";
 const description =
-  "A local capsule-endoscopy image viewer with portable projects and a locked comparison of frame selection at fixed image budgets.";
+  "Review capsule-endoscopy images, save notes and reopen the project. A separate study compares two ways to select frames on a fixed budget.";
 export const metadata: Metadata = {
   title: "Capsule Review | Kush Rishi",
   description,
@@ -30,9 +30,9 @@ export default function Page() {
   return (
     <LaunchPage
       project="capsule"
-      question="Follow one frame from a generated image sequence into a saved, reopened review."
+      question="Can a smaller queue still reach the blood-positive sequences?"
       contribution="I built a local capsule-endoscopy review tool and tested whether score-guided selection reaches more blood-positive annotation runs than uniform sampling."
-      summary="Reviewers can revisit omitted frames and carry notes between workspaces. The study covered ten examinations. At a 10% image budget, mean annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across the six examinations with positive runs. Clinical reader benefit remains untested."
+      summary="I tested two ways to choose 10% of each examination’s images. Across the six examinations with blood-positive runs, the score-guided policy reached 49.35% of runs on average and uniform sampling reached 50.62%. These are annotation results. The study did not measure clinical reader benefit."
       status="Local viewer · ten-examination study"
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
@@ -55,18 +55,15 @@ export default function Page() {
           content: (
             <>
               <p>
-                I built a local research viewer with sequence navigation, human
-                notes, bookmarks and intervals, imported model scores,
-                deterministic review queues and verifiable evidence exports.
-                Unselected images remain accessible; model scores stay separate
-                from human findings.
+                Start with an image queue, bookmark a frame and record a note
+                or an interval. You can return to any image outside the queue.
+                The viewer keeps your findings separate from imported model scores.
               </p>
               <p><a href="#workflow-film">Explore the recorded workflow</a> · <a href="https://github.com/Kushrishi/capsule-review-public/commit/27f7321beb5322a8ef1b28f22d76dc6f5c8d488c">Recorded source (v0.2.0)</a>.</p>
               <p>
-                Portable projects preserve the images, their identities and the
-                review state so a project can be saved, closed and reopened
-                elsewhere. Generated browser checks verify restored state and
-                image-byte hashes. The default archive supports up to 512 MiB;
+                A portable project contains the images and the saved review. In
+                browser tests with generated images, a second workspace
+                restored the review state with identical image bytes. The default archive supports up to 512 MiB;
                 the opt-in version 2 supports up to 768 MiB and requires a
                 compatible reader. Both allow up to 25,000 imported images.
                 These are format limits, not a claim of whole-examination capacity.
@@ -92,10 +89,9 @@ export default function Page() {
                   />
                 </a>
                 <figcaption>
-                  Frame-selection policies using deterministic generated scores
-                  on the synthetic sequence. These software examples are
-                  separate from the Galar research results. Select the image for
-                  full size.
+                  The same six-image budget produces different queues. This software
+                  demonstration uses generated images and scores. Select the
+                  comparison to inspect the queues at full size.
                 </figcaption>
               </figure>
             </>
@@ -131,15 +127,14 @@ export default function Page() {
                 includes Windows setup, queue comparison and evidence export.
               </p>
               <p>
-                To check selected saved public aggregates without medical images
+                To check the published summary results without medical images
                 or model training, run{" "}
                 <code>python scripts/project_status.py</code>. See the{" "}
                 <a href={`${repo}/blob/main/docs/VERIFICATION.md`}>
                   verification guide
                 </a>{" "}
-                for software tests and reproduction boundaries. Full
-                medical-image experiments require private inputs; they cannot be
-                reproduced from the public aggregate alone.
+                for the software tests. Repeating the full experiment requires
+                the research images and inputs.
               </p>
               <p>
                 The repository contains no medical images, individual
@@ -191,16 +186,14 @@ export default function Page() {
               <MethodChain
                 steps={[
                   "Verify original images and chronology",
-                  "Select the same exact K frames per policy",
+                  "Select the same number of frames with each policy",
                   "Measure frame retrieval and distinct-run coverage",
                 ]}
               />
               <p>
-                A fixed selected-image budget means selecting the same number of
-                images under each policy. It does not measure clinician reading
-                time. Uniform sampling chooses evenly spaced images;
-                score-per-bin chooses the highest-scoring image within each
-                chronological segment. The compact convolutional neural network
+                Each policy selects the same number of images. Uniform sampling
+                chooses evenly spaced images. Score-per-bin selects the
+                highest-scoring image in each chronological segment. The compact convolutional neural network
                 (CNN) and four deterministic policies were fixed before the
                 corrected evaluation outcomes were inspected. Policies included
                 uniform midpoint sampling, unrestricted highest-score ranking,
@@ -227,7 +220,7 @@ export default function Page() {
                 <a
                   href={`${repo}/blob/main/research/experiments/galar-unseen-11-20-20261104/aggregate.json`}
                 >
-                  Preserved public aggregate
+                  Published summary data
                 </a>
               </p>
             </>
@@ -288,12 +281,13 @@ export default function Page() {
           title: "Limitations",
           content: (
             <p>
-              This is a retrospective annotation-coverage study, not clinical
-              validation. Examination IDs have not been verified as unique
-              patients, and the sampled annotations are not complete video-event
-              ground truth. No clinician reading-time savings or lesion
-              sensitivity were measured. The evaluated 11–20 examinations are
-              already inspected. The authors’ reserved 61–80 labels have not
+              The study measured coverage of existing annotations. Examination
+              IDs do not establish how many unique patients were represented,
+              and the annotations do not identify every event in the videos.
+              The study did not measure reading time or lesion sensitivity.
+              I have not tested the review workflow with new users. The results
+              from examinations 11–20 are now known. The authors’ reserved
+              61–80 labels have not
               been interpreted or used for model development or evaluation. An
               earlier archive integrity check decompressed their CSV bytes; the
               access and correction are{" "}
@@ -312,17 +306,13 @@ export default function Page() {
           content: (
             <>
               <p>
-                Current software work measures resource use and checks the
-                complete save-and-reopen workflow on larger generated
-                examinations. Independent first use of the review workflow
-                remains to be evaluated.
+                I’m measuring resource use when saving and reopening larger
+                generated examinations.
               </p>
               <p>
-                Later model studies did not establish reliable cross-examination
-                improvement. Further comparison depends on qualified expert
-                interpretation of short events and ambiguous labels. A private
-                blinded pilot is prepared but has not been reviewed or
-                distributed.
+                Later model studies did not show reliable improvement across
+                examinations. Short events and ambiguous labels still need
+                expert interpretation. A blinded expert review has not yet taken place.
               </p>
               <p>
                 <a href={`${repo}/blob/main/docs/PROJECT_STATUS.md`}>

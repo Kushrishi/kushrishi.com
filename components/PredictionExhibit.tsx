@@ -30,7 +30,7 @@ export function PredictionExhibit() {
           </div>
         )}</dl>
       </div>
-      <figcaption>Two of eight changed cases. The releases had the same overall accuracy across 1,969 cases. <a href="/examples/mrf/report.html">Inspect the full report</a> · Banking77 text by PolyAI, Casanueva et al. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+      <figcaption>Switch between a correction and a new error. Across 1,969 cases, three corrections offset three regressions, and two other predictions moved between wrong labels. Overall accuracy stayed the same. <a href="/examples/mrf/report.html">Inspect the full report</a> · Banking77 text by PolyAI, Casanueva et al. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
     </figure>
   );
 }

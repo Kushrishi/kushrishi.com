@@ -6,7 +6,7 @@ import { RegressionVisual, ReleaseInvestigationVisual } from "@/components/Proje
 const repo = "https://github.com/Kushrishi/model-regression-forensics";
 const sampleReport = "/examples/mrf/report.html";
 const sampleSource = `${repo}/blob/8d72cc3afd07e93d5e3fb6906900c5b1b26078de/docs/deployment-comparison.md`;
-const description = "Compare classifier releases and inspect changed predictions, with a separate completed localization study.";
+const description = "Compare two classifiers on 1,969 Banking77 cases. Eight predictions changed while overall accuracy stayed the same.";
 export const metadata: Metadata = {
   title: "Prediction Diff | Kush Rishi",
   description,
@@ -20,8 +20,8 @@ export default function Page() {
     <LaunchPage
       project="mrf"
       question="What changed between two classifier releases?"
-      contribution="I built a comparison tool that traces a release decision back to the individual predictions that changed."
-      summary="The local report reconciles two classifier releases against the same expected labels. Across 1,969 Banking77 cases, three corrections offset three new errors. Two more cases moved between incorrect labels. The saved predictions show which decisions changed. They cannot establish the cause. The repository and historical records use the name Model Regression Forensics."
+      contribution="I built a tool that compares two sets of saved predictions and shows which messages a classifier started getting right or wrong."
+      summary="Both releases got 1,734 of 1,969 Banking77 cases right. Three corrections offset three new errors, and two other cases changed from one wrong label to another. The report lets you read the messages behind those eight changes."
       status="Maintenance · comparison tool and completed study"
       stack="Python / release policies / local HTML reports"
       links={[
@@ -40,9 +40,9 @@ export default function Page() {
           title: "Try the comparison",
           content: (
             <>
-              <p>Open the working report for 1,969 cases with saved baseline and candidate predictions. Start with the eight changed cases, filter to the three new errors, inspect the messages and export the visible case IDs. The candidate still passes its declared policy.</p>
+              <p>Open the report and choose “Correct → incorrect” to filter the eight changed cases. Read the three messages alongside the two predictions, then export their case IDs. The candidate passes the example’s release policy despite those errors.</p>
               <p><a href={sampleReport}>Open sample report</a> · <a href={sampleReport} download="mrf-release-comparison.html">Download report (HTML)</a> · <a href={sampleSource}>Reproduce from source</a></p>
-              <p>This public saved-prediction snapshot runs locally in your browser. The downloaded HTML also works offline. No model is run and no data is uploaded. Source integrity was checked when the report was generated; the snapshot does not continuously verify its source files. Repairs are unevaluated in this example.</p>
+              <p>The downloaded HTML works offline with saved predictions. It uploads no data and runs no model. The accompanying source record identifies the files used to build it.</p>
               <p>Banking77 text: PolyAI, Casanueva et al. (2020), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original MRF software: MIT. See the <a href="/examples/mrf/provenance.json">source and fixture identities</a> and <a href="/examples/mrf/README.md">reproduction notes</a>.</p>
             </>
           ),
@@ -50,16 +50,16 @@ export default function Page() {
         {
           id: "question",
           title: "The question",
-          content: <p>The application compares saved predictions and checks declared release requirements. A separate research study asks whether a diagnostic ranking can identify the training change responsible for a regression. A successful repair does not necessarily identify a unique cause.</p>,
+          content: <p>A comparison tells you which predictions changed. Can it also identify the training change responsible? I tested that question separately on two benchmarks with known causes.</p>,
         },
         {
           id: "engineering",
           title: "Release comparison software",
           content: (
             <>
-              <p>I implemented the prediction importer, identity checks, slice-policy comparison, supplied-repair assessment and local HTML report. The retained example contains 1,969 cases: eight labels change, including three new errors and three corrections, while the candidate still passes its declared policy. Repairs are unevaluated in this example.</p>
+              <p>I wrote the importer that matches case IDs across releases and checks the result against a policy for each group of cases. It produces the offline report and can compare proposed repairs when supplied. The Banking77 example includes no repair.</p>
               <pre tabIndex={0} role="region" aria-label="Saved-prediction import commands"><code>{"python -m pip install .\nmrf-import examples/deployment_comparison/policy.json examples/deployment_comparison/predictions.csv deployment-investigation"}</code></pre>
-              <p>From a checkout with Python 3.12 or later, use a new output directory and open its <code>index.html</code>. The example needs no model training or report server.</p>
+              <p>From a checkout with Python 3.12 or later, choose a new output directory and open its <code>index.html</code>. The repository and package still use the name Model Regression Forensics.</p>
               <p><a href={`${repo}/blob/main/docs/deployment-comparison.md`}>Walkthrough</a> · <a href={`${repo}/blob/main/docs/architecture.md`}>Architecture</a></p>
             </>
           ),
@@ -94,7 +94,7 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>Two constructed settings are a narrow basis for inference. The project does not establish general causal identification, superiority to attribution methods, statistical significance from policy thresholds, or independent-user benefit. No peer-reviewed publication is claimed.</p>,
+          content: <p>The two constructed benchmarks do not establish how often a ranking would identify the cause of a production failure. A policy threshold is an engineering decision, not a significance test. The study has not been peer reviewed.</p>,
         },
         {
           id: "experiments",
@@ -114,7 +114,7 @@ export default function Page() {
         {
           id: "next",
           title: "Current scope",
-          content: <p>The comparison tool is in maintenance and the research study is complete. Its usefulness to independent users has not been evaluated.</p>,
+          content: <p>I maintain the comparison tool. The two-benchmark study is complete. I have not evaluated the tool with independent users.</p>,
         },
       ]}
     />

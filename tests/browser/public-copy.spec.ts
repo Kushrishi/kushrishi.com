@@ -24,6 +24,16 @@ test("public pages describe current work without internal process notes", async 
       await expect(page.locator(".launch-summary p").last()).not.toBeEmpty();
     }
   }
+  await page.goto("/projects/navigation-replay#limits");
+  const nativeLimits = page.locator("#limits");
+  await expect(nativeLimits).toContainText("reopening JSON reports");
+  await expect(nativeLimits).toContainText("Setup by a new user and reopening saved graphical Rerun sessions remain untested");
+  await expect(nativeLimits).toContainText("The cause is still unknown");
+  await page.goto("/research/capsule-review#limits");
+  await expect(page.locator("#limits")).toContainText("I have not tested the review workflow with new users");
+  await page.goto("/research/prediction-diff");
+  await expect(page.locator(".prediction-exhibit figcaption")).toContainText("three corrections offset three regressions");
+  await expect(page.locator(".prediction-exhibit figcaption")).toContainText("Overall accuracy stayed the same");
   await page.goto("/");
   await page.getByText("How the fix works", { exact: true }).click();
   await expect(page.locator("#range-study")).not.toContainText("It uses no employer data.");

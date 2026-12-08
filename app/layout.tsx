@@ -43,7 +43,7 @@ const projectTransitions = `
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi | Geomatics, software and independent research";
 const siteDescription =
-  "Kush Rishi, GNSS Analyst at Xona Space Systems. Independent software projects and experiments, with code, measured results, professional experience and a current CV.";
+  "Kush Rishi, GNSS Analyst at Xona Space Systems. Explore his independent work in medical image analysis, machine learning and positioning, or download his CV.";
 
 export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f7f1" }, { media: "(prefers-color-scheme: dark)", color: "#111819" }],

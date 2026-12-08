@@ -33,7 +33,7 @@ export function TrueMarginOverview() {
             <span>Registration spread<br /><strong>Median 0.6841</strong></span>
             <span>Inverse-consistency error<br /><strong>Median 0.7203</strong></span>
           </div>
-          <p>The median correlation was 0.6841 for spread and 0.7203 for inverse-consistency error. The comparator’s valid-case counts vary by anatomy.</p>
+          <p>The number of cases with a usable inverse-consistency result varies by anatomy.</p>
         </div>
         <div>
           <h4>Case-level correlations</h4>
@@ -52,7 +52,7 @@ export function TrueMarginOverview() {
         A separate calibration study produced conservative, sometimes very large error bounds. These are controlled experiments, not clinical validation.
       </figcaption>
       <details>
-        <summary>Exact retained values and sampling units</summary>
+        <summary>Source tables and sampling units</summary>
         <p>Ten anatomies × three deformations × 50 locations. The source tables preserve exact values and case ordering.</p>
         <a href="https://github.com/Kushrishi/truemargin/blob/main/results/m5/m5_anatomy_comparator_table.csv">Anatomy-level results and valid-case counts</a>
         {" · "}

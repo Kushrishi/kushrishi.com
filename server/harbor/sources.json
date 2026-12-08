@@ -99,7 +99,7 @@
       },
       {
         "cue": "portable handoff export import other machine project SQLite fastapi python app stack",
-        "text": "The local Python/FastAPI application supports portable project handoff so reviewers can reopen their work."
+        "text": "Capsule Review saves the images and review state together so you can reopen your notes and bookmarks in another workspace. It runs locally with Python and FastAPI."
       },
       {
         "cue": "run definition recall contiguous consecutive lesion annotation sequence event endpoint",
@@ -140,7 +140,7 @@
       },
       {
         "cue": "limitation validate validation external testing finished status landmark accuracy clinical patients readiness real-world generalize",
-        "text": "External landmark testing is unfinished."
+        "text": "The external lung-CT landmark study is unfinished. The numerical landmark results have not been inspected."
       },
       {
         "cue": "significant difference paired confidence interval spans zero prove better superiority uncertain statistics",
@@ -219,7 +219,7 @@
       },
       {
         "cue": "native replay tool does recordings inference performance Linux qualification unfinished measured",
-        "text": "The separate native replay study reports timings on one Linux host. An independent installation of the native tool has yet to be verified."
+        "text": "The native replay study compared preprocessing paths on one Linux host. JSON reports were reopened successfully. Setup by a new user and reopening graphical Rerun sessions remain untested."
       },
       {
         "cue": "results speed wall time performance runtime latency preprocessing unchanged outputs improvement faster measurement",

@@ -9,7 +9,7 @@ import { RegistrationExceptions, TrueMarginOverview } from "@/components/Publica
 // Parsing the retained file preserves the source decimals in the rendered exact-value table.
 const rows: typeof records = JSON.parse(readFileSync(join(process.cwd(), "data", "registration.json"), "utf8"));
 
-const description = "Controlled experiments on registration variability, spatial error and calibrated bounds.";
+const description = "Can several image registrations agree on the wrong location? Compare nine alignments with known spatial error under controlled deformations.";
 const repo = "https://github.com/Kushrishi/truemargin";
 export const metadata: Metadata = {
   title: "TrueMargin | Image registration error and uncertainty | Kush Rishi",
@@ -24,9 +24,9 @@ export default function Page() {
     <LaunchPage
       project="truemargin"
       question="Can several image alignments agree about a location and still be wrong?"
-      contribution="I built a registration evaluation pipeline to test whether disagreement between alignments reflects known spatial error."
-      summary="Across ten anatomies, inverse-consistency error had a median rank correlation of 0.7203 with known error, compared with 0.6841 for registration spread. The paired difference interval included zero. Several alignments could agree and still be wrong. External landmark validation is unfinished."
-      status="TrueMargin · controlled studies complete / maintained research software"
+      contribution="I applied known deformations to images and compared nine ways of aligning them. Because I knew where each location belonged, I could see when the alignments agreed on the wrong place."
+      summary="Across ten controlled anatomies, median rank correlation with known error was 0.6841 for registration spread and 0.7203 for inverse-consistency error. The interval for their paired difference included zero. The comparison did not establish that one indicator ranked error better."
+      status="Controlled studies complete · external study unfinished"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
         { label: "Code", href: repo },
@@ -56,7 +56,7 @@ export default function Page() {
         {
           id: "experiments",
           title: "Experiments",
-          content: <p>The first study measured associations and failure cases. A separate calibration study used 30 calibration and 30 evaluation anatomies across two sources. The interactive plot shows retained comparator data, not simulated results.</p>,
+          content: <p>The interactive plot shows measurements from the controlled deformation study. A separate study used 30 anatomies to calibrate error bounds and another 30 to evaluate them across two sources.</p>,
         },
         {
           id: "results",
@@ -86,7 +86,7 @@ export default function Page() {
           title: "Failures and bounds",
           content: (
             <>
-              <p>Six of 30 case-level correlations were negative. Thirty-nine of 1,500 observations had high error despite low spread; these failures remain in the analysis.</p>
+              <p>Six of 30 case-level correlations were negative. At 39 of 1,500 locations, the alignments agreed closely even though the spatial error was high.</p>
               <p>Calibration uses separate examples to set an error-bound radius. Coverage is the fraction of sampled errors within that radius; a very large radius can achieve high coverage while providing little precision. At nominal 90% coverage, the separate evaluation reached 97.73% and 99.73% mean anatomy-level coverage, with median anatomy radii of 3.93 mm and 4.36 mm. One anatomy had a 70.69 mm median radius. The 95% thresholds were infinite with fifteen calibration groups per source. Reverse-registration failures prevented the planned full-cohort calibrated baseline comparison.</p>
             </>
           ),
@@ -94,7 +94,7 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>The experiments used controlled deformations; external landmark testing is unfinished. Calibration-only follow-up effects differed by source, and some error bounds were very large. Results are documented in a technical report and have not been peer reviewed.</p>,
+          content: <p>The 30 deformation cases came from ten anatomies. Repeated deformations and sampled locations are not independent patients. Calibration results varied by source, and some bounds were too wide to localize an error precisely. The technical report has not been peer reviewed.</p>,
         },
         {
           id: "reproduce",
@@ -113,8 +113,8 @@ export default function Page() {
           title: "Study status",
           content: (
             <>
-              <p>The controlled studies are complete. Initial lung-CT experiments did not establish convergence or alignment accuracy. External landmark validation remains incomplete; numerical landmark outcomes have not been inspected.</p>
-              <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Historical execution record</a></p>
+              <p>The external lung-CT study is unfinished. Early runs did not establish that registration converged or aligned the scans accurately. I have not inspected the numerical landmark results.</p>
+              <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Study history</a></p>
             </>
           ),
         },

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StudyDetails } from "@/components/StudyDetails";
 import { Header, Footer } from "@/components/SiteChrome";
 
-const description = "Academic CV: medical image analysis, spatial estimation, research software and evidence from independent studies.";
+const description = "Kush Rishi’s engineering experience, education and research in image analysis and spatial estimation. Download the academic CV or engineering résumé.";
 
 export const metadata: Metadata = {
   title: "Academic CV | Kush Rishi",
@@ -72,7 +72,7 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>Capsule Review · Capsule-endoscopy image selection</h3><p className="cv-date">2026 – present</p></div>
             <ul>
-              <li>Built a local Python/FastAPI viewer with repeatable frame-selection policies, saved annotations and portable reviews. Verified that a second workspace could <a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md">reopen a complete review</a> after the original workspace was removed.</li>
+              <li>Built a local Python/FastAPI viewer with repeatable frame-selection policies, saved annotations and portable reviews. Verified that a second workspace could <a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md">reopen a complete review</a> of generated images after the original workspace was removed.</li>
               <li>Designed and ran a retrospective test of whether frame scores could improve on uniform sampling. Locked the selection rules before comparing them on <strong>163,161 Galar images from ten examinations</strong>.</li>
               <li>At a 10% frame budget, score-per-bin selection recovered 49.35% of blood-positive annotation runs on average, versus 50.62% for uniform sampling across the six examinations with positive runs. These labels do not establish lesion-level sensitivity.</li>
             </ul>

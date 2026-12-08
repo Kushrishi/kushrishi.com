@@ -60,7 +60,7 @@ export function ReleaseInvestigationVisual() {
       <div className="plate-heading"><span>Banking77</span><span>1,969 matched predictions</span></div>
       <h3>Eight decisions changed.</h3>
       <ul className="change-counts"><li><b>3</b><span>Corrections</span></li><li><b>3</b><span>New errors</span></li><li><b>2</b><span>Different wrong labels</span></li></ul>
-      <a href="/projects/mrf-release-investigation-real.png" aria-label="Open the MRF report screenshot at full resolution">
+      <a href="/projects/mrf-release-investigation-real.png" aria-label="Open the full Prediction Diff report screenshot">
         <Image
           unoptimized src="/projects/mrf-case-inspection-detail.png"
           width={1440}
@@ -70,7 +70,7 @@ export function ReleaseInvestigationVisual() {
         />
       </a>
       <figcaption>
-        The corrections and new errors cancel out in overall accuracy. The report preserves which individual predictions moved.
+        Both releases correctly classified 1,734 of the 1,969 messages. The report shows the eight that changed labels.
         {" "}Banking77: PolyAI, Casanueva et al. (2020), <a href="https://github.com/PolyAI-LDN/task-specific-datasets">source</a>,
         {" "}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
         Case selection, predictions and grouping were added for this example.
