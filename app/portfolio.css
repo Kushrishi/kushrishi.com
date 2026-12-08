@@ -331,6 +331,14 @@
 .ob-colophon > span {
   font-weight: 700;
 }
+.ob-rights small {
+  display: block;
+  max-width: 42ch;
+  margin-top: 6px;
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
 .ob-colophon details {
   max-width: 40ch;
   font-size: 0.86rem;
@@ -347,8 +355,13 @@
   border: 1px solid var(--rule);
   width: min(510px, calc(100% - 28px));
   max-height: 83dvh;
+  overscroll-behavior: contain;
+  border-radius: 10px;
   padding: clamp(20px, 4vw, 38px);
   box-shadow: 0 20px 100px #06192255;
+}
+body:has(.utility-dialog[open]) {
+  overflow: hidden;
 }
 .utility-dialog::backdrop {
   background: #071619b8;
@@ -370,13 +383,16 @@
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: 6px;
   padding: 8px 12px;
   max-width: 100%;
-  min-height: 42px;
+  min-height: 44px;
 }
 .utility-dialog button {
   cursor: pointer;
+}
+.utility-dialog button:is(:hover, :active) {
+  border-color: var(--accent);
 }
 .utility-dialog label {
   display: grid;

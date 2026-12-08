@@ -37,7 +37,7 @@ export function ToolButton({
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={tool === "ask" ? "Search portfolio" : "Sound"}
+      aria-label={tool === "ask" ? "Search portfolio" : undefined}
       onClick={(event) => signal(tool, event.currentTarget)}
     >
       {children}
@@ -48,6 +48,7 @@ export function PortfolioTools() {
   const audio = useRef<HTMLAudioElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const close = useRef<HTMLButtonElement>(null);
   const prefs = useRef(defaults);
   const [setting, setSetting] = useState(defaults),
     [tool, setTool] = useState<Tool | null>(null);
@@ -150,6 +151,9 @@ export function PortfolioTools() {
       for (const [type, fn] of events) document.removeEventListener(type, fn);
     };
   }, [update, play]);
+  useEffect(() => {
+    if (tool && dialog.current?.open) close.current?.focus();
+  }, [tool]);
   function pause() {
     revision.current++;
     audio.current?.pause();
@@ -201,6 +205,7 @@ export function PortfolioTools() {
             <button
               type="button"
               className="close-tool"
+              ref={close}
               onClick={() => dialog.current?.close()}
             >
               Close

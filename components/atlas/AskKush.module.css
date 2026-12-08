@@ -114,4 +114,4 @@
   min-height: 36px;
 }
 
-.searchLabel{display:block;font-weight:650;margin:1rem 0 .45rem}.searchCount{font-size:.85rem;color:var(--muted);margin:1rem 0 .25rem}.searchResults{list-style:none;padding:0;margin:0}.searchResults li{border-top:1px solid var(--rule);padding:.6rem 0}.searchResults a{display:inline-block;padding:.25rem 0;font-weight:650;color:var(--ink);text-underline-offset:.2em}.searchResults p{margin:.4rem 0 .15rem;font-size:.94rem;line-height:1.5}
+.searchLabel{display:block;font-weight:650;margin:1rem 0 .45rem}.searchCount{font-size:.85rem;color:var(--muted);margin:1rem 0 .25rem}.searchResults{list-style:none;padding:0;margin:0}.searchResults li{border-top:1px solid var(--rule);padding:.6rem 0}.searchResults a{display:inline-flex;align-items:center;min-height:44px;padding:.25rem 0;font-weight:650;color:var(--ink);text-underline-offset:.2em}.searchResults p{margin:.4rem 0 .15rem;font-size:.94rem;line-height:1.5}

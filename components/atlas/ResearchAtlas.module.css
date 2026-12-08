@@ -58,12 +58,12 @@
 .dialogBody .projectStatus { font-size: .8125rem; color: #a7bbc5; margin-bottom: 14px; }
 .dialogBody .question { font-size: 1.125rem; color: #d9e8e8; }
 .projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; }
-.projectLinks a { transition: border-color var(--fast); display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px; font-size: .875rem; border: 1px solid #698590; border-radius: 4px; color: #d3e6e7; }
+.projectLinks a { transition: border-color var(--fast); display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px; font-size: .875rem; border: 1px solid #698590; border-radius: 6px; color: #d3e6e7; }
 .projectLinks a:first-child { background: #a1ded0; border-color: #a1ded0; color: #09272a; font-weight: 600; }
 .projectLinks a:hover { background: #d7f2e9; color: #09272a; }
-/* The workshop offers two equal choices, not a primary/secondary action pair. */
-.workshopChoices { display: grid; gap: 12px; }
-.workshopChoices button {
+/* Equal choices share one interaction pattern across map destinations. */
+.actionChoices { display: grid; gap: 12px; }
+.actionChoices > :is(a, button) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -77,12 +77,14 @@
   color: #e1eae8;
   text-align: left;
   cursor: pointer;
+  font: inherit;
+  text-decoration: none;
 }
-.workshopChoices strong, .workshopChoices small { display: block; overflow-wrap: anywhere; }
-.workshopChoices strong { font-size: 1rem; line-height: 1.4; }
-.workshopChoices small { margin-top: 4px; color: #b8cbd2; font-size: .875rem; line-height: 1.5; }
-.workshopChoices button > span:last-child { color: #a1ded0; }
-.workshopChoices button:hover, .workshopChoices button:active { border-color: #a1ded0; background: #20414b; }
+.actionChoices strong, .actionChoices small { display: block; overflow-wrap: anywhere; }
+.actionChoices strong { font-size: 1rem; line-height: 1.4; }
+.actionChoices small { margin-top: 4px; color: #b8cbd2; font-size: .875rem; line-height: 1.5; }
+.actionChoices > :is(a, button) > span:last-child { color: #a1ded0; }
+.actionChoices > :is(a, button):is(:hover, :active) { border-color: #a1ded0; background: #20414b; color: #e1eae8; }
 .dialog :focus-visible { outline: 3px solid #a1ded0; outline-offset: 3px; }
 .exercise { margin-top: 28px; }
 .exercise h3, .evidence h3 { font-size: 1rem; line-height: 1.5; letter-spacing: -.015em; }
@@ -109,7 +111,7 @@
   .station small { display: none; }
   .bottomline { padding: 0 22px; justify-content: center; text-align: center; }
   .sceneNote { text-align: center; margin: 9px 22px 0; }
-  .dialog { width: 100%; max-width: calc(100% - 16px); max-height: calc(100dvh - 16px); margin: auto; }
+  .dialog { width: 100%; max-width: calc(100% - 24px); max-height: calc(100dvh - 24px); margin: auto; }
   .dialogHead { padding: 10px 18px; }
   .dialogBody { padding: 22px 18px; }
   .dialogBody h2 { font-size: 2rem; }
@@ -129,6 +131,6 @@
 .dialogHead{background:#10242c;border-bottom-color:#526870}
 .dialogHead>span{font-weight:650;letter-spacing:.035em}
 .dialogBody h2{letter-spacing:-.055em;line-height:1.08}
-.dialogBody h3{margin-top:1.2em}
-.dialogBody input[type=search]{background:#182e3a;color:#f5faf9;border:1px solid #89a2a9;border-radius:7px;padding:10px 12px;width:100%;margin:5px 0}
+.dialogBody h3{margin-top:1.2em;font-size:1rem;line-height:1.5;letter-spacing:-.015em}
+.dialogBody input[type=search]{background:#182e3a;color:#f5faf9;border:1px solid #89a2a9;border-radius:7px;padding:10px 12px;width:100%;min-height:44px;margin:5px 0}
 .dialogBody article{border-top:1px solid #607782;padding-top:12px;margin-top:12px}

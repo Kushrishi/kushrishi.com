@@ -4,17 +4,19 @@ import sources from "@/server/harbor/sources.json";
 import styles from "./AskKush.module.css";
 import { searchPortfolio } from "./portfolio-search";
 
-export function PortfolioSearch({ onFollow }: { onFollow?: () => void }) {
+export function PortfolioSearch({ onFollow, embedded = false }: { onFollow?: () => void; embedded?: boolean }) {
   const [query, setQuery] = useState("");
   const id = useId();
   const results = searchPortfolio(sources, query);
   return (
     <section className={styles.guide}>
-      <header>
-        <h2>
-          Search the <i>portfolio.</i>
-        </h2>
-      </header>
+      {!embedded && (
+        <header>
+          <h2>
+            Search the <i>portfolio.</i>
+          </h2>
+        </header>
+      )}
       <label className={styles.searchLabel} htmlFor={id}>
         Find a word, name or project
       </label>

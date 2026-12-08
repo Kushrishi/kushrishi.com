@@ -43,7 +43,10 @@ export function Footer() {
           </a>
         </div>
         <div className="ob-colophon">
-          <span>Kush Rishi</span>
+          <span className="ob-rights">
+            © 2026 Kush Rishi. All rights reserved.
+            <small>Third-party materials and open-source software retain their respective licences.</small>
+          </span>
           <nav aria-label="Contact and credits">
             <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
             <a href="https://github.com/Kushrishi">GitHub</a>

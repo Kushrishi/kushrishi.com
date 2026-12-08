@@ -145,11 +145,12 @@
 }
 .controls button {
   font-size: 0.78rem;
-  background: none;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #192e3d;
+  border: 1px solid #5b7480;
+  border-radius: 6px;
 }
+.controls button:not(:disabled):is(:hover, :active) { border-color: #a1ded0; background: #20414b; }
+.controls button:disabled { opacity: .5; cursor: default; }
 .guide summary,
 .shortcuts a {
   cursor: pointer;
@@ -217,10 +218,10 @@
 .pin span{width:max-content;min-width:0;height:auto;padding:4px 8px;border-color:#b9d6d6bb;background:#102738ed;font:650 .73rem/1.25 var(--font-sans),sans-serif;letter-spacing:.01em}
 .chartTitle{border:0;border-radius:0;background:transparent;text-shadow:0 1px 5px #07192a;color:white;font:700 .86rem/1.1 var(--font-sans);left:12px}
 .chartTitle span{color:white;font:500 .65rem/1.2 var(--font-sans);letter-spacing:.07em}
-.ask{background:#19313e;color:#fff;float:right;margin:12px 15px;min-height:44px;padding:0 16px;border:1px solid #66848c;border-radius:22px;cursor:pointer}
+.ask{background:#19313e;color:#fff;display:block;margin:12px 20px 12px auto;min-height:44px;padding:0 16px;border:1px solid #66848c;border-radius:22px;cursor:pointer}
 .console{background:#142735}.console button,.console select{border-radius:7px}
 .console button:hover,.ask:hover{border-color:#e8e7ba}.pin:hover span{transform:translateY(-2px)}@media(prefers-reduced-motion:no-preference){.pin span{transition:transform 140ms ease,background 140ms ease}}
-@media(max-width:760px){.pin span{font-size:.61rem;padding:3px 4px}.ask{float:none;margin:8px 12px 0}.atlas{border-radius:11px}.chartTitle{top:2px;left:4px}.console{gap:5px 10px}}
+@media(max-width:760px){.pin span{font-size:.61rem;padding:3px 4px}.ask{margin:8px 12px}.atlas{border-radius:11px}.chartTitle{top:2px;left:4px}.console{gap:5px 10px}}
 
 /* Compact chart markers correspond to the numbered destination menu. */
 .pin span.pinNumber { display: none; }
@@ -233,7 +234,7 @@
   .console > div { grid-column: 1 / -1; min-width: 0; }
   .console select { width: 100%; }
   .console button { min-width: 0; overflow-wrap: anywhere; }
-  .controls { gap: 4px 12px; }
+  .controls { gap: 8px; padding-block: 8px; }
   .shortcuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 }
 @media (max-width: 600px) {

@@ -96,11 +96,12 @@ test("the light table offers touch controls for a saved navigation measurement",
   await expect(work.getByRole("link",{name:/Open Navigation & Replay/})).toHaveAttribute("href","/projects/navigation-replay");
 });
 
-test("Workshop choices are separated and selectable by touch", async ({ page }) => {
+test("Map choices are separated and selectable by touch", async ({ page }) => {
   await page.goto("/#harbor-title");
   const atlas = page.locator("#atlas");
   await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
-  await atlas.getByLabel("Destination").selectOption("workshop");
+  const destination = atlas.getByRole("combobox", { name: "Destination", exact: true });
+  await destination.selectOption("workshop");
   const fast = atlas.getByRole("button", { name: "Fast travel", exact: true });
   await fast.tap();
   const dialog = page.getByRole("dialog");
@@ -117,4 +118,16 @@ test("Workshop choices are separated and selectable by touch", async ({ page }) 
   await expect(dialog.getByRole("heading", { name: "Navigation & Replay", exact: true })).toBeVisible();
   await dialog.getByRole("button", { name: "Close project" }).tap();
   await expect(dialog).not.toBeVisible();
+  await destination.selectOption("arcade");
+  await fast.tap();
+  await dialog.getByRole("link", { name: /^Read biography/ }).tap();
+  await expect(dialog).not.toBeVisible();
+  await expect(page).toHaveURL(/#about$/);
+  await page.goto("/#harbor-title");
+  await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
+  await destination.selectOption("pier");
+  await fast.tap();
+  await dialog.getByRole("link", { name: /^Academic CV/ }).tap();
+  await expect(page).toHaveURL(/\/cv$/);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });

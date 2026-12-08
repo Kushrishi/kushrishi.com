@@ -212,6 +212,7 @@ export function ResearchAtlas() {
     <section id="atlas" className={harbor.atlas} aria-label="Spatial map">
       <div
         className={harbor.map}
+        role="group"
         aria-label="Illustrated coastal chart with six destinations"
       >
         <picture className={harbor.poster}>
@@ -278,8 +279,9 @@ export function ResearchAtlas() {
         <div>
           <span>Chart course</span>
           <strong>
-            {reading.distance} su ·{" "}
-            {reading.bearing === null ? "Docked" : reading.bearing + "°"}
+            {reading.bearing === null
+              ? "Docked"
+              : `${reading.distance} chart units · ${reading.bearing}°`}
           </strong>
         </div>
         <button onClick={() => move(false)}>
@@ -292,8 +294,8 @@ export function ResearchAtlas() {
         <p>
           Choose a numbered dock, then sail or fast travel. Focus the chart to
           steer with arrow keys or WASD. Enter opens a nearby dock. Distances
-          follow the buoyed channel in simulated units; bearing points along its
-          next leg.
+          follow the buoyed channel in simulated chart units, not real-world
+          distances; bearing points along its next leg.
         </p>
       </details>
       <div className={harbor.controls}>
@@ -377,7 +379,7 @@ export function ResearchAtlas() {
             </div>
             <div className={styles.dialogBody}>
               <h2 id="atlas-project-title">
-                {project?.title ?? chart[panel as Dock]?.label}
+                {project?.title ?? (panel === "light" ? "Lighthouse · Portfolio search" : chart[panel as Dock]?.label)}
               </h2>
               {project ? (
                 <>
@@ -400,18 +402,24 @@ export function ResearchAtlas() {
               ) : panel === "pier" ? (
                 <>
                   <p>
-                    Kush Rishi · GNSS Analyst at Xona. Geomatics Engineering,
+                    GNSS Analyst at Xona Space Systems. Geomatics Engineering,
                     University of Calgary.
                   </p>
-                  <Link href="/cv">Open CV and chronology →</Link>
-                  <p>
-                    <a href="/Kush-Rishi-Academic-CV.pdf">Download CV (PDF)</a>
-                  </p>
+                  <div className={styles.actionChoices}>
+                    <Link href="/cv" onClick={dismiss}>
+                      <span><strong>Academic CV</strong><small>Explore education, research and experience.</small></span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                    <a href="/Kush-Rishi-Academic-CV.pdf">
+                      <span><strong>Download CV (PDF)</strong><small>Keep a copy of the academic document.</small></span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </div>
                 </>
               ) : panel === "workshop" ? (
                 <>
                   <p>Choose a project to try its interactive example.</p>
-                  <div className={styles.workshopChoices}>
+                  <div className={styles.actionChoices}>
                     <button type="button" onClick={() => show("mrf")}>
                       <span><strong>{atlasProjects.mrf.title}</strong><small>Compare saved classifier predictions.</small></span>
                       <span aria-hidden="true">→</span>
@@ -424,10 +432,10 @@ export function ResearchAtlas() {
                 </>
               ) : panel === "light" ? (
                 <>
-                  <Search onFollow={dismiss} />
+                  <Search onFollow={dismiss} embedded />
                 </>
               ) : (
-                <PersonalDock />
+                <PersonalDock onFollow={dismiss} />
               )}
             </div>
           </>

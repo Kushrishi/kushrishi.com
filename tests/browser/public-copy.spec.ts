@@ -14,6 +14,9 @@ test("public pages describe current work without internal process notes", async 
   for (const route of routes) {
     await page.goto(route);
     const text = await page.locator("main").innerText();
+    const footer = page.locator("footer");
+    await expect(footer).toContainText("© 2026 Kush Rishi. All rights reserved.");
+    await expect(footer).toContainText("Third-party materials and open-source software retain their respective licences.");
     expect(text).not.toMatch(/Montréal|Montreal/i);
     expect(text).not.toMatch(/owner-side|independent first use remains unestablished|first-use release checks remain unfinished|unresolved artifact reconciliation|six-exam study complete|six-exam comparison|independent landmark validation is (?:next|the next test)|healthcare AI research interests|\bpreflight\b/i);
     if (route !== "/" && route !== "/cv") {

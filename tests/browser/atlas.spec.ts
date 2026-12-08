@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const stations = [
@@ -166,9 +166,20 @@ test("saved Harbor links still open the requested experiment", async ({ page }) 
   await expect(page.getByRole("button",{name:"Close the spatial map"})).toHaveAttribute("aria-expanded","true");
 });
 
+async function expectActionPair(first: Locator, second: Locator) {
+  await expect(first).toBeVisible();
+  await expect(second).toBeVisible();
+  const a = (await first.boundingBox())!;
+  const b = (await second.boundingBox())!;
+  expect(a.height).toBeGreaterThanOrEqual(64);
+  expect(b.height).toBeGreaterThanOrEqual(64);
+  expect(Math.abs(a.width - b.width)).toBeLessThan(1);
+  expect(b.y - (a.y + a.height)).toBeGreaterThanOrEqual(11.5);
+}
+
 for (const width of [320, 390, 768, 1440]) {
-  test(`Workshop choices and chart controls are spaced at ${width}px`, async ({ page }, testInfo) => {
-    test.setTimeout(60_000);
+  test(`All map destinations and chart controls fit at ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
     await page.setViewportSize({ width, height: width === 320 ? 640 : width === 390 ? 844 : width === 768 ? 1024 : 900 });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -190,23 +201,16 @@ for (const width of [320, 390, 768, 1440]) {
           }
         }
       }
-      const destination = atlas.getByLabel("Destination");
+      const destination = atlas.getByRole("combobox", { name: "Destination", exact: true });
       await destination.selectOption("workshop");
       await testInfo.attach(`map-${width}-${colorScheme}`, { body: await atlas.screenshot(), contentType: "image/png" });
       const fast = atlas.getByRole("button", { name: "Fast travel", exact: true });
-      const dialog = page.getByRole("dialog");
+      const dialog = atlas.locator("dialog");
       await fast.press("Enter");
       await expect(dialog.getByRole("heading", { name: "Engineering Workshop" })).toBeVisible();
       const prediction = dialog.getByRole("button", { name: /^Prediction Diff/ });
       const navigation = dialog.getByRole("button", { name: /^Navigation & Replay/ });
-      const a = await prediction.boundingBox();
-      const b = await navigation.boundingBox();
-      expect(a).not.toBeNull();
-      expect(b).not.toBeNull();
-      expect(a!.height).toBeGreaterThanOrEqual(44);
-      expect(b!.height).toBeGreaterThanOrEqual(44);
-      expect(Math.abs(a!.width - b!.width)).toBeLessThan(1);
-      expect(b!.y - (a!.y + a!.height)).toBeGreaterThanOrEqual(11.5);
+      await expectActionPair(prediction, navigation);
       expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
       const result = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(result.violations).toEqual([]);
@@ -224,7 +228,53 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(fast).toBeFocused();
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      for (const [dock, title] of [["imaging", "Capsule Review"], ["observatory", "TrueMargin"]] as const) {
+        await destination.selectOption(dock);
+        await fast.press("Enter");
+        await expect(dialog.getByRole("heading", { name: title, exact: true })).toBeVisible();
+        await expect(dialog.locator("[data-demo]")).toBeVisible();
+        expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+        await testInfo.attach(`${dock}-${width}-${colorScheme}`, { body: await dialog.screenshot(), contentType: "image/png" });
+        await page.keyboard.press("Escape");
+        await expect(fast).toBeFocused();
+      }
+      await destination.selectOption("pier");
+      await fast.press("Enter");
+      await expect(dialog.getByRole("heading", { name: "CV Pier", exact: true })).toBeVisible();
+      const cv = dialog.getByRole("link", { name: /^Academic CV/ });
+      const pdf = dialog.getByRole("link", { name: /^Download CV/ });
+      await expectActionPair(cv, pdf);
+      await expect(cv).toHaveAttribute("href", "/cv");
+      await expect(pdf).toHaveAttribute("href", "/Kush-Rishi-Academic-CV.pdf");
+      expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+      await testInfo.attach(`pier-${width}-${colorScheme}`, { body: await dialog.screenshot(), contentType: "image/png" });
+      await page.keyboard.press("Escape");
+      await expect(fast).toBeFocused();
+      await destination.selectOption("arcade");
+      await fast.press("Enter");
+      await expect(dialog.getByRole("heading", { name: "Arcade & Radio", exact: true })).toBeVisible();
+      const sound = dialog.getByRole("button", { name: /^Open sound controls/ });
+      const biography = dialog.getByRole("link", { name: /^Read biography/ });
+      await expectActionPair(sound, biography);
+      expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+      await testInfo.attach(`arcade-${width}-${colorScheme}`, { body: await dialog.screenshot(), contentType: "image/png" });
+      await sound.click();
+      const listening = page.getByRole("dialog", { name: "Listening room", exact: true });
+      await expect(listening.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+      await expect(listening.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(listening).not.toBeVisible();
+      await expect(sound).toBeFocused();
+      await biography.click();
+      await expect(dialog).not.toBeVisible();
+      await expect(page).toHaveURL(/#about$/);
+      await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+      await page.goto("/#harbor-title");
+      await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
       await atlas.getByRole("button", { name: "Search portfolio" }).click();
+      await expect(dialog.getByRole("heading", { name: "Lighthouse · Portfolio search", exact: true })).toBeVisible();
       await dialog.getByRole("searchbox").fill("MRF");
       await expect(dialog.getByRole("link", { name: /Prediction Diff/ }).first()).toBeVisible();
       const searchA11y = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
