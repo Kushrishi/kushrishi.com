@@ -220,7 +220,8 @@ test("Atlas panels remain usable with a doubled default font on a narrow screen"
 
 test("expanded scientific controls and dates reflow with combined reading preferences", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  for (const route of ["/", "/research/capsule-review", "/cv"]) {
+  for (const route of ["/", "/research/capsule-review", "/cv", "/research/prediction-diff", "/projects/navigation-replay"]) {
+    if (route === "/research/prediction-diff") await page.route(/\.woff2?($|\?)/, request => request.abort());
     await page.goto(route);
     await page.addStyleTag({ content: `
       html { font-size: 200%; }
