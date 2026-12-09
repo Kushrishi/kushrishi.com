@@ -34,10 +34,10 @@ export function RangeOpening({ children }: { children: ReactNode }) {
             <h1 id="home-title">Kush <i>Rishi</i></h1>
             <p>GNSS Analyst at Xona Space Systems</p>
             <a className={styles.research} href="#work">Independent research &amp; software <span aria-hidden="true">↓</span></a>
-            <div className={styles.mapLabel}>Fictional coast · planar model <span>Tap or drag along the track</span></div>
           </header>
           <svg className={styles.chart} viewBox="0 0 1000 608" role="img"
             aria-label={`Three range circles at fix ${sample + 1}. Estimated position is ${error.toFixed(1)} metres from the known point.`}
+            aria-describedby="range-caption"
             onPointerDown={event => { if (event.button === 0) { event.currentTarget.setPointerCapture(event.pointerId); selectOnMap(event); } }}
             onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) selectOnMap(event); }}>
             <g className={styles.lines}>
@@ -54,10 +54,13 @@ export function RangeOpening({ children }: { children: ReactNode }) {
               <g transform={`translate(${coord(estimate)})`}><circle r="8" className={styles.fix}/></g>
             </g>
           </svg>
-          <div className={styles.legend}><span>Known track</span><span>Estimated track</span></div>
-          <div className={styles.folio}><span>Fix {String(sample+1).padStart(2,"0")} / 25</span><output aria-live="polite">{error.toFixed(1)} <small>m</small></output><span>Position error</span></div>
+          <div className={styles.readings}>
+            <div className={styles.legend}><span>Known track</span><span>Estimated track</span></div>
+            <div className={styles.folio}><span>Fix {String(sample+1).padStart(2,"0")} / 25</span><output aria-live="polite">{error.toFixed(1)} <small>m</small></output><span>Position error</span></div>
+          </div>
         </div>
         <figcaption className={styles.controls}>
+          <div id="range-caption" className={styles.mapLabel}>Fictional coast · planar model <span>Tap or drag along the track</span></div>
           <div className={styles.intro}><h2>Coastal <i>positioning.</i></h2><p>Three stations measure the distance to a moving point. Change one range to see how far the estimated position moves.</p></div>
           <div className={styles.parameters}>
             <label htmlFor="range-position">Track position <output htmlFor="range-position">{sample + 1} / 25</output></label>

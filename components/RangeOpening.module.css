@@ -1,5 +1,5 @@
 .opening{border-bottom:1px solid var(--rule);color:var(--ink)}
-.instrument{margin:0}
+.instrument{margin:0;position:relative}
 .plate{width:100%;position:relative;isolation:isolate;overflow:hidden;background:#122e39;color:#fbf7e5;height:clamp(32rem,43vw,48rem)}
 .plate picture,.plate picture img{width:100%;height:100%;display:block}
 .plate picture{position:absolute;inset:0;z-index:-2}
@@ -10,7 +10,7 @@
 .identity h1 i{font-weight:400;color:#f8d49c}
 .identity p{display:table;margin:.75rem 0 0;padding:.23rem .45rem;background:#17313a;color:#fff9e8;font:550 clamp(.83rem,1.03vw,1.12rem)/1.45 var(--sans)}
 .mapLabel,.legend,.folio span{font:650 .72rem/1.45 var(--sans);letter-spacing:.065em}
-.mapLabel{position:absolute;right:0;top:0;z-index:1;padding:.42rem .72rem;background:#17313a;color:#fff9e8}
+.mapLabel{position:absolute;right:var(--gutter);top:clamp(1.25rem,2.85vw,3rem);z-index:1;padding:.42rem .72rem;background:#17313a;color:#fff9e8;pointer-events:none}
 .mapLabel span{display:block;font-weight:450;letter-spacing:.02em}
 .chart{position:absolute;height:100%;width:100%;inset:0;touch-action:pan-y;cursor:crosshair}
 .lines{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -22,6 +22,7 @@
 .estimateLine{stroke:#ffa35f;stroke-width:3.5;stroke-dasharray:9 5}
 .cross{stroke:white;stroke-width:3}
 .fix{stroke:#ffbb62;stroke-width:3;fill:#293b37}
+.readings{display:contents}
 .folio,.legend{position:absolute;bottom:clamp(1.1rem,2.4vw,2.7rem);pointer-events:none;text-shadow:0 1px 4px #12252b}
 .folio{right:var(--gutter);text-align:right;display:grid;justify-items:end;align-items:end}
 .folio output{font:400 clamp(3rem,5.2vw,6.2rem)/.98 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -56,11 +57,12 @@
  .plate{height:clamp(26rem,66vw,33rem)}.identity h1{font-size:clamp(4rem,11.6vw,6.2rem)}.controls{grid-template-columns:1.25fr 1fr;gap:1rem 2rem}.intro{grid-column:1/-1}.intro p{max-width:62ch}.directory{align-items:flex-start}
 }
 @media(max-width:600px){
- .plate{height:auto;aspect-ratio:1/1.06;min-height:23.5rem}
- .identity{top:1.15rem}.identity h1{font-size:clamp(3.85rem,15.6vw,6.2rem)}.identity p{font-size:.77rem;margin-top:.55rem}
- .mapLabel{display:table;position:static;margin-top:.3rem;padding:.12rem .4rem;font-size:.72rem}.mapLabel span{display:block}
- .chart{height:70%;top:25%}.lines text{font-size:25px}.ring{stroke-width:2}.activeRing{stroke-width:2.4}.referenceLine,.estimateLine{stroke-width:4}
- .folio,.legend{bottom:.85rem}.folio output{font-size:2.6rem}.folio span,.legend{font-size:.72rem}.legend{gap:.35rem .5rem;flex-wrap:wrap;max-width:calc(100% - 6.1rem)}.legend span::before{width:.85rem}
+ .plate{height:auto;min-height:23.5rem;padding-bottom:.85rem}
+ .identity{position:relative;inset:auto;margin-inline:var(--gutter);padding-top:1.15rem}.identity h1{font-size:clamp(3.85rem,15.6vw,6.2rem)}.identity p{font-size:.77rem;margin-top:.55rem}
+ .mapLabel{position:static;grid-column:1/-1;margin:0;padding:0;background:transparent;color:var(--muted);font-size:.72rem}.mapLabel span{font-weight:500}
+ .chart{position:relative;inset:auto;display:block;height:auto;aspect-ratio:1000/608}.lines text{font-size:25px}.ring{stroke-width:2}.activeRing{stroke-width:2.4}.referenceLine,.estimateLine{stroke-width:4}
+ .readings{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem 1rem;margin-inline:var(--gutter)}
+ .folio,.legend{position:static}.folio{margin-left:auto}.folio output{font-size:2.6rem}.folio span,.legend{font-size:.72rem}.legend{flex:1 1 10rem;gap:.35rem .5rem;flex-wrap:wrap;max-width:100%}.legend span::before{width:.85rem}
  .controls{grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr));gap:.85rem 1rem}.intro p,.directory p{font-size:.9rem}
  .intro h2{font-size:2.5rem}.parameters label,.geometry legend,.readout{font-size:.76rem}.geometry button{font-size:.79rem;margin-right:.35rem;min-height:36px}.directory{display:block}.directory div{margin-top:.45rem}.explain{padding-block:.5rem .65rem}
 }
@@ -70,8 +72,6 @@
 .research:hover,.research:focus-visible{color:white}
 @media(max-width:600px){
  .identity .research{font-size:.77rem;margin-top:.16rem}
- .mapLabel{position:absolute;top:9.5rem;left:0;background:#17313aeb;pointer-events:none}
- .mapLabel span{font-weight:500}
  .parameters input{height:2.25rem}
  .geometry button{min-height:44px}
 }
