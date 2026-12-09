@@ -97,9 +97,11 @@ for (const size of [
       await testInfo.attach("optics-transition-frames", { body: Buffer.from(JSON.stringify(frames, null, 2)), contentType: "application/json" });
       await testInfo.attach("optics-ready", { body: await page.screenshot(), contentType: "image/png" });
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      const initialView = await canvas.screenshot();
       const rotation = dialog.getByRole("slider", { name: "Rotation", exact: true });
       await rotation.press("ArrowRight");
       await expect(rotation).toHaveValue("-29");
+      expect(await canvas.screenshot(), "Rotation redraws the actual model").not.toEqual(initialView);
       await dialog.getByRole("button", { name: "Reset view" }).click();
       await expect(rotation).toHaveValue("-30");
       await page.keyboard.press("Escape");
@@ -117,6 +119,10 @@ for (const size of [
           for (let i = 0; i < 4; i++) expect(Math.abs(frame[key][i] - warm[0][key][i])).toBeLessThanOrEqual(1);
         }
       }
+      const originalWidth = await canvas.evaluate(el => (el as HTMLCanvasElement).width);
+      // Cross the desktop dialog's 850px cap; enlarge the smaller viewports.
+      await page.setViewportSize({ width: size.name === "desktop" ? 760 : size.width + 40, height: size.height });
+      await expect.poll(() => canvas.evaluate(el => (el as HTMLCanvasElement).width)).not.toBe(originalWidth);
       await dialog.getByRole("button", { name: "Close", exact: true }).click();
       await expect(opener).toBeFocused();
     } finally {

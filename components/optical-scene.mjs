@@ -31,6 +31,9 @@ export async function openOptics(canvas, signal) {
     spacing = 100;
   let disposed = false;
   let parts = [];
+  let viewWidth = 0,
+    viewHeight = 0,
+    dirty = true;
   function releaseModel(root) {
     const materials = new Set();
     root.traverse((n) => {
@@ -56,7 +59,13 @@ export async function openOptics(canvas, signal) {
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     if (!width || !height) return;
-    renderer.setSize(width, height, false);
+    const resized = width !== viewWidth || height !== viewHeight;
+    if (!dirty && !resized) return;
+    if (resized) {
+      renderer.setSize(width, height, false);
+      viewWidth = width;
+      viewHeight = height;
+    }
     const aspect = width / height;
     const a = THREE.MathUtils.degToRad(azimuth),
       e = THREE.MathUtils.degToRad(elevation);
@@ -79,6 +88,7 @@ export async function openOptics(canvas, signal) {
     camera.bottom = center.y - halfHeight;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
+    dirty = false;
   }
   signal.addEventListener("abort", dispose, { once: true });
   try {
@@ -104,10 +114,12 @@ export async function openOptics(canvas, signal) {
     render();
     return {
       update(angle, pitch, separation) {
+        if (azimuth === angle && elevation === pitch && spacing === separation) return;
         azimuth = angle;
         elevation = pitch;
         spacing = separation;
         for (const { node, x } of parts) node.position.x = (x * spacing) / 100;
+        dirty = true;
         render();
       },
       dispose,
