@@ -1,5 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 
+// These four cases share the runner's software GPU. Run them in order so
+// simultaneous shader compilation does not distort the startup checks.
+// Each case still has its own context, retry and unchanged readiness limit.
+test.describe.configure({ mode: "default" });
+
 type OpticsFrame = {
   state: string;
   dialog: number[];
@@ -9,7 +14,7 @@ type OpticsFrame = {
 };
 
 declare global {
-  interface Window { opticsFrames: OpticsFrame[] }
+  interface Window { opticsFrames: OpticsFrame[]; opticsContextRequests: number }
 }
 
 async function waitForModelRequest(page: Page, requested: Promise<void>) {
@@ -143,6 +148,14 @@ for (const size of [
 }
 
 test("closing an optical model that is still loading cancels it without reopening", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.opticsContextRequests = 0;
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, ...args: Parameters<typeof getContext>) {
+      if (args[0].startsWith("webgl") && this.getAttribute("aria-label") === "Interactive model of a conceptual imaging assembly") window.opticsContextRequests++;
+      return getContext.apply(this, args);
+    } as typeof getContext;
+  });
   let releaseModel!: () => void;
   const held = new Promise<void>(resolve => { releaseModel = resolve; });
   let modelRequested!: () => void;
@@ -160,12 +173,14 @@ test("closing an optical model that is still loading cancels it without reopenin
     await waitForModelRequest(page, requested);
     const dialog = page.getByRole("dialog", { name: "Inside the imaging assembly" });
     await expect(dialog.getByRole("status")).toContainText("Loading");
+    expect(await page.evaluate(() => window.opticsContextRequests), "A pending download does not allocate graphics resources").toBe(0);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(opener).toBeFocused();
     releaseModel();
     await opener.press("Enter");
     await expect(dialog.locator("canvas").locator("..")).toHaveAttribute("data-state", "ready");
+    expect(await page.evaluate(() => window.opticsContextRequests)).toBeGreaterThan(0);
     await expect(page.getByRole("dialog")).toHaveCount(1);
     await dialog.getByRole("button", { name: "Close", exact: true }).click();
     await expect(opener).toBeFocused();
