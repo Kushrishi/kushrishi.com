@@ -31,7 +31,7 @@ export default function CVPage() {
       <div className="cv-sheet">
         <div className="cv-intro">
           <p className="ob-label web-only">Academic CV</p><h1>Kush <i>Rishi</i></h1>
-          <p className="cv-interests">Research interests: image registration uncertainty, medical image sequence review and spatial estimation.</p>
+          <p className="cv-interests">Research interests: Medical image analysis, biomedical signal processing, machine learning and spatial estimation.</p>
           <p className="cv-contact print-contact">
             <a href="mailto:kush.rishi@alumni.ucalgary.ca">kush.rishi@alumni.ucalgary.ca</a>
             <span aria-hidden="true"> | </span>
@@ -53,7 +53,7 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>University of Calgary</h3><p className="cv-date">June 2026</p></div>
             <p>BSc, Geomatics Engineering (With Distinction)</p>
-            <p><strong>Selected-period GPAs:</strong> final 60 graded credits, 3.62/4.00 · final term, 3.94/4.00.</p>
+            <p><strong>GPA:</strong> Final 60 graded credits: 3.62/4.00; final term: 3.94/4.00.</p>
             <p><strong>Selected coursework:</strong> Digital Imaging &amp; Applications (A); Data Analysis in Engineering (A); Wireless Location (A); Estimation and Statistical Testing (A−).</p>
           </article>
         </section>
@@ -63,29 +63,29 @@ export default function CVPage() {
             <div className="cv-entry-heading"><h3>Research Assistant · University of Calgary</h3><p className="cv-date">Dec 2025 – Apr 2026</p></div>
             <p className="cv-context">Geomatics Engineering · Professor Derek Lichti’s research group</p>
             <ul>
-              <li>Processed LiDAR and photogrammetric point clouds in CloudCompare for a doctoral project. Calculated spatial quality measures and prepared the datasets and figures used to examine the point clouds.</li>
+              <li>Processed LiDAR and photogrammetric point clouds in CloudCompare, calculated spatial quality measures and prepared datasets and figures for doctoral research.</li>
             </ul>
           </article>
         </StudyDetails>
 
         <StudyDetails id="cv-biomedical-research" title="Independent biomedical research" showOnPhone={false}>
           <article>
-            <div className="cv-entry-heading"><h3>Capsule Review · Capsule-endoscopy image selection</h3><p className="cv-date">2026 – present</p></div>
+            <div className="cv-entry-heading"><h3>Capsule Review · Capsule endoscopy</h3><p className="cv-date">2026 – present</p></div>
             <ul>
-              <li>Built a local Python/FastAPI viewer with repeatable frame-selection policies, saved annotations and portable reviews. Verified that a second workspace could <a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md">reopen a complete review</a> of generated images after the original workspace was removed.</li>
-              <li>Designed and ran a retrospective test of whether frame scores could improve on uniform sampling. Locked the selection rules before comparing them on <strong>163,161 Galar images from ten examinations</strong>.</li>
-              <li>At a 10% frame budget, score-per-bin selection recovered 49.35% of blood-positive annotation runs on average, versus 50.62% for uniform sampling across the six examinations with positive runs. These labels do not establish lesion-level sensitivity.</li>
+              <li>Built a local Python/FastAPI viewer to browse, bookmark and annotate image sequences. Verified that a complete review of generated images could be restored in a second workspace after removing the original.</li>
+              <li>Compared frame selection by model score with uniform sampling on <strong>163,161 Galar images from ten examinations</strong>, using selection rules fixed before evaluation.</li>
+              <li>At a 10% frame budget, mean recall of blood-positive annotation runs was 49.35% using scores within bins and 50.62% using uniform sampling across six examinations with positive runs. These results do not establish lesion-level sensitivity.</li>
             </ul>
-            <p className="cv-evidence"><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md">Research synthesis</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md">Locked evaluation</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public">Code</a></p>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md">Software demo</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md">Study overview</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md">Evaluation results</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public">Source code</a></p>
           </article>
           <article>
             <div className="cv-entry-heading"><h3>TrueMargin · Deformable image registration</h3><p className="cv-date">2026</p></div>
             <ul>
-              <li>Tested whether nine image registrations can agree on the wrong location. Applied known synthetic deformations in 30 cases across ten anatomies and compared disagreement with the imposed spatial error.</li>
-              <li>Of 1,500 sampled locations, 39 had high error despite low spread. These failures occurred in 11 cases. Median anatomy-level Spearman correlation with error was 0.6841 for spread and 0.7203 for inverse consistency.</li>
-              <li>Evaluated error bounds on 30 calibration and 30 separate evaluation anatomies. The bounds were conservative. Validation against external landmarks remains open.</li>
+              <li>Compared disagreement among nine registration settings with known spatial error in 30 synthetic-deformation cases across ten anatomies.</li>
+              <li>Identified 39 of 1,500 sampled locations in 11 cases where registrations agreed closely despite high spatial error. Median anatomy-level Spearman correlations with error were 0.6841 for spread and 0.7203 for inverse consistency.</li>
+              <li>Calibrated error bounds on 30 anatomies and evaluated them on a separate set of 30. The bounds were conservative; external landmark validation remains incomplete.</li>
             </ul>
-            <p className="cv-evidence"><a href="https://github.com/Kushrishi/truemargin/blob/main/docs/technical_report.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/truemargin">Code &amp; study records</a></p>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/truemargin/blob/main/docs/technical_report.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/truemargin">Source code</a></p>
           </article>
         </StudyDetails>
 
@@ -94,7 +94,8 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>GNSS Analyst · Xona Space Systems</h3><p className="cv-date">June 2026 – present</p></div>
             <ul>
-              <li>Build Python workflows on Linux to collect, monitor and validate GNSS measurements. Implement data-quality checks used in receiver integration and troubleshooting.</li>
+              <li>Develop Python workflows on Linux to collect, monitor and validate GNSS measurements.</li>
+              <li>Implement data-quality checks and support receiver integration and troubleshooting.</li>
             </ul>
           </article>
         </section>
@@ -103,27 +104,27 @@ export default function CVPage() {
 
       <div className="cv-sheet">
         <StudyDetails id="cv-methods" title="Technical methods" showOnPhone={false}>
-          <p><strong>Imaging and ML:</strong> PyTorch, SimpleITK, NumPy, ONNX Runtime, CloudCompare; image registration and computer vision.</p>
-          <p><strong>Spatial estimation:</strong> GNSS/PNT, least-squares estimation, Kalman filtering, statistical testing and numerical analysis.</p>
-          <p><strong>Research software:</strong> Python, C++, Linux, Git/CI, FastAPI; reproducible evaluation and data validation.</p>
+          <p><strong>Imaging and machine learning:</strong> PyTorch, SimpleITK, NumPy, ONNX Runtime; image registration and computer vision.</p>
+          <p><strong>Spatial estimation:</strong> GNSS/PNT, least-squares estimation, Kalman filtering, statistical testing, numerical analysis, CloudCompare.</p>
+          <p><strong>Research software:</strong> Python, C++, Linux, Git, CI, FastAPI; reproducible evaluation and data validation.</p>
         </StudyDetails>
 
         <StudyDetails id="cv-additional-projects" title="Additional research and engineering projects" showOnPhone={false}>
           <article>
             <div className="cv-entry-heading"><h3>Prediction Diff · Classifier release evaluation</h3><p className="cv-date">2026</p></div>
             <ul>
-              <li>Built a Python tool that compares saved classifier outputs and exports an interactive HTML report. It isolated eight changed labels among 1,969 predictions despite unchanged overall accuracy.</li>
-              <li>On two constructed Banking77 benchmarks, model-based attribution did not improve top-1 localization over a label-overlap baseline.</li>
+              <li>Built a Python tool and interactive HTML report to compare classifier releases. Identified eight changed predictions among 1,969 cases despite unchanged accuracy (three corrections, three regressions and two other changes).</li>
+              <li>In two constructed Banking77 benchmarks, a label-overlap baseline ranked the responsible change first more consistently than model-based attribution.</li>
             </ul>
-            <p className="cv-evidence"><a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/research/M4_TECHNICAL_REPORT.md">Research report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/model-regression-forensics">Code</a></p>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/research/M4_TECHNICAL_REPORT.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/model-regression-forensics">Source code</a></p>
           </article>
           <article>
             <div className="cv-entry-heading"><h3>Navigation & Replay · Localization and inference replay</h3><p className="cv-date">2026</p></div>
             <ul>
-              <li>Built browser-based range estimation and Kalman filtering examples, plus C++/Python tools for comparing recorded inference outputs.</li>
-              <li>Implemented crop-aware preprocessing. Across three paired 108-frame trials on one Linux host, median paired whole-process time fell 8.97% and preprocessing time fell 57.52%. Recorded model outputs were identical.</li>
+              <li>Built browser-based range-estimation and Kalman filtering examples, plus C++/Python tools to compare recorded inference outputs.</li>
+              <li>Implemented crop-aware preprocessing. Across three paired 108-frame trials on one Linux host, median paired reductions were 8.97% in total runtime and 57.52% in preprocessing time, with identical recorded model outputs.</li>
             </ul>
-            <p className="cv-evidence"><a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Performance study</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/autonomy-simulation-lab">Code</a></p>
+            <p className="cv-evidence"><a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Performance study</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/autonomy-simulation-lab">Source code</a></p>
           </article>
           <article>
             <div className="cv-entry-heading"><h3>High Precision Network · Engineering capstone</h3><p className="cv-date">2025 – 2026</p></div>
@@ -151,7 +152,7 @@ export default function CVPage() {
 
         <StudyDetails id="cv-leadership" title="Leadership and university service" showOnPhone={false}>
           <div className="cv-entry-heading"><h3>Geomatics Engineering Students’ Society</h3><p className="cv-date">2023 – 2026</p></div>
-          <p>Served as President (2025–26) after terms as Exposition Commissioner (2024–25) and Events Officer (2023–24).</p>
+          <p>President (2025–26), Exposition Commissioner (2024–25) and Events Officer (2023–24).</p>
           <p><strong>University service:</strong> Engineering Students’ Society board member (2025–26); Vice President, Hindu Students Council.</p>
           <p><strong>Student engineering:</strong> UCalgary Relectric Car Team (2023–26). Documented GNSS, IMU and LiDAR measurements to support component placement.</p>
         </StudyDetails>

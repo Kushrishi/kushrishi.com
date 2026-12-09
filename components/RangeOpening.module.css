@@ -6,7 +6,7 @@
 .plate picture img{object-fit:cover;object-position:center 49%}
 .plate::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgb(6 26 34/.58),transparent 36%,transparent 68%,rgb(6 26 34/.66))}
 .identity{position:absolute;z-index:1;top:clamp(1.25rem,2.85vw,3rem);left:var(--gutter);right:var(--gutter);pointer-events:none}
-.identity h1{font:400 clamp(5.8rem,10vw,11rem)/.86 var(--display);letter-spacing:-.033em;word-spacing:.035em;margin:0;color:#fff9e8}
+.identity h1{font:400 clamp(5.8rem,10vw,11rem)/.86 var(--display);letter-spacing:-.033em;word-spacing:.035em;margin:0;color:#fff9e8;text-shadow:0 0 .025em #112d38,0 0 .035em #112d38,0 0 .07em #112d38}
 .identity h1 i{font-weight:400;color:#f8d49c}
 .identity p{display:table;margin:.75rem 0 0;padding:.23rem .45rem;background:#17313a;color:#fff9e8;font:550 clamp(.83rem,1.03vw,1.12rem)/1.45 var(--sans)}
 .mapLabel,.legend,.folio span{font:650 .72rem/1.45 var(--sans);letter-spacing:.065em}
