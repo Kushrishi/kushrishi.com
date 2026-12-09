@@ -115,7 +115,7 @@ export function OpticsOpening() {
         <OpticsViewer
           close={() => {
             setModel(false);
-            trigger.current?.focus();
+            trigger.current?.focus({ preventScroll: true });
           }}
         />
       )}

@@ -1,0 +1,158 @@
+import { test, expect, type Page } from "@playwright/test";
+
+type OpticsFrame = {
+  state: string;
+  dialog: number[];
+  viewport: number[];
+  close: number[];
+  scrollY: number;
+};
+
+declare global {
+  interface Window { opticsFrames: OpticsFrame[] }
+}
+
+async function waitForModelRequest(page: Page, requested: Promise<void>) {
+  await Promise.race([
+    requested,
+    page.locator('dialog [data-state="failed"]').waitFor({ state: "visible" }).then(() => {
+      throw new Error("The real-model test requires WebGL; the viewer failed before requesting the model.");
+    }),
+  ]);
+}
+
+for (const size of [
+  { name: "desktop", width: 1440, height: 1000, enlarged: false },
+  { name: "phone", width: 390, height: 844, enlarged: false },
+  { name: "compact enlarged text", width: 320, height: 640, enlarged: true },
+]) {
+  test(`the optical model opens without a layout jump on ${size.name}`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.emulateMedia({ reducedMotion: size.enlarged ? "reduce" : "no-preference" });
+    await page.addInitScript(() => {
+      window.opticsFrames = [];
+      const showModal = HTMLDialogElement.prototype.showModal;
+      HTMLDialogElement.prototype.showModal = function () {
+        showModal.call(this);
+        if (this.getAttribute("aria-labelledby") !== "optics-title") return;
+        const rect = (element: Element) => {
+          const r = element.getBoundingClientRect();
+          return [r.x, r.y, r.width, r.height];
+        };
+        const observe = () => {
+          if (!this.open) return;
+          const viewport = this.querySelector("canvas")!.parentElement!;
+          window.opticsFrames.push({
+            state: viewport.dataset.state!,
+            dialog: rect(this),
+            viewport: rect(viewport),
+            close: rect(this.querySelector("button")!),
+            scrollY,
+          });
+          requestAnimationFrame(observe);
+        };
+        requestAnimationFrame(observe);
+      };
+    });
+    let releaseModel!: () => void;
+    const held = new Promise<void>(resolve => { releaseModel = resolve; });
+    let modelRequested!: () => void;
+    const requested = new Promise<void>(resolve => { modelRequested = resolve; });
+    await page.route("**/optics/observatory-optics.glb", async route => {
+      modelRequested();
+      await held;
+      await route.continue();
+    });
+    await page.goto("/");
+    if (size.enlarged) await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.getByText("Imaging optics", { exact: true }).click();
+    const opener = page.getByRole("button", { name: "Rotate in 3D" });
+    await opener.scrollIntoViewIfNeeded();
+    const scrollBefore = await page.evaluate(() => scrollY);
+    await opener.click();
+    const dialog = page.getByRole("dialog", { name: "Inside the imaging assembly" });
+    const canvas = dialog.locator("canvas");
+    const viewport = canvas.locator("..");
+    try {
+      await waitForModelRequest(page, requested);
+      await expect(viewport).toHaveAttribute("data-state", "loading");
+      await expect(canvas).toHaveCSS("visibility", "hidden");
+      await expect(viewport).toHaveCSS("background-image", "none");
+      await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+      for (const slider of await dialog.getByRole("slider").all()) await expect(slider).toBeDisabled();
+      await expect(dialog.getByRole("button", { name: "Reset view" })).toBeDisabled();
+      await testInfo.attach("optics-loading", { body: await page.screenshot(), contentType: "image/png" });
+      releaseModel();
+      await expect(viewport).toHaveAttribute("data-state", "ready");
+      await expect(canvas).toHaveCSS("visibility", "visible");
+      await expect.poll(() => page.evaluate(() => window.opticsFrames.filter(f => f.state === "ready").length)).toBeGreaterThanOrEqual(6);
+      const frames = await page.evaluate(() => window.opticsFrames);
+      expect(frames.some(f => f.state === "loading")).toBe(true);
+      for (const frame of frames) {
+        for (const key of ["dialog", "viewport", "close"] as const) {
+          for (let i = 0; i < 4; i++) expect(Math.abs(frame[key][i] - frames[0][key][i]), `${key} dimension ${i} remains stable`).toBeLessThanOrEqual(1);
+        }
+        expect(Math.abs(frame.scrollY - scrollBefore)).toBeLessThanOrEqual(1);
+      }
+      await testInfo.attach("optics-transition-frames", { body: Buffer.from(JSON.stringify(frames, null, 2)), contentType: "application/json" });
+      await testInfo.attach("optics-ready", { body: await page.screenshot(), contentType: "image/png" });
+      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      const rotation = dialog.getByRole("slider", { name: "Rotation", exact: true });
+      await rotation.press("ArrowRight");
+      await expect(rotation).toHaveValue("-29");
+      await dialog.getByRole("button", { name: "Reset view" }).click();
+      await expect(rotation).toHaveValue("-30");
+      await page.keyboard.press("Escape");
+      await expect(opener).toBeFocused();
+      expect(Math.abs(await page.evaluate(() => scrollY) - scrollBefore)).toBeLessThanOrEqual(1);
+
+      // A repeated opening stays stable with the renderer module already loaded.
+      await page.evaluate(() => { window.opticsFrames = []; });
+      await opener.press("Enter");
+      await expect(viewport).toHaveAttribute("data-state", "ready");
+      await expect.poll(() => page.evaluate(() => window.opticsFrames.filter(f => f.state === "ready").length)).toBeGreaterThanOrEqual(6);
+      const warm = await page.evaluate(() => window.opticsFrames);
+      for (const frame of warm) {
+        for (const key of ["dialog", "viewport", "close"] as const) {
+          for (let i = 0; i < 4; i++) expect(Math.abs(frame[key][i] - warm[0][key][i])).toBeLessThanOrEqual(1);
+        }
+      }
+      await dialog.getByRole("button", { name: "Close", exact: true }).click();
+      await expect(opener).toBeFocused();
+    } finally {
+      releaseModel();
+    }
+  });
+}
+
+test("closing an optical model that is still loading cancels it without reopening", async ({ page }) => {
+  let releaseModel!: () => void;
+  const held = new Promise<void>(resolve => { releaseModel = resolve; });
+  let modelRequested!: () => void;
+  const requested = new Promise<void>(resolve => { modelRequested = resolve; });
+  await page.route("**/optics/observatory-optics.glb", async route => {
+    modelRequested();
+    await held;
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.getByText("Imaging optics", { exact: true }).click();
+  const opener = page.getByRole("button", { name: "Rotate in 3D" });
+  await opener.click();
+  try {
+    await waitForModelRequest(page, requested);
+    const dialog = page.getByRole("dialog", { name: "Inside the imaging assembly" });
+    await expect(dialog.getByRole("status")).toContainText("Loading");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(opener).toBeFocused();
+    releaseModel();
+    await opener.press("Enter");
+    await expect(dialog.locator("canvas").locator("..")).toHaveAttribute("data-state", "ready");
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await dialog.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(opener).toBeFocused();
+  } finally {
+    releaseModel();
+  }
+});

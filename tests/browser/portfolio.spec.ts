@@ -415,6 +415,7 @@ test("local guide and optional sound are available without leaving the page", as
 });
 
 test("WebGL failure leaves optical plates and professional navigation usable", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = new Proxy(HTMLCanvasElement.prototype.getContext, {
       apply(target, receiver, args) {
@@ -423,11 +424,16 @@ test("WebGL failure leaves optical plates and professional navigation usable", a
     });
   });
   await page.goto("/");
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   await page.getByText("Imaging optics", {exact:true}).click();
   const opener = page.getByRole("button", { name: "Rotate in 3D" });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: "Inside the imaging assembly" });
   await expect(dialog.getByRole("status")).toContainText("3D view is unavailable");
+  await expect(dialog.getByRole("slider")).toHaveCount(3);
+  for (const slider of await dialog.getByRole("slider").all()) await expect(slider).toBeDisabled();
+  await expect(dialog.getByRole("button", { name: "Reset view" })).toBeDisabled();
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(opener).toBeFocused();
   await page.getByRole("button", { name: "Sensor" }).click();
