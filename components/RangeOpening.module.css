@@ -42,6 +42,7 @@
 .parameters output,.readout b{font-variant-numeric:tabular-nums;color:var(--accent)}
 .parameters output{white-space:nowrap;flex-shrink:0}
 .parameters input{display:block;width:100%;margin:0;height:1.65rem;cursor:pointer;accent-color:var(--accent)}
+.parameters input:focus-visible{outline-offset:-3px}
 .geometry fieldset{min-width:0;border:0;margin:0;padding:0}
 .geometry legend{padding:0}
 .geometry button{border:0;border-bottom:1px solid var(--rule);color:var(--muted);background:transparent;padding:.47rem .5rem .47rem 0;margin-right:.8rem;cursor:pointer;font:550 .9rem/1.2 var(--sans)}
