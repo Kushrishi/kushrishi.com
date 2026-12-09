@@ -28,8 +28,20 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: 1
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:browser
+      - name: Browser regression suite
+        id: browser
+        run: npm run test:browser -- --grep-invert=optics-loading.spec.ts --output=test-results/standard
         timeout-minutes: 15
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/standard
+      # The runner uses software WebGL. Keep model startup separate from other
+      # browser workers, while retaining the same readiness and layout checks.
+      - name: Optical model startup
+        if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
+        run: npm run test:browser -- optics-loading.spec.ts --project=chromium --workers=1 --output=test-results/optics
+        timeout-minutes: 5
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/optics
       - name: Retain browser report
         uses: actions/upload-artifact@v4
         if: always()

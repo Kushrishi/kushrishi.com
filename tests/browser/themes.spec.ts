@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { lightTableCases, measureLightTablePaint } from "./light-table-pixels";
 
 test("theme follows system, remembers explicit choice and keeps print light", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
@@ -48,7 +49,17 @@ test("dark pages remain accessible and fit mobile and desktop", async ({ browser
             await image.evaluate(element => (element as HTMLImageElement).decode());
           }
           if (route === "/") {
-            await page.locator("#work [data-specimen]").scrollIntoViewIfNeeded();
+            const capsule = lightTableCases.find(specimen => specimen.id === "capsule")!;
+            const stage = page.locator('#work [data-specimen="capsule"]').getByRole("group", { name: /^Capsule Review magnifier/ });
+            await stage.scrollIntoViewIfNeeded();
+            await expect.poll(async () => {
+              const pixels = await measureLightTablePaint(await stage.screenshot({ animations: "disabled" }), capsule, 0);
+              return pixels.filter(probe => !probe.painted).map(probe => probe.label);
+            }, {
+              message: "The default Capsule source and loupe must be painted before the full-page capture",
+              timeout: 12_000,
+              intervals: [100, 250, 500, 1000],
+            }).toEqual([]);
           }
           await page.evaluate(() => window.scrollTo(0, 0));
           const name = `dark-${width}-${route.replaceAll("/", "-")}`;
