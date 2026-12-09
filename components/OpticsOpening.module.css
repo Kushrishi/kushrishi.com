@@ -213,6 +213,7 @@
   inset: 0;
   margin: auto;
   width: min(850px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
   max-height: 90dvh;
   padding: 0;
   border: 1px solid var(--rule);
@@ -225,11 +226,20 @@
 }
 .viewer header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 16px 22px;
   border-bottom: 1px solid var(--rule);
+}
+.viewer header > div {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.viewer header > button {
+  flex-shrink: 0;
+  margin-left: auto;
 }
 .viewer h2 {
   font: 400 clamp(2rem, 4vw, 3.3rem) / 1.05 var(--display);

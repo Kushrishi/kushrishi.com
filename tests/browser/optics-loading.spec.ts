@@ -79,6 +79,16 @@ for (const size of [
       await expect(canvas).toHaveCSS("visibility", "hidden");
       await expect(viewport).toHaveCSS("background-image", "none");
       await expect(dialog.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+      if (size.enlarged) {
+        const headerLayout = await dialog.locator("header").evaluate(el => {
+          const title = el.querySelector("h2")!.getBoundingClientRect();
+          const close = el.querySelector("button")!.getBoundingClientRect();
+          return { titleWidth: title.width, titleBottom: title.bottom, closeTop: close.top, closeBottom: close.bottom, viewportHeight: innerHeight };
+        });
+        expect(headerLayout.titleWidth).toBeGreaterThan(220);
+        expect(headerLayout.closeTop).toBeGreaterThanOrEqual(headerLayout.titleBottom);
+        expect(headerLayout.closeBottom).toBeLessThanOrEqual(headerLayout.viewportHeight);
+      }
       for (const slider of await dialog.getByRole("slider").all()) await expect(slider).toBeDisabled();
       await expect(dialog.getByRole("button", { name: "Reset view" })).toBeDisabled();
       await testInfo.attach("optics-loading", { body: await page.screenshot(), contentType: "image/png" });
@@ -98,6 +108,7 @@ for (const size of [
       await testInfo.attach("optics-ready", { body: await page.screenshot(), contentType: "image/png" });
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
       const initialView = await canvas.screenshot();
+      if (size.enlarged) await testInfo.attach("optics-ready-enlarged-scrolled", { body: await page.screenshot(), contentType: "image/png" });
       const rotation = dialog.getByRole("slider", { name: "Rotation", exact: true });
       await rotation.press("ArrowRight");
       await expect(rotation).toHaveValue("-29");
