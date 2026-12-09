@@ -21,8 +21,10 @@ export default defineConfig({
       },
   projects: [
     { name: "chromium", testIgnore: "**/touch.spec.ts", use: { browserName: "chromium", launchOptions: chromiumLaunch } },
-    { name: "firefox", testIgnore: "**/touch.spec.ts", use: { browserName: "firefox" } },
-    { name: "webkit", testIgnore: "**/touch.spec.ts", use: { browserName: "webkit", launchOptions: webkitLaunch } },
+    // Real-model startup uses Chromium's software WebGL. All engines retain the
+    // optical plates and unavailable-WebGL recovery checks in portfolio.spec.ts.
+    { name: "firefox", testIgnore: ["**/touch.spec.ts", "**/optics-loading.spec.ts"], use: { browserName: "firefox" } },
+    { name: "webkit", testIgnore: ["**/touch.spec.ts", "**/optics-loading.spec.ts"], use: { browserName: "webkit", launchOptions: webkitLaunch } },
     { name: "touch-chromium", testMatch: "**/touch.spec.ts", use: { ...devices["Pixel 5"], launchOptions: chromiumLaunch } },
     { name: "touch-webkit", testMatch: "**/touch.spec.ts", use: { ...devices["iPhone 12"], launchOptions: webkitLaunch } },
   ],

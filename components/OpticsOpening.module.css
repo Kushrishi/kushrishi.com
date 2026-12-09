@@ -213,6 +213,7 @@
   inset: 0;
   margin: auto;
   width: min(850px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
   max-height: 90dvh;
   padding: 0;
   border: 1px solid var(--rule);
@@ -225,11 +226,20 @@
 }
 .viewer header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 16px 22px;
   border-bottom: 1px solid var(--rule);
+}
+.viewer header > div {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.viewer header > button {
+  flex-shrink: 0;
+  margin-left: auto;
 }
 .viewer h2 {
   font: 400 clamp(2rem, 4vw, 3.3rem) / 1.05 var(--display);
@@ -244,11 +254,9 @@
   cursor: pointer;
 }
 .viewport {
-  background: var(--studio) var(--optic-mobile) center / cover no-repeat;
-  height: clamp(190px, 43dvh, 445px);
-}
-.viewport[data-state="ready"] {
+  position: relative;
   background: var(--studio);
+  height: clamp(190px, 43dvh, 445px);
 }
 .viewport canvas {
   width: 100%;
@@ -256,6 +264,10 @@
   display: block;
   touch-action: none;
   cursor: grab;
+  visibility: hidden;
+}
+.viewport[data-state="ready"] canvas {
+  visibility: visible;
 }
 .viewport canvas:active {
   cursor: grabbing;
@@ -274,6 +286,13 @@
   font-size: 0.93rem;
 }
 .feedback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: safe center;
+  overflow: auto;
+  text-align: center;
+  line-height: 1.5;
   padding: 16px 22px;
 }
 .orbitControls label {
@@ -285,4 +304,8 @@
 .orbitControls input {
   width: 100%;
   accent-color: var(--accent);
+}
+.orbitControls :disabled {
+  cursor: default;
+  opacity: 0.5;
 }

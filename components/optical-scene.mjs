@@ -4,23 +4,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 // Render once per input or resize. Nothing runs between interactions.
 export async function openOptics(canvas, signal) {
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "low-power",
-  });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  let renderer, env;
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-5, 5, 3, -3, 0.1, 100);
-  const sky = new RoomEnvironment();
-  const generator = new THREE.PMREMGenerator(renderer);
-  const env = generator.fromScene(sky, 0.04);
-  sky.dispose();
-  generator.dispose();
-  scene.environment = env.texture;
-  scene.environmentIntensity = 1.25;
   const key = new THREE.DirectionalLight(0xfff1d6, 3);
   key.position.set(-4, 6, 3);
   scene.add(key, new THREE.HemisphereLight(0xd8f2ff, 0x67605c, 1.4));
@@ -31,6 +17,9 @@ export async function openOptics(canvas, signal) {
     spacing = 100;
   let disposed = false;
   let parts = [];
+  let viewWidth = 0,
+    viewHeight = 0,
+    dirty = true;
   function releaseModel(root) {
     const materials = new Set();
     root.traverse((n) => {
@@ -48,15 +37,21 @@ export async function openOptics(canvas, signal) {
     observer.disconnect();
     signal.removeEventListener("abort", dispose);
     if (model) releaseModel(model);
-    env.dispose();
-    renderer.dispose();
+    env?.dispose();
+    renderer?.dispose();
   }
   function render() {
     if (disposed || !model) return;
     const width = canvas.clientWidth,
       height = canvas.clientHeight;
     if (!width || !height) return;
-    renderer.setSize(width, height, false);
+    const resized = width !== viewWidth || height !== viewHeight;
+    if (!dirty && !resized) return;
+    if (resized) {
+      renderer.setSize(width, height, false);
+      viewWidth = width;
+      viewHeight = height;
+    }
     const aspect = width / height;
     const a = THREE.MathUtils.degToRad(azimuth),
       e = THREE.MathUtils.degToRad(elevation);
@@ -79,6 +74,7 @@ export async function openOptics(canvas, signal) {
     camera.bottom = center.y - halfHeight;
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
+    dirty = false;
   }
   signal.addEventListener("abort", dispose, { once: true });
   try {
@@ -95,6 +91,25 @@ export async function openOptics(canvas, signal) {
       throw new Error("Closed");
     }
     model = asset.scene;
+    // A closed or failed download must not allocate a graphics context.
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "low-power",
+    });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const sky = new RoomEnvironment();
+    const generator = new THREE.PMREMGenerator(renderer);
+    try {
+      env = generator.fromScene(sky, 0.04);
+    } finally {
+      sky.dispose();
+      generator.dispose();
+    }
+    scene.environment = env.texture;
+    scene.environmentIntensity = 1.25;
     scene.add(model);
     parts = ["Iris", "Crown", "Flint", "Filter", "Barrel", "Sensor"]
       .map((name) => model.getObjectByName(name))
@@ -104,10 +119,12 @@ export async function openOptics(canvas, signal) {
     render();
     return {
       update(angle, pitch, separation) {
+        if (azimuth === angle && elevation === pitch && spacing === separation) return;
         azimuth = angle;
         elevation = pitch;
         spacing = separation;
         for (const { node, x } of parts) node.position.x = (x * spacing) / 100;
+        dirty = true;
         render();
       },
       dispose,

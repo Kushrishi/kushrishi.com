@@ -99,61 +99,64 @@ export function OpticsViewer({ close }: { close: () => void }) {
             pointer.current = null;
           }}
         />
+        {state !== "ready" && (
+          <p className={styles.feedback} role="status" tabIndex={state === "failed" ? 0 : undefined}>
+            {state === "loading"
+              ? "Loading the interactive model…"
+              : "The 3D view is unavailable. Close to view the still images."}
+          </p>
+        )}
       </div>
-      {state === "ready" ? (
-        <div className={styles.orbitControls}>
-          <p>Drag to turn the assembly, or adjust the three controls.</p>
-          <label>
-            Rotation{" "}
-            <input
-              type="range"
-              min="-180"
-              max="180"
-              value={angle}
-              onChange={(e) => setAngle(+e.target.value)}
-              aria-valuetext={angle + " degrees"}
-            />
-          </label>
-          <label>
-            Tilt{" "}
-            <input
-              type="range"
-              min="-70"
-              max="70"
-              value={pitch}
-              onChange={(e) => setPitch(+e.target.value)}
-              aria-valuetext={pitch + " degrees"}
-            />
-          </label>
-          <label>
-            Part spacing{" "}
-            <input
-              type="range"
-              min="85"
-              max="125"
-              value={spacing}
-              onChange={(e) => setSpacing(+e.target.value)}
-              aria-valuetext={spacing + " percent"}
-            />
-          </label>
-          <button
-            type="button"
-            onClick={() => {
-              setAngle(-30);
-              setPitch(18);
-              setSpacing(100);
-            }}
-          >
-            Reset view
-          </button>
-        </div>
-      ) : (
-        <p className={styles.feedback} role="status">
-          {state === "loading"
-            ? "Loading the interactive model…"
-            : "The 3D view is unavailable here. Close this view to inspect the iris, glass and sensor renderings."}
-        </p>
-      )}
+      <div className={styles.orbitControls}>
+        <p>Drag to turn the assembly, or adjust the three controls.</p>
+        <label>
+          Rotation{" "}
+          <input
+            type="range"
+            min="-180"
+            max="180"
+            value={angle}
+            disabled={state !== "ready"}
+            onChange={(e) => setAngle(+e.target.value)}
+            aria-valuetext={angle + " degrees"}
+          />
+        </label>
+        <label>
+          Tilt{" "}
+          <input
+            type="range"
+            min="-70"
+            max="70"
+            value={pitch}
+            disabled={state !== "ready"}
+            onChange={(e) => setPitch(+e.target.value)}
+            aria-valuetext={pitch + " degrees"}
+          />
+        </label>
+        <label>
+          Part spacing{" "}
+          <input
+            type="range"
+            min="85"
+            max="125"
+            value={spacing}
+            disabled={state !== "ready"}
+            onChange={(e) => setSpacing(+e.target.value)}
+            aria-valuetext={spacing + " percent"}
+          />
+        </label>
+        <button
+          type="button"
+          disabled={state !== "ready"}
+          onClick={() => {
+            setAngle(-30);
+            setPitch(18);
+            setSpacing(100);
+          }}
+        >
+          Reset view
+        </button>
+      </div>
     </dialog>
   );
 }
