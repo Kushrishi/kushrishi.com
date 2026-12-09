@@ -52,7 +52,7 @@ export default function CVPage() {
           <h2 id="cv-education">Education</h2>
           <article>
             <div className="cv-entry-heading"><h3>University of Calgary</h3><p className="cv-date">June 2026</p></div>
-            <p>BSc, Geomatics Engineering — With Distinction</p>
+            <p>BSc, Geomatics Engineering (With Distinction)</p>
             <p><strong>GPA:</strong> Final 60 graded credits: 3.62/4.00; final term: 3.94/4.00.</p>
             <p><strong>Selected coursework:</strong> Digital Imaging &amp; Applications (A); Data Analysis in Engineering (A); Wireless Location (A); Estimation and Statistical Testing (A−).</p>
           </article>
