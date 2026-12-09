@@ -34,6 +34,14 @@ test("coastal station names and markers stay clear of surrounding text", async (
           marker: bounds(label.parentElement!.querySelector("path")!.getBoundingClientRect()),
         }));
         const failures: string[] = [];
+        for (const output of figure.querySelectorAll("label output")) {
+          const value = document.createRange();
+          value.selectNodeContents(output);
+          const rows = [...value.getClientRects()].map(box => box.y);
+          if (Math.max(...rows) - Math.min(...rows) > .5) {
+            failures.push(`Control value ${output.textContent} wraps across lines`);
+          }
+        }
         for (const station of stations) {
           for (const key of ["label", "marker"] as const) {
             const box = station[key];
@@ -65,4 +73,25 @@ test("coastal station names and markers stay clear of surrounding text", async (
     body: Buffer.from(JSON.stringify(observations, null, 2)), contentType: "application/json",
   });
   expect(collisions).toEqual([]);
+
+  // Match the two reported phone states using the native range controls.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "100%"; });
+  await page.evaluate(() => document.fonts.ready);
+  await study.getByRole("button", { name: "Clustered", exact: true }).click();
+  const position = study.locator("#range-position");
+  await position.press("End");
+  for (let step = 0; step < 3; step++) await position.press("ArrowLeft");
+  await expect(position).toHaveValue("21");
+  const bias = study.locator("#range-bias");
+  await bias.press("End");
+  await bias.press("ArrowLeft");
+  for (const [offset, error] of [[5, "13.6 m"], [6, "16.5 m"]] as const) {
+    await expect(bias).toHaveValue(String(offset));
+    await expect(study.locator("output[aria-live]")).toHaveText(error);
+    await testInfo.attach(`coastal-390-100-clustered-fix22-offset${offset}`, {
+      body: await study.screenshot(), contentType: "image/png",
+    });
+    if (offset === 5) await bias.press("ArrowRight");
+  }
 });

@@ -61,7 +61,7 @@ export function RangeOpening({ children }: { children: ReactNode }) {
         </div>
         <figcaption className={styles.controls}>
           <div id="range-caption" className={styles.mapLabel}>Fictional coast · planar model <span>Tap or drag along the track</span></div>
-          <div className={styles.intro}><h2>Coastal <i>positioning.</i></h2><p>Three stations measure the distance to a moving point. Change one range to see how far the estimated position moves.</p></div>
+          <div className={styles.intro}><h2>Coastal <i>position&shy;ing.</i></h2><p>Three stations measure the distance to a moving point. Change one range to see how far the estimated position moves.</p></div>
           <div className={styles.parameters}>
             <label htmlFor="range-position">Track position <output htmlFor="range-position">{sample + 1} / 25</output></label>
             <input id="range-position" type="range" aria-valuetext={`Fix ${sample + 1} of ${traverse.length}`} min="0" max="24" value={sample} onChange={event=>setSample(+event.target.value)} />
