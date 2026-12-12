@@ -24,8 +24,8 @@ export default function Page() {
     <LaunchPage
       project="truemargin"
       question="Can several image alignments agree about a location and still be wrong?"
-      contribution="I applied known deformations to images and compared nine ways of aligning them. Because I knew where each location belonged, I could see when the alignments agreed on the wrong place."
-      summary="Across ten controlled anatomies, median rank correlation with known error was 0.6841 for registration spread and 0.7203 for inverse-consistency error. The interval for their paired difference included zero. The comparison did not establish that one indicator ranked error better."
+      contribution="I moved points in an image by a known amount, then tried nine settings to line the images up again. At 39 of 1,500 sampled locations the settings agreed closely and still missed the target by a large margin."
+      summary="One warning sign is disagreement between settings. Another is a round trip that misses its starting point. Across ten controlled anatomies, their median rank correlations with known error were 0.6841 and 0.7203, respectively. The interval for the paired difference included zero, leaving the ranking between indicators unresolved."
       status="Controlled studies complete · external study unfinished"
       stack="Python / SimpleITK / numerical evaluation"
       links={[
@@ -94,16 +94,17 @@ export default function Page() {
         {
           id: "limits",
           title: "Limitations",
-          content: <p>The 30 deformation cases came from ten anatomies. Repeated deformations and sampled locations are not independent patients. Calibration results varied by source, and some bounds were too wide to localize an error precisely. The technical report has not been peer reviewed.</p>,
+          content: <p>The same anatomy appears in three deformation cases. Counting all 30 cases as patients would exaggerate the evidence, as would counting each sampled point separately. The error bounds also varied by source. Some covered so much space that they gave little guidance about where the alignment went wrong. The technical report has not undergone peer review.</p>,
         },
         {
           id: "reproduce",
           title: "Reproducibility",
           content: (
             <>
-              <p>From a checkout with Python 3.12, check the saved calibration and evaluation records without imaging data:</p>
+              <p>To check the published bounds, open the repository in Python 3.12 and run the two commands below. The first reads the saved calibration records. The second checks the separate evaluation. Neither needs the scans.</p>
               <pre tabIndex={0} role="region" aria-label="Saved-result verification commands"><code>{"python scripts/verify_m6_phase_a_result.py results/m6_phase_a\npython scripts/verify_m6_phase_b_result.py results/m6_phase_b"}</code></pre>
-              <p>These checks do not rerun registrations. Full experiments require the source data and documented imaging dependencies.</p>
+              <p>The two groups contained different anatomies. A later source audit found that the calibration runner decompressed labels for both groups. The records cannot establish that evaluation labels stayed unopened. The audit did not establish whether evaluation registration outcomes were used for fitting. <a href="https://github.com/Kushrishi/truemargin/blob/4cecdd8e2834e41c7b196d4840f83d7bd31598cf/docs/reproduction.md">Read the archive-access audit</a>.</p>
+              <p>To regenerate an alignment, you need the source images and the imaging dependencies listed in the reproduction guide.</p>
               <p><a href={`${repo}/blob/main/docs/reproduction.md`}>Reproduction guide</a> · <a href={`${repo}/tree/main/research`}>Protocols and results</a></p>
             </>
           ),

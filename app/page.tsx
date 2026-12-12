@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import mobileCoast from "@/data/coast-mobile.json";
 import { Header, Footer } from "@/components/SiteChrome";
 import { ViewMeter } from "@/components/atlas/ViewMeter";
@@ -35,6 +36,7 @@ export default function Home() {
               alt="Shaded relief of a synthetic coastline." />
           </picture>
         </RangeOpening>
+        <div className="ob-container"><GuideLinks anchors={["positioning.overview", "positioning.offset", "positioning.methods"]} label="Explore coastal positioning with Ask Kush" /></div>
         <FieldAtlas />
         <section className="instrument-room" aria-label="Experiments">
           <SignalBench />

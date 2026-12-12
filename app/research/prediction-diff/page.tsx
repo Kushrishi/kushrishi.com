@@ -19,8 +19,8 @@ export default function Page() {
   return (
     <LaunchPage
       project="mrf"
-      question="What changed between two classifier releases?"
-      contribution="I built a tool that compares two sets of saved predictions and shows which messages a classifier started getting right or wrong."
+      question="Which mistakes disappeared, and which took their place?"
+      contribution="A banking classifier can keep the same accuracy and start giving the wrong answer to a different customer. I built a report that puts each message beside the old and new predictions so you can see which decisions changed."
       summary="Both releases got 1,734 of 1,969 Banking77 cases right. Three corrections offset three new errors, and two other cases changed from one wrong label to another. The report lets you read the messages behind those eight changes."
       status="Maintenance · comparison tool and completed study"
       stack="Python / release policies / local HTML reports"
@@ -50,7 +50,7 @@ export default function Page() {
         {
           id: "question",
           title: "The question",
-          content: <p>A comparison tells you which predictions changed. Can it also identify the training change responsible? I tested that question separately on two benchmarks with known causes.</p>,
+          content: <p>Finding a changed label is straightforward when you have both releases. Finding its cause is harder. I tested whether a ranking could recover a training change I had deliberately introduced in two separate benchmarks.</p>,
         },
         {
           id: "engineering",

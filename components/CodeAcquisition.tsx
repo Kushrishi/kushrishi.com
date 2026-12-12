@@ -1,5 +1,6 @@
 "use client";
 
+import { GuideLinks } from "./GuideLinks";
 import { useState } from "react";
 import { correlation, initialDelay, length, peak, received, replica, scores } from "./code-correlation";
 import { useLinkedDisclosure } from "./useLinkedDisclosure";
@@ -53,6 +54,7 @@ export function CodeAcquisition() {
           <p className={styles.note}>This noise-free example uses a short teaching code, not a transmitted satellite code. Real acquisition also searches Doppler frequency; tracking then refines synchronization. <a href="https://gssc.esa.int/navipedia/index.php/Generic_Receiver_Description">Receiver principles</a>.</p>
         </figure>
       </section>
+      <GuideLinks anchors={["code-correlation.overview", "code-correlation.peak"]} />
       <noscript><style>{`.${styles.controls}{display:none}`}</style></noscript>
     </details>
   );

@@ -18,9 +18,9 @@ export default function Page() {
   return (
     <LaunchPage
       project="spatial"
-      question="Where does native replay spend its time?"
+      question="How much time went into pixels the model never used?"
       contribution="I changed how a C++ replay tool prepares each image so it skips pixels the model never sees. In a separate browser simulator, you can plan a route and compare a position estimate with the vehicle’s known location."
-      summary="I replayed the same 108 frames through both preprocessing paths. Across three paired trials on one Linux host, the median reduction in whole-process time was 8.97%. Both paths produced identical recorded model outputs."
+      summary="Both versions processed the same 108 frames and recorded identical model outputs. Across three paired trials on one Linux host, computing only the centre crop cut whole-process time by a median of 8.97%."
       status="Browser simulator · experimental native replay"
       stack="C++ / Python / TypeScript / React"
       links={[
@@ -39,7 +39,7 @@ export default function Page() {
             <>
               <p>The native tool checks recording timestamps and file identities, decodes PNG images within size limits, and runs the model on the CPU with ONNX Runtime. Python tools compare the outputs and timings. You can export a recording to Rerun to inspect it frame by frame.</p>
               <MethodChain steps={["Verify recording and model identity", "Prepare images and compute model predictions", "Compare outputs and timing"]} />
-              <p>The original path resized the image before cropping it. My version computes only the resized pixels that fall inside the centre crop.</p>
+              <p>The original path resized the entire image and then threw away its edges. My version computes the resized values only for pixels inside the centre crop.</p>
               <p>The tool uses libpng, ONNX Runtime, MobileNetV2 and Rerun. KITTI data has its own terms and is excluded from this site.</p>
               <p><a href={`${repo}/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md`}>Full case study</a> · <a href={`${repo}/blob/main/native/USABILITY.md`}>Native quickstart</a></p>
             </>

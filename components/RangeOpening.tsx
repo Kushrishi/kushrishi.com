@@ -41,17 +41,22 @@ export function RangeOpening({ children }: { children: ReactNode }) {
             onPointerDown={event => { if (event.button === 0) { event.currentTarget.setPointerCapture(event.pointerId); selectOnMap(event); } }}
             onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) selectOnMap(event); }}>
             <g className={styles.lines}>
-              {stations.map((s,i) => <g key={i} transform={`translate(${coord(s)})`}>
-                <circle className={i === 0 ? styles.activeRing : styles.ring} r={ranges[i] * 10} />
-                <path d="M0 -7 7 6H-7Z" className={styles.beacon} />
-                <text x="11" y="-8">{String.fromCharCode(65+i)}</text>
-              </g>)}
+              {stations.map((station, i) => (
+                <circle key={i} cx={station.x * 10} cy={station.y * 10}
+                  className={i === 0 ? styles.activeRing : styles.ring} r={ranges[i] * 10} />
+              ))}
               <polyline points={knownTrack} className={styles.referenceLine} />
               <polyline points={estimatedTrack} className={styles.estimateLine} />
               {traverse.map((p,i) => i % 3 === 0 && <circle key={i} cx={p.x*10} cy={p.y*10} r="2.9" fill="#f9f5dd" />)}
               <line x1={known.x*10} y1={known.y*10} x2={estimate.x*10} y2={estimate.y*10} stroke="#ffd285" strokeWidth="3"/>
               <g transform={`translate(${coord(known)})`}><path d="M-10 0H10M0 -10V10" className={styles.cross}/></g>
               <g transform={`translate(${coord(estimate)})`}><circle r="8" className={styles.fix}/></g>
+              {stations.map((station, i) => (
+                <g key={i} transform={`translate(${coord(station)})`}>
+                  <path d="M0 -7 7 6H-7Z" className={styles.beacon} />
+                  <text x="11" y="-8">{String.fromCharCode(65 + i)}</text>
+                </g>
+              ))}
             </g>
           </svg>
           <div className={styles.readings}>

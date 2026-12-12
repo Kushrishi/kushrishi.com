@@ -1,0 +1,7 @@
+.links { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; margin-block: 1rem; color: inherit; min-width: 0; }
+.label { color: inherit; font: 600 .72rem/1.5 var(--sans); letter-spacing: .02em; }
+.links button { display: inline-flex; align-items: center; justify-content: space-between; gap: .35rem; max-width: 100%; min-height: 44px; padding: .35rem 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; color: inherit; background: transparent; font: 550 .82rem/1.45 var(--sans); cursor: pointer; text-align: left; }
+.links button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.links button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 420px) { .links { gap: .3rem .85rem; } .label { flex-basis: 100%; } }
+@media print { .links { display: none; } }

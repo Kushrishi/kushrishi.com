@@ -1,5 +1,6 @@
 import {
   publicMode,
+  counterMode,
   clientKey,
   pageTotal,
   recordPage,
@@ -7,8 +8,9 @@ import {
   finish,
 } from "./deployment";
 import { createHash } from "node:crypto";
-import { findAnswer, validContext } from "./retrieval";
-import { groundedCompletion, reservation } from "./gateway";
+import { decodeTopic } from "./retrieval";
+import { groundedCompletion, reservation, directEndpoint, type DirectReceipt } from "./gateway";
+import { configuredFunding } from "./funding";
 import { release, reserve, totals, visit } from "./store";
 const reply = (body: unknown, status = 200) =>
   Response.json(body, {
@@ -59,14 +61,21 @@ function eligible(req: Request) {
     !/bot|crawler|spider/i.test(req.headers.get("user-agent") ?? "")
   );
 }
-async function fields(req: Request) {
-  if (!req.headers.get("content-type")?.startsWith("application/json"))
+async function fields(req: Request, topic = false) {
+  if (topic) {
+    const size = req.headers.get("content-length");
+    if (size !== null && (!/^\d+$/.test(size) || Number(size) > 1600)) throw Error("Invalid length");
+    if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers.get("content-type") ?? ""))
+      throw Error("Invalid topic media type");
+    if (req.headers.has("content-encoding") || new URL(req.url).search) throw Error("Invalid encoding or URL");
+  }
+  if (req.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase() !== "application/json")
     throw Error("Expected JSON");
   const reader = req.body?.getReader();
   if (!reader) throw Error("Empty request");
   let text = "",
     bytes = 0;
-  const decoder = new TextDecoder("utf-8", { fatal: true });
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: topic });
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -77,10 +86,16 @@ async function fields(req: Request) {
     }
     text += decoder.decode(value, { stream: true });
   }
-  return JSON.parse(text + decoder.decode());
+  if (topic && req.headers.has("content-length") && Number(req.headers.get("content-length")) !== bytes)
+    throw Error("Length mismatch");
+  text += decoder.decode();
+  const parsed = JSON.parse(text);
+  // Reject duplicate fields, alternate number spellings and other noncanonical encodings.
+  if (topic && JSON.stringify(parsed) !== text) throw Error("Invalid topic encoding");
+  return parsed;
 }
 export async function views(req: Request) {
-  const live = publicMode() && process.env.HARBOR_COUNT === "enabled";
+  const live = counterMode() && process.env.HARBOR_COUNT === "enabled";
   if (!privateMode(req) && !live) return reply({ mode: "off" });
   try {
     if (req.method === "GET")
@@ -133,32 +148,22 @@ const noAnswer = {
   hits: [],
 };
 export async function ask(req: Request) {
+  if (req.method !== "POST") return reply({ mode: "invalid" }, 405);
   if (!eligible(req)) return reply({ mode: "ineligible" }, 403);
-  const live =
-    publicMode() &&
-    process.env.HARBOR_AI === "approved-free-only" &&
-    process.env.OBSERVATORY_GATEWAY_APPROVED === "1" &&
-    !!process.env.AI_GATEWAY_API_KEY;
+  const funding = publicMode() && process.env.HARBOR_AI === "approved-direct"
+    ? configuredFunding()
+    : undefined;
+  const live = !!funding;
   const localGuide = localRuntime(req) && loopback(new URL(req.headers.get("origin")!).hostname);
   if (!localGuide && !live) return reply({ mode: "off" }, 404);
-  let b;
+  let match;
   try {
-    b = await fields(req);
+    match = decodeTopic(await fields(req, true));
   } catch {
     return reply({ mode: "invalid" }, 400);
   }
-  if (
-    !b ||
-    typeof b !== "object" ||
-    Object.keys(b).some((k) => !["query", "context"].includes(k)) ||
-    typeof b.query !== "string" ||
-    !b.query.trim() ||
-    b.query.length > 320 ||
-    ("context" in b && !validContext(b.context))
-  )
-    return reply({ mode: "invalid" }, 400);
-  const { records, hits, context, intent } = findAnswer(b.query, b.context);
-  if (!records.length) return reply(noAnswer);
+  if (!match) return reply({ mode: "invalid" }, 400);
+  const { records, hits, context, intent } = match;
   const claims = records.flatMap((s) =>
     s.facts.map((text) => ({ title: s.title, href: s.href, text })),
   );
@@ -172,7 +177,7 @@ export async function ask(req: Request) {
     return reply({ mode: "local-sources", ...local });
   const cap = Number(
     live
-      ? process.env.OBSERVATORY_MONTHLY_NANOUSD
+      ? funding!.monthCap
       : (process.env.HARBOR_TEST_MONTHLY_NANOUSD ?? 1000000000),
   );
   if (!Number.isSafeInteger(cap) || cap <= 0 || cap > 1000000000000)
@@ -182,7 +187,7 @@ export async function ask(req: Request) {
   try {
     const endpoint = new URL(
       live
-        ? "https://ai-gateway.vercel.sh/v1/chat/completions"
+        ? directEndpoint
         : process.env.HARBOR_TEST_PROVIDER!,
     );
     if (
@@ -193,8 +198,9 @@ export async function ask(req: Request) {
         endpoint.password)
     )
       throw Error("Local fixture required");
+    const startedAt = Date.now();
     lease = live
-      ? await hold(clientKey(req), reservation, cap)
+      ? await hold(clientKey(req, startedAt), funding!, startedAt)
       : reserve(
           createHash("sha256")
             .update("private-loopback")
@@ -204,13 +210,21 @@ export async function ask(req: Request) {
           cap,
         );
     if (!lease) return reply({ mode: "quota", ...local }, 429);
+    const receipts: DirectReceipt[] = [];
     const generated = await groundedCompletion(
       endpoint,
-      live ? process.env.AI_GATEWAY_API_KEY : undefined,
+      live ? process.env.HARBOR_OPENAI_API_KEY : undefined,
       records,
       intent,
       AbortSignal.any([req.signal, AbortSignal.timeout(live ? 20000 : 2200)]),
+      live ? (receipt) => {
+        if (receipts.some((prior) => prior.id === receipt.id))
+          throw Error("Duplicate provider receipt");
+        receipts.push(receipt);
+      } : undefined,
     );
+    if (live && receipts.length !== (generated.claims.length ? 2 : 1))
+      throw Error("Incomplete provider receipts");
     refund = reservation - generated.cost;
     if (!generated.claims.length) return reply(noAnswer);
     return reply({
@@ -224,7 +238,7 @@ export async function ask(req: Request) {
   } finally {
     if (lease)
       try {
-        if (live) await finish(lease, refund);
+        if (live) await finish(lease);
         else release(lease, refund);
       } catch {
         /* A failed reconciliation keeps the conservative reservation. */

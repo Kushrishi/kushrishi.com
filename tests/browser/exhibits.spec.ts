@@ -95,33 +95,33 @@ test("TrueMargin comparator choices remain legible on narrow screens", async ({ 
   }
 });
 
-test("the conversational guide cancels an in-flight request and falls back to the public corpus offline", async ({page}) => {
-  await page.goto("/?guide=local");
-  await page.getByRole("button",{name:"Search portfolio",exact:true}).click();
-  const dialog = page.getByRole("dialog",{name:"Search portfolio"});
-  const question = dialog.getByRole("textbox",{name:"Ask a question"});
-  let release!:()=>void;
-  const delay = new Promise<void>(resolve=>{release=resolve});
-  await page.route("**/api/harbor/ask", async route=>{
-    await delay;
-    try { await route.abort("internetdisconnected"); } catch { /* Browser cancelled in flight. */ }
-  });
+test("the integrated source-only guide remains useful offline and clears on close", async ({page, context}) => {
+  const calls: string[] = [];
+  page.on("request", request => { if (request.url().includes("/api/harbor/ask")) calls.push(request.url()); });
+  await page.goto("/");
+  const trigger = page.getByRole("button",{name:"Ask Kush",exact:true});
+  await trigger.click();
+  const dialog = page.getByRole("dialog",{name:"Ask Kush research guide"});
+  const question = dialog.getByRole("textbox");
+  await expect(question).toBeVisible();
+  await expect(dialog.getByLabel("Use AI to compose answers")).toHaveCount(0);
+  await context.setOffline(true);
   try {
     await question.fill("Where did Kush go to school?");
     await question.press("Enter");
-    await expect(dialog.getByRole("log")).toContainText("Reading the public sources");
-    await dialog.getByRole("button",{name:"Cancel",exact:true}).click();
-    await expect(question).toBeFocused();
-    await expect(question).toHaveValue("Where did Kush go to school?");
-    await expect(dialog).toContainText("Question cancelled.");
-    await expect(dialog.getByRole("log").getByRole("article")).toHaveCount(0);
-    release();
-    await question.press("Enter");
     await expect(dialog.getByRole("log")).toContainText("University of Calgary");
+    await dialog.getByRole("log").getByRole("button", {name:/Read source/}).first().click();
     await expect(dialog.getByRole("log").locator('a[href^="/cv"]').first()).toBeVisible();
     await dialog.getByRole("button",{name:"Clear",exact:true}).click();
     await expect(dialog.getByRole("log").getByRole("article")).toHaveCount(0);
-  } finally { release(); }
+    await question.fill("Where did Kush go to school?");
+    await question.press("Enter");
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await expect(dialog.getByRole("log").getByRole("article")).toHaveCount(0);
+    expect(calls).toEqual([]);
+  } finally { await context.setOffline(false); }
 });
 
 test("range offset and geometry change the fix, including keyboard recovery of truth", async ({page}) => {

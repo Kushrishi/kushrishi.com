@@ -4,7 +4,7 @@ type HarborSample = {
   opening: number;
   title: string;
   actionsReady: boolean;
-  searchReady: boolean;
+  guideReady: boolean;
   modal: boolean;
   overflow: string;
   scrollY: number;
@@ -43,7 +43,8 @@ test("Arcade and Lighthouse open complete without collapsing the map or reopenin
           title: this.querySelector("h2")?.textContent ?? "",
           actionsReady: [...this.querySelectorAll("button")].some(button => button.textContent?.includes("Open sound controls")) &&
             [...this.querySelectorAll("a")].some(link => link.textContent?.includes("Read biography")),
-          searchReady: this.querySelector('input[type="search"]') !== null,
+          guideReady: this.querySelector('input[type="text"]') !== null &&
+            [...this.querySelectorAll("button")].some(button => button.textContent === "Plain English"),
           modal: this.matches(":modal"),
           overflow: document.body.style.overflow,
           scrollY,
@@ -54,7 +55,7 @@ test("Arcade and Lighthouse open complete without collapsing the map or reopenin
       };
       if (tracked) trace.openings.push(sample());
       showModal.call(this);
-      if (tracked && ["Arcade & Radio", "Lighthouse · Portfolio search"].includes(sample().title)) {
+      if (tracked && ["Arcade & Radio", "Ask Kush."].includes(sample().title)) {
         let remaining = 6;
         const observe = () => {
           trace.frames.push(sample());
@@ -94,7 +95,7 @@ test("Arcade and Lighthouse open complete without collapsing the map or reopenin
     const openings = [
       { dock: "arcade", activation: "pointer", title: "Arcade & Radio", readiness: "actionsReady" },
       { dock: "arcade", activation: "keyboard", title: "Arcade & Radio", readiness: "actionsReady" },
-      { dock: "light", activation: "pointer", title: "Lighthouse · Portfolio search", readiness: "searchReady" },
+      { dock: "light", activation: "pointer", title: "Ask Kush.", readiness: "guideReady" },
     ] as const;
     for (const opening of openings) {
       await destination.selectOption(opening.dock);

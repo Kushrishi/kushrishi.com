@@ -85,15 +85,23 @@ test("comparison selection changes the recorded values and remains keyboard acce
   const rows = page.getByRole("region", { name: "Anatomy correlation values" }).getByRole("row");
   await expect(rows).toHaveCount(11);
 });
-test("WCAG automated checks on all routes", async ({ page }) => {
-  for (const route of routes) {
-    await page.goto(route);
-    const result = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(result.violations).toEqual([]);
-  }
-});
+for (const theme of ["light", "dark"] as const) {
+  test(`WCAG automated checks on all routes in ${theme} theme`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const route of routes) {
+      await page.goto(route);
+      await page.getByRole("combobox", { name: "Colour theme" }).selectOption(theme);
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      await testInfo.attach(`axe-${theme}-${route.replaceAll("/", "_") || "home"}`, {
+        body: Buffer.from(JSON.stringify({ route, theme, violations: result.violations, incomplete: result.incomplete })),
+        contentType: "application/json",
+      });
+      expect(result.violations, `${route} in ${theme} theme`).toEqual([]);
+    }
+  });
+}
 test("reduced motion removes graphical transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/research/truemargin");
@@ -384,19 +392,23 @@ test("local guide and optional sound are available without leaving the page", as
   page.on("request", request => {
     if (request.url().includes("/audio/") && request.url().endsWith(".m4a")) audioRequests.push(request.url());
   });
-  await page.goto("/?guide=local");
-  const ask = page.getByRole("button", { name: "Search portfolio", exact: true });
+  await page.goto("/");
+  const ask = page.getByRole("button", { name: "Ask Kush", exact: true });
   await ask.click();
   const dialog = page.getByRole("dialog");
-  const prompt = dialog.getByLabel("Ask a question", {exact:true});
+  const prompt = dialog.getByRole("textbox");
   const transcript = dialog.getByRole("log");
   await prompt.fill("Where did Kush go to school?");
   await dialog.getByRole("button", {name:"Ask", exact:true}).click();
   await expect(transcript).toContainText("University of Calgary");
+  await transcript.getByRole("button", {name:/Read source/}).first().click();
   await expect(transcript.locator('a[href^="/cv"]').first()).toBeVisible();
   await prompt.fill("nonsensical-unlisted-topic-123");
   await dialog.getByRole("button", {name:"Ask", exact:true}).click();
-  await expect(transcript).toContainText(/couldn.t find|cannot find|no matching|outside|don.t have/i);
+  const unsupported = transcript.locator("article").last();
+  await expect(unsupported.getByText("No supported answer", { exact: true })).toBeVisible();
+  await expect(unsupported.locator("details")).toHaveCount(0);
+  await expect(unsupported).toContainText("Choose a public project or a specific concept");
   await page.keyboard.press("Escape");
   await expect(ask).toBeFocused();
 
@@ -436,7 +448,7 @@ test("WebGL failure leaves optical plates and professional navigation usable", a
   expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   await dialog.getByRole("button", { name: "Close" }).click();
   await expect(opener).toBeFocused();
-  await page.getByRole("button", { name: "Sensor" }).click();
+  await page.getByRole("button", { name: "Sensor", exact: true }).click();
   await expect(page.locator("figure figcaption").filter({ hasText: "pixel array" })).toBeVisible();
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Academic CV" }).click();
   await expect(page).toHaveURL(/\/cv$/);

@@ -105,7 +105,14 @@ async function checkHeaderReflow(page: Page, testInfo: TestInfo, name: string, c
   if (!contained(layout.tools, layout.header)) failures.push("Tools escape the header");
   if (overlaps(layout.brand, layout.tools)) failures.push("Brand and tools overlap");
   if (layout.selectWidth < layout.intrinsicSelectWidth - .01) failures.push("Native theme label or arrow is constrained");
-  if (layout.controls.length !== 8) failures.push("A header control is missing");
+  // The integrated guide adds a distinct Ask Kush control while retaining Search.
+  // Assert every accessible label so a missing, duplicated or renamed control fails.
+  const expectedControls = [
+    "Kush Rishi, home", "Work", "About", "Academic CV", "Contact",
+    "Colour theme", "Sound", "Search portfolio", "Ask Kush",
+  ];
+  if (JSON.stringify(layout.controls.map(control => control.label)) !== JSON.stringify(expectedControls))
+    failures.push("Header controls do not match the nine expected accessible labels");
   layout.controls.forEach((control, index) => {
     if (!contained(control.bounds, layout.header)) failures.push(`${control.label} escapes the header`);
     if (control.textLines.some(line => line.left < control.bounds.left - .01 || line.right > control.bounds.right + .01))

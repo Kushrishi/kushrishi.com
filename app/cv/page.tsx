@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import type { Metadata } from "next";
 
 import { StudyDetails } from "@/components/StudyDetails";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 export default function CVPage() {
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a><Header />
+      <a className="skip-link" href="#main">Skip to content</a><Header guideAnchor="cv.background" />
       <main id="main" className="cv-page">
 
       <div className="cv-sheet">
@@ -48,6 +49,7 @@ export default function CVPage() {
           <nav className="cv-contents web-only" aria-label="CV sections"><a href="#cv-professional-experience">Experience</a><a href="#cv-biomedical-research">Independent research</a><a href="#cv-methods">Technical methods</a></nav>
         </div>
 
+        <div className="web-only"><GuideLinks anchors={["cv.background"]} /></div>
         <section aria-labelledby="cv-education">
           <h2 id="cv-education">Education</h2>
           <article>
@@ -72,7 +74,7 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>Capsule Review · Capsule endoscopy</h3><p className="cv-date">2026 – present</p></div>
             <ul>
-              <li>Built a local Python/FastAPI viewer to browse, bookmark and annotate image sequences. Verified that a complete review of generated images could be restored in a second workspace after removing the original.</li>
+              <li>Built a local Python/FastAPI viewer for bookmarking and annotating image sequences. Removed the original workspace and verified that a second workspace could reopen the generated images and their saved review.</li>
               <li>Compared frame selection by model score with uniform sampling on <strong>163,161 Galar images from ten examinations</strong>, using selection rules fixed before evaluation.</li>
               <li>At a 10% frame budget, mean recall of blood-positive annotation runs was 49.35% using scores within bins and 50.62% using uniform sampling across six examinations with positive runs. These results do not establish lesion-level sensitivity.</li>
             </ul>
@@ -113,7 +115,7 @@ export default function CVPage() {
           <article>
             <div className="cv-entry-heading"><h3>Prediction Diff · Classifier release evaluation</h3><p className="cv-date">2026</p></div>
             <ul>
-              <li>Built a Python tool and interactive HTML report to compare classifier releases. Identified eight changed predictions among 1,969 cases despite unchanged accuracy (three corrections, three regressions and two other changes).</li>
+              <li>Built a Python comparison tool and HTML report that traced eight changed predictions to individual cases. Among 1,969 cases, three corrections offset three new errors. Two more switched between incorrect labels.</li>
               <li>In two constructed Banking77 benchmarks, a label-overlap baseline ranked the responsible change first more consistently than model-based attribution.</li>
             </ul>
             <p className="cv-evidence"><a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/research/M4_TECHNICAL_REPORT.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/model-regression-forensics">Source code</a></p>
@@ -122,7 +124,7 @@ export default function CVPage() {
             <div className="cv-entry-heading"><h3>Navigation & Replay · Localization and inference replay</h3><p className="cv-date">2026</p></div>
             <ul>
               <li>Built browser-based range-estimation and Kalman filtering examples, plus C++/Python tools to compare recorded inference outputs.</li>
-              <li>Implemented crop-aware preprocessing. Across three paired 108-frame trials on one Linux host, median paired reductions were 8.97% in total runtime and 57.52% in preprocessing time, with identical recorded model outputs.</li>
+              <li>Changed the CPU replay tool to resize only the pixels inside the crop. On one Linux host, three paired 108-frame trials gave median reductions of 8.97% in total runtime and 57.52% in preprocessing time, with identical recorded outputs.</li>
             </ul>
             <p className="cv-evidence"><a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/CONTROLLED_REPLAY_CASE_STUDY.md">Performance study</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/autonomy-simulation-lab">Source code</a></p>
           </article>

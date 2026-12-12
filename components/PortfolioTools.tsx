@@ -1,7 +1,20 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { GUIDE_ANCHORS, type GuideAnchorId } from "@/server/harbor/guide-context";
+import { openGuide, type GuideRequest } from "./GuideLinks";
 import dynamic from "next/dynamic";
-const Ask = dynamic(() => import("./atlas/AskKush").then((m) => m.AskKush));
+import Link from "next/link";
+const Ask = dynamic(() => import("./atlas/AssistantPanel").then((m) => m.AssistantPanel), {
+  loading: () => <p role="status">Opening the research guide…</p>,
+});
+
+class GuideBoundary extends Component<{ children: ReactNode; onFollow: () => void }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    return this.state.failed ? <section><h2>Research guide unavailable</h2><p>The project pages and their evidence remain available.</p><p><Link href="/cv" onClick={this.props.onFollow}>Academic CV</Link> · <Link href="/#work" onClick={this.props.onFollow}>Projects and sources</Link></p></section> : this.props.children;
+  }
+}
 const Search = dynamic(() => import("./atlas/PortfolioSearch").then(m => m.PortfolioSearch));
 const tracks = [
   { name: "Electric Dreams", slug: "electric-dreams" },
@@ -29,16 +42,18 @@ function signal(type: string, trigger?: HTMLElement) {
 export function ToolButton({
   tool,
   children,
+  guideAnchor,
 }: {
   tool: Tool;
   children: React.ReactNode;
+  guideAnchor?: GuideAnchorId;
 }) {
   return (
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={tool === "ask" ? "Search portfolio" : undefined}
-      onClick={(event) => signal(tool, event.currentTarget)}
+      aria-label={tool === "ask" ? "Ask Kush" : tool === "search" ? "Search portfolio" : undefined}
+      onClick={(event) => tool === "ask" ? openGuide(event.currentTarget, guideAnchor) : signal(tool, event.currentTarget)}
     >
       {children}
     </button>
@@ -52,6 +67,7 @@ export function PortfolioTools() {
   const prefs = useRef(defaults);
   const [setting, setSetting] = useState(defaults),
     [tool, setTool] = useState<Tool | null>(null);
+  const [guideAnchor, setGuideAnchor] = useState<GuideAnchorId | undefined>();
   const [playing, setPlaying] = useState(false),
     [message, setMessage] = useState("");
   const [duration, setDuration] = useState(0),
@@ -131,9 +147,19 @@ export function PortfolioTools() {
         show("sound", event);
       },
       ask = (event: Event) => {
-        const privateGuide = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname) && new URLSearchParams(location.search).get("guide") === "local";
-        show(privateGuide ? "ask" : "search", event);
-      };
+        const detail: unknown = (event as CustomEvent<unknown>).detail;
+        // Accept only the explicit in-process adapter shape and allowlisted ID.
+        if (!detail || typeof detail !== "object" || Array.isArray(detail)) return;
+        const request = detail as Partial<GuideRequest>;
+        if (Object.keys(request).some(key => key !== "trigger" && key !== "anchor") ||
+            !(request.trigger instanceof HTMLElement) ||
+            (request.anchor !== undefined && !GUIDE_ANCHORS.some(a => a.id === request.anchor))) return;
+        opener.current = request.trigger;
+        setGuideAnchor(request.anchor);
+        setTool("ask");
+        if (!dialog.current?.open) dialog.current?.showModal();
+      },
+      search = (event: Event) => show("search", event);
     const hidden = () => {
       if (document.hidden) {
         revision.current++;
@@ -143,6 +169,7 @@ export function PortfolioTools() {
     const events: [string, EventListener][] = [
       ["portfolio-sound", sound],
       ["portfolio-ask", ask],
+      ["portfolio-search", search],
       ["visibilitychange", hidden],
     ];
     for (const [type, fn] of events) document.addEventListener(type, fn);
@@ -184,7 +211,7 @@ export function PortfolioTools() {
         }}
       />
       <dialog
-        className="utility-dialog"
+        className={`utility-dialog${tool === "ask" ? " guide-dialog" : ""}`}
         ref={dialog}
         onKeyDownCapture={(event) => {
           if (event.key === "Escape") {
@@ -193,10 +220,11 @@ export function PortfolioTools() {
             dialog.current?.close();
           }
         }}
-        aria-label={tool === "sound" ? "Listening room" : "Search portfolio"}
+        aria-label={tool === "sound" ? "Listening room" : tool === "ask" ? "Ask Kush research guide" : "Search portfolio"}
+        onCancel={event => { event.preventDefault(); dialog.current?.close(); }}
         onClose={() => {
           setTool(null);
-          opener.current?.focus({ preventScroll: true });
+          if (opener.current?.isConnected) opener.current.focus({ preventScroll: true });
           opener.current = null;
         }}
       >
@@ -211,7 +239,7 @@ export function PortfolioTools() {
               Close
             </button>
             {tool === "search" ? <Search onFollow={() => dialog.current?.close()} /> : tool === "ask" ? (
-              <Ask onFollow={() => dialog.current?.close()} />
+              <div className="guide-scroll" data-guide-scroll role="region" aria-label="Research guide content" tabIndex={0}><GuideBoundary onFollow={() => dialog.current?.close()}><Ask onFollow={() => dialog.current?.close()} guideContext={guideAnchor ? { anchor: guideAnchor } : undefined} /></GuideBoundary></div>
             ) : (
               <section>
                 <h2>Listening room</h2>

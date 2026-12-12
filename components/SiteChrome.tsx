@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeSelect } from "./ThemeSelect";
 import { ToolButton } from "./PortfolioTools";
+import type { GuideAnchorId } from "@/server/harbor/guide-context";
 
-export function Header() {
+export function Header({ guideAnchor }: { guideAnchor?: GuideAnchorId } = {}) {
   return (
     <header className="ob-header">
       <Link href="/" aria-label="Kush Rishi, home" className="ob-sign">
@@ -23,7 +24,8 @@ export function Header() {
       <div className="ob-tools">
         <ThemeSelect />
         <ToolButton tool="sound">Sound</ToolButton>
-        <ToolButton tool="ask">Search</ToolButton>
+        <ToolButton tool="search">Search</ToolButton>
+        <ToolButton tool="ask" guideAnchor={guideAnchor}>Ask Kush</ToolButton>
       </div>
     </header>
   );
@@ -56,7 +58,7 @@ export function Footer() {
           <details>
             <summary>Privacy</summary>
             <p>
-              Theme and sound preferences are stored in this browser. Portfolio search runs locally; its search terms are not sent to a server.
+              Theme and sound preferences are stored in this browser. Portfolio search and Ask Kush use bundled public sources. Your questions stay in this browser’s memory; closing the guide clears the conversation.
             </p>
           </details>
         </div>
