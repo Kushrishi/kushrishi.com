@@ -377,7 +377,16 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
     [...raw].every(word => contextRequestWords.has(word) ||
       (referential && /[a-z]/.test(word) && /\d/.test(word)));
   if (!supportedQuestion && !boundedFollowup) return empty;
-  const narrowContext = !named.length
+  // A self-contained question that shares no cue word with the selected
+  // subject is a new topic (for example, a GPA question after a Capsule answer).
+  const ownTerms = [...raw].filter(word => !contextRequestWords.has(word));
+  const leavesSubject = Boolean(selectedSubject) && !named.length && !referential && !educationalFollowup &&
+    ownTerms.length > 0 && !passages.some(p => p.group.id === selectedSubject && ownTerms.some(word => p.cue.has(word)));
+  if (leavesSubject && guide.anchor) {
+    for (const word of terms(anchor!.cue)) if (!questionTerms.includes(word)) queryTerms.delete(word);
+    guide.anchor = null;
+  }
+  const narrowContext = !named.length && !leavesSubject
     ? selectedSubject ? [selectedSubject] : (referential || educationalFollowup) ? context : []
     : [];
   const multi = named.length >= 2 || (narrowContext.length === 2 && /both|between|each|differ|in common/.test(q));
@@ -549,7 +558,9 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
     const distinct = (rows: (typeof matches)[number][]) => [...new Set(rows.filter(Boolean))].slice(0, 3);
     const definitionRequest = /spearman|\bgnss\b|registration mean|registration in|what is registration|inverse consistency|annotation run|what.*recall|sampling.*alias|alias.*sampling|lens.*sensor|sensor.*lens|offset|correlation mean/.test(q) ||
       (guide.anchor === "sampling.aliasing" && kind === "explanation");
-    const overviewWords = new Set([...terms(first.group.title), ...terms(first.group.keys.join(" ")),
+    // CV keys name specific facts (an employer, a degree), so they request that
+    // fact rather than the general background overview.
+    const overviewWords = new Set([...terms(first.group.title), ...(id === "cv" ? [] : terms(first.group.keys.join(" "))),
       ...terms("explain describe meaning plain English simply simple terms technical technically more like no engineering background project overview purpose section behind method do evidence establish show sources result results limit limits find found")]);
     const generalRequest = !definitionRequest &&
       [...raw].every(word => overviewWords.has(word)) &&
