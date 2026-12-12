@@ -482,7 +482,7 @@ export function FieldAtlas() {
             </div>
           </div>
         </div>
-        <p id="modulation-lab" className={styles.releaseNote}>Also in the lab · <a href="https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2">BreathLens Modulation Lab 0.1.0rc2</a>. Open the generated example to see why three pulse traces can give different breathing rates. This research prerelease reads precomputed 4 Hz traces. Clinical performance is unverified.</p>
+        <p id="modulation-lab" className={styles.releaseNote}>Also in the lab · <a href="https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2">BreathLens Modulation Lab 0.1.0rc2</a>. <a href="/examples/breathlens/modulation-lab.html">Open the generated example</a> to see why three pulse traces can give different breathing rates. This research prerelease reads precomputed 4 Hz traces. Clinical performance is unverified.</p>
         <GuideLinks anchors={["breathlens.overview", "breathlens.install", "breathlens.methods", "breathlens.limits"]} label="Explore the public BreathLens prerelease with Ask Kush" />
         <noscript>
           <style>{`.${styles.exhibit},.${styles.inspect},.${styles.heading} p {display:none}.${styles.layout}{display:block}`}</style>
