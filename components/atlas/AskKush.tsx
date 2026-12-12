@@ -17,12 +17,6 @@ type Answer = {
 type Exchange = { id: number; question: string; result: Answer };
 const byHref = new Map(corpus.map((source) => [source.href, source]));
 const byId = new Map(corpus.map((source) => [source.id, source]));
-const depthNames: Record<GuideDepth, string> = { accessible: "Plain English", technical: "Technical", evidence: "Evidence" };
-const depthNotes: Record<GuideDepth, string> = {
-  accessible: "Start with the idea, then unpack unfamiliar terms.",
-  technical: "Explore the method, assumptions and what was measured.",
-  evidence: "Inspect the reported result, its sources and its limits.",
-};
 const prompts = [
   { label: "Background", question: "Where did Kush go to school?" },
   { label: "Research", question: "What did Capsule Review find?" },
@@ -84,6 +78,12 @@ function ArrowIcon({ className, down = false }: { className?: string; down?: boo
     <path d={down ? "M8 3v10M3 8l5 5 5-5" : "M4 12 12 4M4 4h8v8"} />
   </svg>;
 }
+
+function SendIcon() {
+  return <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M9 15V3M4 8l5-5 5 5" /></svg>;
+}
+const depthMoveLabels: Record<GuideDepth, string> = { accessible: "Explain it simply", technical: "More technical", evidence: "Show the evidence" };
 
 // The default experience reads only the bundled, approved public corpus.
 export function sourceAnswer(query: string, context: string[] = [], options?: GuideOptions): Answer {
@@ -200,7 +200,7 @@ export function AskKush({ onFollow, aiEnabled = false, guideContext, initialDept
     rejectedContext={!validBinding || !validDepth} />;
 }
 
-function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth = "accessible", rejectedContext }: AskKushProps & { rejectedContext: boolean }) {
+function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth = "accessible" }: AskKushProps & { rejectedContext: boolean }) {
   const initialSubject = guideContext.subject || GUIDE_ANCHORS.find((entry) => entry.id === guideContext.anchor)?.subject || "";
   const [draft, setDraft] = useState("");
   const [thread, setThread] = useState<Exchange[]>([]);
@@ -215,7 +215,6 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
   const request = useRef<AbortController | null>(null);
   const transcript = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const subjectInput = useRef<HTMLSelectElement>(null);
   const lastContext = useRef<string[]>([]);
   const following = useRef(true);
   const automaticScroll = useRef<number | null>(null);
@@ -223,9 +222,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
   const sourceNodes = useRef(new Map<string, HTMLDetailsElement>());
   const instance = useId();
   const questionId = instance + "-question", privacyId = instance + "-privacy";
-  const subjectId = instance + "-subject", depthId = instance + "-depth", contextId = instance + "-context";
   const remote = aiEnabled && useAI;
-  const section = GUIDE_ANCHORS.find((entry) => entry.id === anchor);
   const suggestions = suggestedQuestions(subject, depth, anchor);
 
   useEffect(() => () => request.current?.abort(), []);
@@ -260,10 +257,12 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
       setAnchor(undefined);
     }
   }
-  async function submit(value: string) {
+  async function submit(value: string, nextDepth?: GuideDepth) {
     const question = value.trim();
     if (!question || question.length > 320 || request.current) return;
-    const options: GuideOptions = { depth, ...(subject ? { subject } : {}), ...(anchor ? { anchor } : {}) };
+    const answerDepth = nextDepth ?? depth;
+    if (nextDepth) setDepth(nextDepth);
+    const options: GuideOptions = { depth: answerDepth, ...(subject ? { subject } : {}), ...(anchor ? { anchor } : {}) };
     const match = findAnswer(question, lastContext.current, options);
     const local = answerFromMatch(match);
     setNotice("");
@@ -332,16 +331,6 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     setNotice("Conversation cleared.");
     input.current?.focus({ preventScroll: true });
   }
-  function chooseSubject(next: string) {
-    if (next && !byId.has(next)) {
-      setNotice("Choose a subject from the public portfolio.");
-      return;
-    }
-    setSubject(next);
-    setAnchor(undefined);
-    lastContext.current = [];
-    setNotice(next ? `Your next question will use ${byId.get(next)!.title}. Earlier answers are unchanged.` : "Subject cleared. Name a project or choose a subject for your next question.");
-  }
   function revealSource(id: string) {
     const source = sourceNodes.current.get(id);
     if (!source) return;
@@ -350,44 +339,16 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     source.scrollIntoView({ block: "nearest" });
   }
 
+  const latest = thread.at(-1);
+  const depthMoves = latest && latest.result.claims.length && latest.result.guide
+    ? GUIDE_DEPTHS.filter((value) => value !== latest.result.guide!.depth) : [];
+
   return (
     <section className={styles.guide} aria-label="Ask Kush portfolio guide">
-      <header className={styles.header}>
-        <div className={styles.eyebrow}>
-          <span className={styles.identity}><span aria-hidden="true" className={styles.mark} />Public portfolio</span>
-          <span className={styles.mode}>{remote ? "AI answers" : "Local guide"}</span>
-        </div>
+      <header className={thread.length || pending ? `${styles.header} ${styles.started}` : styles.header}>
         <h2>Ask <i>Kush.</i></h2>
-        <p>Understand the idea. Explore the method. See what the evidence supports.</p>
+        <p>Ask about Kush’s work, background or any project. Answers come from this site, with sources.</p>
       </header>
-
-      <div className={styles.guideControls}>
-        <div className={styles.subjectRow}>
-          <label htmlFor={subjectId}>Current subject</label>
-          <select id={subjectId} ref={subjectInput} value={subject} disabled={!!pending}
-            aria-describedby={contextId} onChange={(event) => chooseSubject(event.currentTarget.value)}>
-            <option value="">Explore the public portfolio</option>
-            {corpus.map((source) => <option key={source.id} value={source.id}>{source.title}</option>)}
-          </select>
-        </div>
-        <p id={contextId} className={styles.contextNote}>
-          {rejectedContext && !subject ? "This page context could not be verified. Choose a public subject above." :
-            section ? <>Reading context: <strong>{section.label}</strong>. You can change the subject.</> :
-            subject ? "Follow-ups stay with this subject. Name another project to change direction." :
-            "Choose a subject, or name a project in your question."}
-        </p>
-        <fieldset className={styles.depthControl} aria-describedby={depthId}>
-          <legend>Explanation depth</legend>
-          <div>
-            {GUIDE_DEPTHS.map((value) => <button key={value} type="button" aria-pressed={depth === value}
-              disabled={!!pending} onClick={() => {
-                setDepth(value);
-                if (thread.length) setNotice(`${depthNames[value]} is selected for your next question.`);
-              }}>{depthNames[value]}</button>)}
-          </div>
-          <p id={depthId}>{depthNotes[depth]}</p>
-        </fieldset>
-      </div>
 
       {aiEnabled && (
         <div className={styles.optIn}>
@@ -402,12 +363,8 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
 
       {!thread.length && !pending && (
         <div className={styles.suggestions} role="group" aria-label="Suggested questions">
-          {suggestions.map(({ label, question }, index) => (
-            <button type="button" key={question} onClick={() => void submit(question)}>
-              <span className={styles.promptNumber} aria-hidden="true">0{index + 1}</span>
-              <span><small>{label}</small><span>{question}</span></span>
-              <ArrowIcon className={styles.arrow} />
-            </button>
+          {suggestions.map(({ question }) => (
+            <button type="button" key={question} onClick={() => void submit(question)}>{question}</button>
           ))}
         </div>
       )}
@@ -427,17 +384,10 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
         }}>
         {thread.map(({ id, question, result }) => (
           <article key={id} className={styles.exchange}>
-            <div className={styles.question}><span aria-hidden="true">Q</span><h3>{question}</h3></div>
+            <h3 className={styles.question}><span className={styles.visuallyHidden}>You asked: </span>{question}</h3>
             <div className={styles.answer}>
-              <div className={styles.answerMeta}>
-                <span>{result.mode === "grounded-guide" ? "AI answer · check the sources" :
-                  result.mode === "contract-test" ? "Test response · simulated provider" :
-                  result.mode === "no-match" ? "No supported answer" : "Local guide · public sources"}</span>
-                {!!result.evidence.length && <span>{result.evidence.length} {result.evidence.length === 1 ? "source" : "sources"}</span>}
-              </div>
-              {result.guide && result.claims.length > 0 && <p className={styles.answerScope}>
-                {depthNames[result.guide.depth]}{result.context.length ? " · " + result.context.map((id) => byId.get(id)?.title).filter(Boolean).join(" + ") : ""}
-              </p>}
+              {result.mode === "grounded-guide" && <p className={styles.answerMeta}>AI answer · check the sources</p>}
+              {result.mode === "contract-test" && <p className={styles.answerMeta}>Test response · simulated provider</p>}
               {result.claims.length ? result.claims.map((claim, index) => {
                 const sourceIndex = result.evidence.findIndex((source) => source.source === claim.source);
                 const sourceId = `${instance}-${id}-${claim.source}`;
@@ -451,22 +401,16 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
                     {sourceIndex + 1}
                   </button>
                 </p>;
-              }) : <>
-                <p>{result.guide?.clarification || "I couldn’t find a supported answer in Kush’s public sources. Try a question about his background, a named project or its published limitations."}</p>
-                <button type="button" className={styles.correctContext} onClick={() => subjectInput.current?.focus()}>Choose or correct the subject <ArrowIcon /></button>
-              </>}
+              }) : <p>{result.guide?.clarification || "I couldn’t find that on this site. Try asking about Kush’s background, his work or one of his projects."}</p>}
 
-              {(result.mode === "grounded-guide" || result.mode === "contract-test") && <p className={styles.sourceGuide}>
-                Open the sources to distinguish general explanations, analogies and reported project facts.
-              </p>}
-              <div className={styles.sources}>
+              {!!result.evidence.length && <div className={styles.sources}>
+                <p className={styles.sourcesLabel}>Sources</p>
                 {result.evidence.map((source, index) => {
                   const sourceId = `${instance}-${id}-${source.source}`;
                   return <details key={source.source} id={sourceId}
                     ref={(node) => { if (node) sourceNodes.current.set(sourceId, node); else sourceNodes.current.delete(sourceId); }}>
-                    <summary><span className={styles.sourceNumber} aria-hidden="true">0{index + 1}</span><span>{source.title}</span><span className={styles.expand} aria-hidden="true">+</span></summary>
+                    <summary><span className={styles.sourceNumber} aria-hidden="true">{index + 1}</span><span>{source.title}</span><span className={styles.expand} aria-hidden="true">+</span></summary>
                     <div className={styles.sourceBody}>
-                      <small>Sources used</small>
                       {source.passages.map((passage, passageIndex) => {
                         const metadata = passageMetadata(source.source, passage);
                         const href = referenceHref(metadata);
@@ -482,13 +426,13 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
                     </div>
                   </details>;
                 })}
-              </div>
+              </div>}
             </div>
           </article>
         ))}
         {pending && <article className={styles.exchange}>
-          <div className={styles.question}><span aria-hidden="true">Q</span><h3>{pending}</h3></div>
-          <p className={styles.pending}>Composing an answer from the public sources<span aria-hidden="true">…</span></p>
+          <h3 className={styles.question}><span className={styles.visuallyHidden}>You asked: </span>{pending}</h3>
+          <p className={styles.pending}>Writing an answer from the site’s sources<span aria-hidden="true">…</span></p>
         </article>}
       </div>
       {unread && <button type="button" className={styles.latest} onClick={() => {
@@ -501,30 +445,28 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
         setUnread(false);
       }}>Latest answer <ArrowIcon down /></button>}
 
-      {!!thread.length && !!subject && !pending && <div className={styles.followUps} role="group" aria-label="Suggested follow-ups">
-        <span>Explore next</span>
-        {suggestions.filter(({ question }) => question !== thread.at(-1)?.question).slice(0, 2).map(({ label, question }) =>
-          <button type="button" key={question} onClick={() => void submit(question)} aria-label={question}>
-            {label} <ArrowIcon />
-          </button>)}
+      {!!thread.length && !pending && (depthMoves.length > 0 || !!subject) && <div className={styles.followUps} role="group" aria-label="Suggested follow-ups">
+        {depthMoves.map((value) => <button type="button" key={value}
+          onClick={() => void submit(latest!.question, value)}>{depthMoveLabels[value]}</button>)}
+        {!!subject && suggestions.filter(({ question }) => !thread.some((entry) => entry.question === question)).slice(0, 2).map(({ question }) =>
+          <button type="button" key={question} onClick={() => void submit(question)}>{question}</button>)}
       </div>}
 
-      <form onSubmit={(event) => { event.preventDefault(); void submit(draft); }}>
-        <div className={styles.labelRow}><label htmlFor={questionId}>{thread.length ? "Ask a follow-up" : "Your question"}</label><span aria-hidden="true">{draft.length} / 320</span></div>
-        <div className={styles.compose}>
-          <input type="text" id={questionId} ref={input} autoComplete="off" spellCheck={false} maxLength={320}
-            aria-describedby={`${privacyId} ${depthId}`} value={draft}
-            onChange={(event) => setDraft(event.currentTarget.value)}
-            placeholder={thread.length ? "What would you like to explore next?" : "What would you like to know?"} />
-          {pending ? <button key="stop" type="button" onClick={cancel}>Stop</button> :
-            <button key="ask" type="submit" disabled={!draft.trim()}>Ask <ArrowIcon /></button>}
-        </div>
+      <form className={styles.compose} onSubmit={(event) => { event.preventDefault(); void submit(draft); }}>
+        <label htmlFor={questionId} className={styles.visuallyHidden}>{thread.length ? "Ask a follow-up" : "Your question"}</label>
+        <input type="text" id={questionId} ref={input} autoComplete="off" spellCheck={false} maxLength={320}
+          aria-describedby={privacyId} value={draft}
+          onChange={(event) => setDraft(event.currentTarget.value)}
+          placeholder={thread.length ? "Ask a follow-up…" : "Ask anything about Kush’s work…"} />
+        {pending ? <button key="stop" type="button" onClick={cancel}>Stop</button> :
+          <button key="ask" type="submit" disabled={!draft.trim()} aria-label="Ask"><SendIcon /></button>}
       </form>
       <div className={styles.note}>
-        <p id={privacyId}>{remote ? "AI is optional. The local guide stays available." : "The local guide runs in this browser without sending your question."} <span>{!online ? "Offline · " : ""}This view keeps the latest six questions without browser storage.</span></p>
-        {(thread.length > 0 || pending) && <button type="button" onClick={clear}>Clear</button>}
+        <p id={privacyId}>{remote ? "AI is optional. Answers without AI stay available." : "Answers come from this site. Your question stays in your browser."}{!online ? " You’re offline." : ""}</p>
+        {(thread.length > 0 || pending) && <button type="button" onClick={clear}>New chat</button>}
       </div>
       <p className={styles.status} role="status" aria-atomic="true">{notice || (pending ? "Preparing an AI answer. You can stop the request." : "")}</p>
     </section>
   );
 }
+
