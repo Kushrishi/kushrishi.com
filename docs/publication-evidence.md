@@ -46,3 +46,9 @@ M6 remains a separate cohort. No native screenshots or dataset images are read.
 Fixed font/canvas settings, SVG IDs and omitted dates make repeat output
 byte-identical within the same rendering environment (verified Matplotlib 3.10.8).
 Original research figures and source-value JSON remain unchanged.
+
+## Capsule Review generated demonstration
+
+The opening still shows the built-in 24-frame test sequence in the published Capsule Review v0.2.0 interface at commit `27f7321beb5322a8ef1b28f22d76dc6f5c8d488c`. The 864 × 718 CSS-pixel crop runs from the generated-data banner through the image stage. Chromium rendered it at 1×, 2× and 3×. Interface text follows display density. The generated frame itself contains 640 × 480 source pixels. The video and later chapter stills are the original recordings. Chapter thumbnails are smaller derivatives of genuine stills.
+
+The queue plot uses the longest omitted span, measured in imported images. Its disclosure gives all 18 entries from the six-policy software table, including both experimental policies. The released viewer independently reproduces the values with its built-in generated scores. The original PNG remains linked for comparison. These synthetic queues do not supply the clinical-study recall estimates.

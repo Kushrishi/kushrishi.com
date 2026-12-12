@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { QueueComparison } from "@/components/QueueComparison";
 
-import queues from "@/public/images/capsule-review/synthetic-policy-comparison.png";
 import { LaunchPage, MethodChain } from "@/components/LaunchPage";
 import { WorkflowFilm } from "@/components/WorkflowFilm";
 import { CapsuleEvidence } from "@/components/CapsuleEvidence";
 
 const repo = "https://github.com/Kushrishi/capsule-review-public";
 const description =
-  "Review capsule-endoscopy images, save notes and reopen the project. A separate study compares two ways to select frames on a fixed budget.";
+  "Follow a bookmarked frame between two workspaces. Then compare how many blood-positive sequences two image queues reached at the same review budget.";
 export const metadata: Metadata = {
   title: "Capsule Review | Kush Rishi",
   description,
@@ -30,15 +29,15 @@ export default function Page() {
   return (
     <LaunchPage
       project="capsule"
-      question="Can a smaller queue still reach the blood-positive sequences?"
-      contribution="I built a local capsule-endoscopy review tool and tested whether score-guided selection reaches more blood-positive annotation runs than uniform sampling."
-      summary="I tested two ways to choose 10% of each examination’s images. Across the six examinations with blood-positive runs, the score-guided policy reached 49.35% of runs on average and uniform sampling reached 50.62%. These are annotation results. The study did not measure clinical reader benefit."
+      question="Which blood-positive sequences make it into a shorter queue?"
+      contribution="A swallowed camera takes thousands of images on its way through the gut. I built a viewer for marking frames worth revisiting, then tested how much a shorter queue could miss."
+      summary="With room for 10% of each examination’s images, picking by score reached 49.35% of the blood-positive runs on average. Evenly spaced picks reached 50.62%. Each of the six examinations with positive runs counted equally. The labels show what entered the queue. Whether a reader benefits remains untested."
       status="Local viewer · ten-examination study"
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
         { label: "Code", href: repo },
         {
-          label: "Locked study",
+          label: "Study results",
           href: `${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md`,
         },
         {
@@ -55,16 +54,12 @@ export default function Page() {
           content: (
             <>
               <p>
-                Start with an image queue, bookmark a frame and record a note
-                or an interval. You can return to any image outside the queue.
-                The viewer keeps your findings separate from imported model scores.
+                Follow frame 8 in the recording. The reviewer bookmarks it, adds a note and opens the saved project in a second workspace. At any point you can step outside the queue, mark an interval or return to a bookmark. The viewer stores your findings separately from imported scores.
               </p>
               <p><a href="#workflow-film">Explore the recorded workflow</a> · <a href="https://github.com/Kushrishi/capsule-review-public/commit/27f7321beb5322a8ef1b28f22d76dc6f5c8d488c">Recorded source (v0.2.0)</a>.</p>
               <p>
-                A portable project contains the images and the saved review. In
-                browser tests with generated images, a second workspace
-                restored the review state with identical image bytes. The default archive supports up to 512 MiB;
-                the opt-in version 2 supports up to 768 MiB and requires a
+                The project archive carries the images with the review. In browser tests, the second workspace restored the saved review and every generated image matched the original byte for byte. The default archive supports up to 512 MiB.
+                The opt-in version 2 supports up to 768 MiB and requires a
                 compatible reader. Both allow up to 25,000 imported images.
                 These are format limits, not a claim of whole-examination capacity.
               </p>
@@ -75,25 +70,7 @@ export default function Page() {
                 · <a href={`${repo}/pull/134`}>Portable-project verification</a>{" "}
                 · <a href={`${repo}/tree/main/tests`}>Tests</a>
               </p>
-              <figure className="project-figure">
-                <a
-                  href="/images/capsule-review/synthetic-policy-comparison.png"
-                  aria-label="Open the synthetic frame-selection comparison at full size"
-                >
-                  <Image
-                    unoptimized
-                    src={queues}
-                    alt="Synthetic demonstration comparing frame-selection policies at the same six-image review budget."
-                    sizes="(max-width: 960px) 100vw, 800px"
-                    style={{ width: "100%", height: "auto" }}
-                  />
-                </a>
-                <figcaption>
-                  The same six-image budget produces different queues. This software
-                  demonstration uses generated images and scores. Select the
-                  comparison to inspect the queues at full size.
-                </figcaption>
-              </figure>
+              <QueueComparison />
             </>
           ),
         },
@@ -151,8 +128,7 @@ export default function Page() {
             <>
               <p>
                 Can selecting fewer capsule-endoscopy images still capture
-                distinct blood-positive sequences? A swallowed camera records
-                images of the digestive tract. Selecting many positive frames
+                distinct blood-positive sequences? Selecting many positive frames
                 from one sequence can still miss other positive sequences.
               </p>
               <p>
@@ -214,7 +190,7 @@ export default function Page() {
                 <a
                   href={`${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_EVALUATION_LOCK.json`}
                 >
-                  Frozen evaluation contract
+                  Analysis plan, fixed before testing
                 </a>{" "}
                 ·{" "}
                 <a

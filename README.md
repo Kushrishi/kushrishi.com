@@ -8,8 +8,9 @@ I studied Geomatics Engineering at the University of Calgary and work as a GNSS 
 | --- | --- |
 | [Capsule Review](https://kushrishi.com/research/capsule-review) | Follow a generated test image through a saved and reopened review. In a separate annotation study, score-guided selection did not improve on uniform sampling at the primary budget. |
 | [TrueMargin](https://kushrishi.com/research/truemargin) | Compare image alignments with known spatial error and inspect locations where the alignments agreed on the wrong place. |
-| [Prediction Diff](https://kushrishi.com/research/model-regression-forensics) | Inspect eight changed classifier decisions behind unchanged accuracy, including three corrections and three regressions. |
-| [Navigation & Replay](https://kushrishi.com/projects/autonomy-simulation-lab) | Plan a route in a browser simulator, then compare a separate C++ replay experiment on one Linux host. |
+| [Prediction Diff](https://kushrishi.com/research/prediction-diff) | Inspect eight changed classifier decisions behind unchanged accuracy, including three corrections and three regressions. |
+| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | Plan a route in a browser simulator, then compare a separate C++ replay experiment on one Linux host. |
+| [BreathLens Modulation Lab](https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2) | Open the generated example and inspect a minute when three precomputed pulse traces disagree. Offline software prerelease for 4 Hz traces. Clinical performance is unverified. |
 
 ## Run the site
 

@@ -21,7 +21,12 @@ const searchAliases: Record<string, string[]> = {
 export function searchPortfolio<T extends Source>(sources: T[], query: string) {
   const normalized = fold(query);
   const words = normalized.split(" ").filter(Boolean);
-  return sources.flatMap(source => {
+  // A named project is an intentional destination. Expanded explanatory prose
+  // can contain its words independently (for example prediction + difference),
+  // which must not add an unrelated source to an exact-title search.
+  const named = normalized ? sources.filter(source => fold(source.title) === normalized ||
+    (searchAliases[source.id] ?? []).some(name => fold(name) === normalized)) : [];
+  return (named.length ? named : sources).flatMap(source => {
     const title = fold(source.title);
     const passage = source.passages.find(p =>
       words.every(word => (title + " " + fold(p.text)).includes(word)),

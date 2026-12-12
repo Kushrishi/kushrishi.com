@@ -22,13 +22,15 @@ export function TrueMarginOverview() {
       <div className="tm-panel-grid">
         <div>
           <h4>Anatomy-level correlation</h4>
-          <p>Each dot shows an anatomy’s median Spearman correlation with known error.</p>
-          <Image
-            src="/projects/publication/truemargin-association-publication.svg"
-            width={800}
-            height={720}
-            alt="Ten anatomy-level correlations for registration spread and inverse-consistency error"
-          />
+          <p>Each dot represents one anatomy. Higher values mean the indicator more consistently ranks larger errors above smaller ones.</p>
+          <a className="tm-panel-link" href="/projects/publication/truemargin-association-publication.svg" aria-label="Open the anatomy correlations as a full-size vector figure">
+            <Image
+              src="/projects/publication/truemargin-association-publication.svg"
+              width={800}
+              height={720}
+              alt="Ten anatomy-level correlations for registration spread and inverse-consistency error"
+            />
+          </a>
           <div className="tm-method-labels">
             <span>Registration spread<br /><strong>Median 0.6841</strong></span>
             <span>Inverse-consistency error<br /><strong>Median 0.7203</strong></span>
@@ -37,19 +39,21 @@ export function TrueMarginOverview() {
         </div>
         <div>
           <h4>Case-level correlations</h4>
-          <p>Spread/error correlations for all 30 deformation cases.</p>
-          <Image
-            src="/projects/publication/truemargin-cases-publication.svg"
-            width={800}
-            height={720}
-            alt="Thirty case correlations, including six below zero"
-          />
+          <p>Each point pairs registration spread with known error in one deformation case. Values below zero mean their ranks run in opposite directions.</p>
+          <a className="tm-panel-link" href="/projects/publication/truemargin-cases-publication.svg" aria-label="Open the 30 case correlations as a full-size vector figure">
+            <Image
+              src="/projects/publication/truemargin-cases-publication.svg"
+              width={800}
+              height={720}
+              alt="Thirty case correlations, including six below zero"
+            />
+          </a>
           <p><strong>Six correlations were negative.</strong></p>
           <p>Locations are nested within cases and anatomies.</p>
         </div>
       </div>
       <figcaption>
-        A separate calibration study produced conservative, sometimes very large error bounds. These are controlled experiments, not clinical validation.
+        Open either plot to enlarge its vector labels. A separate calibration study gave conservative bounds, some very wide. Clinical validation remains open.
       </figcaption>
       <details>
         <summary>Source tables and sampling units</summary>
@@ -68,7 +72,7 @@ export function NativeBenchmarkPublication() {
       <div className="plate-heading"><span>C++ preprocessing</span><span>Whole-process time</span></div>
       <div className="native-traces">
         <header><p className="figure-kicker">Measured native replay</p><h2>Same outputs.<br /><i>Less preprocessing.</i></h2><p>108 frames · one Linux host</p></header>
-        <div className="timing-pairs" aria-label="Paired whole-process times in seconds">{benchmark.pairs.map(pair =>
+        <div className="timing-pairs" role="group" aria-label="Paired whole-process times in seconds">{benchmark.pairs.map(pair =>
           <div key={pair.pair} className="timing-pair"><strong>Pair {pair.pair}</strong>
             {([["Baseline",pair.baseline_wall_seconds],["Crop-aware",pair.candidate_wall_seconds]] as const).map(([label,time])=>
               <div className="timing-row" key={label}><span>{label}</span><div><i style={{width:`${time/4.5*100}%`}} /></div><b>{time.toFixed(2)} s</b></div>

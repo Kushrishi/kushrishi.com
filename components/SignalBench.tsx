@@ -1,5 +1,6 @@
 "use client";
 
+import { GuideLinks } from "./GuideLinks";
 import { useState } from "react";
 import styles from "./SignalBench.module.css";
 
@@ -175,7 +176,7 @@ export function SignalBench() {
           </div>
         </div>
 
-        <details className={styles.notes}>
+        <details className={styles.notes} id="sampling-notes">
           <summary>Why the traces agree</summary>
           <p>
             At a sampling rate of 5 per second, the 4 Hz source advances four
@@ -187,6 +188,7 @@ export function SignalBench() {
             samples of a cosine starting at its crest.
           </p>
         </details>
+        <GuideLinks anchors={["sampling.overview", "sampling.aliasing", "sampling.methods"]} label="Explore signal sampling with Ask Kush" />
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ export function RegressionVisual() {
     <div className="rank-plate">
       <div className="plate-heading"><span>Banking77</span><span>Two constructed benchmarks</span></div>
       <h3>Simple baselines found<br />both planted changes.</h3>
-      <div className="diagnostic-flow" aria-label="Study workflow">
+      <div className="diagnostic-flow" role="group" aria-label="Study workflow">
         <div><small>Training change</small>Baseline → retrained model</div>
         <div><small>Evaluation</small>Rank five candidate changes</div>
         <div className="flow-outcome"><small>Separate repair example</small>Two repairs → same predictions</div>

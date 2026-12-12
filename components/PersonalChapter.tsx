@@ -1,3 +1,4 @@
+import { GuideLinks } from "./GuideLinks";
 import Image from "next/image";
 import Link from "next/link";
 import biography from "@/data/biography.json";
@@ -32,6 +33,7 @@ export function PersonalChapter() {
           <div className={styles.personal}>
             <h3>Off the <i>clock.</i></h3>
             <p>{biography[3]}</p>
+            <GuideLinks anchors={["biography.interests"]} />
           </div>
           <figure className={styles.water}>
             <div className={styles.print}>

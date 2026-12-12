@@ -1,5 +1,6 @@
 "use client";
 
+import { GuideLinks } from "./GuideLinks";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
@@ -435,7 +436,7 @@ export function FieldAtlas() {
           <h2 id="work-title">
             Selected <i>work.</i>
           </h2>
-          <p>Choose a project to inspect its software or measurements with the magnifier.</p>
+          <p>Choose a project to inspect a saved frame, compare two measures of alignment error, trace a changed prediction or follow a route.</p>
         </div>
         <div className={styles.layout}>
           <div className={styles.index}>
@@ -481,6 +482,8 @@ export function FieldAtlas() {
             </div>
           </div>
         </div>
+        <p id="modulation-lab" className={styles.releaseNote}>Also in the lab · <a href="https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2">BreathLens Modulation Lab 0.1.0rc2</a>. Open the generated example to see why three pulse traces can give different breathing rates. This research prerelease reads precomputed 4 Hz traces. Clinical performance is unverified.</p>
+        <GuideLinks anchors={["breathlens.overview", "breathlens.install", "breathlens.methods", "breathlens.limits"]} label="Explore the public BreathLens prerelease with Ask Kush" />
         <noscript>
           <style>{`.${styles.exhibit},.${styles.inspect},.${styles.heading} p {display:none}.${styles.layout}{display:block}`}</style>
         </noscript>

@@ -18,7 +18,7 @@ import {
 // Keep dock content inside the already-lazy harbour bundle: another unbounded
 // lazy import would replace the whole map with its outer loading fallback.
 import { PersonalDock } from "./PersonalDock";
-import { PortfolioSearch as Search } from "./PortfolioSearch";
+import { AssistantPanel as Search } from "./AssistantPanel";
 
 import styles from "./ResearchAtlas.module.css";
 import harbor from "./harbor.module.css";
@@ -272,7 +272,7 @@ export function ResearchAtlas() {
           RISHI HARBOR <span>Fictional coastal chart</span>
         </div>
       </div>
-      <button id="ask-kush-trigger" className={harbor.ask} onClick={()=>{select("light");show("light")}}>Search portfolio →</button>
+      <button id="ask-kush-trigger" className={harbor.ask} onClick={()=>{select("light");show("light")}}>Ask about Kush →</button>
       <div className={harbor.console}>
         <div>
           <label htmlFor="destination">Destination</label>
@@ -363,7 +363,8 @@ export function ResearchAtlas() {
       <dialog
         ref={dialog}
         className={styles.dialog}
-        aria-labelledby="atlas-project-title"
+        aria-label={panel === "light" ? "Ask Kush portfolio guide" : undefined}
+        aria-labelledby={panel === "light" ? undefined : "atlas-project-title"}
         onKeyDownCapture={(event) => {
           if (event.key === "Escape") {
             event.preventDefault();
@@ -391,15 +392,15 @@ export function ResearchAtlas() {
         {panel && (
           <>
             <div className={styles.dialogHead}>
-              <span>Map guide</span>
+              <span>{panel === "light" ? "Kush Rishi · Public portfolio" : "Map guide"}</span>
               <button ref={close} aria-label="Close project" onClick={dismiss}>
                 Close ×
               </button>
             </div>
             <div className={styles.dialogBody}>
-              <h2 id="atlas-project-title">
-                {project?.title ?? (panel === "light" ? "Lighthouse · Portfolio search" : chart[panel as Dock]?.label)}
-              </h2>
+              {panel !== "light" && <h2 id="atlas-project-title">
+                {project?.title ?? chart[panel as Dock]?.label}
+              </h2>}
               {project ? (
                 <>
                   <p className={styles.question}>{project.question}</p>
@@ -451,7 +452,7 @@ export function ResearchAtlas() {
                 </>
               ) : panel === "light" ? (
                 <>
-                  <Search onFollow={dismiss} embedded />
+                  <Search onFollow={dismiss} />
                 </>
               ) : (
                 <PersonalDock onFollow={dismiss} />

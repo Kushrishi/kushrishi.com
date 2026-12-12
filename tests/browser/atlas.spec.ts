@@ -274,8 +274,10 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
       await page.goto("/#harbor-title");
       await expect(page.locator("#atlas-canvas")).toHaveAttribute("data-renderer", /canvas|webgl/);
-      await atlas.getByRole("button", { name: "Search portfolio" }).click();
-      await expect(dialog.getByRole("heading", { name: "Lighthouse · Portfolio search", exact: true })).toBeVisible();
+      await atlas.getByRole("button", { name: "Ask about Kush →", exact: true }).click();
+      await expect(dialog).toHaveAccessibleName("Ask Kush portfolio guide");
+      await expect(dialog.getByRole("textbox")).toBeVisible();
+      await dialog.getByRole("button", { name: "Browse sources", exact: true }).click();
       await dialog.getByRole("searchbox").fill("MRF");
       await expect(dialog.getByRole("link", { name: /Prediction Diff/ }).first()).toBeVisible();
       const searchA11y = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
@@ -283,7 +285,7 @@ for (const width of [320, 390, 768, 1440]) {
       await page.keyboard.press("Escape");
       await expect(dialog).not.toBeVisible();
       await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
-      await expect(atlas.getByRole("button", { name: "Search portfolio" })).toBeFocused();
+      await expect(atlas.getByRole("button", { name: "Ask about Kush →", exact: true })).toBeFocused();
     }
     expect(errors).toEqual([]);
   });

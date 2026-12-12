@@ -1,5 +1,6 @@
 "use client";
 
+import { GuideLinks } from "./GuideLinks";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { OpticsViewer } from "./OpticsViewer";
 import { useLinkedDisclosure } from "./useLinkedDisclosure";
@@ -120,6 +121,7 @@ export function OpticsOpening() {
         />
       )}
     </section>}
+    <GuideLinks anchors={["imaging-optics.overview", "imaging-optics.lens"]} />
     <noscript><p>The iris, lenses and sensor are shown in the <a href="/optics/light-pocket.webp">imaging assembly illustration</a>.</p></noscript>
     </details>
   );
