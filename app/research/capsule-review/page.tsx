@@ -37,7 +37,7 @@ export default function Page() {
       links={[
         { label: "Code", href: repo },
         {
-          label: "Locked study",
+          label: "Study results",
           href: `${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md`,
         },
         {
@@ -190,7 +190,7 @@ export default function Page() {
                 <a
                   href={`${repo}/blob/main/research/docs/GALAR_UNSEEN_11_20_EVALUATION_LOCK.json`}
                 >
-                  Frozen evaluation contract
+                  Analysis plan, fixed before testing
                 </a>{" "}
                 ·{" "}
                 <a

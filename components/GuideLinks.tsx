@@ -24,7 +24,7 @@ export function GuideLinks({ anchors, label = "Explore with Ask Kush" }: {
       return <button key={id} type="button" aria-haspopup="dialog"
         data-guide-anchor={id} data-guide-source={GUIDE_DESTINATIONS[id]}
         onClick={event => openGuide(event.currentTarget, id)}>
-        {anchor.label}<span aria-hidden="true"> ↗</span>
+        {anchor.label}<span aria-hidden="true"> →</span>
       </button>;
     })}
   </div>;

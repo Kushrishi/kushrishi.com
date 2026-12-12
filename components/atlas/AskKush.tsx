@@ -30,12 +30,12 @@ const prompts = [
 ];
 type Prompt = { label: string; question: string };
 const subjectPrompts: Record<string, [string, string, string]> = {
-  cv: ["Where did Kush go to school?", "What does GNSS mean?", "What experience is documented in Kush’s CV?"],
-  biography: ["What does Kush enjoy outside work?", "When did Kush build his first PC?", "What is documented about Kush’s swimming background?"],
+  cv: ["Where did Kush go to school?", "What does GNSS mean?", "What experience does Kush have?"],
+  biography: ["What does Kush enjoy outside work?", "What does Kush do for fun?", "Did Kush swim competitively?"],
   capsule: ["Explain Capsule Review in plain English", "Why did the frame-selection approach not beat the baseline?", "What does this result mean for a patient?"],
   registration: ["What does registration mean in medical imaging?", "What does ensemble spread tell us about registration error?", "What are the limitations of TrueMargin?"],
-  predictions: ["What is the practical significance of Prediction Diff?", "How can predictions change when accuracy stays the same?", "What can Prediction Diff not establish?"],
-  navigation: ["What does the navigation replay project do?", "How is replay different from simulation?", "What has the navigation replay project actually verified?"],
+  predictions: ["What is the practical significance of Prediction Diff?", "How can predictions change when accuracy stays the same?", "What are the limits of Prediction Diff?"],
+  navigation: ["What does the navigation replay project do?", "How is replay different from simulation?", "What has the navigation replay project tested?"],
   sampling: ["Explain the difference between sampling and aliasing", "Why can different signals have the same samples?", "What are the limits of the sampling experiment?"],
   positioning: ["Explain coastal positioning in plain English", "What happens when I change the offset here?", "Why does station geometry change position error?"],
   "code-correlation": ["What does code correlation mean?", "How does the correlation peak reveal a code delay?", "What are the limitations of the code correlation experiment?"],
@@ -53,7 +53,7 @@ function suggestedQuestions(subject: string, depth: GuideDepth, anchor?: GuideAn
   if (section) selected[0] = {
     label: section.label,
     question: depth === "accessible" ? "Explain this section in plain English" :
-      depth === "technical" ? "Explain the method behind this section" : "What does the evidence in this section establish?",
+      depth === "technical" ? "Explain the method behind this section" : "What does the evidence in this section show?",
   };
   return selected;
 }
@@ -275,7 +275,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     const publicMatch = topic && decodeTopic(topic);
     if (!topic || !publicMatch) {
       append(question, local);
-      if (remote && offline) setNotice("You’re offline. The local guide is using the approved public passages.");
+      if (remote && offline) setNotice("You’re offline. The local guide is answering from the site’s own sources.");
       return;
     }
     const ctrl = new AbortController();
@@ -466,7 +466,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
                     ref={(node) => { if (node) sourceNodes.current.set(sourceId, node); else sourceNodes.current.delete(sourceId); }}>
                     <summary><span className={styles.sourceNumber} aria-hidden="true">0{index + 1}</span><span>{source.title}</span><span className={styles.expand} aria-hidden="true">+</span></summary>
                     <div className={styles.sourceBody}>
-                      <small>Selected approved passages</small>
+                      <small>Sources used</small>
                       {source.passages.map((passage, passageIndex) => {
                         const metadata = passageMetadata(source.source, passage);
                         const href = referenceHref(metadata);

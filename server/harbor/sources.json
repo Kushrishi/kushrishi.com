@@ -76,7 +76,7 @@
         "id": "cv-p12"
       },
       {
-        "cue": "previous earlier employment McElhanney survey assistant LRT total station level Hycroft Stretch2Go Dart developer before earlier employers jobs",
+        "cue": "previous earlier employment McElhanney survey assistant LRT total station level Hycroft Stretch2Go Dart developer before earlier employers jobs experience experiences worked previous jobs work history",
         "text": "He worked as a Survey Assistant at McElhanney from May to August 2024 and as a Software Application Developer at Hycroft Chiropractic & Massage from September 2021 to June 2022, building and testing Stretch2Go workflows in Dart.",
         "id": "cv-p13"
       },
@@ -101,7 +101,7 @@
       },
       {
         "cue": "overview background education interests research public CV simply",
-        "text": "Kush's public background combines a Geomatics Engineering degree with interests in medical images, biomedical signals, machine learning and spatial estimation. The CV records his education and work; these interests alone do not establish clinical qualifications.",
+        "text": "Kush's public background combines a Geomatics Engineering degree with interests in medical images, biomedical signals, machine learning and spatial estimation. The CV records his education and work.",
         "id": "cv-p15",
         "kind": "project-fact",
         "depths": [
@@ -162,7 +162,7 @@
       },
       {
         "cue": "recall sampling budget uniform score selection compare did better win outperform percentage result baseline one in ten score-per-bin annotated runs coverage missed find found findings main findings outcome outcomes conclusion learned",
-        "text": "At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations. This does not establish lesion-level sensitivity or clinical reader benefit.",
+        "text": "At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations. It measures image-label coverage, not lesion-level sensitivity or benefit to a clinical reader.",
         "id": "capsule-p02"
       },
       {
@@ -192,7 +192,7 @@
       },
       {
         "cue": "save archive limit capacity package size full exam storage",
-        "text": "Portable projects allow up to 25,000 imported images. The default v1 archive limit is 512 MiB; opt-in v2 supports 768 MiB and requires a v2-capable reader. These format limits do not establish whole-examination capacity.",
+        "text": "Portable projects allow up to 25,000 imported images. The default v1 archive limit is 512 MiB; opt-in v2 supports 768 MiB and requires a v2-capable reader. These are file-format limits; capacity for a full examination hasn't been tested.",
         "id": "capsule-p08"
       },
       {
@@ -241,7 +241,7 @@
       },
       {
         "cue": "why did not beat baseline failure negative result explain cause main comparison",
-        "text": "At the same 10% image budget, score-per-bin recall was 49.35% versus 50.62% for uniform sampling: a paired difference of −1.27 percentage points across six positive-run exams. This result does not establish the causal reason the method failed to beat the baseline.",
+        "text": "At the same 10% image budget, score-per-bin recall was 49.35% versus 50.62% for uniform sampling: a paired difference of −1.27 percentage points across six positive-run exams. The study doesn't show why the method failed to beat the baseline.",
         "id": "capsule-p12",
         "kind": "project-fact",
         "depths": [
@@ -260,7 +260,7 @@
       },
       {
         "cue": "patient benefit clinical practical significance limitation safety what result means",
-        "text": "For a patient, this comparison does not establish that more lesions would be found or that review would improve care. It measures coverage of image-label sequences; clinical reader benefit remains untested.",
+        "text": "For patients, this doesn't show that more lesions would be found or that care would improve. It measures how well image-label sequences are covered; whether it helps clinical readers is still untested.",
         "id": "capsule-p13",
         "kind": "project-fact",
         "depths": [
@@ -280,7 +280,7 @@
       },
       {
         "cue": "reproduce reproducibility generated workflow evidence clinical data",
-        "text": "The generated workflow can be tried from a repository checkout with Python 3.11+: create and activate a virtual environment, run `python -m pip install -e .`, then `capsule-review --data-dir ./demo-workspace serve`. Open localhost port 8765 and choose Open test sequence. `python scripts/project_status.py` checks published summaries without medical images or training. Repeating the archived Galar experiment requires its research images and inputs, which the repository does not supply; these software checks do not establish clinical reader benefit.",
+        "text": "The generated workflow can be tried from a repository checkout with Python 3.11+: create and activate a virtual environment, run `python -m pip install -e .`, then `capsule-review --data-dir ./demo-workspace serve`. Open localhost port 8765 and choose Open test sequence. `python scripts/project_status.py` checks published summaries without medical images or training. Repeating the archived Galar experiment requires its research images and inputs, which the repository does not supply. These software checks don't test clinical benefit.",
         "id": "capsule-p14",
         "kind": "project-fact",
         "depths": [
@@ -373,7 +373,7 @@
       },
       {
         "cue": "significant difference paired confidence interval spans zero prove better superiority uncertain statistics",
-        "text": "The paired spread-minus-inverse-consistency interval was −0.0903 to 0.0736. It includes zero, so the comparison does not establish that either signal ranks error better.",
+        "text": "The paired spread-minus-inverse-consistency interval was −0.0903 to 0.0736. It includes zero, so neither signal clearly ranks error better.",
         "id": "registration-p04"
       },
       {
@@ -478,7 +478,7 @@
       },
       {
         "cue": "graph relevance care result interpretation inverse consistency comparison significance",
-        "text": "The result asks whether larger warning signals tend to occur at larger spatial errors. Median correlations were 0.6841 for spread and 0.7203 for inverse consistency. The paired difference interval includes zero, so this comparison establishes no winner.",
+        "text": "The result asks whether larger warning signals tend to occur at larger spatial errors. Median correlations were 0.6841 for spread and 0.7203 for inverse consistency. The paired difference interval includes zero, so neither is a clear winner.",
         "id": "registration-p13",
         "kind": "project-fact",
         "depths": [
@@ -632,7 +632,7 @@
       },
       {
         "cue": "method saved outputs transition comparison explain changes causal why limitation",
-        "text": "Comparing saved predictions establishes which outputs differ. It does not, on its own, identify a training change that caused the difference. The two constructed attribution benchmarks did not show better top-1 localization than label-overlap baselines.",
+        "text": "Comparing saved predictions shows which outputs differ, but not which training change caused the difference. The two constructed attribution benchmarks did not show better top-1 localization than label-overlap baselines.",
         "id": "predictions-p08",
         "kind": "project-fact",
         "depths": [
@@ -816,7 +816,7 @@
       },
       {
         "cue": "limitation real robot clinical production new user Rerun verified",
-        "text": "The browser work is an educational simulation. The native replay checks do not establish physical-robot performance, and the recorded qualification leaves new-user setup and graphical Rerun reopening untested.",
+        "text": "The browser work is an educational simulation. The native replay checks aren't tests of a physical robot, and setup by a new user and reopening in the Rerun viewer haven't been tested yet.",
         "id": "navigation-p12",
         "kind": "project-fact",
         "depths": [
@@ -884,7 +884,7 @@
       },
       {
         "cue": "overview personal interests outside work hobbies explain background",
-        "text": "The public About section describes a Lakers fan who collects retro games, enjoys staying active and competed in provincial-level swimming in high school. These are the recorded interests; they do not establish private routines or current competitive results.",
+        "text": "The public About section describes a Lakers fan who collects retro games, enjoys staying active and competed in provincial-level swimming in high school.",
         "id": "biography-p07",
         "kind": "project-fact",
         "depths": [
@@ -948,7 +948,7 @@
       },
       {
         "cue": "Nyquist frequency rate technical band limited requirements theorem",
-        "text": "With ideal uniform sampling, a signal with no frequencies above a known limit can be reconstructed when sampling exceeds twice that limit. Higher frequencies must first be excluded; the samples alone cannot establish that the input obeyed this condition.",
+        "text": "With ideal uniform sampling, a signal with no frequencies above a known limit can be reconstructed when sampling exceeds twice that limit. Higher frequencies must first be excluded; the samples alone can't show whether the input met this condition.",
         "id": "sampling-p04",
         "kind": "concept",
         "depths": [
@@ -1251,7 +1251,7 @@
       },
       {
         "cue": "overview purpose why camera exhibit evidence limitation calibrated",
-        "text": "The exhibit separates the aperture, lens elements and pixel array so their roles can be inspected. It is a conceptual imaging assembly; no measured optical resolution, calibration or clinical camera performance is established by the exhibit.",
+        "text": "The exhibit separates the aperture, lens elements and pixel array so their roles can be inspected. It is a conceptual model, not a measured or calibrated camera.",
         "id": "imaging-optics-p05",
         "kind": "project-fact",
         "depths": [
@@ -1401,7 +1401,7 @@
       },
       {
         "cue": "evidence limitation clinical accuracy reference truth raw extraction physiological",
-        "text": "Only the generated example has programmed reference truth. Imported traces support inspection of agreement and availability; channel agreement alone cannot establish respiration or clinical accuracy. Raw PPG import and optical modulation extraction are outside this edition.",
+        "text": "Only the generated example has programmed reference truth. Imported traces support inspection of agreement and availability; channel agreement alone can't confirm respiration or clinical accuracy. Raw PPG import and optical modulation extraction are outside this edition.",
         "id": "breathlens-p07",
         "kind": "project-fact",
         "depths": [
