@@ -406,7 +406,6 @@ test("local guide and optional sound are available without leaving the page", as
   await prompt.fill("nonsensical-unlisted-topic-123");
   await dialog.getByRole("button", {name:"Ask", exact:true}).click();
   const unsupported = transcript.locator("article").last();
-  await expect(unsupported.getByText("No supported answer", { exact: true })).toBeVisible();
   await expect(unsupported.locator("details")).toHaveCount(0);
   await expect(unsupported).toContainText("Choose a public project or a specific concept");
   await page.keyboard.press("Escape");

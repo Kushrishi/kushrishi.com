@@ -112,7 +112,7 @@ test("the integrated source-only guide remains useful offline and clears on clos
     await expect(dialog.getByRole("log")).toContainText("University of Calgary");
     await dialog.getByRole("log").getByRole("button", {name:/Read source/}).first().click();
     await expect(dialog.getByRole("log").locator('a[href^="/cv"]').first()).toBeVisible();
-    await dialog.getByRole("button",{name:"Clear",exact:true}).click();
+    await dialog.getByRole("button",{name:"New chat",exact:true}).click();
     await expect(dialog.getByRole("log").getByRole("article")).toHaveCount(0);
     await question.fill("Where did Kush go to school?");
     await question.press("Enter");

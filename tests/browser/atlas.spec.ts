@@ -277,9 +277,9 @@ for (const width of [320, 390, 768, 1440]) {
       await atlas.getByRole("button", { name: "Ask about Kush →", exact: true }).click();
       await expect(dialog).toHaveAccessibleName("Ask Kush portfolio guide");
       await expect(dialog.getByRole("textbox")).toBeVisible();
-      await dialog.getByRole("button", { name: "Browse sources", exact: true }).click();
-      await dialog.getByRole("searchbox").fill("MRF");
-      await expect(dialog.getByRole("link", { name: /Prediction Diff/ }).first()).toBeVisible();
+      await dialog.getByRole("textbox").fill("What is Prediction Diff?");
+      await dialog.getByRole("button", { name: "Ask", exact: true }).click();
+      await expect(dialog.getByRole("log")).toContainText("Prediction Diff");
       const searchA11y = await new AxeBuilder({ page }).include("#atlas").withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
       expect(searchA11y.violations).toEqual([]);
       await page.keyboard.press("Escape");

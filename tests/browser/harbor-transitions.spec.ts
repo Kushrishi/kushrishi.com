@@ -44,7 +44,7 @@ test("Arcade and Lighthouse open complete without collapsing the map or reopenin
           actionsReady: [...this.querySelectorAll("button")].some(button => button.textContent?.includes("Open sound controls")) &&
             [...this.querySelectorAll("a")].some(link => link.textContent?.includes("Read biography")),
           guideReady: this.querySelector('input[type="text"]') !== null &&
-            [...this.querySelectorAll("button")].some(button => button.textContent === "Plain English"),
+            [...this.querySelectorAll("button")].some(button => button.getAttribute("aria-label") === "Ask"),
           modal: this.matches(":modal"),
           overflow: document.body.style.overflow,
           scrollY,
