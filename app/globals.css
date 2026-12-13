@@ -1124,3 +1124,7 @@ a {
   --lime: #74d9cb;
   }
 }
+
+.cv-outputs { list-style: none; padding: 0; margin: .5rem 0 0; }
+.cv-outputs li { padding-left: 1.5em; text-indent: -1.5em; margin: .55rem 0; line-height: 1.55; }
+.cv-outputs a { overflow-wrap: anywhere; }

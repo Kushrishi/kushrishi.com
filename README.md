@@ -44,3 +44,7 @@ npm run test:browser
 ```
 
 To check an already-running build, set `BASE_URL` when running the browser tests. Run `node scripts/harbor/route-check.mjs` to [check all 36 dock-to-dock routes and their clearance from the islands](scripts/harbor/route-check.mjs). The conversational test interface is restricted to loopback at `/?guide=local`. Fixture replies are labelled, external inference is held and the visitor counter is off.
+
+## Licence
+
+All rights reserved, except third-party components, which keep their own licences. See [LICENSE](LICENSE).
