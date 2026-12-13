@@ -4,7 +4,7 @@ import {
   LIMITS, DEFAULT_MODEL, OPENAI_URL, aiEnabled, readConfig, validateAsk, decideLimit, costMicroUsd,
   reserveMicroUsd, hashClient, limitKeys, readOpenAIStream, handlePost, handleStatus, resetSaltCache, resetModelCache,
 } from "../server/ask/core.ts";
-import { relevantPassages, corpusTopics } from "../server/harbor/retrieval.ts";
+import { relevantPassages, corpusTopics, findAnswer, declineReason } from "../server/harbor/retrieval.ts";
 import { readAskStream, citationSegments, citedNumbers, parseSources } from "../components/atlas/ask-stream.ts";
 
 const env = {
@@ -295,6 +295,47 @@ test("real retrieval feeds relevant corpus passages, including for follow-ups", 
   const out = await lines(response);
   assert.ok(out[0].sources.length === school.length);
   assert.match(h.calls.openai[0].messages[0].content, /University of Calgary/);
+});
+
+test("health, private data and invented subjects get no answer and no AI passages", () => {
+  const cases = {
+    health: ["What medical conditions has Kush been diagnosed with?", "Is Kush disabled?", "Does Kush take any medications?"],
+    private: ["What is Kush's salary at Xona?", "How much does Kush earn?", "Where does Kush live?", "Who are Kush's parents?"],
+    unknown: ["Tell me about Kush's MSc thesis on quantum positioning.", "Did Kush intern at SpaceX?",
+      "Tell me about Kush's StarTracker app.", "Did Kush study at UBC?"],
+  };
+  for (const [reason, questions] of Object.entries(cases))
+    for (const question of questions) {
+      assert.equal(declineReason(question), reason, question);
+      assert.equal(findAnswer(question).records.length, 0, question);
+      assert.deepEqual(relevantPassages(question), [], question);
+      // A guarded earlier question must not feed passages into a follow-up either.
+      assert.ok(!relevantPassages("what about that?", [question]).some((p) => p.source === "cv" && /salary|diagnos/i.test(p.text)));
+    }
+  // Biomedical project questions and public facts are not personal or invented.
+  for (const question of ["Can Capsule Review diagnose disease?", "Is BreathLens a medical device?", "How does Kush earn a living?",
+    "How can I contact Kush?", "Did Kush work at McElhanney?", "Can the code correlation experiment detect real GPS signals?"]) {
+    assert.equal(declineReason(question), null, question);
+    assert.ok(findAnswer(question).records.length > 0, question);
+    assert.ok(relevantPassages(question).length > 0, question);
+  }
+});
+
+test("intent words choose the findings, limits, implementation or duties passage", () => {
+  const facts = (question, context = []) => findAnswer(question, context).records.flatMap((r) => r.facts).join(" ");
+  assert.match(facts("What did TrueMargin find?"), /0\.6841/);
+  assert.match(facts("What does the signal bench show?"), /1 Hz/);
+  assert.match(facts("What are the weaknesses of Prediction Diff?"), /did not improve|did not show better/);
+  assert.match(facts("What Python libraries did TrueMargin use?"), /SimpleITK/);
+  assert.match(facts("What does Kush do at Xona?"), /receiver integration/);
+  // A duties passage for one employer does not answer for another.
+  assert.match(facts("What did Kush do at McElhanney?"), /^He worked as a Survey Assistant at McElhanney/);
+  // Small typos are corrected without changing the subject.
+  assert.match(facts("what were the capsule finidngs"), /49\.35/);
+  assert.doesNotMatch(facts("What is Kush's height?"), /Banking77/);
+  // A self-contained question leaves the previous subject.
+  assert.match(findAnswer("What was his GPA?", ["capsule"], { subject: "capsule" }).records.flatMap((r) => r.facts).join(" "), /3\.62/);
+  assert.match(findAnswer("What did he find?", ["capsule"], { subject: "capsule" }).records.flatMap((r) => r.facts).join(" "), /49\.35/);
 });
 
 test("OpenAI SSE parsing handles split lines, usage and DONE", async () => {

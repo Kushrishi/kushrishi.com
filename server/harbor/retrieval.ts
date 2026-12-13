@@ -24,11 +24,12 @@ const stop = new Set(
     "a an are as at be been being by can did do does for from has have he her his how i in into is it its me of on or she that the their them these they this those to was were what when where which who why with would you your kush rishi and tell give please about also any",
   ),
 );
+const stem = (w: string) => (w.length > 5 ? w.replace(/(?:ing|ed|s)$/, "") : w);
 function terms(text: string) {
   return new Set(
     split(text)
       .filter((w) => !stop.has(w))
-      .map((w) => (w.length > 5 ? w.replace(/(?:ing|ed|s)$/, "") : w)),
+      .map(stem),
   );
 }
 const passages = corpus.flatMap((group) =>
@@ -38,6 +39,7 @@ const passages = corpus.flatMap((group) =>
     text: row.text,
     row,
     cue: terms(row.cue),
+    cuePhrase: " " + split(row.cue).join(" ") + " ",
     body: terms(row.text),
   })),
 );
@@ -162,16 +164,123 @@ const explicit: Record<string, RegExp> = {
   "code-correlation": /code correlation|code delay|ranging code|receiver acquisition/,
   positioning: /coastal positioning|station geometry|clustered stations|spread stations|fix (?:13|22)|trilateration/,
 };
+// Every word the public corpus uses, unstemmed. Used to correct small typos
+// and to notice names the corpus never mentions.
+const corpusWords = new Set(
+  corpus.flatMap((g) => [g.title, ...g.keys, ...g.passages.flatMap((p) => [p.cue, p.text])]).flatMap(split),
+);
+// Optimal string alignment distance, stopping early once it exceeds one.
+function withinOneEdit(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (i === a.length && i === b.length) return true;
+  const rest = (x: number, y: number) => a.slice(i + x) === b.slice(i + y);
+  if (a.length === b.length)
+    return (a.length >= 6 && rest(1, 1)) || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(2, 2));
+  return a.length > b.length ? rest(1, 0) : rest(0, 1);
+}
+// A word of five or more letters that the corpus never uses is replaced by the
+// one corpus word it is a single edit away from (a transposition, an added or
+// missing letter, or a substitution in words of six or more letters).
+const corrections = new Map<string, string | null>();
+function correctWord(word: string) {
+  if (word.length < 5 || corpusWords.has(word) || stop.has(word) || /\d/.test(word)) return word;
+  if (!corrections.has(word)) {
+    const near = [...corpusWords].filter((w) => w.length >= 4 && w[0] === word[0] && withinOneEdit(word, w));
+    corrections.set(word, near.length === 1 ? near[0] : null);
+  }
+  return corrections.get(word) ?? word;
+}
+const correctSpelling = (text: string) => text.replace(/\p{L}+/gu, (w) => {
+  const fixed = correctWord(w.toLowerCase());
+  return fixed === w.toLowerCase() ? w : fixed;
+});
+const knownWord = (word: string) => {
+  const w = split(word).join("");
+  return !w || stop.has(w) || corpusWords.has(w) || corpusWords.has(w.replace(/s$/, "")) || correctWord(w) !== w;
+};
+// Questions about Kush's own health. The projects are biomedical, so a question
+// that names a project (for example whether it can diagnose) is not personal.
+const personalHealth =
+  /\b(?:health (?:problems?|issues?|conditions?|status|history|records?)|(?:his|kush.?s?) health\b|medical (?:conditions?|history|issues?|problems?|records?)|illness(?:es)?|diseases?|disorders?|disabilit(?:y|ies)|disabled|diagnosed|chronic|allerg(?:y|ies|ic)|mental health|sick|injur(?:y|ies|ed)|pregnan\w*|medications?)\b/i;
+const aboutKush = /\b(?:kush|rishi|he|his|him)\b/i;
+// Private personal data the public sources never publish.
+const privateData =
+  /\b(?:salary|salaries|wages?|income|earn(?:s|ings)?\b(?! a living)|paid|pays?|paycheque|paycheck|compensation|net worth|bank (?:account|details|balance)|street address|mailing address|home address|where (?:does|did) (?:he|kush) live|lives? (?:in|at)|phone|cell ?(?:phone|number)|mobile number|whatsapp|social insurance|passport|date of birth|how old is|girlfriend|boyfriend|wife|husband|married|parents?|father|mother|dad|mom|siblings?|brothers?|sisters?|relationship status|dating)\b/i;
+// Kinds of credential or document the corpus never records, such as a thesis or a graduate degree.
+const credentialKinds = /\b(?:thesis|theses|dissertations?|ph\.?\s?d|m\.?\s?sc|masters?|master.s|mba|doctorates?|postdoc\w*|m\.?\s?eng)\b/gi;
+// Ordinary words that can qualify a project or employer without naming one.
+const genericQualifiers = new Set(split("own main best favorite favourite first latest newest recent biggest current other previous last next side personal new old big small good"));
+// A project, degree, thesis or employer named in the question that matches
+// nothing in the corpus. Answering with a nearby passage would imply it exists.
+function unknownEntity(query: string, knownSubject: boolean) {
+  for (const m of query.matchAll(credentialKinds))
+    if (!corpusWords.has(split(m[0]).join(""))) return true;
+  // Capitalized names mid-sentence and CamelCase names anywhere, unless the
+  // whole question is written in title case.
+  const sentences = query.split(/[.!?]\s+/);
+  const words = sentences.flatMap((s) => [...s.matchAll(/[\p{L}][\p{L}\p{N}&-]*/gu)].map((m, i) => ({ w: m[0], first: i === 0 })));
+  const inner = words.filter(({ w, first }) => !first && w.length >= 3);
+  const titleCase = inner.length >= 3 && inner.every(({ w }) => /^\p{Lu}/u.test(w));
+  // A question that names a public project or refers back to one keeps that
+  // subject; an unfamiliar name in it is a detail the answer can say is not covered.
+  if (!titleCase && !knownSubject)
+    for (const { w, first } of words) {
+      const name = w.replace(/['’]s$/i, "");
+      const looksNamed = (!first && /^\p{Lu}/u.test(name)) || /\p{Ll}\p{Lu}/u.test(name);
+      const acronym = /^\p{Lu}{3,}$/u.test(name);
+      if (looksNamed && (name.length >= 4 || acronym) && !knownWord(name)) return true;
+    }
+  // Lower-case names in the places an employer or project name goes.
+  const slots = [
+    /\b(?:work(?:s|ed|ing)?|intern(?:ed|ing|ship)?|job|employed|hired)\s+(?:at|for|with)\s+([\p{L}][\p{L}\p{N}&-]*)/giu,
+    /\b(?:called|named|titled)\s+["“']?([\p{L}][\p{L}\p{N}&-]*)/giu,
+    /\b(?:his|kush.?s)\s+([\p{L}][\p{L}\p{N}&-]*)\s+(?:project|app|startup|company|paper|thesis|degree|tool)\b/giu,
+  ];
+  for (const slot of slots)
+    for (const m of query.matchAll(slot)) {
+      const w = m[1].toLowerCase();
+      if (!genericQualifiers.has(w) && !knownWord(w)) return true;
+    }
+  return false;
+}
+// Questions that must get no answer and no passages: Kush's health, private
+// personal data, or something the corpus does not contain.
+export function declineReason(question: string): "health" | "private" | "unknown" | null {
+  if (typeof question !== "string") return null;
+  const q = question.normalize("NFKC").normalize("NFKD").replace(/[\p{Cf}\p{M}]/gu, "").trim();
+  const namesProject = Object.values(explicit).some((re) => re.test(q.toLowerCase()));
+  if (personalHealth.test(q) && aboutKush.test(q) && !namesProject) return "health";
+  if (privateData.test(q)) return "private";
+  const referential = /\b(?:it|its|this|that|these|those|they|them|their)\b/i.test(q);
+  if (unknownEntity(q, namesProject || referential)) return "unknown";
+  return null;
+}
+// Generic intent words. A passage whose cue carries the marker answers that
+// kind of question for its subject (its findings, its limits, how it was built,
+// the duties of a role).
+const intentMarkers: [RegExp, string][] = [
+  [/\b(?:results?|findings?|find|found|outcomes?|conclu\w*|learn(?:ed|t)|show(?:s|ed|n)?|demonstrat\w*|measur\w*)\b/, "findings"],
+  [/\b(?:limit(?:s|ed|ations?)?|weakness(?:es)?|caveats?|shortcomings?|drawbacks?|downsides?)\b/, "limitation"],
+  [/\b(?:built|made|written|implemented|coded|developed) (?:with|in|using|on)\b|\bhow (?:was|is|were) (?:it|they|\w+(?: \w+)?) (?:built|made|implemented|coded)\b|\bhow (?:did|does|do) (?:he|kush|they) (?:build|make|implement|code)\b|\b(?:tech(?:nology)?|software) stack\b|\bimplementation\b|\b(?:what|which) (?:programming )?(?:languages?|frameworks?|librar(?:y|ies)|tools?|software|packages?)\b|\b(?:languages?|frameworks?|librar(?:y|ies)|tools?|software|packages?) (?:does|did|do|is|was|were) (?:\w+ ){1,3}(?:use|used|built|written)\b/, "implementation"],
+  [/\b(?:duties|responsibilit\w*|day[- ]to[- ]day|tasks?)\b|\bwhat (?:does|did) (?:he|kush) do (?:at|in|for|as)\b|\b(?:his|the) (?:role|job|position) (?:at|as|with)\b/, "duties"],
+];
 // Only canonical terms from the approved corpus may be emitted. Sorting eliminates original phrasing;
 // words outside that vocabulary, visitor identifiers and unmatched numbers are never transmitted.
 const publicVocabulary = new Set(
   passages.flatMap((p) => [...p.cue, ...p.body]),
 );
+const vocabularyPrefixes = new Set([...publicVocabulary].filter((w) => w.length >= 7).map((w) => w.slice(0, 7)));
 // Teaching and navigation words describe how to answer, not what evidence
 // supports a new question. A selected page must not manufacture that support.
 const contextRequestWords = terms(
-  "explain explanation describe description mean meaning define definition plain English simple simply technical technically detail details more like no engineering background project overview purpose section graph plot figure method behind evidence establish show source sources find found finding findings result results outcome outcomes performance limit limits limitation limitations caveat caveats reproduce reproduction reproducibility care significance practical interpret interpretation value values main why how here there work happen happens should compare comparison difference different differ better both each one other",
+  "explain explanation describe description mean meaning define definition plain English simple simply technical technically detail details more like no engineering background project overview purpose section graph plot figure method behind evidence establish show source sources find found finding findings result results outcome outcomes conclude conclusion conclusions learn learned measure measured shows demonstrate demonstrates performance limit limits limitation limitations caveat caveats reproduce reproduction reproducibility care significance practical interpret interpretation value values main why how here there work happen happens should compare comparison difference different differ better both each one other",
 );
+// Everyday verbs carry the question's grammar, not its topic.
+const commonVerbs = terms("hold holds held stand stands mean means use uses used using know knows knew get gets got make makes made take takes took go goes went like likes want wants need needs think thinks say says said see sees look looks call calls called come comes came keep keeps put puts let lets become became speak speaks spoke try tries tried");
+// Words that name the kind of thing asked about, not which one.
+const kindWords = terms("study studies project projects experiment exhibit report tool software work research demo");
 function questionKind(query: string): string {
   if (/\b(?:compar\w*|versus|vs|differ\w*|between|both)\b/.test(query)) return "compare";
   if (/why (?:should|would|do).{0,20}care|practical (?:significance|value|use)|(?:mean|matter).{0,30}(?:patient|practice|real world)|why.{0,15}(?:useful|matter)|what.{0,15}(?:useful|good) for/.test(query)) return "relevance";
@@ -220,6 +329,8 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
   // Compatibility and invisible formatting characters must not bypass scope
   // checks. The original text is never included in a provider request.
   query = query.normalize("NFKC").normalize("NFKD").replace(/[\p{Cf}\p{M}]/gu, "").trim();
+  if (declineReason(query)) return empty;
+  query = correctSpelling(query);
   if (
     !query ||
     query.length > 320 ||
@@ -320,6 +431,7 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
   // transition, and an explicit multi-project comparison may use both subjects.
   if (selectedSubject && !clearNamed.length && questionKind(q) !== "compare")
     named = named.filter(id => id === selectedSubject);
+  const namedInQuestion = named.length > 0;
   // A named project is an explicit request, including when it is the current
   // project. A request for its findings also takes precedence over a stale
   // overview. Keep genuinely section-deictic questions tied to their figure.
@@ -380,7 +492,12 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
   // A self-contained question that shares no cue word with the selected
   // subject is a new topic (for example, a GPA question after a Capsule answer).
   const ownTerms = [...raw].filter(word => !contextRequestWords.has(word));
-  const leavesSubject = Boolean(selectedSubject) && !named.length && !referential && !educationalFollowup &&
+  // He, his and him mean Kush, so they refer back to a project only through
+  // the rest of the question (what did he find there?).
+  const personSubject = selectedSubject === "cv" || selectedSubject === "biography";
+  const subjectReferential = personSubject ? referential :
+    /\b(it|its|this|that|those|these|both|they|their|there|then|here|which one|what about|how about|what else|and what|and how)\b/.test(q);
+  const leavesSubject = Boolean(selectedSubject) && !named.length && !subjectReferential && !educationalFollowup &&
     ownTerms.length > 0 && !passages.some(p => p.group.id === selectedSubject && ownTerms.some(word => p.cue.has(word)));
   if (leavesSubject && guide.anchor) {
     for (const word of terms(anchor!.cue)) if (!questionTerms.includes(word)) queryTerms.delete(word);
@@ -401,6 +518,10 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
         "i",
       ).test(q),
     );
+  // Two adjacent question words that also sit together in a cue (such as
+  // "research assistant") name that passage more precisely than either word.
+  const ordered = split(q).filter((w) => !stop.has(w));
+  const pairs = ordered.slice(1).map((w, i) => [ordered[i], w]);
   const ranked = passages
     .map((p) => {
       const score = [...queryTerms].reduce(
@@ -429,6 +550,8 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
             ? 22
             : 0) +
           (p.index === 0 ? 0.12 : 0) +
+          pairs.reduce((v, [a, b]) => v + (p.cuePhrase.includes(" " + a + " " + b + " ")
+            ? 1.3 * ((weights.get(stem(a)) ?? 1) + (weights.get(stem(b)) ?? 1)) : 0), 0) +
           ((p.row as { anchors?: string[] }).anchors?.includes(guide.anchor ?? "") ? 4 : 0),
       };
     })
@@ -449,6 +572,19 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
   if (!named.length && !narrowContext.length && eligible[0].rank < 2.55)
     return empty;
   selected = selected.slice(0, multi ? 2 : 1);
+  // Minimum relevance for a question that names no subject and follows none:
+  // when it uses words the corpus never does and the best passage covers no
+  // more than half of its own content words, the match is incidental.
+  if (!namedInQuestion && !narrowContext.length && !exactNumbers.length) {
+    const content = [...raw].filter(w => !contextRequestWords.has(w) && !kindWords.has(w) && !commonVerbs.has(w));
+    // A longer word sharing its first seven letters with a corpus word is a
+    // variant of it (competitively, competition).
+    const unknown = content.filter(w => w.length >= 4 && !publicVocabulary.has(w) &&
+      !(w.length >= 7 && vocabularyPrefixes.has(w.slice(0, 7))));
+    const group = passages.filter(p => p.group.id === selected[0]);
+    const covered = content.filter(w => group.some(p => p.cue.has(w) || p.body.has(w))).length;
+    if (unknown.length && covered <= content.length / 2) return empty;
+  }
   const limitations =
     /(?:endoscopist|clinician|reader).{0,40}(?:diagnos|faster|time|benefit)|(?:diagnos|faster).{0,35}(?:clinician|patient|endoscopist)/.test(
       q,
@@ -463,6 +599,7 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
       !/\b(?:generated|synthetic|demonstration|demo|24(?:[ -](?:image|frame))?|galar|examinations?|exams?|annotation[ -]run|recall)\b/.test(q))
     return { ...empty, guide: { ...guide, route: "clarify",
       clarification: "Do you mean the generated 24-image queue or the annotated-examination study? They use different evidence and measures." } };
+  const intents = intentMarkers.filter(([re]) => re.test(q)).map(([, marker]) => marker);
   const records: RecordEntry[] = selected.flatMap((id) => {
     const generatedScope = /\b(?:generated|synthetic|demonstration|demo|24(?:[ -](?:image|frame))?)\b/.test(q);
     const queueMeasure = /\b(?:queues?|span|omitted|unselected|skipped|skip|gap|consecutive|sequence)\b/.test(q);
@@ -606,6 +743,20 @@ export function findAnswer(query: string, context: string[] = [], options: Guide
         matches.find(p => /result|evidence|comparison|limitation/.test(p.row.cue));
       if (evidence) chosen = distinct([evidence, ...chosen]);
     }
+    // A question about findings, limits, implementation or duties leads with
+    // the passage whose cue marks it as that answer for this subject.
+    // The marked passage must still cover the specific things the question
+    // names: a duties passage for one employer cannot answer for another.
+    const subjectTerms = terms(first.group.title + " " + first.group.keys.join(" "));
+    const specific = [...raw].filter(w => !contextRequestWords.has(w) && !subjectTerms.has(w) && !kindWords.has(w) && publicVocabulary.has(w));
+    const covers = (p: (typeof matches)[number], w: string) => p.cue.has(w) || p.body.has(w);
+    if (!multi && !identifies)
+      for (const marker of intents.slice().reverse()) {
+        const key = [...terms(marker)][0];
+        const best = matches.filter(p => p.cue.has(key) && !isConcept(p))
+          .sort((a, b) => b.score - a.score || a.index - b.index)[0];
+        if (best && specific.every(w => !covers(first, w) || covers(best, w))) chosen = distinct([best, ...chosen]);
+      }
     if (guide.anchor && (referential || genericExplanation || kind === "relevance")) {
       // Depth selects the presentation level, but cannot erase the chosen
       // section. If that section has no depth-specific wording, keep its
@@ -675,7 +826,7 @@ function matchedPassages(match: Match | null) {
     .filter((p): p is (typeof passages)[number] => !!p));
 }
 export function rankPassages(query: string, boost: string[] = []) {
-  const q = query.normalize("NFKC").toLowerCase();
+  const q = correctSpelling(query.normalize("NFKC")).toLowerCase();
   const raw = terms(q);
   const queryTerms = new Set([...raw, ...aliases.filter(([re]) => re.test(q)).flatMap(([, words]) => [...terms(words)])]);
   return passages
@@ -692,7 +843,11 @@ export function rankPassages(query: string, boost: string[] = []) {
     .sort((a, b) => b.score - a.score || (a.p.index - b.p.index));
 }
 export function relevantPassages(question: string, previousQuestions: string[] = [], limit = 8): AskPassage[] {
-  const last = previousQuestions.at(-1);
+  // Kush's health, private personal data and things the corpus does not
+  // contain get no passages, so the model cannot answer from a nearby one.
+  if (declineReason(question)) return [];
+  const previous = previousQuestions.at(-1);
+  const last = previous && !declineReason(previous) ? previous : undefined;
   const lastMatch = last ? safeFind(last) : null;
   const main = safeFind(question, lastMatch?.context ?? []);
   const picked: (typeof passages)[number][] = [];
