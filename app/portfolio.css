@@ -295,11 +295,6 @@
 .harbor-archive {
   padding-bottom: 1.2rem;
 }
-.meter-line .harbor-meter {
-  margin: 0;
-  padding: 0 0 18px;
-  font-size: 0.8rem;
-}
 .ob-footer {
   display: block;
   max-width: none;

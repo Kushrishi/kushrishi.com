@@ -1,4 +1,4 @@
-import corpus from "./sources.json";
+import corpus from "./sources.json" with { type: "json" };
 
 export const GUIDE_DEPTHS = ["accessible", "technical", "evidence"] as const;
 export type GuideDepth = (typeof GUIDE_DEPTHS)[number];

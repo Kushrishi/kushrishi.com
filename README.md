@@ -37,13 +37,32 @@ Navigation, the CV, the research summaries and project links work as HTML. Searc
 
 ```sh
 npm run lint
-node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs tests/portfolio-search.test.mjs
+node --experimental-strip-types --test tests/*.test.mjs
 npm run build
 npx playwright install --with-deps
 npm run test:browser
 ```
 
-To check an already-running build, set `BASE_URL` when running the browser tests. Run `node scripts/harbor/route-check.mjs` to [check all 36 dock-to-dock routes and their clearance from the islands](scripts/harbor/route-check.mjs). The conversational test interface is restricted to loopback at `/?guide=local`. Fixture replies are labelled, external inference is held and the visitor counter is off.
+To check an already-running build, set `BASE_URL` when running the browser tests. Run `node scripts/harbor/route-check.mjs` to [check all 36 dock-to-dock routes and their clearance from the islands](scripts/harbor/route-check.mjs).
+
+## Ask Kush AI
+
+Ask Kush answers from the site's own passages in the browser. With the variables below set, it streams AI answers from `/api/ask` instead. The server picks the most relevant passages from [sources.json](server/harbor/sources.json), sends them with the question and the last four turns to the OpenAI Chat Completions API, and the answer cites them by number. If AI is off, over a limit or failing, the local answer is shown.
+
+Required (AI stays off unless all three are set):
+
+- `OPENAI_API_KEY`
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+Optional:
+
+- `KUSH_AI` set to `off` turns AI off
+- `KUSH_AI_MODEL` (default `gpt-6-luna`)
+- `KUSH_AI_MONTHLY_USD` (default `3`)
+- `KUSH_AI_USD_PER_M_INPUT` and `KUSH_AI_USD_PER_M_OUTPUT`, the prices per million tokens used for the spend estimate (defaults `0.25` and `1`, about twice the published `gpt-6-luna` rates; raise them if you change the model)
+
+Limits: questions up to 320 characters, 12 questions per visitor per hour, 300 per day across the site, and the monthly estimated spend cap. Answers are capped at 350 output tokens and a 20 second timeout. Visitors are counted by a salted hash of their IP address that changes daily. Raw addresses and question text are never stored or logged.
 
 ## Licence
 
