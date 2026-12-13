@@ -26,7 +26,7 @@
         "id": "cv-p02"
       },
       {
-        "cue": "duties receiver workflows responsibilities professional work do at Xona data collection monitoring validation employed",
+        "cue": "duties receiver workflows responsibilities professional work do at Xona data collection monitoring validation employed role tasks",
         "text": "His public CV describes Python and Linux work on GNSS data collection, monitoring, data-quality checks and receiver integration.",
         "id": "cv-p03"
       },
@@ -36,7 +36,7 @@
         "id": "cv-p04"
       },
       {
-        "cue": "programming technical stack languages skills tools frameworks methods",
+        "cue": "programming technical stack languages skills tools frameworks methods implementation software",
         "text": "His public CV and engineering résumé list Python, C++, TypeScript, Linux, Git, CI, FastAPI, PyTorch, SimpleITK, NumPy, ONNX Runtime and CloudCompare, alongside GNSS/PNT, least-squares estimation and Kalman filtering.",
         "id": "cv-p05"
       },
@@ -181,7 +181,7 @@
         "id": "capsule-p05"
       },
       {
-        "cue": "portable handoff export import other machine project SQLite fastapi python app stack",
+        "cue": "portable handoff export import other machine project SQLite fastapi python app stack implementation built software",
         "text": "Capsule Review saves the images and review state together. Browser tests with generated images restored notes, bookmarks and identical image bytes in a second workspace. It runs locally with Python and FastAPI.",
         "id": "capsule-p06"
       },
@@ -387,7 +387,7 @@
         "id": "registration-p06"
       },
       {
-        "cue": "controlled design method sample observations cases anatomies count deformation ensemble software tools SimpleITK pipeline",
+        "cue": "controlled design method sample observations cases anatomies count deformation ensemble software tools SimpleITK pipeline implementation built software python",
         "text": "The Python/SimpleITK study used a fixed nine-setting registration ensemble, 30 controlled deformation cases, ten anatomies and 1,500 sampled locations.",
         "id": "registration-p07"
       },
@@ -714,7 +714,7 @@
         "id": "navigation-p05"
       },
       {
-        "cue": "native cpu model c++ python ONNX Runtime Mobilenet implementation library inputs",
+        "cue": "native cpu model c++ python ONNX Runtime Mobilenet implementation library inputs implementation built software",
         "text": "The native C++ replay tool verifies recording identity, decodes bounded PNG images and runs a pinned ONNX Runtime CPU model. Python tools compare the outputs.",
         "id": "navigation-p06"
       },
@@ -918,12 +918,12 @@
     ],
     "passages": [
       {
-        "cue": "signal bench sampling alias frequency hertz under sampling slower four cycles five samples 4 hz appear one",
+        "cue": "signal bench sampling alias frequency hertz under sampling slower four cycles five samples 4 hz appear one findings result outcome",
         "text": "In the signal bench, a 4 Hz cosine sampled five times per second from its initial crest produces points that also fit a 1 Hz cosine.",
         "id": "sampling-p01"
       },
       {
-        "cue": "frequency recover twelve samples nyquist alias experiment 12",
+        "cue": "frequency recover twelve samples nyquist alias experiment 12 limitation synthetic generated",
         "text": "At 12 samples per second, the lowest-frequency fit follows the original 4 Hz signal. These are synthetic, evenly spaced observations.",
         "id": "sampling-p02"
       },
@@ -1024,7 +1024,7 @@
         "id": "positioning-p01"
       },
       {
-        "cue": "range bias offset station geometry spread clustered position error fix thirteen",
+        "cue": "range bias offset station geometry spread clustered position error fix thirteen findings result outcome",
         "text": "At fix 13 with a +4 m offset at station A, the position error is about 2.3 m with spread stations and 7.5 m with clustered stations.",
         "id": "positioning-p02"
       },
@@ -1047,7 +1047,7 @@
         "reviewedOn": "2026-12-11"
       },
       {
-        "cue": "offset bias change here range station metres error explanation",
+        "cue": "offset bias change here range station metres error explanation limitation generated setup",
         "text": "The offset adds a bias to station A's measured range. At fix 13, a +4 m offset gives about 2.3 m position error with spread stations and 7.5 m with clustered stations. Those values belong to this specific generated setup.",
         "id": "positioning-p04",
         "kind": "project-fact",
@@ -1120,7 +1120,7 @@
     ],
     "passages": [
       {
-        "cue": "gnss receiver acquisition code correlation ranging delay local replica detect match chips peak",
+        "cue": "gnss receiver acquisition code correlation ranging delay local replica detect match chips peak findings result outcome",
         "text": "The code-correlation experiment aligns a local replica with a received 15-chip teaching code. Its unique normalized correlation peak is at six chips of delay.",
         "id": "code-correlation-p01"
       },
@@ -1207,7 +1207,7 @@
         "id": "imaging-optics-p01"
       },
       {
-        "cue": "iris glass pixel array aperture optical components light image sensor",
+        "cue": "iris glass pixel array aperture optical components light image sensor findings result outcome",
         "text": "The exhibit shows the aperture, lens elements and pixel array of a general imaging assembly.",
         "id": "imaging-optics-p02"
       },
@@ -1343,7 +1343,7 @@
         "reviewedOn": "2026-12-11"
       },
       {
-        "cue": "install Python pip command run environment package CLI demo",
+        "cue": "install Python pip command run environment package CLI demo implementation built software",
         "text": "For the command-line tool, use Python 3.11 or newer and an activated virtual environment in the unpacked source folder. Run `python -m pip install .`, then `breathlens-modulation demo --minutes 8 --out example-run`. Open example-run/index.html; the output folder must be new.",
         "id": "breathlens-p04",
         "kind": "project-fact",

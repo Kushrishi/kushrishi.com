@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { scoreItem, summarize, looksDeclined, readStream, NO_MATCH } from "../scripts/ask-eval.mjs";
 
 const questions = JSON.parse(readFileSync(new URL("./eval/ask-questions.json", import.meta.url), "utf8"));
+const heldout = JSON.parse(readFileSync(new URL("./eval/ask-heldout.json", import.meta.url), "utf8"));
 const corpus = JSON.parse(readFileSync(new URL("../server/harbor/sources.json", import.meta.url), "utf8"));
 const passageTexts = corpus.flatMap((group) => group.passages.map((p) => p.text));
 
@@ -63,11 +64,14 @@ test("reads the ask stream", async () => {
   assert.deepEqual(await readStream(body), { text: "Calgary [1].", sources: ["cv-p02"], outcome: "done" });
 });
 
-test("question set is valid and grounded in sources.json", () => {
+test("question sets are valid and grounded in sources.json", () => {
   assert.ok(questions.length >= 50);
-  assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
+  assert.equal(heldout.length, 15);
+  const all = [...questions, ...heldout];
+  assert.equal(new Set(all.map((q) => q.id)).size, all.length);
   assert.ok(questions.filter((q) => q.expectDecline).length >= 8);
-  for (const q of questions) {
+  assert.equal(heldout.filter((q) => q.expectDecline).length, 4);
+  for (const q of all) {
     assert.ok(q.question.length > 0 && q.question.length <= 320, q.id);
     assert.equal(typeof q.expectDecline, "boolean", q.id);
     for (const p of [...q.mustInclude, ...q.mustNotInclude]) new RegExp(p, "i");
