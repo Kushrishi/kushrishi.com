@@ -1,7 +1,6 @@
 import { GuideLinks } from "@/components/GuideLinks";
 import mobileCoast from "@/data/coast-mobile.json";
 import { Header, Footer } from "@/components/SiteChrome";
-import { ViewMeter } from "@/components/atlas/ViewMeter";
 import { RangeOpening } from "@/components/RangeOpening";
 import { OpticsOpening } from "@/components/OpticsOpening";
 import { CodeAcquisition } from "@/components/CodeAcquisition";
@@ -47,9 +46,6 @@ export default function Home() {
         </section>
         <PersonalChapter />
       </main>
-      <div className="ob-container meter-line">
-        <ViewMeter />
-      </div>
       <Footer />
     </>
   );

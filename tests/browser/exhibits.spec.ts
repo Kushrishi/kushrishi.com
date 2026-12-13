@@ -97,14 +97,14 @@ test("TrueMargin comparator choices remain legible on narrow screens", async ({ 
 
 test("the integrated source-only guide remains useful offline and clears on close", async ({page, context}) => {
   const calls: string[] = [];
-  page.on("request", request => { if (request.url().includes("/api/harbor/ask")) calls.push(request.url()); });
+  page.on("request", request => { if (request.url().includes("/api/ask") && request.method() === "POST") calls.push(request.url()); });
   await page.goto("/");
   const trigger = page.getByRole("button",{name:"Ask Kush",exact:true});
   await trigger.click();
   const dialog = page.getByRole("dialog",{name:"Ask Kush research guide"});
   const question = dialog.getByRole("textbox");
   await expect(question).toBeVisible();
-  await expect(dialog.getByLabel("Use AI to compose answers")).toHaveCount(0);
+  await expect(dialog).toContainText("Your question stays in your browser.");
   await context.setOffline(true);
   try {
     await question.fill("Where did Kush go to school?");
@@ -143,7 +143,7 @@ test("range offset and geometry change the fix, including keyboard recovery of t
 
 test("public word search links directly to source and sends no question",async({page})=>{
   const calls:string[]=[];
-  page.on("request",r=>{if(r.url().includes("/api/harbor/ask"))calls.push(r.url())});
+  page.on("request",r=>{if(r.url().includes("/api/ask"))calls.push(r.url())});
   await page.goto("/");
   await page.getByRole("button",{name:"Search portfolio"}).click();
   const dialog=page.getByRole("dialog");

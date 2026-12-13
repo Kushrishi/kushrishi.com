@@ -1,22 +1,28 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { decodeTopic, encodeTopic, findAnswer, validContext } from "@/server/harbor/retrieval";
+import { findAnswer } from "@/server/harbor/retrieval";
 import { GUIDE_ANCHORS, GUIDE_DEPTHS, validGuideOptions, type GuideAnchorId, type GuideDepth, type GuideOptions } from "@/server/harbor/guide-context";
 import corpus from "@/server/harbor/sources.json";
 import styles from "./AskKush.module.css";
+import { citationSegments, citedNumbers, paragraphs, readAskStream, type AskSource } from "./ask-stream";
 
 type Claim = { source: string; title: string; href: string; text: string };
+type Evidence = { key: string; n: number; source: string; title: string; href: string; passages: string[] };
 type Answer = {
-  mode: "sources" | "grounded-guide" | "contract-test" | "no-match";
+  mode: "sources" | "ai" | "no-match";
   claims: Claim[];
+  /** AI answers only: plain text with [n] citation markers. Never rendered as HTML. */
+  text?: string;
   context: string[];
-  evidence: { source: string; title: string; href: string; passages: string[] }[];
+  evidence: Evidence[];
   guide?: { depth: GuideDepth; anchor: GuideAnchorId | null; route: string; clarification?: string };
 };
 type Exchange = { id: number; question: string; result: Answer };
-const byHref = new Map(corpus.map((source) => [source.href, source]));
+type Turn = { question: string; answer: string };
 const byId = new Map(corpus.map((source) => [source.id, source]));
+const byPassageId = new Map(corpus.flatMap((source) => source.passages.map((passage) => [passage.id, { source, passage }] as const)));
+const noMatch = "I couldn’t find that on this site. Try asking about Kush’s background, his work or one of his projects.";
 const prompts = [
   { label: "Background", question: "Where did Kush go to school?" },
   { label: "Research", question: "What did Capsule Review find?" },
@@ -85,11 +91,6 @@ function SendIcon() {
 }
 const depthMoveLabels: Record<GuideDepth, string> = { accessible: "Explain it simply", technical: "More technical", evidence: "Show the evidence" };
 
-// The default experience reads only the bundled, approved public corpus.
-export function sourceAnswer(query: string, context: string[] = [], options?: GuideOptions): Answer {
-  return answerFromMatch(findAnswer(query, context, options));
-}
-
 function answerFromMatch(match: ReturnType<typeof findAnswer>): Answer {
   return {
     mode: match.records.length ? "sources" : "no-match",
@@ -99,71 +100,51 @@ function answerFromMatch(match: ReturnType<typeof findAnswer>): Answer {
       })),
     ),
     context: match.context,
-    evidence: match.records.map((source) => ({
-      source: source.id, title: source.title, href: source.href,
+    evidence: match.records.map((source, index) => ({
+      key: source.id, n: index + 1, source: source.id, title: source.title, href: source.href,
       passages: source.facts,
     })),
     guide: match.guide,
   };
 }
 
-// Never render the server's free-form answer or allow it to choose a destination.
-// This validates transport/provenance; factual entailment remains a server gate.
-export function readGuideAnswer(value: unknown, local: Answer): Answer {
-  if (!value || typeof value !== "object") throw Error("Invalid answer");
-  const body = value as Record<string, unknown>;
-  if (!Array.isArray(body.claims) || !validContext(body.context))
-    throw Error("Invalid answer shape");
-  if (body.mode === "no-match" && !body.claims.length && !body.context.length)
-    return { mode: "no-match", claims: [], context: [], evidence: [] };
-  if (body.mode !== "grounded-guide" && body.mode !== "contract-test")
-    throw Error("AI answer unavailable");
-  if (!body.claims.length || body.claims.length > 4 ||
-      body.context.length !== local.context.length ||
-      body.context.some((id) => !local.context.includes(id)))
-    throw Error("Unrecognized answer scope");
-  const claims = body.claims.map((raw): Claim => {
-    if (!raw || typeof raw !== "object") throw Error("Invalid claim");
-    const claim = raw as Record<string, unknown>;
-    const source = typeof claim.href === "string" ? byHref.get(claim.href) : undefined;
-    if (!source || !local.context.includes(source.id) ||
-        typeof claim.text !== "string" || !claim.text.trim() ||
-        claim.text.length > 630 || /[<>\u0000-\u001f\u007f]|https?:\/\//i.test(claim.text) ||
-        (claim.source !== undefined && claim.source !== source.id))
-      throw Error("Unrecognized claim source");
-    return { source: source.id, title: source.title, href: source.href, text: claim.text.trim() };
+// Titles, destinations and passage text come from the bundled corpus, never from
+// the server or the model. Unknown or mismatched sources are dropped.
+function bundledSources(sources: AskSource[]): Evidence[] {
+  return sources.flatMap(({ n, id, href }) => {
+    const hit = byPassageId.get(id);
+    return hit && hit.source.href === href ? [{
+      key: id, n, source: hit.source.id, title: hit.source.title, href: hit.source.href, passages: [hit.passage.text],
+    }] : [];
   });
-  if (local.context.some((id) => !claims.some((claim) => claim.source === id)))
-    throw Error("Missing answer subject");
-  return {
-    mode: body.mode,
-    claims,
-    context: [...local.context],
-    evidence: local.evidence.map((source) => ({ ...source, passages: [...source.passages] })),
-    guide: local.guide,
-  };
+}
+function aiAnswer(text: string, sources: Evidence[], local: Answer): Answer {
+  const known = new Set(sources.map((source) => source.n));
+  const max = Math.max(0, ...known);
+  const cited = new Set(citedNumbers(text, max).filter((n) => known.has(n)));
+  return { mode: "ai", claims: [], text, context: local.context, evidence: sources.filter((source) => cited.has(source.n)) };
+}
+function answerText(result: Answer): string {
+  if (result.mode === "ai") return result.text ?? "";
+  return result.claims.length ? result.claims.map((claim) => claim.text).join(" ") : result.guide?.clarification || noMatch;
+}
+function historyFor(thread: Exchange[]): Turn[] {
+  return thread.slice(-4).map(({ question, result }) => ({
+    question: question.slice(0, 320), answer: answerText(result).slice(0, 1200),
+  }));
 }
 
-async function responseBody(response: Response): Promise<unknown> {
-  const reader = response.body?.getReader();
-  if (!reader) throw Error("Empty answer");
-  const decoder = new TextDecoder("utf-8", { fatal: true });
-  let text = "", bytes = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      bytes += value.length;
-      if (bytes > 32768) throw Error("Answer too large");
-      text += decoder.decode(value, { stream: true });
-    }
-    return JSON.parse(text + decoder.decode());
-  } catch (error) {
-    await reader.cancel();
-    throw error;
-  } finally {
-    reader.releaseLock();
-  }
+// One status check per page load; failures are retried on the next mount.
+let capability: Promise<boolean> | null = null;
+function aiCapability(): Promise<boolean> {
+  capability ??= fetch("/api/ask", { cache: "no-store", credentials: "same-origin" })
+    .then((response) => response.ok ? response.json() : null)
+    .then((body) => body?.enabled === true)
+    .catch(() => {
+      capability = null;
+      return false;
+    });
+  return capability;
 }
 
 function scrollToLatestExchange(log: HTMLDivElement): number {
@@ -176,14 +157,12 @@ function scrollToLatestExchange(log: HTMLDivElement): number {
 export type GuideBinding = Pick<GuideOptions, "subject" | "anchor">;
 export type AskKushProps = {
   onFollow?: () => void;
-  /** Supplied only by a separately qualified release. Defaults to no network. */
-  aiEnabled?: boolean;
   /** Explicit public identifiers supplied by a page adapter; no DOM or URL reading. */
   guideContext?: GuideBinding;
   initialDepth?: GuideDepth;
 };
 
-export function AskKush({ onFollow, aiEnabled = false, guideContext, initialDepth = "accessible" }: AskKushProps = {}) {
+export function AskKush({ onFollow, guideContext, initialDepth = "accessible" }: AskKushProps = {}) {
   const validBinding = guideContext === undefined || (validGuideOptions(guideContext) &&
     Object.keys(guideContext).every((key) => key === "subject" || key === "anchor"));
   const validDepth = validGuideOptions({ depth: initialDepth });
@@ -191,22 +170,22 @@ export function AskKush({ onFollow, aiEnabled = false, guideContext, initialDept
     subject: guideContext.subject, anchor: guideContext.anchor,
   } : {};
   const depth = validDepth ? initialDepth : "accessible";
-  const capability = aiEnabled === true;
-  // A changed page binding or release capability creates a fresh view and
-  // cancels the old request. Only canonical finite identifiers enter the key.
+  // A changed page binding creates a fresh view and cancels the old request.
+  // Only canonical finite identifiers enter the key.
   return <AskKushSession
-    key={[capability ? "ai-available" : "sources-only", binding.subject || "", binding.anchor || "", depth, validBinding && validDepth ? "valid" : "rejected"].join(":")}
-    onFollow={onFollow} aiEnabled={capability} guideContext={binding} initialDepth={depth}
+    key={[binding.subject || "", binding.anchor || "", depth, validBinding && validDepth ? "valid" : "rejected"].join(":")}
+    onFollow={onFollow} guideContext={binding} initialDepth={depth}
     rejectedContext={!validBinding || !validDepth} />;
 }
 
-function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth = "accessible" }: AskKushProps & { rejectedContext: boolean }) {
+function AskKushSession({ onFollow, guideContext = {}, initialDepth = "accessible" }: AskKushProps & { rejectedContext: boolean }) {
   const initialSubject = guideContext.subject || GUIDE_ANCHORS.find((entry) => entry.id === guideContext.anchor)?.subject || "";
   const [draft, setDraft] = useState("");
   const [thread, setThread] = useState<Exchange[]>([]);
   const [pending, setPending] = useState("");
   const [notice, setNotice] = useState("");
-  const [useAI, setUseAI] = useState(false);
+  const [ai, setAI] = useState(false);
+  const [live, setLive] = useState<Answer | null>(null);
   const [unread, setUnread] = useState(false);
   const [subject, setSubject] = useState(initialSubject);
   const [anchor, setAnchor] = useState<GuideAnchorId | undefined>(guideContext.anchor);
@@ -222,10 +201,14 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
   const sourceNodes = useRef(new Map<string, HTMLDetailsElement>());
   const instance = useId();
   const questionId = instance + "-question", privacyId = instance + "-privacy";
-  const remote = aiEnabled && useAI;
   const suggestions = suggestedQuestions(subject, depth, anchor);
 
   useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => {
+    let mounted = true;
+    void aiCapability().then((enabled) => { if (mounted) setAI(enabled); });
+    return () => { mounted = false; };
+  }, []);
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
     update();
@@ -240,7 +223,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     const log = transcript.current;
     if (!log) return;
     if (following.current) automaticScroll.current = scrollToLatestExchange(log);
-  }, [thread, pending]);
+  }, [thread, pending, live]);
 
   function append(question: string, result: Answer) {
     const id = ++sequence.current;
@@ -263,48 +246,58 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     const answerDepth = nextDepth ?? depth;
     if (nextDepth) setDepth(nextDepth);
     const options: GuideOptions = { depth: answerDepth, ...(subject ? { subject } : {}), ...(anchor ? { anchor } : {}) };
-    const match = findAnswer(question, lastContext.current, options);
-    const local = answerFromMatch(match);
+    const local = answerFromMatch(findAnswer(question, lastContext.current, options));
     setNotice("");
     setDraft("");
     input.current?.focus({ preventScroll: true });
-    // Unsupported or sensitive queries never leave the browser, even in AI mode.
     const offline = typeof navigator !== "undefined" && !navigator.onLine;
-    const topic = remote && !offline ? encodeTopic(match) : null;
-    const publicMatch = topic && decodeTopic(topic);
-    if (!topic || !publicMatch) {
+    if (!ai || offline) {
       append(question, local);
-      if (remote && offline) setNotice("You’re offline. The local guide is answering from the site’s own sources.");
+      if (ai && offline) setNotice("You’re offline. The local guide is answering from the site’s own sources.");
       return;
     }
     const ctrl = new AbortController();
     request.current = ctrl;
     if (!following.current) setUnread(true);
     setPending(question);
-    const timeout = AbortSignal.timeout(22000);
+    setLive(null);
+    const timeout = AbortSignal.timeout(25000);
+    let limited = false;
     try {
-      const response = await fetch("/api/harbor/ask", {
+      const response = await fetch("/api/ask", {
         method: "POST",
         cache: "no-store",
         credentials: "same-origin",
         redirect: "error",
         referrerPolicy: "no-referrer",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(topic),
+        body: JSON.stringify({ question, history: historyFor(thread) }),
         signal: AbortSignal.any([ctrl.signal, timeout]),
       });
-      if (!response.ok) throw Error("AI answer unavailable");
-      const result = readGuideAnswer(await responseBody(response), answerFromMatch(publicMatch));
-      if (!ctrl.signal.aborted && request.current === ctrl) append(question, result);
+      limited = response.status === 429;
+      if (!response.ok || !response.body) throw Error("AI answer unavailable");
+      let sources: Evidence[] = [], text = "";
+      const outcome = await readAskStream(response.body, (event) => {
+        if (request.current !== ctrl) return;
+        if (event.type === "sources") sources = bundledSources(event.sources);
+        else if (event.type === "delta") {
+          text += event.text;
+          setLive(aiAnswer(text, sources, local));
+        }
+      });
+      if (outcome !== "done" || !text.trim()) throw Error("AI answer incomplete");
+      if (!ctrl.signal.aborted && request.current === ctrl) append(question, aiAnswer(text.trim(), sources, local));
     } catch {
       if (!ctrl.signal.aborted && request.current === ctrl) {
         append(question, local);
-        setNotice("AI answers are unavailable. Showing the public source passages." + (timeout.aborted ? " The request timed out." : ""));
+        setNotice(limited ? "AI answers have reached their usage limit for now. Showing the site’s own sources." :
+          "AI answers are unavailable right now. Showing the site’s own sources." + (timeout.aborted ? " The request timed out." : ""));
       }
     } finally {
       if (request.current === ctrl) {
         request.current = null;
         setPending("");
+        setLive(null);
       }
     }
   }
@@ -313,6 +306,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     request.current = null;
     setDraft(pending);
     setPending("");
+    setLive(null);
     setNotice("Stopped. Your question is back in the field.");
     input.current?.focus({ preventScroll: true });
   }
@@ -321,6 +315,7 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
     request.current = null;
     setThread([]);
     setPending("");
+    setLive(null);
     setDraft("");
     setUnread(false);
     setSubject(initialSubject);
@@ -343,23 +338,66 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
   const depthMoves = latest && latest.result.claims.length && latest.result.guide
     ? GUIDE_DEPTHS.filter((value) => value !== latest.result.guide!.depth) : [];
 
+  function citation(exchange: number, result: Answer, n: number, key: string | number) {
+    const source = result.evidence.find((entry) => entry.n === n);
+    if (!source) return null;
+    const sourceId = `${instance}-${exchange}-${source.key}`;
+    return <button type="button" key={key} className={styles.citation}
+      aria-label={`Read source ${n}: ${source.title}`}
+      aria-controls={sourceId} onClick={() => revealSource(sourceId)}>
+      {n}
+    </button>;
+  }
+
+  function renderAnswer(exchange: number, result: Answer) {
+    return <div className={styles.answer}>
+      {result.mode === "ai" && <p className={styles.answerMeta}>AI answer · check the sources</p>}
+      {result.mode === "ai" ? paragraphs(result.text ?? "").map((paragraph, index) =>
+        <p key={index}>{citationSegments(paragraph, Math.max(0, ...result.evidence.map((source) => source.n))).map((segment, part) =>
+          "cite" in segment ? <span key={part}>{" "}{citation(exchange, result, segment.cite, part)}</span> : <span key={part}>{segment.text}</span>)}</p>)
+      : result.claims.length ? result.claims.map((claim, index) => {
+        const n = result.evidence.find((source) => source.source === claim.source)?.n ?? 1;
+        const metadata = passageMetadata(claim.source, claim.text);
+        return <p key={index}>
+          {metadata?.kind && metadata.kind !== "project-fact" && <span className={styles.claimKind}>{passageKind(metadata)}</span>}
+          {claim.text}{" "}
+          {citation(exchange, result, n, "cite")}
+        </p>;
+      }) : <p>{result.guide?.clarification || noMatch}</p>}
+
+      {!!result.evidence.length && <div className={styles.sources}>
+        <p className={styles.sourcesLabel}>Sources</p>
+        {result.evidence.map((source) => {
+          const sourceId = `${instance}-${exchange}-${source.key}`;
+          return <details key={source.key} id={sourceId}
+            ref={(node) => { if (node) sourceNodes.current.set(sourceId, node); else sourceNodes.current.delete(sourceId); }}>
+            <summary><span className={styles.sourceNumber} aria-hidden="true">{source.n}</span><span>{source.title}</span><span className={styles.expand} aria-hidden="true">+</span></summary>
+            <div className={styles.sourceBody}>
+              {source.passages.map((passage, passageIndex) => {
+                const metadata = passageMetadata(source.source, passage);
+                const href = referenceHref(metadata);
+                return <div key={passageIndex} className={styles.sourcePassage}>
+                  <span className={styles.passageKind}>{passageKind(metadata)}</span>
+                  <p>{passage}</p>
+                  {href && href !== source.href && <a href={href} rel="noreferrer" onClick={onFollow}>
+                    {metadata?.sourceTitle || "Primary reference"} <ArrowIcon />
+                  </a>}
+                </div>;
+              })}
+              <Link prefetch={false} href={source.href} onNavigate={onFollow}>Open the source <ArrowIcon /></Link>
+            </div>
+          </details>;
+        })}
+      </div>}
+    </div>;
+  }
+
   return (
     <section className={styles.guide} aria-label="Ask Kush portfolio guide">
       <header className={thread.length || pending ? `${styles.header} ${styles.started}` : styles.header}>
         <h2>Ask <i>Kush.</i></h2>
         <p>Ask about Kush’s work, background or any project. Answers come from this site, with sources.</p>
       </header>
-
-      {aiEnabled && (
-        <div className={styles.optIn}>
-          <label>
-            <input type="checkbox" checked={useAI} disabled={!!pending}
-              onChange={(event) => setUseAI(event.currentTarget.checked)} />
-            Use AI to compose answers
-          </label>
-          <p>Your wording and conversation stay in this browser. With AI on, the website receives public topic selections. OpenAI receives those topics and approved portfolio passages and may retain them for abuse monitoring for up to 30 days, subject to legal exceptions. The host processes connection metadata. Source search works with AI off.</p>
-        </div>
-      )}
 
       {!thread.length && !pending && (
         <div className={styles.suggestions} role="group" aria-label="Suggested questions">
@@ -385,54 +423,13 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
         {thread.map(({ id, question, result }) => (
           <article key={id} className={styles.exchange}>
             <h3 className={styles.question}><span className={styles.visuallyHidden}>You asked: </span>{question}</h3>
-            <div className={styles.answer}>
-              {result.mode === "grounded-guide" && <p className={styles.answerMeta}>AI answer · check the sources</p>}
-              {result.mode === "contract-test" && <p className={styles.answerMeta}>Test response · simulated provider</p>}
-              {result.claims.length ? result.claims.map((claim, index) => {
-                const sourceIndex = result.evidence.findIndex((source) => source.source === claim.source);
-                const sourceId = `${instance}-${id}-${claim.source}`;
-                const metadata = passageMetadata(claim.source, claim.text);
-                return <p key={index}>
-                  {metadata?.kind && metadata.kind !== "project-fact" && <span className={styles.claimKind}>{passageKind(metadata)}</span>}
-                  {claim.text}{" "}
-                  <button type="button" className={styles.citation}
-                    aria-label={`Read source ${sourceIndex + 1}: ${claim.title}`}
-                    aria-controls={sourceId} onClick={() => revealSource(sourceId)}>
-                    {sourceIndex + 1}
-                  </button>
-                </p>;
-              }) : <p>{result.guide?.clarification || "I couldn’t find that on this site. Try asking about Kush’s background, his work or one of his projects."}</p>}
-
-              {!!result.evidence.length && <div className={styles.sources}>
-                <p className={styles.sourcesLabel}>Sources</p>
-                {result.evidence.map((source, index) => {
-                  const sourceId = `${instance}-${id}-${source.source}`;
-                  return <details key={source.source} id={sourceId}
-                    ref={(node) => { if (node) sourceNodes.current.set(sourceId, node); else sourceNodes.current.delete(sourceId); }}>
-                    <summary><span className={styles.sourceNumber} aria-hidden="true">{index + 1}</span><span>{source.title}</span><span className={styles.expand} aria-hidden="true">+</span></summary>
-                    <div className={styles.sourceBody}>
-                      {source.passages.map((passage, passageIndex) => {
-                        const metadata = passageMetadata(source.source, passage);
-                        const href = referenceHref(metadata);
-                        return <div key={passageIndex} className={styles.sourcePassage}>
-                          <span className={styles.passageKind}>{passageKind(metadata)}</span>
-                          <p>{passage}</p>
-                          {href && href !== source.href && <a href={href} rel="noreferrer" onClick={onFollow}>
-                            {metadata?.sourceTitle || "Primary reference"} <ArrowIcon />
-                          </a>}
-                        </div>;
-                      })}
-                      <Link prefetch={false} href={source.href} onNavigate={onFollow}>Open the source <ArrowIcon /></Link>
-                    </div>
-                  </details>;
-                })}
-              </div>}
-            </div>
+            {renderAnswer(id, result)}
           </article>
         ))}
-        {pending && <article className={styles.exchange}>
+        {pending && <article className={styles.exchange} aria-busy="true">
           <h3 className={styles.question}><span className={styles.visuallyHidden}>You asked: </span>{pending}</h3>
-          <p className={styles.pending}>Writing an answer from the site’s sources<span aria-hidden="true">…</span></p>
+          {live?.text ? renderAnswer(0, live) :
+            <p className={styles.pending}>Writing an answer from the site’s sources<span aria-hidden="true">…</span></p>}
         </article>}
       </div>
       {unread && <button type="button" className={styles.latest} onClick={() => {
@@ -462,11 +459,10 @@ function AskKushSession({ onFollow, aiEnabled, guideContext = {}, initialDepth =
           <button key="ask" type="submit" disabled={!draft.trim()} aria-label="Ask"><SendIcon /></button>}
       </form>
       <div className={styles.note}>
-        <p id={privacyId}>{remote ? "AI is optional. Answers without AI stay available." : "Answers come from this site. Your question stays in your browser."}{!online ? " You’re offline." : ""}</p>
+        <p id={privacyId}>{ai ? "Answers are written by AI from this site's content. Your question is sent to OpenAI." : "Answers come from this site. Your question stays in your browser."}{!online ? " You’re offline." : ""}</p>
         {(thread.length > 0 || pending) && <button type="button" onClick={clear}>New chat</button>}
       </div>
-      <p className={styles.status} role="status" aria-atomic="true">{notice || (pending ? "Preparing an AI answer. You can stop the request." : "")}</p>
+      <p className={styles.status} role="status" aria-atomic="true">{notice || (pending ? "Writing an answer. You can stop the request." : "")}</p>
     </section>
   );
 }
-

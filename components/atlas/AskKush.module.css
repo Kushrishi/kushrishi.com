@@ -93,10 +93,6 @@
 .guide .status { font: 500 .78rem/1.5 var(--sans); color: var(--accent); margin: .3rem 0 0; }
 .status:empty { display: none; }
 
-.optIn { border-bottom: 1px solid var(--rule); padding: .8rem 0; margin-bottom: .8rem; }
-.optIn label { display: flex; align-items: center; gap: .7rem; min-height: 44px; font: 600 .88rem/1.4 var(--sans); cursor: pointer; }
-.optIn input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--accent); }
-.guide .optIn p { color: var(--muted); font: 450 .75rem/1.55 var(--sans); margin: .2rem 0 .3rem; }
 
 .guide :is(button, input, summary, a, [role="log"]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .guide .compose input:focus-visible { outline: none; }

@@ -1,7 +1,7 @@
-import corpus from "./sources.json";
-import { GUIDE_ANCHORS, GUIDE_DEPTHS, validGuideOptions, type GuideAnchorId, type GuideDepth, type GuideOptions } from "./guide-context";
-export { GUIDE_ANCHORS, GUIDE_DEPTHS, validGuideOptions } from "./guide-context";
-export type { GuideAnchorId, GuideDepth, GuideOptions } from "./guide-context";
+import corpus from "./sources.json" with { type: "json" };
+import { GUIDE_ANCHORS, validGuideOptions, type GuideAnchorId, type GuideDepth, type GuideOptions } from "./guide-context.ts";
+export { GUIDE_ANCHORS, GUIDE_DEPTHS, validGuideOptions } from "./guide-context.ts";
+export type { GuideAnchorId, GuideDepth, GuideOptions } from "./guide-context.ts";
 export type GuideState = { depth: GuideDepth; anchor: GuideAnchorId | null;
   route: "explicit" | "selected" | "context" | "search" | "clarify"; clarification?: string };
 
@@ -660,116 +660,56 @@ export function retrieve(query: string) {
   return findAnswer(query).records;
 }
 
-// Enforce the same source allowlist at the provider boundary, including direct
-// evaluator callers. A valid source ID cannot authorize substituted evidence.
-export function approvedRecords(records: RecordEntry[]): boolean {
-  return Array.isArray(records) && records.length > 0 && records.length <= 2 &&
-    records.every(r => !!r && typeof r === "object" && !Array.isArray(r)) &&
-    new Set(records.map(r => r.id)).size === records.length && records.every(r => {
-      const group = corpus.find(g => g.id === r.id);
-      return !!group && Object.keys(r).sort().join() === "facts,href,id,title" && r.title === group.title && r.href === group.href &&
-        Array.isArray(r.facts) && r.facts.length > 0 && r.facts.length <= 3 &&
-        new Set(r.facts).size === r.facts.length &&
-        r.facts.every(f => group.passages.some(p => p.text === f));
-    });
+// Passages for the AI answer path. The model sees only these numbered corpus
+// passages, chosen by the same guide selection plus lexical ranking.
+export type AskPassage = { id: string; source: string; title: string; href: string; text: string };
+const passageById = new Map(passages.map((p) => [p.row.id, p]));
+const toAskPassage = (p: (typeof passages)[number]): AskPassage =>
+  ({ id: p.row.id, source: p.group.id, title: p.group.title, href: p.group.href, text: p.text });
+function safeFind(query: string, context: string[] = []) {
+  try { return findAnswer(query, context); } catch { return null; }
 }
-
-export function publicIntent(value: unknown, records: RecordEntry[]): boolean {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const plan = value as Record<string, unknown>;
-  const names = Object.keys(plan).sort().join();
-  const modern = names === "anchor,depth,kind,requested,subjects";
-  // Legacy internal intents remain typed for the preserved evaluator. HTTP v1
-  // envelopes are rejected below; a public client must migrate atomically.
-  if (!modern && names !== "kind,requested,subjects") return false;
-  const anchor = modern && plan.anchor !== null ? GUIDE_ANCHORS.find(a => a.id === plan.anchor) : undefined;
-  return typeof plan.kind === "string" && topicKinds.some(k => k === plan.kind) &&
-    (!modern || (GUIDE_DEPTHS.some(d => d === plan.depth) &&
-      (plan.anchor === null || (!!anchor && records.some(r => r.id === anchor.subject))))) &&
-    Array.isArray(plan.requested) && plan.requested.length <= 26 &&
-    plan.requested.every(x => typeof x === "string" && /^[a-z]{1,30}$/.test(x) && publicVocabulary.has(x)) &&
-    JSON.stringify(plan.requested) === JSON.stringify([...new Set(plan.requested)].sort()) &&
-    Array.isArray(plan.subjects) && JSON.stringify(plan.subjects) === JSON.stringify(records.map(r => r.title));
+function matchedPassages(match: Match | null) {
+  return (match?.records ?? []).flatMap((record) => record.facts
+    .map((fact) => passages.find((p) => p.group.id === record.id && p.text === fact))
+    .filter((p): p is (typeof passages)[number] => !!p));
 }
-
-// Broaden evidence only for an already identified single public subject.
-// Comparisons retain their selected passages to leave room for verification.
-export function expandSingleSubject(records: RecordEntry[]): RecordEntry[] {
-  if (records.length !== 1) return records;
-  const record = records[0];
-  const group = corpus.find((g) => g.id === record.id && g.href === record.href);
-  const facts = group?.passages.map((p) => p.text);
-  if (!facts || !record.facts.every((fact) => facts.includes(fact))) return records;
-  return [{ ...record, facts }];
+export function rankPassages(query: string, boost: string[] = []) {
+  const q = query.normalize("NFKC").toLowerCase();
+  const raw = terms(q);
+  const queryTerms = new Set([...raw, ...aliases.filter(([re]) => re.test(q)).flatMap(([, words]) => [...terms(words)])]);
+  return passages
+    .map((p) => {
+      const named = p.group.keys.some((k) => {
+        const key = k.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
+        return key.length > 2 && new RegExp("(?:^|\\W)" + key + "(?:$|\\W)").test(q);
+      });
+      const score = [...queryTerms].reduce((v, w) =>
+        v + (weights.get(w) ?? 1) * (p.cue.has(w) ? (raw.has(w) ? 1.3 : 1) : p.body.has(w) ? 0.46 : 0), 0);
+      return { p, score: score + (named ? 2.5 : 0) + (score > 0 && boost.includes(p.group.id) ? 3 : 0) };
+    })
+    .filter((r) => r.score >= 1.85)
+    .sort((a, b) => b.score - a.score || (a.p.index - b.p.index));
 }
-
-// Schema 2 binds public evidence and a separately pinned finite context registry.
-// Legacy numeric indices must not be interpreted against the new dictionary.
-export const topicCorpus = "43522561286c038066c13d807a30782435ed3cab2a5aa8d61dfb760809b1f60d";
-export const topicKinds = ["compare", "quantity", "date", "place", "evidence", "description", "explanation", "relevance"] as const;
-export const topicContract = "e4e9860cecbc4ad7249c6e3f25dc19ae485c870615cc81b2aa81e8e9470882a9";
-export const topicContractDefinition = { version: 2, depths: GUIDE_DEPTHS,
-  anchors: GUIDE_ANCHORS.map(a => ({ id: a.id, subject: a.subject })), kinds: topicKinds };
-const dictionary = [...publicVocabulary].filter(word => /^[a-z]{1,30}$/.test(word)).sort();
-const dictionaryIndex = new Map(dictionary.map((word, index) => [word, index]));
-const subjectWords = corpus.map(group => new Set(passages.filter(p => p.group.id === group.id).flatMap(p => [...p.cue, ...p.body])));
-export type TopicEnvelope = { version: 2; corpus: string; contract: string; kind: number;
-  depth: number; anchor: number | null; selections: { group: number; passages: number[] }[]; terms: number[] };
-function indexIn(value: unknown, size: number): value is number {
-  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value < size;
-}
-function orderedIndices(value: unknown, size: number, min: number, max: number): value is number[] {
-  return Array.isArray(value) && value.length >= min && value.length <= max &&
-    value.every((n, i) => indexIn(n, size) && (i === 0 || n > value[i - 1]));
-}
-function shape(value: unknown, names: string[]): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value) &&
-    Object.keys(value).length === names.length && names.every((name, index) => Object.keys(value)[index] === name);
-}
-
-// No raw question, visitor history, arbitrary text, DOM, URL or query data is sent.
-export function encodeTopic(match: Match): TopicEnvelope | null {
-  if (!approvedRecords(match.records)) return null;
-  let intent: Record<string, unknown>;
-  try { intent = JSON.parse(match.intent); } catch { return null; }
-  if (!publicIntent(intent, match.records)) return null;
-  const depth = intent.depth ?? "accessible", anchor = intent.anchor ?? null;
-  if (!GUIDE_DEPTHS.some(d => d === depth)) return null;
-  const anchorIndex = anchor === null ? null : GUIDE_ANCHORS.findIndex(a => a.id === anchor);
-  if (anchorIndex !== null && anchorIndex < 0) return null;
-  const selections = match.records.map(record => {
-    const group = corpus.findIndex(source => source.id === record.id), rows = corpus[group].passages;
-    return { group, passages: record.facts.map(fact => rows.findIndex(row => row.text === fact)).sort((a,b) => a-b) };
-  }).sort((a,b) => a.group-b.group);
-  const terms = (intent.requested as string[]).filter(word => selections.some(s => subjectWords[s.group].has(word))).map(word => dictionaryIndex.get(word)!);
-  return { version: 2, corpus: topicCorpus, contract: topicContract, kind: topicKinds.indexOf(intent.kind as (typeof topicKinds)[number]),
-    depth: GUIDE_DEPTHS.indexOf(depth as GuideDepth), anchor: anchorIndex, selections, terms };
-}
-
-export function decodeTopic(input: unknown): Match | null {
-  if (!shape(input, ["version", "corpus", "contract", "kind", "depth", "anchor", "selections", "terms"]) ||
-      input.version !== 2 || input.corpus !== topicCorpus || input.contract !== topicContract ||
-      !indexIn(input.kind, topicKinds.length) || !indexIn(input.depth, GUIDE_DEPTHS.length) ||
-      !(input.anchor === null || indexIn(input.anchor, GUIDE_ANCHORS.length)) ||
-      !Array.isArray(input.selections) || input.selections.length < 1 || input.selections.length > 2 ||
-      !orderedIndices(input.terms, dictionary.length, 0, 26)) return null;
-  let previous = -1;
-  const groups: number[] = [], records: RecordEntry[] = [];
-  for (const entry of input.selections) {
-    if (!shape(entry, ["group", "passages"]) || !indexIn(entry.group, corpus.length) || entry.group <= previous) return null;
-    const group = corpus[entry.group];
-    if (!orderedIndices(entry.passages, group.passages.length, 1, 3)) return null;
-    groups.push(entry.group); previous = entry.group;
-    records.push({ id: group.id, href: group.href, title: group.title, facts: entry.passages.map(index => group.passages[index].text) });
+export function relevantPassages(question: string, previousQuestions: string[] = [], limit = 8): AskPassage[] {
+  const last = previousQuestions.at(-1);
+  const lastMatch = last ? safeFind(last) : null;
+  const main = safeFind(question, lastMatch?.context ?? []);
+  const picked: (typeof passages)[number][] = [];
+  const add = (p: (typeof passages)[number] | undefined, cap = limit) => {
+    if (p && !picked.includes(p) && picked.length < cap) picked.push(p);
+  };
+  for (const p of matchedPassages(main)) add(p);
+  // A follow-up with no subject of its own prefers passages from the previous subject.
+  const followup = !!last && (!main?.records.length || main.guide.route === "context");
+  for (const { p } of rankPassages(question, followup ? lastMatch?.context : [])) add(p, 6);
+  // A follow-up such as "what are its limits?" keeps the previous subject in view.
+  if (last) {
+    for (const p of matchedPassages(lastMatch).slice(0, 2)) add(p);
+    if (picked.length < 4) for (const { p } of rankPassages(last).slice(0, 2)) add(p);
   }
-  const requested = input.terms.map(index => dictionary[index]);
-  if (requested.some(word => !groups.some(group => subjectWords[group].has(word)))) return null;
-  const anchor = input.anchor === null ? null : GUIDE_ANCHORS[input.anchor];
-  if (anchor && !records.some(r => r.id === anchor.subject)) return null;
-  const guide: GuideState = { depth: GUIDE_DEPTHS[input.depth], anchor: anchor?.id ?? null, route: "selected" };
-  const intent = { kind: topicKinds[input.kind], depth: guide.depth, anchor: guide.anchor, requested, subjects: records.map(r => r.title) };
-  if (!approvedRecords(records) || !publicIntent(intent, records)) return null;
-  const hits = groups.map(index => { const group = corpus[index];
-    return { title: group.title, href: group.href, text: group.passages.map(p => p.text).join(" ") }; });
-  return { records, hits, context: records.map(r => r.id), intent: JSON.stringify(intent), guide };
+  // With little or nothing relevant, give the model enough context to say what it can answer.
+  if (picked.length < 2) for (const id of ["biography-p01", "cv-p01"]) add(passageById.get(id));
+  return picked.slice(0, limit).map(toAskPassage);
 }
+export const corpusTopics = corpus.map((group) => group.title);
