@@ -31,7 +31,7 @@ export default function Page() {
       project="capsule"
       question="Which blood-positive sequences make it into a shorter queue?"
       contribution="A swallowed camera takes thousands of images on its way through the gut. I built a viewer for marking frames worth revisiting, then tested how much a shorter queue could miss."
-      summary="With room for 10% of each examination’s images, picking by score reached 49.35% of the blood-positive runs on average. Evenly spaced picks reached 50.62%. Each of the six examinations with positive runs counted equally. The labels show what entered the queue. Whether a reader benefits remains untested."
+      summary="With room for 10% of each examination’s images, picking by score reached 49.35% of the blood-positive runs on average. Evenly spaced picks reached 50.62%. With only six examinations, the two can’t be told apart. Each of the six examinations with positive runs counted equally. The labels show what entered the queue. Whether a reader benefits remains untested."
       status="Local viewer · ten-examination study"
       stack="Python / FastAPI / JavaScript / CNN evaluation"
       links={[
@@ -182,9 +182,10 @@ export default function Page() {
                 for score-per-bin selection and 50.62% for uniform sampling. The
                 paired difference was −1.27 percentage points across the six
                 positive-run examinations: two improved, two declined and two
-                tied. The 25% secondary comparison was +9.51 points, with
-                substantial variation between examinations; it does not reverse
-                the negative primary result.
+                tied. The paired 95% interval runs from −11.5 to +9.0 points, so
+                six examinations cannot separate the two policies; this is not
+                evidence that they perform the same. The 25% secondary comparison
+                was +9.51 points, with substantial variation between examinations.
               </p>
               <p>
                 <a

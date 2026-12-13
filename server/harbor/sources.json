@@ -161,8 +161,8 @@
         "id": "capsule-p01"
       },
       {
-        "cue": "recall sampling budget uniform score selection compare did better win outperform percentage result baseline one in ten score-per-bin annotated runs coverage missed find found findings main findings outcome outcomes conclusion learned",
-        "text": "At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations. It measures image-label coverage, not lesion-level sensitivity or benefit to a clinical reader.",
+        "cue": "recall sampling budget uniform score selection compare did better win outperform percentage result baseline one in ten score-per-bin annotated runs coverage missed find found findings main findings outcome outcomes conclusion learned significant significance interval uncertainty",
+        "text": "At a 10% image budget, mean blood-positive annotation-run recall was 49.35% for score-per-bin selection and 50.62% for uniform sampling across six positive-run examinations. Six exams can't tell these apart (95% interval for the difference: −11.5 to +9.0 points). It measures image-label coverage, not lesion-level sensitivity or benefit to a clinical reader.",
         "id": "capsule-p02"
       },
       {
@@ -240,8 +240,8 @@
         "reviewedOn": "2026-12-11"
       },
       {
-        "cue": "why did not beat baseline failure negative result explain cause main comparison",
-        "text": "At the same 10% image budget, score-per-bin recall was 49.35% versus 50.62% for uniform sampling: a paired difference of −1.27 percentage points across six positive-run exams. The study doesn't show why the method failed to beat the baseline.",
+        "cue": "why did not beat baseline failure negative result explain cause main comparison beat evenly spaced picks score interval uncertainty inconclusive",
+        "text": "At the same 10% image budget, score-per-bin recall was 49.35% versus 50.62% for uniform sampling: a paired difference of −1.27 percentage points across six positive-run exams. The 95% interval for that difference runs from −11.5 to +9.0 points, so six exams can't tell the two policies apart. The study doesn't show why scoring didn't help more.",
         "id": "capsule-p12",
         "kind": "project-fact",
         "depths": [

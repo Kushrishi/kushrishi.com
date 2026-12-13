@@ -32,7 +32,7 @@ type Prompt = { label: string; question: string };
 const subjectPrompts: Record<string, [string, string, string]> = {
   cv: ["Where did Kush go to school?", "What does GNSS mean?", "What experience does Kush have?"],
   biography: ["What does Kush enjoy outside work?", "What does Kush do for fun?", "Did Kush swim competitively?"],
-  capsule: ["Explain Capsule Review in plain English", "Why did the frame-selection approach not beat the baseline?", "What does this result mean for a patient?"],
+  capsule: ["Explain Capsule Review in plain English", "Did picking frames by score beat evenly spaced picks?", "What does this result mean for a patient?"],
   registration: ["What does registration mean in medical imaging?", "What does ensemble spread tell us about registration error?", "What are the limitations of TrueMargin?"],
   predictions: ["What is the practical significance of Prediction Diff?", "How can predictions change when accuracy stays the same?", "What are the limits of Prediction Diff?"],
   navigation: ["What does the navigation replay project do?", "How is replay different from simulation?", "What has the navigation replay project tested?"],

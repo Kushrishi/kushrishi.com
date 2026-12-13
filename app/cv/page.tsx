@@ -76,7 +76,7 @@ export default function CVPage() {
             <ul>
               <li>Built a local Python/FastAPI viewer for bookmarking and annotating image sequences. Removed the original workspace and verified that a second workspace could reopen the generated images and their saved review.</li>
               <li>Compared frame selection by model score with uniform sampling on <strong>163,161 Galar images from ten examinations</strong>, using selection rules fixed before evaluation.</li>
-              <li>At a 10% frame budget, mean recall of blood-positive annotation runs was 49.35% using scores within bins and 50.62% using uniform sampling across six examinations with positive runs. These results do not establish lesion-level sensitivity.</li>
+              <li>At a 10% frame budget, mean recall of blood-positive annotation runs was 49.35% using scores within bins and 50.62% using uniform sampling across six examinations with positive runs. The 95% interval (−11.5 to +9.0 points) cannot separate the two, and runs are dataset labels, not confirmed lesions.</li>
             </ul>
             <p className="cv-evidence"><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/SUPERVISOR_DEMO.md">Software demo</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESEARCH_COLLABORATION_BRIEF.md">Study overview</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public/blob/main/research/docs/GALAR_UNSEEN_11_20_RESULTS.md">Evaluation results</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/capsule-review-public">Source code</a></p>
           </article>
