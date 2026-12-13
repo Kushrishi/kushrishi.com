@@ -1,4 +1,5 @@
 import { GuideLinks } from "@/components/GuideLinks";
+import { JsonLd, homeGraph } from "@/components/structured-data";
 import mobileCoast from "@/data/coast-mobile.json";
 import { Header, Footer } from "@/components/SiteChrome";
 import { RangeOpening } from "@/components/RangeOpening";
@@ -17,14 +18,7 @@ export default function Home() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "Person", name: "Kush Rishi",
-        url: "https://kushrishi.com", jobTitle: "GNSS Analyst",
-        worksFor: {"@type": "Organization", name: "Xona Space Systems"},
-        alumniOf: {"@type": "CollegeOrUniversity", name: "University of Calgary"},
-        sameAs: ["https://orcid.org/0009-0005-5799-1268", "https://github.com/Kushrishi", "https://www.linkedin.com/in/kushrishi/"],
-        identifier: {"@type": "PropertyValue", propertyID: "ORCID", value: "0009-0005-5799-1268"}
-      })}} />
+      <JsonLd data={homeGraph()} />
       <Header />
       <main id="main">
         <RangeOpening>

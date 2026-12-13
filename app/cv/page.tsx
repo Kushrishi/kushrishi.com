@@ -1,4 +1,5 @@
 import { GuideLinks } from "@/components/GuideLinks";
+import { JsonLd, cvGraph } from "@/components/structured-data";
 import type { Metadata } from "next";
 
 import { StudyDetails } from "@/components/StudyDetails";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 export default function CVPage() {
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a><Header guideAnchor="cv.background" />
+      <a className="skip-link" href="#main">Skip to content</a><JsonLd data={cvGraph()} /><Header guideAnchor="cv.background" />
       <main id="main" className="cv-page">
 
       <div className="cv-sheet">

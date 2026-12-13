@@ -452,3 +452,25 @@ test("WebGL failure leaves optical plates and professional navigation usable", a
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Academic CV" }).click();
   await expect(page).toHaveURL(/\/cv$/);
 });
+
+test("every route publishes one linked identity in structured data", async ({ request }) => {
+  for (const route of routes) {
+    const html = await (await request.get(route)).text();
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]));
+    expect(blocks.length, route).toBeGreaterThan(0);
+    const nodes = blocks.flatMap(block => block["@graph"] ?? [block]);
+    const person = nodes.find(node => node["@type"] === "Person");
+    expect(person?.["@id"], route).toBe("https://kushrishi.com/#person");
+    expect(person?.sameAs, route).toContain("https://orcid.org/0009-0005-5799-1268");
+    if (route.startsWith("/research/") || route.startsWith("/projects/")) {
+      const software = nodes.find(node => node["@type"] === "SoftwareSourceCode");
+      expect(software?.codeRepository, route).toMatch(/^https:\/\/github\.com\/Kushrishi\//);
+      expect(software?.author?.["@id"], route).toBe(person["@id"]);
+    }
+  }
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(llms.headers()["content-type"]).toContain("text/plain");
+  const text = await llms.text();
+  for (const route of routes.slice(2)) expect(text).toContain(`https://kushrishi.com${route}`);
+});
