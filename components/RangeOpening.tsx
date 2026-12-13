@@ -32,7 +32,7 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           {children}
           <header className={styles.identity}>
             <h1 id="home-title">Kush <i>Rishi</i></h1>
-            <p>GNSS Analyst at Xona Space Systems</p>
+            <p>I study how far to trust a measurement. GNSS Analyst at Xona Space Systems.</p>
             <a className={styles.research} href="#work">Independent research &amp; software <span aria-hidden="true">↓</span></a>
           </header>
           <svg className={styles.chart} viewBox="0 0 1000 608" role="img"
@@ -83,7 +83,7 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           <p>The terrain is an illustration. Only the overlaid stations, tracks and circles share model coordinates. Distances are planar metres. A GNSS solution would also account for satellite motion and clock errors.</p>
         </details>
       </figure>
-      <div className={styles.directory}><p>My projects ask how far a measurement can be trusted, in medical images, breathing signals and positions.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
+      <div className={styles.directory}><p>Medical images, biomedical signals and satellite positioning. Open to research collaboration and roles.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a><a href="#contact">Get in touch</a></div></div>
     </section>
   );
 }
