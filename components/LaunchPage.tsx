@@ -6,6 +6,7 @@ import { Fragment } from "react";
 import { StudyDetails } from "./StudyDetails";
 import { GuideLinks } from "./GuideLinks";
 import { PROJECT_GUIDE } from "./guide-bindings";
+import { JsonLd, projectGraph } from "./structured-data";
 import "./study-presentation.css";
 
 type StudySection = { id: string; title: string; content: ReactNode };
@@ -34,6 +35,7 @@ export function LaunchPage({
   return (
     <>
       <a className="skip-link" href="#case-title">Skip to project</a>
+      <JsonLd data={projectGraph(project, stack, links)} />
       <Header guideAnchor={guide?.overview} />
       <main className="casefile" data-study={project}>
         <section className="case-opening" aria-labelledby="case-title">
