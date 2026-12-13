@@ -83,7 +83,7 @@ export function RangeOpening({ children }: { children: ReactNode }) {
           <p>The terrain is an illustration. Only the overlaid stations, tracks and circles share model coordinates. Distances are planar metres. A GNSS solution would also account for satellite motion and clock errors.</p>
         </details>
       </figure>
-      <div className={styles.directory}><p>My projects ask how far a measurement can be trusted, in medical images, breathing signals and positions. I’m seeking a thesis-based MSc in biomedical engineering starting September 2027.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
+      <div className={styles.directory}><p>My projects ask how far a measurement can be trusted, in medical images, breathing signals and positions.</p><div><a href="#work">Selected work <span aria-hidden="true">↓</span></a><a href="/cv">Academic CV</a></div></div>
     </section>
   );
 }
