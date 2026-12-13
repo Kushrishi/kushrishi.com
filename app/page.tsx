@@ -22,7 +22,8 @@ export default function Home() {
         url: "https://kushrishi.com", jobTitle: "GNSS Analyst",
         worksFor: {"@type": "Organization", name: "Xona Space Systems"},
         alumniOf: {"@type": "CollegeOrUniversity", name: "University of Calgary"},
-        sameAs: ["https://github.com/Kushrishi", "https://www.linkedin.com/in/kushrishi/"]
+        sameAs: ["https://orcid.org/0009-0005-5799-1268", "https://github.com/Kushrishi", "https://www.linkedin.com/in/kushrishi/"],
+        identifier: {"@type": "PropertyValue", propertyID: "ORCID", value: "0009-0005-5799-1268"}
       })}} />
       <Header />
       <main id="main">

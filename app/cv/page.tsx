@@ -41,6 +41,8 @@ export default function CVPage() {
             <a href="https://github.com/Kushrishi">GitHub</a>
             <span aria-hidden="true"> | </span>
             <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
+            <span aria-hidden="true"> | </span>
+            <a href="https://orcid.org/0009-0005-5799-1268">ORCID 0009-0005-5799-1268</a>
           </p>
           <div className="cv-links web-only">
             <a className="button" href="/Kush-Rishi-Academic-CV.pdf" download>Download CV (PDF)</a>
