@@ -52,6 +52,7 @@ export function Footer() {
           <nav aria-label="Contact and credits">
             <a href="https://www.linkedin.com/in/kushrishi/">LinkedIn</a>
             <a href="https://github.com/Kushrishi">GitHub</a>
+            <a href="https://orcid.org/0009-0005-5799-1268">ORCID</a>
             <Link href="/cv">Academic CV</Link>
             <a href="/audio/NOTICE.txt">Music credits</a>
           </nav>
