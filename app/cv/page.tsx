@@ -46,7 +46,7 @@ export default function CVPage() {
             <a className="button" href="/Kush-Rishi-Academic-CV.pdf" download>Download CV (PDF)</a>
             <a className="button" href="/Kush-Rishi-Engineering-Resume.pdf" download>Engineering résumé (PDF)</a>
           </div>
-          <nav className="cv-contents web-only" aria-label="CV sections"><a href="#cv-professional-experience">Experience</a><a href="#cv-biomedical-research">Independent research</a><a href="#cv-methods">Technical methods</a></nav>
+          <nav className="cv-contents web-only" aria-label="CV sections"><a href="#cv-professional-experience">Experience</a><a href="#cv-biomedical-research">Independent research</a><a href="#cv-outputs">Software and reports</a><a href="#cv-methods">Technical methods</a></nav>
         </div>
 
         <div className="web-only"><GuideLinks anchors={["cv.background"]} /></div>
@@ -90,6 +90,17 @@ export default function CVPage() {
             <p className="cv-evidence"><a href="https://github.com/Kushrishi/truemargin/blob/main/docs/technical_report.md">Technical report</a><span aria-hidden="true"> | </span><a href="https://github.com/Kushrishi/truemargin">Source code</a></p>
           </article>
         </StudyDetails>
+
+        <section aria-labelledby="cv-outputs" className="web-only">
+          <h2 id="cv-outputs">Research software and reports</h2>
+          <ul className="cv-outputs">
+            <li>Rishi, K. (2026). <em>Capsule Review</em>: capsule-endoscopy review software and frame-selection evaluation [Software]. <a href="https://github.com/Kushrishi/capsule-review-public">github.com/Kushrishi/capsule-review-public</a></li>
+            <li>Rishi, K. (2026). <em>TrueMargin</em>: does registration disagreement predict spatial error? [Technical report and software]. <a href="https://github.com/Kushrishi/truemargin/blob/main/docs/technical_report.md">Technical report</a> · <a href="https://github.com/Kushrishi/truemargin">github.com/Kushrishi/truemargin</a></li>
+            <li>Rishi, K. (2026). <em>BreathLens Modulation Lab</em> (Version 0.1.0rc2) [Software]. <a href="https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2">github.com/Kushrishi/breathlens</a></li>
+            <li>Rishi, K. (2026). <em>Prediction Diff</em>: case-by-case comparison of classifier releases [Software]. <a href="https://github.com/Kushrishi/model-regression-forensics">github.com/Kushrishi/model-regression-forensics</a></li>
+            <li>Rishi, K. (2026). <em>Navigation &amp; Replay</em> [Software]. <a href="https://github.com/Kushrishi/autonomy-simulation-lab">github.com/Kushrishi/autonomy-simulation-lab</a></li>
+          </ul>
+        </section>
 
         <section aria-labelledby="cv-professional-experience">
           <h2 id="cv-professional-experience">Professional experience</h2>

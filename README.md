@@ -63,3 +63,7 @@ Optional:
 - `KUSH_AI_USD_PER_M_INPUT` and `KUSH_AI_USD_PER_M_OUTPUT`, the prices per million tokens used for the spend estimate (defaults `0.25` and `1`, about twice the published `gpt-6-luna` rates; raise them if you change the model)
 
 Limits: questions up to 320 characters, 12 questions per visitor per hour, 300 per day across the site, and the monthly estimated spend cap. Answers are capped at 350 output tokens and a 20 second timeout. Visitors are counted by a salted hash of their IP address that changes daily. Raw addresses and question text are never stored or logged.
+
+## Licence
+
+All rights reserved, except third-party components, which keep their own licences. See [LICENSE](LICENSE).
