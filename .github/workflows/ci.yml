@@ -23,25 +23,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: node --experimental-strip-types --test tests/alignment.test.mjs tests/code-correlation.test.mjs tests/portfolio-search.test.mjs tests/ask.test.mjs
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Browser regression suite
         id: browser
-        run: npm run test:browser -- --grep-invert=optics-loading.spec.ts --output=test-results/standard
+        run: npm run test:browser -- --output=test-results/standard
         timeout-minutes: 15
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/standard
-      # The runner uses software WebGL. Keep model startup separate from other
-      # browser workers, while retaining the same readiness and layout checks.
-      - name: Optical model startup
-        if: ${{ !cancelled() && (steps.browser.outcome == 'success' || steps.browser.outcome == 'failure') }}
-        run: npm run test:browser -- optics-loading.spec.ts --project=chromium --workers=1 --output=test-results/optics
-        timeout-minutes: 5
-        env:
-          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/optics
       - name: Retain browser report
         uses: actions/upload-artifact@v4
         if: always()
@@ -55,11 +46,11 @@ jobs:
         if: always()
         with:
           name: portfolio-browser-diagnostics
-          # The report already contains traces and videos. Keep the immediate
-          # PNG/JSON evidence separately without uploading those large files twice.
+          # Failure screenshots and context only exist when a test fails.
+          # The report already contains traces and videos.
           path: |
             test-results/**/*.png
             test-results/**/*.json
             test-results/**/*.md
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 14

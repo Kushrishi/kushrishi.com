@@ -13,5 +13,3 @@ test-results/
 
 *.tsbuildinfo
 
-# Copied from the pinned Three.js dependency by predev/prebuild.
-public/atlas/vendor/

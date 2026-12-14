@@ -1,0 +1,221 @@
+// The five project figures. They share one frame, one type scale and one
+// palette so every project reads as part of the same body of work. Data comes
+// from data/figures/*.json, produced by scripts/figures/extract.py from the
+// project repositories. Colours are CSS classes, so the figures follow the
+// site theme; see app/globals.css (.fig-*) and docs/style-kit.md.
+
+import type { ReactNode } from "react";
+import capsule from "@/data/figures/capsule.json";
+import truemargin from "@/data/figures/truemargin.json";
+import breathlens from "@/data/figures/breathlens.json";
+import predictionDiff from "@/data/figures/prediction-diff.json";
+import navigation from "@/data/figures/navigation.json";
+import type { WorkId } from "@/lib/work";
+
+export const FIG_W = 800;
+export const FIG_H = 500;
+
+const fmt = (v: number, d = 1) => v.toFixed(d).replace("-", "−");
+
+function Frame({ children, label }: { children: ReactNode; label: string }) {
+  return (
+    <svg className="fig" viewBox={`0 0 ${FIG_W} ${FIG_H}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+      <rect className="fig-bg" width={FIG_W} height={FIG_H} />
+      {children}
+    </svg>
+  );
+}
+
+/* Capsule Review: paired dots per examination. */
+function CapsuleFigure({ label }: { label: string }) {
+  const left = 210, right = 480, top = 92, bottom = 412;
+  const y = (v: number) => bottom - v * (bottom - top);
+  const exams = capsule.exams;
+  const mean = (k: "uniform" | "model") => exams.reduce((s, e) => s + e[k], 0) / exams.length;
+  return (
+    <Frame label={label}>
+      {[0, 0.25, 0.5, 0.75, 1].map(v => (
+        <g key={v}>
+          <line className="fig-grid" x1={left - 60} x2={right + 60} y1={y(v)} y2={y(v)} />
+          <text className="fig-text fig-small fig-muted" x={left - 76} y={y(v) + 6} textAnchor="end">{v * 100}%</text>
+        </g>
+      ))}
+      {exams.map(e => {
+        const cls = e.model > e.uniform + 1e-9 ? "fig-accent" : e.model < e.uniform - 1e-9 ? "fig-mark" : "fig-quiet";
+        return (
+          <g key={e.exam} className={cls}>
+            <line className="fig-line" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
+            <circle className="fig-dot" cx={left} cy={y(e.uniform)} r="9" />
+            <circle className="fig-dot" cx={right} cy={y(e.model)} r="9" />
+          </g>
+        );
+      })}
+      <g className="fig-ink">
+        <line className="fig-mean" x1={left - 34} x2={left + 34} y1={y(mean("uniform"))} y2={y(mean("uniform"))} />
+        <line className="fig-mean" x1={right - 34} x2={right + 34} y1={y(mean("model"))} y2={y(mean("model"))} />
+      </g>
+      <text className="fig-text fig-label" x={left} y={462} textAnchor="middle">Evenly spaced</text>
+      <text className="fig-text fig-label" x={right} y={462} textAnchor="middle">Chosen by model</text>
+      <text className="fig-text fig-small fig-muted" x={right + 46} y={y(mean("model")) + 7}>mean</text>
+      <text className="fig-text fig-title" x="40" y="52">Bleeding episodes reached with 10% of images</text>
+      <g className="fig-text fig-small">
+        <circle className="fig-accent fig-dot" cx="600" cy="170" r="8" /><text x="618" y="177">model higher</text>
+        <circle className="fig-mark fig-dot" cx="600" cy="210" r="8" /><text x="618" y="217">model lower</text>
+        <circle className="fig-quiet fig-dot" cx="600" cy="250" r="8" /><text x="618" y="257">tied</text>
+      </g>
+    </Frame>
+  );
+}
+
+/* TrueMargin: one row per anatomy, two warning signs. */
+function TrueMarginFigure({ label }: { label: string }) {
+  const rows = [...truemargin.anatomies].sort((a, b) => b.spread - a.spread);
+  const x0 = 130, x1 = 760, lo = -0.2, hi = 1;
+  const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+  const top = 96, step = 32;
+  return (
+    <Frame label={label}>
+      <text className="fig-text fig-title" x="40" y="52">How well each warning sign ranks the true error</text>
+      {[0, 0.5, 1].map(v => (
+        <g key={v}>
+          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={top - 18} y2={top + step * 9 + 18} />
+          <text className="fig-text fig-small fig-muted" x={x(v)} y={top + step * 9 + 46} textAnchor="middle">{fmt(v)}</text>
+        </g>
+      ))}
+      {rows.map((r, i) => {
+        const cy = top + i * step;
+        return (
+          <g key={r.id}>
+            <text className="fig-text fig-small fig-muted" x={x0 - 22} y={cy + 6} textAnchor="end">{r.id.replace("aaa00", "#")}</text>
+            <line className="fig-link" x1={x(Math.min(r.spread, r.ice))} x2={x(Math.max(r.spread, r.ice))} y1={cy} y2={cy} />
+            <rect className="fig-ink fig-dot" x={x(r.ice) - 7} y={cy - 7} width="14" height="14" />
+            <circle className="fig-accent fig-dot" cx={x(r.spread)} cy={cy} r="8.5" />
+          </g>
+        );
+      })}
+      <text className="fig-text fig-small fig-muted" x={x0 - 22} y={top + step * 9 + 46} textAnchor="end">anatomy</text>
+      <g className="fig-text fig-small">
+        <circle className="fig-accent fig-dot" cx="150" cy="474" r="7.5" /><text x="166" y="480">disagreement between alignments</text>
+        <rect className="fig-ink fig-dot" x="540" y="467" width="13" height="13" /><text x="562" y="480">round-trip check</text>
+      </g>
+    </Frame>
+  );
+}
+
+/* BreathLens: per-record error on three datasets. */
+function BreathLensFigure({ label }: { label: string }) {
+  const x0 = 220, x1 = 760, max = 6;
+  const x = (v: number) => x0 + (Math.min(v, max) / max) * (x1 - x0);
+  const rowsY = [150, 270, 390];
+  return (
+    <Frame label={label}>
+      <text className="fig-text fig-title" x="40" y="52">Error per recording, breaths per minute</text>
+      {[0, 2, 4, 6].map(v => (
+        <g key={v}>
+          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={92} y2={440} />
+          <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{v === max ? "6+" : v}</text>
+        </g>
+      ))}
+      {breathlens.sets.map((set, i) => {
+        const cy = rowsY[i];
+        const held = set.role === "held out";
+        // Deterministic jitter so overlapping recordings stay visible.
+        return (
+          <g key={set.dataset}>
+            <text className="fig-text fig-label" x="40" y={cy - 4}>{set.dataset}</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{set.role}</text>
+            {set.errors.map((e, j) => (
+              <circle key={j} className={`${held ? "fig-accent" : "fig-quiet"} fig-dot fig-soft`} cx={x(e)} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7" />
+            ))}
+            <line className="fig-ink fig-mean" x1={x(set.median)} x2={x(set.median)} y1={cy - 36} y2={cy + 36} />
+            <text className="fig-text fig-small" x={x(set.median) + 8} y={cy - 30}>{set.median.toFixed(2)}</text>
+          </g>
+        );
+      })}
+    </Frame>
+  );
+}
+
+/* Prediction Diff: one square per test case. */
+function PredictionDiffFigure({ label }: { label: string }) {
+  const cols = 66, cell = 10.2, gap = 0;
+  const codes = predictionDiff.codes;
+  const ox = (FIG_W - cols * cell) / 2, oy = 78;
+  const cls: Record<string, string> = { s: "fig-cell", f: "fig-accent", b: "fig-mark", w: "fig-ink" };
+  const changed: { x: number; y: number; c: string }[] = [];
+  const cells = [...codes].map((c, i) => {
+    const cx = ox + (i % cols) * (cell + gap), cy = oy + Math.floor(i / cols) * (cell + gap);
+    if (c !== "s") changed.push({ x: cx + cell / 2, y: cy + cell / 2, c });
+    return c === "s" ? <rect key={i} className="fig-cell" x={cx + 1} y={cy + 1} width={cell - 2} height={cell - 2} /> : null;
+  });
+  return (
+    <Frame label={label}>
+      <text className="fig-text fig-title" x="40" y="52">{codes.length.toLocaleString("en-CA")} test questions, same accuracy</text>
+      {cells}
+      {changed.map((p, i) => (
+        <g key={i} className={cls[p.c]}>
+          <circle className="fig-ring" cx={p.x} cy={p.y} r="15" />
+          <rect className="fig-dot" x={p.x - 5} y={p.y - 5} width="10" height="10" />
+        </g>
+      ))}
+      <g className="fig-text fig-small">
+        <rect className="fig-accent fig-dot" x="120" y="467" width="13" height="13" /><text x="142" y="480">{predictionDiff.counts.fixed} fixed</text>
+        <rect className="fig-mark fig-dot" x="270" y="467" width="13" height="13" /><text x="292" y="480">{predictionDiff.counts.broke} newly wrong</text>
+        <rect className="fig-ink fig-dot" x="470" y="467" width="13" height="13" /><text x="492" y="480">{predictionDiff.counts.switched} wrong to wrong</text>
+      </g>
+    </Frame>
+  );
+}
+
+/* Navigation & Replay: stage time per frame, original against current code. */
+function NavigationFigure({ label }: { label: string }) {
+  const x0 = 220, x1 = 740;
+  const base = navigation.ms_per_frame.baseline, cand = navigation.ms_per_frame.candidate;
+  const total = base.decode + base.preprocess + base.inference;
+  const x = (v: number) => x0 + (v / total) * (x1 - x0);
+  const stages = [
+    { key: "decode", name: "decode", cls: "fig-quiet" },
+    { key: "preprocess", name: "prepare", cls: "fig-mark" },
+    { key: "inference", name: "model", cls: "fig-quiet2" },
+  ] as const;
+  const bar = (vals: typeof base, y: number) => {
+    let at = 0;
+    return stages.map(s => {
+      const w = vals[s.key];
+      const r = <rect key={s.key} className={`${s.cls} fig-bar`} x={x(at)} y={y} width={x(at + w) - x(at) - 3} height="78" />;
+      at += w;
+      return r;
+    });
+  };
+  const red = navigation.preprocess_reduction;
+  return (
+    <Frame label={label}>
+      <text className="fig-text fig-title" x="40" y="52">Milliseconds per frame, by stage</text>
+      <text className="fig-text fig-label" x="40" y="157">Original</text>
+      <text className="fig-text fig-label" x="40" y="297">Current</text>
+      {bar(base, 110)}
+      {bar(cand, 250)}
+      <text className="fig-text fig-small fig-ink-text" x={x(base.decode) + 10} y="218">{fmt(base.preprocess)} ms</text>
+      <text className="fig-text fig-small fig-ink-text" x={x(cand.decode) + 10} y="358">{fmt(cand.preprocess)} ms</text>
+      <g className="fig-text fig-small">
+        <rect className="fig-quiet fig-dot" x="40" y="425" width="13" height="13" /><text x="62" y="438">decode</text>
+        <rect className="fig-mark fig-dot" x="170" y="425" width="13" height="13" /><text x="192" y="438">prepare image</text>
+        <rect className="fig-quiet2 fig-dot" x="365" y="425" width="13" height="13" /><text x="387" y="438">run model</text>
+      </g>
+      <text className="fig-text fig-small fig-muted" x="40" y="482">Prepare step {fmt(red.median_reduction_percent, 0)}% faster · outputs identical in all {navigation.pairs * 2} runs</text>
+    </Frame>
+  );
+}
+
+const figures: Record<WorkId, (p: { label: string }) => ReactNode> = {
+  capsule: CapsuleFigure,
+  truemargin: TrueMarginFigure,
+  breathlens: BreathLensFigure,
+  mrf: PredictionDiffFigure,
+  navigation: NavigationFigure,
+};
+
+export function ProjectFigure({ id, label }: { id: WorkId; label: string }) {
+  const F = figures[id];
+  return <F label={label} />;
+}

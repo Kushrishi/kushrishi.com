@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, noteGraph } from "@/components/structured-data";
 import { notes, formatNoteDate } from "@/components/notes/notes";
-import { atlasProjects } from "@/components/atlas/projects";
+import { workById } from "@/lib/work";
 import styles from "@/components/notes/Notes.module.css";
 
 export const dynamicParams = false;
@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
   const note = find((await params).slug);
   if (!note) notFound();
-  const project = atlasProjects[note.project];
+  const project = workById[note.project];
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <JsonLd data={noteGraph(note)} />
-      <Header />
+      <Header current="notes" />
       <main id="main" className={styles.page}>
         <p className={styles.label}><Link href="/notes">Notes</Link></p>
         <article>

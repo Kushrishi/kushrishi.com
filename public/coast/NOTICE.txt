@@ -1,1 +1,0 @@
-viewer.webp is a resized lossless WebP derivative of the approved generated-image Capsule Review example in /images/capsule-review/viewer-desktop.png.

@@ -1,0 +1,138 @@
+// One record per project. The home page, project pages, share images, sitemap,
+// structured data and llms.txt all read from here, so the wording stays the same
+// everywhere. Every number must match the project repository it links to.
+
+export type WorkId = "capsule" | "truemargin" | "breathlens" | "mrf" | "navigation";
+
+export type Work = {
+  id: WorkId;
+  title: string;
+  href: string;
+  field: string;
+  year: string;
+  status: string;
+  /** The question in plain words. Shared word for word with LinkedIn. */
+  question: string;
+  /** What it is, one sentence. */
+  summary: string;
+  /** The main result, one or two sentences, plain words. */
+  finding: string;
+  code: string;
+  demo?: { href: string; label: string };
+  figure: { alt: string; caption: string };
+};
+
+export const work: Work[] = [
+  {
+    id: "capsule",
+    title: "Capsule Review",
+    href: "/research/capsule-review",
+    field: "Medical imaging",
+    year: "2026",
+    status: "Active",
+    question: "Can a model pick which capsule-camera images a reviewer should see first?",
+    summary:
+      "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
+    finding:
+      "With room for 10% of the images, picking by model score reached 49% of bleeding episodes and evenly spaced picks reached 51%. Six examinations cannot separate the two.",
+    code: "https://github.com/Kushrishi/capsule-review-public",
+    figure: {
+      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding episodes reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
+      caption:
+        "Share of bleeding episodes that at least one chosen image landed in, for each of the six Galar examinations that had any. An episode is a run of images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
+    },
+  },
+  {
+    id: "truemargin",
+    title: "TrueMargin",
+    href: "/research/truemargin",
+    field: "Medical imaging",
+    year: "2026",
+    status: "Lung landmark study complete",
+    question: "When several ways of aligning two scans agree, is the alignment right?",
+    summary:
+      "A study of whether disagreement between image alignments shows where an alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
+    finding:
+      "Disagreement ranked the true error well in most anatomies, but no better than a simpler round-trip check. At 39 of 1,500 points the alignments agreed and were still far off.",
+    code: "https://github.com/Kushrishi/truemargin",
+    figure: {
+      alt: "Dot chart with one row per anatomy. Each row shows how well two warning signs ranked the true alignment error, on a scale from −0.2 to 1. The two signs sit close together in most rows. Both are near zero for one anatomy.",
+      caption:
+        "How well each warning sign ranked the true error within one anatomy (Spearman correlation, 1 is a perfect ranking). Ten prostate MRI anatomies, three known deformations each. Medians: 0.68 for disagreement, 0.72 for the round-trip check.",
+    },
+  },
+  {
+    id: "breathlens",
+    title: "BreathLens",
+    href: "/research/breathlens",
+    field: "Biomedical signals",
+    year: "2026",
+    status: "Research preview",
+    question: "Breathing rate from a fingertip pulse sensor, with the reason behind each reading.",
+    summary:
+      "Open software that estimates breathing rate from a pulse oximeter signal and shows which of three signal features each reading came from, or why it was held back.",
+    finding:
+      "On 35 surgical recordings it never saw during development, the median error was 1.9 breaths per minute, with a reading in every window.",
+    code: "https://github.com/Kushrishi/breathlens",
+    demo: { href: "/examples/breathlens/modulation-lab.html", label: "Open the example" },
+    figure: {
+      alt: "Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.",
+      caption:
+        "Average error for each recording, in breaths per minute, on 64-second windows. Lower is better. The method was tuned on CapnoBase, BIDMC had been seen before, and VitalDB was opened only after the method was fixed.",
+    },
+  },
+  {
+    id: "mrf",
+    title: "Prediction Diff",
+    href: "/research/prediction-diff",
+    field: "Model evaluation",
+    year: "2026",
+    status: "Maintained",
+    question: "When a model update leaves accuracy unchanged, which answers changed anyway?",
+    summary:
+      "A command-line tool that compares two versions of a classifier case by case and writes a report anyone can open in a browser.",
+    finding:
+      "After compressing a banking-intent model, accuracy stayed at 88.07%, yet 8 of 1,969 answers changed: 3 fixed, 3 newly wrong and 2 swapped one wrong label for another.",
+    code: "https://github.com/Kushrishi/model-regression-forensics",
+    demo: { href: "/examples/mrf/report.html", label: "Open the sample report" },
+    figure: {
+      alt: "A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
+      caption:
+        "Every test question in the Banking77 comparison, one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.",
+    },
+  },
+  {
+    id: "navigation",
+    title: "Navigation & Replay",
+    href: "/projects/navigation-replay",
+    field: "Navigation and vision",
+    year: "2026",
+    status: "Maintained",
+    question: "Faster image processing for recorded driving data, checked to give identical results.",
+    summary:
+      "A browser route-planning simulator and a C++/Python tool that replays recorded camera data to check that a code change keeps every model output the same.",
+    finding:
+      "On a public KITTI driving recording, the current code cut image preparation time by 80% across 40 randomised runs, with model outputs bit-for-bit identical in every run.",
+    code: "https://github.com/Kushrishi/autonomy-simulation-lab",
+    demo: { href: "https://kushrishi.github.io/autonomy-simulation-lab/", label: "Open the simulator" },
+    figure: {
+      alt: "Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.",
+      caption:
+        "Median time per frame for each stage, original code against current code, over 40 randomised pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.",
+    },
+  },
+];
+
+export const workById = Object.fromEntries(work.map(w => [w.id, w])) as Record<WorkId, Work>;
+
+const dataFiles: Record<WorkId, string> = {
+  capsule: "capsule",
+  truemargin: "truemargin",
+  breathlens: "breathlens",
+  mrf: "prediction-diff",
+  navigation: "navigation",
+};
+
+/** The JSON behind each figure, with the commit it was taken from. */
+export const figureSource = (id: WorkId) =>
+  `https://github.com/Kushrishi/kushrishi.com/blob/main/data/figures/${dataFiles[id]}.json`;

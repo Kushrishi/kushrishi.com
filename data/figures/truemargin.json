@@ -1,0 +1,61 @@
+{
+ "source": {
+  "repository": "github.com/Kushrishi/truemargin",
+  "commit": "59acefb89cb48a186249f83d2c2f5c990775c66c",
+  "files": [
+   "research/M5_CHARACTERIZATION.json"
+  ]
+ },
+ "anatomies": [
+  {
+   "id": "aaa0044",
+   "spread": 0.8804,
+   "ice": 0.7248
+  },
+  {
+   "id": "aaa0051",
+   "spread": 0.61,
+   "ice": 0.7158
+  },
+  {
+   "id": "aaa0053",
+   "spread": 0.8902,
+   "ice": 0.9165
+  },
+  {
+   "id": "aaa0060",
+   "spread": 0.2244,
+   "ice": 0.2829
+  },
+  {
+   "id": "aaa0064",
+   "spread": 0.7924,
+   "ice": 0.9064
+  },
+  {
+   "id": "aaa0069",
+   "spread": 0.0334,
+   "ice": -0.0976
+  },
+  {
+   "id": "aaa0071",
+   "spread": 0.7048,
+   "ice": 0.7951
+  },
+  {
+   "id": "aaa0072",
+   "spread": 0.6634,
+   "ice": 0.5898
+  },
+  {
+   "id": "aaa0086",
+   "spread": 0.7763,
+   "ice": 0.7832
+  },
+  {
+   "id": "aaa0087",
+   "spread": 0.3048,
+   "ice": 0.3463
+  }
+ ]
+}

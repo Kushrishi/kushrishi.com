@@ -6,11 +6,10 @@ export default function NotFound() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main id="main" className="ob-container missing-page">
+      <main id="main" className="wrap not-found">
         <p className="eyebrow">404</p>
-        <h1>Page not found.</h1>
-        <p className="launch-deck">The page you’re looking for isn’t here.</p>
-        <Link className="text-link" href="/#work">Back to selected work</Link>
+        <h1>Page not found</h1>
+        <p><Link href="/#work">Back to the work</Link></p>
       </main>
       <Footer />
     </>
