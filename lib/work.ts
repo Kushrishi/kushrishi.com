@@ -48,17 +48,17 @@ export const work: Work[] = [
     href: "/research/truemargin",
     field: "Medical imaging",
     year: "2026",
-    status: "Lung landmark study complete",
+    status: "Lung landmark studies complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
       "A study of whether disagreement between image alignments shows where an alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
     finding:
-      "Disagreement ranked the true error well in most anatomies, but no better than a simpler round-trip check. At 39 of 1,500 points the alignments agreed and were still far off.",
+      "On real lung CT scans with a stronger registration, disagreement ranked landmark error in every case (median correlation 0.61), but no better than a simpler round-trip check. With known warps, the alignments sometimes agreed and were still far off.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
-      alt: "Dot chart with one row per anatomy. Each row shows how well two warning signs ranked the true alignment error, on a scale from −0.2 to 1. The two signs sit close together in most rows. Both are near zero for one anatomy.",
+      alt: "Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.",
       caption:
-        "How well each warning sign ranked the true error within one anatomy (Spearman correlation, 1 is a perfect ranking). Ten prostate MRI anatomies, three known deformations each. Medians: 0.68 for disagreement, 0.72 for the round-trip check.",
+        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 expert landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67).",
     },
   },
   {
