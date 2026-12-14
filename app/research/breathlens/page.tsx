@@ -61,7 +61,8 @@ export default function Page() {
           title: "Try it",
           body: (
             <>
-              <p><a href="/examples/breathlens/modulation-lab.html">Open the example in your browser</a>. It runs offline and uploads nothing. Choose Next exception to jump to a minute where the reading was held back. To run it on your own recording, with Python 3.11 or later:</p>
+              <p><a href="/examples/breathlens">Run it on your own recording</a>: choose a CSV of pulse oximeter samples and get the breathing rate for each minute, with the evidence behind each one. It runs in your browser and uploads nothing. Or press “Try a public recording” to see it beside the hospital reference.</p>
+              <p><a href="/examples/breathlens/modulation-lab.html">The worked example</a> walks through one minute where the reading was held back. On the command line, with Python 3.11 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .
 breathlens-modulation demo --minutes 8 --out example-run
 breathlens-modulation ppg recording.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review`}</pre>
