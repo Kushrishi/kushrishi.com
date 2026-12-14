@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "a6ec9966950d9d1bd8c197d5c2856d4332388e8b",
+  "commit": "30cd36e3863cc3e3a643174b0af42d6466224e4b",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "BreathLens",
  "nextCheck": "Test the range and the neural network on phone-camera recordings with a breathing reference, and on people breathing on their own.",
- "report": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/trust/README.md",
+ "report": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -43,11 +43,49 @@
     "planFixedFirst": true
    },
    "limits": [
-    "Anaesthetised adults lying still; not people moving, children or phone cameras",
+    "Anaesthetized adults lying still; not people moving, children or phone cameras",
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/benchmark.md"
+  },
+  {
+   "id": "device-figures",
+   "question": "Does it reach the accuracy a cleared pulse oximeter states?",
+   "status": "unclear",
+   "answer": "Close, but not shown. On unseen surgical patients its root-mean-square error was 2.74 breaths/min, under the 3 breaths/min a cleared device states, but the interval reaches 3.31.",
+   "measure": "root-mean-square error over all 64-second windows with a reference of 4 to 70 breaths/min (hybrid estimator), the form used in device clearances such as Masimo RRp (FDA K193242)",
+   "unit": "breaths/min",
+   "value": {
+    "value": 2.74,
+    "text": "2.74"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "bootstrap over recordings, 4,000 resamples",
+    "low": {
+     "value": 2.22,
+     "text": "2.22"
+    },
+    "high": {
+     "value": 3.31,
+     "text": "3.31"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed",
+    "planFixedFirst": false
+   },
+   "limits": [
+    "The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices",
+    "This way of scoring was chosen after the held-out errors were known",
+    "35 recordings; more would narrow the interval"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -83,7 +121,7 @@
    "limits": [
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -119,7 +157,7 @@
    "limits": [
     "35 recordings cannot rule out a difference of up to about 1 breath per minute"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -155,9 +193,9 @@
    "limits": [
     "Average over windows; some patients' ranges miss more often",
     "Does not hold on simulated phone-camera signals (81% and 72%)",
-    "Anaesthetised adults in hospital"
+    "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/learned.md"
   },
   {
    "id": "neural-error",
@@ -195,7 +233,7 @@
     "Spontaneous breathing only checked on BIDMC with that dataset held out (0.50 against 1.91)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/a6ec9966950d9d1bd8c197d5c2856d4332388e8b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/30cd36e3863cc3e3a643174b0af42d6466224e4b/docs/learned.md"
   }
  ]
 }

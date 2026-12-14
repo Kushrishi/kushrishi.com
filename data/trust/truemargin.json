@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "06ec408e836290b2d3cb2f8c21cbb40badc0ed10",
+  "commit": "0ca012863da470a7dc805385d5c9761e10574f66",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
@@ -45,10 +45,10 @@
    "limits": [
     "Ranking is not accuracy: it says where errors are larger, not how large",
     "One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory",
-    "The same cases were analysed earlier with a coarser registration",
+    "The same cases were analyzed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -84,7 +84,7 @@
    "limits": [
     "The interval rules out a large advantage either way, not a small one"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-ai-registration",
@@ -122,7 +122,7 @@
     "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/open_lung_learned_result.md"
   },
   {
    "id": "lung-trained-combination",
@@ -160,7 +160,7 @@
     "Five hand-made features; not the published models of Sokooti et al.",
     "Trained and tested on one dataset"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/open_lung_learned_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -196,7 +196,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -233,7 +233,7 @@
     "Coverage was checked only on synthetic warps",
     "Not tested on real landmarks"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/0ca012863da470a7dc805385d5c9761e10574f66/docs/m6_phase_b_evaluation_result.md"
   }
  ]
 }
