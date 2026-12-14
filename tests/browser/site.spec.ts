@@ -144,6 +144,12 @@ test("retired project returns 410 without indexing", async ({ request }) => {
   }
 });
 
+test("the old CV link opens the current CV", async ({ request }) => {
+  const response = await request.get("/Kush-Rishi-CV.pdf", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers()["location"]).toBe("/Kush-Rishi-Academic-CV.pdf");
+});
+
 test("every route publishes one linked identity in structured data", async ({ request }) => {
   for (const route of routes) {
     const html = await (await request.get(route)).text();
