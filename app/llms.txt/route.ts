@@ -1,4 +1,4 @@
-import { work } from "@/lib/work";
+import { groups, workIn, type Work } from "@/lib/work";
 import { SITE, profiles } from "@/components/structured-data";
 import { bio } from "@/lib/bio";
 import { notesByDate } from "@/components/notes/notes";
@@ -8,8 +8,9 @@ import { notesByDate } from "@/components/notes/notes";
 export const dynamic = "force-static";
 
 export function GET() {
-  const projects = work.map(project =>
-    `- [${project.title}](${SITE}${project.href}): ${project.summary} Result: ${project.finding} Status: ${project.status}. Code: ${project.code}`);
+  const line = (project: Work) =>
+    `- [${project.title}](${SITE}${project.href}): ${project.summary} Result: ${project.finding} Status: ${project.status}. Code: ${project.code}`;
+  const projects = groups.flatMap(group => [`## ${group.title}`, "", group.intro, "", ...workIn(group.id).map(line), ""]);
   const body = [
     "# Kush Rishi",
     "",
@@ -18,10 +19,7 @@ export function GET() {
     "Each project page states its evidence and its limits. Quote the numbers with their stated scope.",
     `Every result is reported in one shared format (answer, number, uncertainty, evidence level 1 to 5, limits), checked against its source files: ${SITE}/trust`,
     "",
-    "## Selected work",
-    "",
     ...projects,
-    "",
     "## Notes",
     "",
     ...notesByDate.map(note => `- [${note.title}](${SITE}/notes/${note.slug}): ${note.description}`),

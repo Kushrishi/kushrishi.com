@@ -95,6 +95,7 @@ code { font: .9em var(--mono); }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
 .section-head h2 { font: 400 clamp(2rem, 4vw, 2.75rem)/1.05 var(--display); letter-spacing: -.015em; }
 .section-head a { font-size: .95rem; color: var(--muted); }
+.section-intro { max-width: 40rem; color: var(--muted); margin: calc(-1 * clamp(1rem, 2.5vw, 1.75rem)) 0 clamp(1.75rem, 4vw, 2.5rem); }
 .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-size: .95rem; }
 .links a { color: var(--accent); text-decoration: none; padding-block: .45rem; display: inline-block; min-width: 24px; }
 .links a:hover { text-decoration: underline; color: var(--accent-strong); }

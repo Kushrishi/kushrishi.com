@@ -3,7 +3,7 @@
 // reaches the CV when the PDFs are rendered again. Change a fact here, never in
 // a PDF by hand.
 
-import { work, type Work, type WorkId } from "@/lib/work";
+import { workIn, type Work, type WorkId } from "@/lib/work";
 
 export const CV_UPDATED = "December 2026";
 
@@ -103,9 +103,10 @@ export const stack: Record<WorkId, string> = {
   navigation: "C++, Python, TypeScript",
 };
 
-/** Medical projects first, then the rest, keeping lib/work.ts order inside each group. */
-const medical = (p: Work) => p.field === "Medical imaging" || p.field === "Biomedical signals";
-export const cvWork: Work[] = [...work.filter(medical), ...work.filter(p => !medical(p))];
+/** Medical research first, then the engineering tools, in lib/work.ts order. */
+export const cvResearch: Work[] = workIn("medicine");
+export const cvSoftware: Work[] = workIn("engineering");
+export const cvWork: Work[] = [...cvResearch, ...cvSoftware];
 
 /** "https://github.com/Kushrishi/truemargin" -> "github.com/Kushrishi/truemargin" */
 export const short = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");

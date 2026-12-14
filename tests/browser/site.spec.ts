@@ -5,9 +5,9 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 
 const projects = [
-  { title: "Capsule Review", path: "/research/capsule-review" },
   { title: "TrueMargin", path: "/research/truemargin" },
   { title: "BreathLens", path: "/research/breathlens" },
+  { title: "Capsule Review", path: "/research/capsule-review" },
   { title: "Prediction Diff", path: "/research/prediction-diff" },
   { title: "Navigation & Replay", path: "/projects/navigation-replay" },
 ];
