@@ -1,0 +1,101 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { Header, Footer } from "./SiteChrome";
+import { JsonLd, projectGraph } from "./structured-data";
+import { WorkFigure } from "./WorkFigure";
+import { work, workById, type WorkId } from "@/lib/work";
+
+export type Section = { id: string; title: string; body: ReactNode };
+
+export function projectMetadata(id: WorkId): Metadata {
+  const p = workById[id];
+  const title = `${p.title} | Kush Rishi`;
+  return {
+    title,
+    description: p.summary,
+    alternates: { canonical: p.href },
+    openGraph: { title, description: p.question, url: p.href, type: "article" },
+    twitter: { card: "summary_large_image", title, description: p.question },
+  };
+}
+
+// Every project page has the same shape: the question, key facts, the figure,
+// then the same sequence of sections, so a reader knows where to look.
+export function ProjectPage({ id, languages, links, sections, cite }: {
+  id: WorkId;
+  languages: string[];
+  links: { label: string; href: string }[];
+  sections: Section[];
+  cite: string;
+}) {
+  const p = workById[id];
+  const index = work.findIndex(w => w.id === id);
+  const prev = work[(index - 1 + work.length) % work.length];
+  const next = work[(index + 1) % work.length];
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <JsonLd data={projectGraph(id, languages)} />
+      <Header current="work" />
+      <main id="main" className="wrap">
+        <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
+        <header className="project-head">
+          <h1>{p.title}</h1>
+          <p className="question">{p.question}</p>
+          <dl className="facts">
+            <div><dt>Status</dt><dd>{p.status}</dd></div>
+            <div><dt>Year</dt><dd>{p.year}</dd></div>
+            <div><dt>Built with</dt><dd>{languages.join(", ")}</dd></div>
+            <div><dt>Links</dt><dd className="links">
+              <a href={p.code}>Code</a>
+              {p.demo && <a href={p.demo.href}>{p.demo.label}</a>}
+              {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+            </dd></div>
+          </dl>
+        </header>
+        <figure className="lead-figure">
+          <WorkFigure project={p} link={false} />
+          <figcaption>{p.figure.caption}</figcaption>
+        </figure>
+        <div className="project-body">
+          <nav className="toc" aria-label="On this page">
+            <p className="eyebrow">On this page</p>
+            <ol>{[...sections, { id: "cite", title: "Cite" }].map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+          </nav>
+          <div className="prose">
+            <section aria-labelledby="in-short" className="callout-wrap">
+              <h2 id="in-short" className="visually-hidden">In short</h2>
+              <p className="callout">{p.finding}</p>
+            </section>
+            {sections.map(s => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+                <h2 id={`${s.id}-h`}>{s.title}</h2>
+                {s.body}
+              </section>
+            ))}
+            <section id="cite" aria-labelledby="cite-h">
+              <h2 id="cite-h">Cite</h2>
+              <p className="cite">{cite}</p>
+            </section>
+          </div>
+        </div>
+        <nav className="pager" aria-label="More work">
+          <Link href={prev.href}><span>Previous</span><strong>{prev.title}</strong></Link>
+          <Link href={next.href}><span>Next</span><strong>{next.title}</strong></Link>
+        </nav>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export function Shot({ src, alt, caption, width, height }: { src: string; alt: string; caption: ReactNode; width: number; height: number }) {
+  return (
+    <figure className="shot">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}

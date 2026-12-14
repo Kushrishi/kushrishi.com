@@ -1,0 +1,48 @@
+{
+ "source": {
+  "repository": "github.com/Kushrishi/capsule-review-public",
+  "commit": "a806f558c1664666058b2e111097e4e27098ccac",
+  "files": [
+   "research/experiments/galar-unseen-11-20-20261104/aggregate.json"
+  ]
+ },
+ "budget_percent": 10,
+ "exams": [
+  {
+   "exam": 11,
+   "runs": 9,
+   "uniform": 0.4444,
+   "model": 0.3333
+  },
+  {
+   "exam": 12,
+   "runs": 3,
+   "uniform": 0.3333,
+   "model": 0.3333
+  },
+  {
+   "exam": 15,
+   "runs": 7,
+   "uniform": 0.4286,
+   "model": 0.5714
+  },
+  {
+   "exam": 17,
+   "runs": 8,
+   "uniform": 0.75,
+   "model": 0.625
+  },
+  {
+   "exam": 19,
+   "runs": 11,
+   "uniform": 0.7273,
+   "model": 0.7273
+  },
+  {
+   "exam": 20,
+   "runs": 116,
+   "uniform": 0.3534,
+   "model": 0.3707
+  }
+ ]
+}

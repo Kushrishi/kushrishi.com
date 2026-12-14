@@ -1,6 +1,6 @@
-import { atlasProjects } from "@/components/atlas/projects";
+import { work } from "@/lib/work";
 import { SITE, profiles } from "@/components/structured-data";
-import biography from "@/data/biography.json";
+import { bio } from "@/lib/bio";
 import { notesByDate } from "@/components/notes/notes";
 
 // A plain-text map of the site for language-model tools (https://llmstxt.org).
@@ -8,12 +8,12 @@ import { notesByDate } from "@/components/notes/notes";
 export const dynamic = "force-static";
 
 export function GET() {
-  const projects = Object.values(atlasProjects).map(project =>
-    `- [${project.title}](${SITE}${project.href}): ${project.description} Status: ${project.status}. Evidence: ${project.evidence} Code: ${project.code}`);
+  const projects = work.map(project =>
+    `- [${project.title}](${SITE}${project.href}): ${project.summary} Result: ${project.finding} Status: ${project.status}. Code: ${project.code}`);
   const body = [
     "# Kush Rishi",
     "",
-    `> ${biography.slice(0, 2).join(" ")} Independent work in medical image analysis, biomedical signal processing, machine learning and spatial estimation.`,
+    `> ${bio.short}`,
     "",
     "Each project page states its evidence and its limits. Quote the numbers with their stated scope.",
     "",
@@ -28,7 +28,7 @@ export function GET() {
     "",
     "## CV",
     "",
-    `- [Academic CV](${SITE}/cv): education, experience, research, software and reports`,
+    `- [CV](${SITE}/cv): education, experience, research, software and reports`,
     `- [Academic CV (PDF)](${SITE}/Kush-Rishi-Academic-CV.pdf)`,
     `- [Engineering résumé (PDF)](${SITE}/Kush-Rishi-Engineering-Resume.pdf)`,
     "",

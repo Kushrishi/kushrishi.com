@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { test, expect, type Page } from "@playwright/test";
 
@@ -55,21 +55,19 @@ test("MRF sample supports real case inspection and an offline downloaded workflo
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/research/prediction-diff");
-  await expect(page.locator(".launch-metadata")).toContainText("Maintenance");
-  await expect(page.getByRole("link", { name: "Reproduce from source", exact: true })).toHaveAttribute("href", /b2154ab00c677535679783c847542108996fe6c0/);
+  const reportLink = page.getByRole("main").getByRole("link", { name: "Open the sample report" }).first();
+  await expect(reportLink).toHaveAttribute("href", "/examples/mrf/report.html");
 
-  const downloadPending = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download report (HTML)", exact: true }).click();
-  const downloaded = await downloadPending;
-  expect(downloaded.suggestedFilename()).toBe("mrf-release-comparison.html");
+  const report = await page.request.get("/examples/mrf/report.html");
+  expect(report.ok()).toBe(true);
   const localReport = testInfo.outputPath("mrf-release-comparison.html");
-  await downloaded.saveAs(localReport);
+  writeFileSync(localReport, await report.body());
   const provenanceResponse = await page.request.get("/examples/mrf/provenance.json");
   expect(provenanceResponse.ok()).toBe(true);
   const provenance = await provenanceResponse.json();
   expect(sha256(readFileSync(localReport))).toBe(provenance.generator.published_report_sha256);
 
-  await page.getByRole("link", { name: /^Open sample report/ }).first().click();
+  await reportLink.click();
   await expect(page).toHaveURL(/\/examples\/mrf\/report\.html$/);
   await inspectRegressions(page);
 

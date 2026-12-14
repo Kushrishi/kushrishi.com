@@ -1,123 +1,87 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import type records from "@/data/registration.json";
-import type { Metadata } from "next";
-import { LaunchPage, MethodChain } from "@/components/LaunchPage";
-import { EvidenceExplorer } from "@/components/EvidenceExplorer";
-import { RegistrationExceptions, TrueMarginOverview } from "@/components/PublicationEvidence";
+import { ProjectPage, projectMetadata } from "@/components/ProjectPage";
 
-// Parsing the retained file preserves the source decimals in the rendered exact-value table.
-const rows: typeof records = JSON.parse(readFileSync(join(process.cwd(), "data", "registration.json"), "utf8"));
-
-const description = "Can several image registrations agree on the wrong location? Compare nine alignments with known spatial error under controlled deformations.";
 const repo = "https://github.com/Kushrishi/truemargin";
-export const metadata: Metadata = {
-  title: "TrueMargin | Image registration error and uncertainty | Kush Rishi",
-  description,
-  alternates: { canonical: "/research/truemargin" },
-  openGraph: { title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description, url: "/research/truemargin", type: "website" },
-  twitter: { card: "summary_large_image", title: "TrueMargin | Image registration error and uncertainty | Kush Rishi", description },
-};
+export const metadata = projectMetadata("truemargin");
 
 export default function Page() {
   return (
-    <LaunchPage
-      project="truemargin"
-      question="Can several image alignments agree about a location and still be wrong?"
-      contribution="I moved points in an image by a known amount, then tried nine settings to line the images up again. At 39 of 1,500 sampled locations the settings agreed closely and still missed the target by a large margin."
-      summary="One warning sign is disagreement between settings. Another is a round trip that misses its starting point. Across ten controlled anatomies, their median rank correlations with known error were 0.6841 and 0.7203, respectively. The interval for the paired difference included zero, leaving the ranking between indicators unresolved."
-      status="Controlled studies complete · external study unfinished"
-      stack="Python / SimpleITK / numerical evaluation"
+    <ProjectPage
+      id="truemargin"
+      languages={["Python", "SimpleITK", "elastix"]}
       links={[
-        { label: "Code", href: repo },
-        { label: "MIT licence", href: `${repo}/blob/main/LICENSE` },
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
+        { label: "Lung landmark result", href: `${repo}/blob/main/docs/open_lung_landmark_result.md` },
       ]}
-      cover={<><RegistrationExceptions /><EvidenceExplorer rows={rows} /></>}
-      visual={<TrueMarginOverview />}
-      evidenceBefore="results"
+      cite="Rishi, K. (2026). TrueMargin: does registration disagreement predict spatial error? (Version 0.1.0) [Software and technical report]. https://github.com/Kushrishi/truemargin"
       sections={[
         {
-          id: "question",
-          title: "The question",
-          content: <p>Image registration aligns two scans so corresponding structures can be compared. Repeating registration with different settings produces multiple alignments. Ensemble spread measures how much their displacement estimates differ locally. The question is whether larger spread identifies larger errors and whether small spread can falsely suggest a reliable alignment.</p>,
-        },
-        {
-          id: "method",
-          title: "Method",
-          content: (
+          id: "problem",
+          title: "The problem",
+          body: (
             <>
-              <p>I built a Python/SimpleITK evaluation workflow around a fixed nine-setting registration ensemble. It compares local displacement spread with known error from synthetic deformations and three other indicators: inverse-consistency error, image residual and Jacobian deviation.</p>
-              <MethodChain steps={["Align images with fixed parameter settings", "Measure displacement disagreement", "Compare with known error and baselines"]} />
-              <p>The controlled study contains 30 cases across 10 anatomies and 1,500 sampled locations. Inverse-consistency error measures how far a forward alignment followed by a reverse alignment fails to return to the starting location. Image residual measures remaining image-intensity differences; Jacobian deviation describes local expansion or compression. Anatomy-level summaries avoid counting spatial samples as independent subjects.</p>
+              <p>Image registration lines up two scans so the same tissue sits at the same coordinates, for example a scan before treatment and one after. It is used in radiotherapy planning and in tracking disease over time. The trouble is that a registration gives no error bar. It returns an answer even where that answer is wrong.</p>
+              <p>A popular workaround is to run several reasonable registrations and see where they disagree, on the theory that disagreement marks the places to distrust. I wanted to know whether that works, and whether it beats a simpler check.</p>
             </>
           ),
         },
         {
-          id: "experiments",
-          title: "Experiments",
-          content: <p>The interactive plot shows measurements from the controlled deformation study. A separate study used 30 anatomies to calibrate error bounds and another 30 to evaluate them across two sources.</p>,
-        },
-        {
-          id: "results",
-          title: "Results",
-          content: (
+          id: "built",
+          title: "What I built",
+          body: (
             <>
-              <div className="table-scroll" role="region" aria-label="Registration-error correlations" tabIndex={0}>
-              <table className="result-table">
-                <caption>How well each signal ranks known error: median anatomy-level Spearman correlation</caption>
-                <thead><tr><th scope="col">Signal</th><th scope="col">Correlation</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Ensemble spread</th><td>0.6841</td></tr>
-                  <tr><th scope="row">Inverse-consistency error</th><td>0.7203</td></tr>
-                  <tr><th scope="row">Image residual</th><td>0.2851</td></tr>
-                  <tr><th scope="row">Jacobian deviation</th><td>0.1689</td></tr>
-                </tbody>
-              </table>
-              </div>
-              <p>Spearman correlation measures whether larger signal values tend to accompany larger errors; it is not a percentage accuracy. All ten anatomy-level spread/error associations were positive. The median correlation confidence interval was [0.3048, 0.8284]. The paired spread-minus-ICE difference interval was [-0.0903, 0.0736], spanning zero.</p>
-
-              <p className="original-evidence"><a href="/projects/truemargin.png">Original technical figure</a>. Calibration results below use a separate cohort.</p>
+              <p>A test bench that warps real prostate MRI scans by a known amount, so the true error is known at every point. A fixed set of nine registrations then tries to undo the warp. At sampled points I compare the true error with four warning signs: disagreement between the nine registrations, a round-trip check (map a point forward, map it back and see how far it lands from where it started), the leftover image difference, and how much the tissue appears to stretch.</p>
+              <p>I then moved to real lung CT scans with expert-placed landmarks, where the error is measured rather than simulated. The protocol for that study was fixed and published before any landmark error was computed.</p>
             </>
           ),
         },
         {
-          id: "failures",
-          title: "Failures and bounds",
-          content: (
+          id: "found",
+          title: "What I found",
+          body: (
             <>
-              <p>Six of 30 case-level correlations were negative. At 39 of 1,500 locations, the alignments agreed closely even though the spatial error was high.</p>
-              <p>Calibration uses separate examples to set an error-bound radius. Coverage is the fraction of sampled errors within that radius; a very large radius can achieve high coverage while providing little precision. At nominal 90% coverage, the separate evaluation reached 97.73% and 99.73% mean anatomy-level coverage, with median anatomy radii of 3.93 mm and 4.36 mm. One anatomy had a 70.69 mm median radius. The 95% thresholds were infinite with fifteen calibration groups per source. Reverse-registration failures prevented the planned full-cohort calibrated baseline comparison.</p>
+              <p>With known warps, disagreement ranked the true error well in most anatomies, with a median correlation of 0.68 (1 would be a perfect ranking). In one anatomy it was close to zero. The simple round-trip check did about as well (0.72), and the study cannot say which is better.</p>
+              <p>The more useful finding is where disagreement fails. At 39 of 1,500 sampled points, the nine registrations agreed closely and were still far off. A reviewer who trusted agreement would have been confidently wrong there.</p>
+              <p>On real lung CT landmarks the link was weaker but still there: a median correlation of 0.32 across 30 cases, positive in 23 of them. Again it showed no clear advantage over the round-trip check.</p>
             </>
           ),
         },
         {
           id: "limits",
-          title: "Limitations",
-          content: <p>The same anatomy appears in three deformation cases. Counting all 30 cases as patients would exaggerate the evidence, as would counting each sampled point separately. The error bounds also varied by source. Some covered so much space that they gave little guidance about where the alignment went wrong. The technical report has not undergone peer review.</p>,
+          title: "What it does not show",
+          body: (
+            <ul>
+              <li>The prostate results use synthetic warps, not real patient motion.</li>
+              <li>The registration used in the lung study is coarse (median error 7.4 mm, where published lung methods reach about 1 to 2 mm). A second study with a stronger, published lung setup is running under its own fixed protocol.</li>
+              <li>Turning disagreement into an error radius in millimetres gave safe but often very wide bounds, up to 70.7 mm for one anatomy.</li>
+              <li>The technical report has not been peer reviewed.</li>
+            </ul>
+          ),
         },
         {
-          id: "reproduce",
-          title: "Reproducibility",
-          content: (
+          id: "details",
+          title: "Details",
+          body: (
             <>
-              <p>To check the published bounds, open the repository in Python 3.12 and run the two commands below. The first reads the saved calibration records. The second checks the separate evaluation. Neither needs the scans.</p>
-              <pre tabIndex={0} role="region" aria-label="Saved-result verification commands"><code>{"python scripts/verify_m6_phase_a_result.py results/m6_phase_a\npython scripts/verify_m6_phase_b_result.py results/m6_phase_b"}</code></pre>
-              <p>The two groups contained different anatomies. A later source audit found that the calibration runner decompressed labels for both groups. The records cannot establish that evaluation labels stayed unopened. The audit did not establish whether evaluation registration outcomes were used for fitting. <a href="https://github.com/Kushrishi/truemargin/blob/4cecdd8e2834e41c7b196d4840f83d7bd31598cf/docs/reproduction.md">Read the archive-access audit</a>.</p>
-              <p>To regenerate an alignment, you need the source images and the imaging dependencies listed in the reproduction guide.</p>
-              <p><a href={`${repo}/blob/main/docs/reproduction.md`}>Reproduction guide</a> · <a href={`${repo}/tree/main/research`}>Protocols and results</a></p>
+              <p>Ranking study: TCIA Prostate Fused-MRI-Pathology, 10 anatomies with 3 random B-spline deformations each and 50 random points per case. The ensemble is nine SimpleITK B-spline registrations that vary the mutual-information bins and the optimizer tolerance. Correlations are computed within each anatomy first, so the 1,500 points are not treated as independent.</p>
+              <div className="table-wrap" role="region" aria-label="Median correlation with known error" tabIndex={0}>
+                <table>
+                  <thead><tr><th>Warning sign</th><th className="num">Prostate MRI, known warps (10 anatomies)</th><th className="num">Lung CT landmarks (30 cases)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Disagreement between registrations</td><td className="num">0.68</td><td className="num">0.32</td></tr>
+                    <tr><td>Round-trip (inverse consistency)</td><td className="num">0.72</td><td className="num">0.45</td></tr>
+                    <tr><td>Leftover image difference</td><td className="num">0.29</td><td className="num">0.23</td></tr>
+                    <tr><td>Apparent stretching (Jacobian)</td><td className="num">0.17</td><td className="num">0.25</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Median within-anatomy or within-case Spearman correlation with error. Paired intervals for disagreement minus round-trip include zero in both studies (−0.09 to 0.07 for prostate, −0.28 to 0.04 for lung). Lung data: Lung-DIR-QA (37,855 landmarks) and POPI (5 cases, median 0.48). Calibration used the NCI-ISBI 2013 prostate data with 30 anatomies to fit and 30 to test; at a 90% target the bounds covered 97.7% and 99.7% of points in the two MRI sources.</p>
             </>
           ),
         },
         {
-          id: "next",
-          title: "Study status",
-          content: (
-            <>
-              <p>The external lung-CT study is unfinished. Early runs did not establish that registration converged or aligned the scans accurately. I have not inspected the numerical landmark results.</p>
-              <p><a href={`${repo}/blob/main/docs/external_lung_validation_protocol.md`}>External protocol</a> · <a href={`${repo}/blob/main/research/STATE.md`}>Study history</a></p>
-            </>
-          ),
+          id: "try",
+          title: "Reproduce",
+          body: <p>The saved study records can be checked without downloading images. The <a href={`${repo}/blob/main/docs/reproduction.md`}>reproduction guide</a> lists the commands, and the lung study runs end to end on GitHub Actions from the public datasets.</p>,
         },
       ]}
     />

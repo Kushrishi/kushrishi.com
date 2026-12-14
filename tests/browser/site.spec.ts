@@ -1,0 +1,177 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const projects = [
+  { title: "Capsule Review", path: "/research/capsule-review" },
+  { title: "TrueMargin", path: "/research/truemargin" },
+  { title: "BreathLens", path: "/research/breathlens" },
+  { title: "Prediction Diff", path: "/research/prediction-diff" },
+  { title: "Navigation & Replay", path: "/projects/navigation-replay" },
+];
+const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings"];
+
+test("every page loads without errors or broken images", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(e.message));
+  page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
+  for (const route of routes) {
+    const response = await page.goto(route);
+    expect(response?.status(), route).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const broken = await page.locator("main img").evaluateAll(imgs =>
+      (imgs as HTMLImageElement[]).filter(i => i.complete && i.naturalWidth === 0 && i.loading !== "lazy").map(i => i.src));
+    expect(broken, route).toEqual([]);
+  }
+  expect(errors).toEqual([]);
+});
+
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`no horizontal scrolling at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await page.goto(route);
+      const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scroll, route).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`WCAG 2.2 AA automated checks, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const route of routes) {
+      await page.goto(route);
+      const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      expect(result.violations, `${route} (${scheme})`).toEqual([]);
+    }
+  });
+}
+
+test("every project card has the same parts, in the same order", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#work .work-item");
+  await expect(cards).toHaveCount(projects.length);
+  for (const [i, p] of projects.entries()) {
+    const card = cards.nth(i);
+    await expect(card.getByRole("heading", { level: 3 })).toHaveText(p.title);
+    await expect(card.locator(".thumb > a svg.fig")).toHaveCount(1);
+    await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
+    await expect(card.locator(".question")).not.toBeEmpty();
+    await expect(card.locator(".finding")).toContainText("Result.");
+    await expect(card.getByRole("link", { name: "Project page" })).toHaveAttribute("href", p.path);
+    await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute("href", /^https:\/\/github\.com\/Kushrishi\//);
+  }
+});
+
+test("the magnifier opens each figure full size and closes from the keyboard", async ({ page }) => {
+  await page.goto("/");
+  for (const p of projects) {
+    const button = page.getByRole("button", { name: `Enlarge the ${p.title} figure` });
+    await button.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: p.title });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("svg.fig")).toBeVisible();
+    await expect(dialog.locator("figcaption")).not.toBeEmpty();
+    await expect(dialog.getByRole("link", { name: "Source data" })).toHaveAttribute("href", /data\/figures\/.+\.json$/);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+  }
+});
+
+test("project pages share one layout and link to each other", async ({ page }) => {
+  for (const [i, p] of projects.entries()) {
+    await page.goto(p.path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
+    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "Cite"]) {
+      await expect(page.getByRole("heading", { level: 2, name: section, exact: true }), `${p.path}: ${section}`).toBeVisible();
+    }
+    await expect(page.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
+    const next = projects[(i + 1) % projects.length];
+    await expect(page.getByRole("navigation", { name: "More work" }).getByRole("link", { name: new RegExp(next.title) })).toHaveAttribute("href", next.path);
+  }
+});
+
+test("content and navigation work without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
+  await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
+  await expect(page.locator("#work .thumb > a svg.fig")).toHaveCount(projects.length);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "CV" }).click();
+  await expect(page).toHaveURL(/\/cv$/);
+  await context.close();
+});
+
+test("copy stays plain: no em dashes or stock phrases", async ({ page }) => {
+  for (const route of routes) {
+    await page.goto(route);
+    const text = await page.locator("main").innerText();
+    expect(text, route).not.toMatch(/—/);
+    expect(text, route).not.toMatch(/\b(delve|leverag|cutting-edge|seamless|robust solution|state-of-the-art|passionate|unlock|empower|game-chang)/i);
+  }
+});
+
+test("share images exist for every page type", async ({ page, request }) => {
+  for (const route of ["/", ...projects.map(p => p.path)]) {
+    await page.goto(route);
+    const og = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+    expect(og, route).toBeTruthy();
+    const res = await request.get(new URL(og!).pathname + new URL(og!).search);
+    expect(res.status(), route).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+    await expect(page.locator('meta[property="og:image:width"]').first()).toHaveAttribute("content", "1200");
+  }
+});
+
+test("unknown routes return a noindex 404", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  const robots = await page.locator('meta[name="robots"]').evaluateAll(tags => tags.map(t => t.getAttribute("content") || ""));
+  expect(robots.some(v => v.includes("noindex"))).toBe(true);
+});
+
+test("retired project returns 410 without indexing", async ({ request }) => {
+  for (const path of ["/projects/prairiereach", "/projects/prairiereach/opengraph-image"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(410);
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  }
+});
+
+test("every route publishes one linked identity in structured data", async ({ request }) => {
+  for (const route of routes) {
+    const html = await (await request.get(route)).text();
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+    const nodes = blocks.flatMap(b => b["@graph"] ?? [b]);
+    const person = nodes.find(n => n["@type"] === "Person");
+    expect(person?.["@id"], route).toBe("https://kushrishi.com/#person");
+    expect(person?.sameAs, route).toContain("https://orcid.org/0009-0005-5799-1268");
+    if (projects.some(p => p.path === route)) {
+      const software = nodes.find(n => n["@type"] === "SoftwareSourceCode");
+      expect(software?.codeRepository, route).toMatch(/^https:\/\/github\.com\/Kushrishi\//);
+    }
+  }
+  const llms = await (await request.get("/llms.txt")).text();
+  for (const p of projects) expect(llms).toContain(`https://kushrishi.com${p.path}`);
+});
+
+test("notes publish an RSS feed that lists every note", async ({ page, request }) => {
+  const feed = await request.get("/notes/feed.xml");
+  expect(feed.status()).toBe(200);
+  const xml = await feed.text();
+  await page.goto("/notes");
+  const links = await page.locator("main li h2 a").evaluateAll(as => as.map(a => (a as HTMLAnchorElement).pathname));
+  expect(links.length).toBeGreaterThan(0);
+  for (const path of links) expect(xml).toContain(`<link>https://kushrishi.com${path}</link>`);
+});
+
+test("CV downloads are served as PDFs", async ({ request }) => {
+  for (const path of ["/Kush-Rishi-Academic-CV.pdf", "/Kush-Rishi-Engineering-Resume.pdf"]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["content-type"]).toContain("application/pdf");
+  }
+});

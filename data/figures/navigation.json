@@ -1,0 +1,31 @@
+{
+ "source": {
+  "repository": "github.com/Kushrishi/autonomy-simulation-lab",
+  "commit": "eb05a079a43944349b7fdd8e405cc12342eb0f03",
+  "files": [
+   "docs/assets/paired-benchmark/kitti-v0v2.json"
+  ]
+ },
+ "pairs": 40,
+ "frames": 108,
+ "ms_per_frame": {
+  "baseline": {
+   "decode": 12.715,
+   "preprocess": 8.222,
+   "inference": 19.733
+  },
+  "candidate": {
+   "decode": 12.56,
+   "preprocess": 1.622,
+   "inference": 19.208
+  }
+ },
+ "preprocess_reduction": {
+  "median_reduction_percent": 80.1,
+  "ci": [
+   78.8,
+   80.8
+  ]
+ },
+ "exact_parity": true
+}

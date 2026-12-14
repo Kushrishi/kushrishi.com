@@ -1,52 +1,32 @@
-import { atlasProjects } from "@/components/atlas/projects";
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import "./portfolio.css";
-import { PortfolioTools } from "@/components/PortfolioTools";
 import localFont from "next/font/local";
+import "./globals.css";
+
 const manrope = localFont({
   src: "./fonts/manrope.woff2",
   variable: "--font-sans",
-  display: "optional",
+  display: "swap",
   weight: "200 800",
 });
 
 const instrument = localFont({
-  src: [
-    { path: "./fonts/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
+  src: [{ path: "./fonts/instrument-serif-latin-400-normal.woff2", weight: "400", style: "normal" }],
   variable: "--font-instrument",
   display: "swap",
-  preload: false,
   adjustFontFallback: "Times New Roman",
   fallback: ["Georgia", "serif"],
 });
 
-// Standalone evidence reports keep their original bytes and cannot join a
-// cross-document transition. Share titles only between portfolio routes.
-const projectTransitions = `
-(function () {
-  const sheet = document.getElementById("project-transitions").sheet;
-  if (!sheet || !window.navigation || !("CSSViewTransitionRule" in window)) return;
-  sheet.insertRule("@view-transition { navigation: auto }");
-  const routes = new Set(${JSON.stringify(["/", ...Object.values(atlasProjects).map(project => project.href)])});
-  function update(href) {
-    const target = new URL(href);
-    sheet.disabled = !routes.has(location.pathname) || target.origin !== location.origin || !routes.has(target.pathname);
-  }
-  update(location.href);
-  window.navigation.addEventListener("navigate", event => update(event.destination.url));
-  window.addEventListener("pageshow", () => update(location.href));
-})();`;
-
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
-const siteTitle = "Kush Rishi | Geomatics, software and independent research";
+const siteTitle = "Kush Rishi";
 const siteDescription =
-  "Kush Rishi, GNSS Analyst at Xona Space Systems. Explore his independent work in medical image analysis, machine learning and positioning, or download his CV.";
+  "Kush Rishi builds open research software for medical images and physiological signals, and tests how far each measurement can be trusted. GNSS Analyst at Xona Space Systems.";
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f7f1" }, { media: "(prefers-color-scheme: dark)", color: "#111819" }],
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#111716" },
+  ],
   colorScheme: "light dark",
 };
 
@@ -56,33 +36,16 @@ export const metadata: Metadata = {
   description: siteDescription,
   authors: [{ name: "Kush Rishi", url: "https://kushrishi.com" }],
   creator: "Kush Rishi",
-  publisher: "Kush Rishi",
   alternates: { canonical: "/" },
-  openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    url: "/",
-    siteName: "Kush Rishi",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-  },
+  openGraph: { title: siteTitle, description: siteDescription, url: "/", siteName: "Kush Rishi", type: "website" },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
   robots: { index: indexable, follow: indexable },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})()` }} />
-        <style id="project-transitions" media="screen and (prefers-reduced-motion: no-preference)" />
-        <script dangerouslySetInnerHTML={{ __html: projectTransitions }} />
-      </head>
-      <body>{children}<PortfolioTools /></body>
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,12 +1,13 @@
-import { atlasProjects, type AtlasProjectId } from "./atlas/projects";
+import { work, workById, type WorkId } from "@/lib/work";
+import { SITE, ORCID, EMAIL } from "@/lib/site";
+
+export { SITE, ORCID };
 import { notesByDate, type Note } from "./notes/notes";
 
 // One identity record feeds every page's JSON-LD, so search engines and
 // citation tools see the same person, profiles and affiliations everywhere.
-export const SITE = "https://kushrishi.com";
 export const PERSON_ID = `${SITE}/#person`;
 export const WEBSITE_ID = `${SITE}/#website`;
-export const ORCID = "0009-0005-5799-1268";
 
 export const profiles = {
   orcid: `https://orcid.org/${ORCID}`,
@@ -22,7 +23,7 @@ export const person = {
   familyName: "Rishi",
   url: `${SITE}/`,
   image: `${SITE}/images/kush-rishi-91.jpg`,
-  email: "mailto:kush.rishi@alumni.ucalgary.ca",
+  email: `mailto:${EMAIL}`,
   jobTitle: "GNSS Analyst",
   worksFor: { "@type": "Organization", name: "Xona Space Systems" },
   alumniOf: {
@@ -74,7 +75,7 @@ export function homeGraph() {
         name: "Kush Rishi | Selected work",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: byPerson,
-        hasPart: Object.values(atlasProjects).map(project => ({ "@id": `${SITE}${project.href}#software` })),
+        hasPart: work.map(project => ({ "@id": `${SITE}${project.href}#software` })),
       },
     ],
   };
@@ -90,10 +91,10 @@ export function cvGraph() {
         "@type": "ProfilePage",
         "@id": `${SITE}/cv#profile`,
         url: `${SITE}/cv`,
-        name: "Academic CV | Kush Rishi",
+        name: "CV | Kush Rishi",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: byPerson,
-        breadcrumb: breadcrumbs([["Kush Rishi", "/"], ["Academic CV", "/cv"]]),
+        breadcrumb: breadcrumbs([["Kush Rishi", "/"], ["CV", "/cv"]]),
         associatedMedia: [
           { "@type": "MediaObject", name: "Academic CV (PDF)", contentUrl: `${SITE}/Kush-Rishi-Academic-CV.pdf`, encodingFormat: "application/pdf" },
           { "@type": "MediaObject", name: "Engineering résumé (PDF)", contentUrl: `${SITE}/Kush-Rishi-Engineering-Resume.pdf`, encodingFormat: "application/pdf" },
@@ -115,10 +116,9 @@ function breadcrumbs(items: [string, string][]) {
   };
 }
 
-export function projectGraph(id: AtlasProjectId, stack: string, links: { label: string; href: string }[]) {
-  const project = atlasProjects[id];
+export function projectGraph(id: WorkId, languages: string[]) {
+  const project = workById[id];
   const page = `${SITE}${project.href}`;
-  const licence = links.find(link => /licen[cs]e/i.test(link.label));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -126,15 +126,14 @@ export function projectGraph(id: AtlasProjectId, stack: string, links: { label: 
         "@type": "SoftwareSourceCode",
         "@id": `${page}#software`,
         name: project.title,
-        description: project.description,
+        description: project.summary,
         url: page,
         codeRepository: project.code,
-        programmingLanguage: stack.split("/").map(part => part.trim()).filter(part => /^(Python|C\+\+|TypeScript|JavaScript)$/.test(part)),
-        keywords: [project.category, project.subject],
+        programmingLanguage: languages,
+        keywords: [project.field],
         creativeWorkStatus: project.status,
         author: byPerson,
         creator: byPerson,
-        ...(licence && /MIT/.test(licence.label) ? { license: "https://spdx.org/licenses/MIT.html" } : {}),
         image: `${page}/opengraph-image`,
       },
       {
@@ -145,7 +144,7 @@ export function projectGraph(id: AtlasProjectId, stack: string, links: { label: 
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": `${page}#software` },
         author: byPerson,
-        breadcrumb: breadcrumbs([["Selected work", `/#${project.anchor}`], [project.title, project.href]]),
+        breadcrumb: breadcrumbs([["Work", "/#work"], [project.title, project.href]]),
       },
       person,
       website,
@@ -174,7 +173,7 @@ export function notesIndexGraph() {
 
 export function noteGraph(note: Note) {
   const url = `${SITE}/notes/${note.slug}`;
-  const project = atlasProjects[note.project];
+  const project = workById[note.project];
   return {
     "@context": "https://schema.org",
     "@graph": [

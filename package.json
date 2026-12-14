@@ -3,19 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/prepare-atlas.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/prepare-atlas.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "figures": "python3 scripts/figures/extract.py",
+    "media": "node scripts/figures/render-media.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "three": "0.187.0"
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
