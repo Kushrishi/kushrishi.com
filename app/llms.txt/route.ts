@@ -16,6 +16,7 @@ export function GET() {
     `> ${bio.short}`,
     "",
     "Each project page states its evidence and its limits. Quote the numbers with their stated scope.",
+    `Every result is reported in one shared format (answer, number, uncertainty, evidence level 1 to 5, limits), checked against its source files: ${SITE}/trust`,
     "",
     "## Selected work",
     "",

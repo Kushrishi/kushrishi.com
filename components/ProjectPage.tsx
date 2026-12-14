@@ -5,6 +5,8 @@ import { Header, Footer } from "./SiteChrome";
 import { JsonLd, projectGraph } from "./structured-data";
 import { WorkFigure } from "./WorkFigure";
 import { work, workById, type WorkId } from "@/lib/work";
+import { trustById } from "@/lib/trust";
+import { TrustSection } from "./trust/Trust";
 
 export type Section = { id: string; title: string; body: ReactNode };
 
@@ -33,6 +35,11 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
   const index = work.findIndex(w => w.id === id);
   const prev = work[(index - 1 + work.length) % work.length];
   const next = work[(index + 1) % work.length];
+  // Every project closes its findings with the same trust section, placed
+  // after "What it does not show" so the limits and the checks sit together.
+  const trust: Section = { id: "trust", title: "How far to trust this", body: <TrustSection report={trustById[id]} /> };
+  const at = sections.findIndex(s => s.id === "limits");
+  const all = at < 0 ? [...sections, trust] : [...sections.slice(0, at + 1), trust, ...sections.slice(at + 1)];
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -61,14 +68,14 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
         <div className="project-body">
           <nav className="toc" aria-label="On this page">
             <p className="eyebrow">On this page</p>
-            <ol>{[...sections, { id: "cite", title: "Cite" }].map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+            <ol>{[...all, { id: "cite", title: "Cite" }].map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
           </nav>
           <div className="prose">
             <section aria-labelledby="in-short" className="callout-wrap">
               <h2 id="in-short" className="visually-hidden">In short</h2>
               <p className="callout">{p.finding}</p>
             </section>
-            {sections.map(s => (
+            {all.map(s => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
                 <h2 id={`${s.id}-h`}>{s.title}</h2>
                 {s.body}
