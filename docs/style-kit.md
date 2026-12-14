@@ -1,0 +1,59 @@
+# Style kit
+
+One look for the site, GitHub cards, LinkedIn images and project figures.
+The live reference is `/kit` (not indexed). Render every image from it with
+`npm run media -- <base-url> <out-dir>` (see `scripts/figures/render-media.mjs`).
+
+## Colour
+
+| Token | Light | Use |
+| --- | --- | --- |
+| paper | `#f7f6f2` | page |
+| panel | `#edeee8` | figure and card panels |
+| ink | `#16201d` | text, dark bands |
+| muted | `#59645f` | secondary text |
+| rule | `#dfddd4` | hairlines |
+| accent | `#1f5c4f` | links, "fixed", the method being tested |
+| mark | `#c0702a` | the one thing a figure wants you to see |
+| quiet | `#b9c2bc` | background data |
+
+Dark mode tokens live in `app/globals.css`. One accent and one mark colour per
+figure, never more.
+
+## Type
+
+Instrument Serif (roman only, no italics) for names and headings. Manrope for
+everything else. Section heads carry a two-digit number (`01`, `02`).
+
+## Figures
+
+- Every project has one figure, drawn in SVG at 800 × 500 from
+  `data/figures/<project>.json`. `scripts/figures/extract.py` writes those files
+  from the project repos and records the repo, commit and source file.
+- Every figure sits in `FigureCard`: same panel, same magnifier, same caption,
+  same "Source data" link, on the home page and on the project page.
+- Marks that carry a value get a `data-tip` with a plain sentence. The card shows
+  it on hover. Keep tips factual and copied from the data.
+- Exported PNGs are 2400 × 1500.
+
+## Signature
+
+`components/MeasurementField.tsx`: noisy readings arrive and the 95% ellipse
+for the mean tightens. It is decoration with a point: every project asks how
+far to trust a measurement. It pauses on request and is static under reduced
+motion.
+
+## Motion
+
+Only scroll-driven reveals and the field. All motion sits behind
+`prefers-reduced-motion: no-preference` and `@supports (animation-timeline: view())`.
+
+## Words
+
+Plain language, short sentences, numbers copied from the repos. No em dashes.
+Project wording lives only in `lib/work.ts`.
+
+## Social images
+
+Share 2400 × 1260, GitHub 2560 × 1280, figures 2400 × 1500. Latest set:
+`/mnt/project-files/site-kit/` in the project workspace.

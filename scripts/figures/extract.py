@@ -80,8 +80,14 @@ for cid in sorted(expected):
     k = "same" if b == c else "fixed" if c == e else "broke" if b == e else "switched"
     counts[k] += 1
     codes.append("sfbw"["same fixed broke switched".split().index(k)])
-write("prediction-diff", "model-regression-forensics", [base + "policy.json", base + "predictions.csv"],
-      {"cases": len(codes), "counts": counts, "order": "case_id ascending", "codes": "".join(codes)})
+texts = json.loads((repos / "model-regression-forensics" / base / "case_inputs.json").read_text())
+changed = []
+for i, cid in enumerate(sorted(expected)):
+    if codes[i] != "s":
+        changed.append({"index": i, "text": texts[cid]["text"], "expected": expected[cid],
+                        "before": pred[cid]["baseline"], "after": pred[cid]["candidate"]})
+write("prediction-diff", "model-regression-forensics", [base + "policy.json", base + "predictions.csv", base + "case_inputs.json"],
+      {"cases": len(codes), "counts": counts, "order": "case_id ascending", "codes": "".join(codes), "changed": changed})
 
 # Navigation & Replay: per-frame stage time, original vs current code, on KITTI.
 path = "docs/assets/paired-benchmark/kitti-v0v2.json"

@@ -16,6 +16,7 @@ export const FIG_W = 800;
 export const FIG_H = 500;
 
 const fmt = (v: number, d = 1) => v.toFixed(d).replace("-", "−");
+const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
   return (
@@ -43,7 +44,8 @@ function CapsuleFigure({ label }: { label: string }) {
       {exams.map(e => {
         const cls = e.model > e.uniform + 1e-9 ? "fig-accent" : e.model < e.uniform - 1e-9 ? "fig-mark" : "fig-quiet";
         return (
-          <g key={e.exam} className={cls}>
+          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} episodes. Evenly spaced reached ${pct(e.uniform)}, chosen by model ${pct(e.model)}.`}>
+            <line className="fig-hit" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <line className="fig-line" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <circle className="fig-dot" cx={left} cy={y(e.uniform)} r="9" />
             <circle className="fig-dot" cx={right} cy={y(e.model)} r="9" />
@@ -85,7 +87,8 @@ function TrueMarginFigure({ label }: { label: string }) {
       {rows.map((r, i) => {
         const cy = top + i * step;
         return (
-          <g key={r.id}>
+          <g key={r.id} data-tip={`Anatomy ${r.id}: disagreement ${fmt(r.spread, 2)}, round-trip check ${fmt(r.ice, 2)}`}>
+            <rect className="fig-hit" x={x0 - 70} y={cy - step / 2} width={x1 - x0 + 80} height={step} />
             <text className="fig-text fig-small fig-muted" x={x0 - 22} y={cy + 6} textAnchor="end">{r.id.replace("aaa00", "#")}</text>
             <line className="fig-link" x1={x(Math.min(r.spread, r.ice))} x2={x(Math.max(r.spread, r.ice))} y1={cy} y2={cy} />
             <rect className="fig-ink fig-dot" x={x(r.ice) - 7} y={cy - 7} width="14" height="14" />
@@ -125,7 +128,8 @@ function BreathLensFigure({ label }: { label: string }) {
             <text className="fig-text fig-label" x="40" y={cy - 4}>{set.dataset}</text>
             <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{set.role}</text>
             {set.errors.map((e, j) => (
-              <circle key={j} className={`${held ? "fig-accent" : "fig-quiet"} fig-dot fig-soft`} cx={x(e)} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7" />
+              <circle key={j} className={`${held ? "fig-accent" : "fig-quiet"} fig-dot fig-soft`} cx={x(e)} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7"
+                data-tip={`${set.dataset} recording: average error ${e.toFixed(2)} breaths/min`} />
             ))}
             <line className="fig-ink fig-mean" x1={x(set.median)} x2={x(set.median)} y1={cy - 36} y2={cy + 36} />
             <text className="fig-text fig-small" x={x(set.median) + 8} y={cy - 30}>{set.median.toFixed(2)}</text>
@@ -142,18 +146,24 @@ function PredictionDiffFigure({ label }: { label: string }) {
   const codes = predictionDiff.codes;
   const ox = (FIG_W - cols * cell) / 2, oy = 78;
   const cls: Record<string, string> = { s: "fig-cell", f: "fig-accent", b: "fig-mark", w: "fig-ink" };
-  const changed: { x: number; y: number; c: string }[] = [];
-  const cells = [...codes].map((c, i) => {
+  const changed: { x: number; y: number; c: string; i: number }[] = [];
+  const detail = Object.fromEntries(predictionDiff.changed.map(c => [c.index, c]));
+  const kind: Record<string, string> = { f: "Fixed", b: "Newly wrong", w: "Wrong to wrong" };
+  // Unchanged answers are one path of small squares: 1,961 shapes as one element.
+  let same = "";
+  [...codes].forEach((c, i) => {
     const cx = ox + (i % cols) * (cell + gap), cy = oy + Math.floor(i / cols) * (cell + gap);
-    if (c !== "s") changed.push({ x: cx + cell / 2, y: cy + cell / 2, c });
-    return c === "s" ? <rect key={i} className="fig-cell" x={cx + 1} y={cy + 1} width={cell - 2} height={cell - 2} /> : null;
+    if (c !== "s") changed.push({ x: cx + cell / 2, y: cy + cell / 2, c, i });
+    else same += `M${(cx + 1).toFixed(1)} ${(cy + 1).toFixed(1)}h${cell - 2}v${cell - 2}h-${cell - 2}z`;
   });
+  const cells = <path className="fig-cell" d={same} />;
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">{codes.length.toLocaleString("en-CA")} test questions, same accuracy</text>
       {cells}
       {changed.map((p, i) => (
-        <g key={i} className={cls[p.c]}>
+        <g key={i} className={cls[p.c]} data-tip={`${kind[p.c]}. “${detail[p.i].text}” Expected ${detail[p.i].expected}. Before: ${detail[p.i].before}. After: ${detail[p.i].after}.`}>
+          <circle className="fig-hit" cx={p.x} cy={p.y} r="22" />
           <circle className="fig-ring" cx={p.x} cy={p.y} r="15" />
           <rect className="fig-dot" x={p.x - 5} y={p.y - 5} width="10" height="10" />
         </g>
@@ -178,11 +188,12 @@ function NavigationFigure({ label }: { label: string }) {
     { key: "preprocess", name: "prepare", cls: "fig-mark" },
     { key: "inference", name: "model", cls: "fig-quiet2" },
   ] as const;
-  const bar = (vals: typeof base, y: number) => {
+  const bar = (vals: typeof base, y: number, label: string) => {
     let at = 0;
     return stages.map(s => {
       const w = vals[s.key];
-      const r = <rect key={s.key} className={`${s.cls} fig-bar`} x={x(at)} y={y} width={x(at + w) - x(at) - 3} height="78" />;
+      const r = <rect key={s.key} className={`${s.cls} fig-bar`} x={x(at)} y={y} width={x(at + w) - x(at) - 3} height="78"
+        data-tip={`${label}: ${s.name} ${fmt(w, 1)} ms per frame`} />;
       at += w;
       return r;
     });
@@ -193,8 +204,8 @@ function NavigationFigure({ label }: { label: string }) {
       <text className="fig-text fig-title" x="40" y="52">Milliseconds per frame, by stage</text>
       <text className="fig-text fig-label" x="40" y="157">Original</text>
       <text className="fig-text fig-label" x="40" y="297">Current</text>
-      {bar(base, 110)}
-      {bar(cand, 250)}
+      {bar(base, 110, "Original")}
+      {bar(cand, 250, "Current")}
       <text className="fig-text fig-small fig-ink-text" x={x(base.decode) + 10} y="218">{fmt(base.preprocess)} ms</text>
       <text className="fig-text fig-small fig-ink-text" x={x(cand.decode) + 10} y="358">{fmt(cand.preprocess)} ms</text>
       <g className="fig-text fig-small">
