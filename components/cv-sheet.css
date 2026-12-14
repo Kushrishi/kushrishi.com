@@ -1,0 +1,62 @@
+/* Printable CV and résumé (US Letter; page size, margins and footer in @page cv).
+   Static Manrope instances: Chrome embeds a variable font as Type 3 outlines,
+   which print and copy less cleanly. app/fonts/cv/ holds 400, 600 and 700. */
+@font-face { font-family: "Manrope CV"; src: url("../app/fonts/cv/manrope-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Manrope CV"; src: url("../app/fonts/cv/manrope-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Manrope CV"; src: url("../app/fonts/cv/manrope-700.woff2") format("woff2"); font-weight: 700; }
+.sheet {
+  --sans: "Manrope CV", system-ui, sans-serif;
+  --ink: #16201d; --muted: #59645f; --rule: #dfddd4; --accent: #1f5c4f;
+  width: 7.3in; margin: 0 auto; padding: 0; background: #fff; color: var(--ink);
+  font: 400 9pt/1.42 var(--sans); font-variant-numeric: tabular-nums;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet { page: cv; }
+@page cv {
+  size: letter; margin: .6in .6in .7in;
+  @bottom-left { font: 400 7pt "Manrope CV", sans-serif; color: #59645f; vertical-align: top; padding-top: 10pt; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 400 7pt "Manrope CV", sans-serif; color: #59645f; vertical-align: top; padding-top: 10pt; }
+}
+.sheet a { color: inherit; text-decoration: none; }
+.sheet header { padding-bottom: 6pt; }
+.sheet h1 { font: 400 30pt/1 var(--display); letter-spacing: -.02em; margin: 0; }
+.sheet .contact { display: flex; flex-wrap: wrap; gap: 0 12pt; margin: 7pt 0 0; color: var(--muted); font-size: 8.5pt; }
+.sheet .contact a { color: var(--accent); }
+.sheet .interests { margin: 6pt 0 0; max-width: 6.4in; }
+.sheet section { margin-top: 11pt; }
+.sheet h2 {
+  font: 600 7.5pt/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  border-bottom: .5pt solid var(--rule); padding-bottom: 4pt; margin: 0 0 6pt; break-after: avoid;
+}
+.sheet h2 .n { color: var(--accent); margin-right: 7pt; letter-spacing: .06em; }
+.sheet .item { break-inside: avoid; }
+.sheet .item + .item { margin-top: 6.5pt; }
+.sheet .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+.sheet h3 { font: 700 9.5pt/1.35 var(--sans); margin: 0; }
+.sheet h3 .org { font-weight: 400; color: var(--muted); }
+.sheet p.org { margin: 0; color: var(--muted); }
+.sheet .date { color: var(--muted); font-size: 8.5pt; white-space: nowrap; }
+.sheet p { margin: 1.5pt 0 0; }
+.sheet ul { margin: 2pt 0 0; padding-left: 10pt; }
+.sheet li { padding-left: 1pt; }
+.sheet li::marker { color: var(--muted); }
+.sheet li + li { margin-top: 1.5pt; }
+.sheet ul.plain { list-style: none; padding: 0; margin: 0; }
+.sheet ul.plain li { padding: 0; }
+.sheet ul.years li { display: grid; grid-template-columns: 30pt 1fr; }
+.sheet ul.years .date { font-size: 9pt; }
+.sheet .project p strong, .sheet ul.plain strong { font-weight: 600; }
+.sheet .links { display: flex; flex-wrap: wrap; gap: 0 12pt; font-size: 8pt; color: var(--accent); margin-top: 2pt; }
+.sheet.resume { font-size: 9pt; }
+.sheet.resume section { margin-top: 10pt; }
+.sheet.resume .item + .item { margin-top: 5pt; }
+.sheet.resume a.date { color: var(--accent); font-size: 8pt; }
+
+@media screen {
+  body:has(.sheet) { background: #e7e6e1; }
+  .sheet { padding: .6in; width: 8.5in; box-sizing: border-box; margin: 1.5rem auto; box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
+}
+@media screen and (max-width: 8.6in) {
+  .sheet { width: auto; padding: 1.25rem; margin: 0; box-shadow: none; }
+  .sheet .line { flex-wrap: wrap; gap: 0 12pt; }
+}

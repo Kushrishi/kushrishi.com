@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
 
 const projects = [
   { title: "Capsule Review", path: "/research/capsule-review" },
@@ -166,6 +169,20 @@ test("notes publish an RSS feed that lists every note", async ({ page, request }
   const links = await page.locator("main li h2 a").evaluateAll(as => as.map(a => (a as HTMLAnchorElement).pathname));
   expect(links.length).toBeGreaterThan(0);
   for (const path of links) expect(xml).toContain(`<link>https://kushrishi.com${path}</link>`);
+});
+
+test("CV PDFs were rendered from the current CV data", async ({ page }) => {
+  // scripts/cv/render-pdf.mjs records a hash of the text each PDF was printed from.
+  // If this fails, a fact in lib/cv.ts or lib/work.ts changed: run `npm run cv` and commit the PDFs.
+  const rendered = JSON.parse(readFileSync(join(__dirname, "../../data/cv/rendered.json"), "utf8")) as Record<string, { route: string; sha256: string }>;
+  for (const { route, sha256 } of Object.values(rendered)) {
+    await page.goto(route);
+    const text = await page.evaluate(() => {
+      const main = document.querySelector("main.sheet") as HTMLElement;
+      return `${main.dataset.footer}\n${(main.textContent ?? "").replace(/\s+/g, " ").trim()}`;
+    });
+    expect(createHash("sha256").update(text).digest("hex"), `${route}: run npm run cv`).toBe(sha256);
+  }
 });
 
 test("CV downloads are served as PDFs", async ({ request }) => {

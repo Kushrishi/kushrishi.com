@@ -1,0 +1,14 @@
+{
+  "academic": {
+    "route": "/cv/pdf/academic",
+    "pdf": "/Kush-Rishi-Academic-CV.pdf",
+    "pages": 2,
+    "sha256": "ba9e307f35b620bea3220d0e9c469a3512b1f859c76626509af585e4ea1ecb69"
+  },
+  "resume": {
+    "route": "/cv/pdf/resume",
+    "pdf": "/Kush-Rishi-Engineering-Resume.pdf",
+    "pages": 1,
+    "sha256": "f61e5a85f5fa421d1431112fc8652e21d68a48b0c78c9475b3589e28ffb44129"
+  }
+}
