@@ -30,6 +30,7 @@ export default function Page() {
           body: (
             <>
               <p>Prediction Diff takes the saved answers from two versions of a classifier and lists every case that changed, sorted into fixed, newly wrong, or switched from one wrong answer to another. It then checks the limits a team sets for each group of cases, for example “no intent may lose more than 5 points”, and says whether the test data are big enough to show each limit was met.</p>
+              <p>It is not limited to classifiers. Anything with a pass or fail per case works the same way: a search query that does or does not find the right document, a chatbot answer a grader accepted or not, a test that passed or failed.</p>
               <p>It writes a single HTML report that opens offline, and it can stop a release in a CI pipeline. It never loads or runs a model.</p>
               <p>Given details about each case, it also searches every group those details define, such as “messages with a number in them”, for ones where the new version got worse. Searching many groups finds some that look worse by chance, so it uses an exact test with a correction that keeps the chance of any false alarm at 5%. In 1,000 simulated updates on real Banking77 messages where nothing truly got worse, a simple “accuracy fell by 5 points” rule flagged about 10 groups every time; this search flagged one in 1.4% of runs.</p>
               <Shot src="/projects/mrf-case-inspection-detail.png" width={1440} height={725}
@@ -45,6 +46,7 @@ export default function Page() {
             <>
               <p>I compared a banking-intent classifier with a compressed (INT8) copy of itself on the Banking77 test set. Both versions got 1,734 of 1,969 questions right. Underneath, 8 answers changed: 3 were fixed, 3 became wrong, and 2 moved from one wrong answer to another.</p>
               <p>The new version passed every limit on the raw numbers. But with only 7 to 37 test questions per intent, the data could not confirm any of the 77 per-intent limits. Only the overall limit could be shown met. A pass on raw accuracy said less than it appeared to.</p>
+              <p>On a public search benchmark (SciFact: 1,109 scientific claims and 5,183 paper abstracts), adding word stemming to a search engine raised the share of claims whose source paper came back in the top 10 from 80.7% to 83.0%, and the 21 claims it lost did not cluster in any group. Indexing only the first three sentences of each abstract cut it to 70.1%, and the losses gathered around papers whose key finding sits later in the abstract (<a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
             </>
           ),
         },
@@ -64,7 +66,7 @@ export default function Page() {
           title: "Try it",
           body: (
             <>
-              <p><a href="/examples/prediction-diff">Open Prediction Diff in your browser</a> and choose two files: the test cases with their correct labels, and each version’s answers. Python runs inside the page, so nothing is uploaded. Add a file of per-case details, such as source or length, and it also lists the groups of cases that got worse. <a href="/examples/mrf/report.html">Open the sample report</a> to see the Banking77 comparison above.</p>
+              <p><a href="/examples/prediction-diff">Open Prediction Diff in your browser</a> and choose two files: the test cases with their correct labels, and each version’s answers, or a single file of pass or fail outcomes. Python runs inside the page, so nothing is uploaded. Add a file of per-case details, such as source or length, and it also lists the groups of cases that got worse. <a href="/examples/mrf/report.html">Open the sample report</a> to see the Banking77 comparison above.</p>
               <p>On the command line, with Python 3.12 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .
 mrf-import examples/deployment_comparison/policy.json \\
