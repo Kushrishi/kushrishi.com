@@ -1,6 +1,6 @@
 # Kush Rishi
 
-I build open research software for medical images and physiological signals, and test how far each measurement can be trusted. I studied Geomatics Engineering at the University of Calgary and work as a GNSS Analyst at Xona Space Systems. This repository is the source for [kushrishi.com](https://kushrishi.com).
+I build open research software for medical images and physiological signals, and test how far each measurement can be trusted. The research is independent and separate from my job as a GNSS Analyst at Xona Space Systems. I studied Geomatics Engineering at the University of Calgary. This repository is the source for [kushrishi.com](https://kushrishi.com).
 
 [Website](https://kushrishi.com) · [How far to trust a number](https://kushrishi.com/trust) · [CV](https://kushrishi.com/cv) · [Notes](https://kushrishi.com/notes)
 

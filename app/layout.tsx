@@ -20,7 +20,7 @@ const instrument = localFont({
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
 const siteDescription =
-  "Kush Rishi builds open research software for medical images and physiological signals, and tests how far each measurement can be trusted. GNSS Analyst at Xona Space Systems.";
+  "Kush Rishi builds independent open research software for medical images and physiological signals, and tests how far each measurement can be trusted.";
 
 export const viewport: Viewport = {
   themeColor: [
