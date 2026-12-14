@@ -10,7 +10,7 @@ export default function Page() {
       languages={["Python", "SimpleITK", "elastix"]}
       links={[
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
-        { label: "Lung landmark result", href: `${repo}/blob/main/docs/open_lung_landmark_result.md` },
+        { label: "Lung landmark result", href: `${repo}/blob/main/docs/open_lung_elastix_result.md` },
       ]}
       cite="Rishi, K. (2026). TrueMargin: does registration disagreement predict spatial error? (Version 0.1.0) [Software and technical report]. https://github.com/Kushrishi/truemargin"
       sections={[
@@ -30,7 +30,7 @@ export default function Page() {
           body: (
             <>
               <p>A test bench that warps real prostate MRI scans by a known amount, so the true error is known at every point. A fixed set of nine registrations then tries to undo the warp. At sampled points I compare the true error with four warning signs: disagreement between the nine registrations, a round-trip check (map a point forward, map it back and see how far it lands from where it started), the leftover image difference, and how much the tissue appears to stretch.</p>
-              <p>I then moved to real lung CT scans with expert-placed landmarks, where the error is measured rather than simulated. The protocol for that study was fixed and published before any landmark error was computed.</p>
+              <p>I then moved to real lung CT scans with expert-placed landmarks, where the error is measured rather than simulated. I ran that study twice: first with my own simple registration, then with a published lung setup in elastix. Each protocol was fixed and published before any landmark error was computed.</p>
             </>
           ),
         },
@@ -41,7 +41,7 @@ export default function Page() {
             <>
               <p>With known warps, disagreement ranked the true error well in most anatomies, with a median correlation of 0.68 (1 would be a perfect ranking). In one anatomy it was close to zero. The simple round-trip check did about as well (0.72), and the study cannot say which is better.</p>
               <p>The more useful finding is where disagreement fails. At 39 of 1,500 sampled points, the nine registrations agreed closely and were still far off. A reviewer who trusted agreement would have been confidently wrong there.</p>
-              <p>On real lung CT landmarks the link was weaker but still there: a median correlation of 0.32 across 30 cases, positive in 23 of them. Again it showed no clear advantage over the round-trip check.</p>
+              <p>On real lung CT landmarks, the answer depended on how good the registration was. With my first, coarse registration the link was weak: a median correlation of 0.32. With the stronger elastix setup, the median landmark error fell from 7.2 to 3.3 mm, and disagreement ranked the error in every one of 29 cases, with a median of 0.61 (95% interval 0.56 to 0.70). The round-trip check did as well (0.67), so the simpler check is still the one to beat.</p>
             </>
           ),
         },
@@ -51,7 +51,8 @@ export default function Page() {
           body: (
             <ul>
               <li>The prostate results use synthetic warps, not real patient motion.</li>
-              <li>The registration used in the lung study is coarse (median error 7.4 mm, where published lung methods reach about 1 to 2 mm). A second study with a stronger, published lung setup is running under its own fixed protocol.</li>
+              <li>Even the stronger lung registration (median error 3.3 mm on Lung-DIR-QA, 1.4 mm on the five POPI cases) is not state of the art. The two largest scans ran out of memory and could not be scored.</li>
+              <li>Error radii from disagreement became usable at a 90% target on lung CT (median radius 9.3 mm), but not at 95%.</li>
               <li>Turning disagreement into an error radius in millimetres gave safe but often very wide bounds, up to 70.7 mm for one anatomy.</li>
               <li>The technical report has not been peer reviewed.</li>
             </ul>
@@ -65,16 +66,16 @@ export default function Page() {
               <p>Ranking study: TCIA Prostate Fused-MRI-Pathology, 10 anatomies with 3 random B-spline deformations each and 50 random points per case. The ensemble is nine SimpleITK B-spline registrations that vary the mutual-information bins and the optimizer tolerance. Correlations are computed within each anatomy first, so the 1,500 points are not treated as independent.</p>
               <div className="table-wrap" role="region" aria-label="Median correlation with known error" tabIndex={0}>
                 <table>
-                  <thead><tr><th>Warning sign</th><th className="num">Prostate MRI, known warps (10 anatomies)</th><th className="num">Lung CT landmarks (30 cases)</th></tr></thead>
+                  <thead><tr><th>Warning sign</th><th className="num">Prostate MRI, known warps (10 anatomies)</th><th className="num">Lung CT, first registration (30 cases)</th><th className="num">Lung CT, elastix (29 cases)</th></tr></thead>
                   <tbody>
-                    <tr><td>Disagreement between registrations</td><td className="num">0.68</td><td className="num">0.32</td></tr>
-                    <tr><td>Round-trip (inverse consistency)</td><td className="num">0.72</td><td className="num">0.45</td></tr>
-                    <tr><td>Leftover image difference</td><td className="num">0.29</td><td className="num">0.23</td></tr>
-                    <tr><td>Apparent stretching (Jacobian)</td><td className="num">0.17</td><td className="num">0.25</td></tr>
+                    <tr><td>Disagreement between registrations</td><td className="num">0.68</td><td className="num">0.32</td><td className="num">0.61</td></tr>
+                    <tr><td>Round-trip (inverse consistency)</td><td className="num">0.72</td><td className="num">0.45</td><td className="num">0.67</td></tr>
+                    <tr><td>Leftover image difference</td><td className="num">0.29</td><td className="num">0.23</td><td className="num">0.34</td></tr>
+                    <tr><td>Apparent stretching (Jacobian)</td><td className="num">0.17</td><td className="num">0.25</td><td className="num">0.25</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p>Median within-anatomy or within-case Spearman correlation with error. Paired intervals for disagreement minus round-trip include zero in both studies (−0.09 to 0.07 for prostate, −0.28 to 0.04 for lung). Lung data: Lung-DIR-QA (37,855 landmarks) and POPI (5 cases, median 0.48). Calibration used the NCI-ISBI 2013 prostate data with 30 anatomies to fit and 30 to test; at a 90% target the bounds covered 97.7% and 99.7% of points in the two MRI sources.</p>
+              <p>Median within-anatomy or within-case Spearman correlation with error. Paired intervals for disagreement minus round-trip include zero in every study (−0.09 to 0.07 for prostate, −0.28 to 0.04 and −0.05 to 0.01 for the two lung runs). Lung data: Lung-DIR-QA (37,855 and 36,941 landmarks) and POPI (5 cases; medians 0.48 and 0.50). The elastix run used the published Par0049 lung parameters with nine offset members. Calibration used the NCI-ISBI 2013 prostate data with 30 anatomies to fit and 30 to test; at a 90% target the bounds covered 97.7% and 99.7% of points in the two MRI sources.</p>
             </>
           ),
         },

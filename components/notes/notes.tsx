@@ -32,7 +32,7 @@ export const notes: Note[] = [
         <h2>Counting the evidence honestly</h2>
         <p>Each anatomy appears in three deformation cases, and each case contributes many sampled points. Treating 1,500 points or 30 cases as independent would make the evidence look far stronger than ten anatomies can support. That is why every summary above is computed per anatomy first.</p>
         <h2>What this does not show</h2>
-        <p>These are controlled deformations, not real patient motion, and the technical report has not been peer reviewed. A later test on real lung CT landmarks found a weaker link: a median within-case correlation of 0.32 across 30 cases, again with no clear difference from the round-trip check. The practical lesson is narrower: when you use agreement as a check, also look for places where everything agrees, and treat those as the ones to inspect, not skip.</p>
+        <p>These are controlled deformations, not real patient motion, and the technical report has not been peer reviewed. Later tests on real lung CT landmarks found that the link depends on the registration: a median within-case correlation of 0.32 with a coarse registration and 0.61 with a stronger, published one, again with no clear difference from the round-trip check. The practical lesson is narrower: when you use agreement as a check, also look for places where everything agrees, and treat those as the ones to inspect, not skip.</p>
       </>
     ),
   },

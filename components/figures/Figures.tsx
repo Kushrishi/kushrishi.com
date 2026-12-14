@@ -69,38 +69,40 @@ function CapsuleFigure({ label }: { label: string }) {
   );
 }
 
-/* TrueMargin: one row per anatomy, two warning signs. */
+/* TrueMargin: per-case correlation with real lung CT landmark error. */
 function TrueMarginFigure({ label }: { label: string }) {
-  const rows = [...truemargin.anatomies].sort((a, b) => b.spread - a.spread);
-  const x0 = 130, x1 = 760, lo = -0.2, hi = 1;
+  const x0 = 290, x1 = 760, lo = -0.4, hi = 1;
   const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
-  const top = 96, step = 32;
+  const rows = [
+    { key: "coarse", name: "Disagreement", sub: "first registration", cls: "fig-quiet", median: truemargin.median.coarse },
+    { key: "spread", name: "Disagreement", sub: "stronger registration", cls: "fig-accent", median: truemargin.median.spread },
+    { key: "ice", name: "Round-trip check", sub: "stronger registration", cls: "fig-ink", median: truemargin.median.ice },
+  ] as const;
+  const rowsY = [150, 270, 390];
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">How well each warning sign ranks the true error</text>
+      <text className="fig-text fig-title" x="40" y="52">How well each sign ranks real lung CT error, per case</text>
       {[0, 0.5, 1].map(v => (
         <g key={v}>
-          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={top - 18} y2={top + step * 9 + 18} />
-          <text className="fig-text fig-small fig-muted" x={x(v)} y={top + step * 9 + 46} textAnchor="middle">{fmt(v)}</text>
+          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={92} y2={440} />
+          <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{fmt(v)}</text>
         </g>
       ))}
-      {rows.map((r, i) => {
-        const cy = top + i * step;
+      {rows.map((row, i) => {
+        const cy = rowsY[i];
         return (
-          <g key={r.id} data-tip={`Anatomy ${r.id}: disagreement ${fmt(r.spread, 2)}, round-trip check ${fmt(r.ice, 2)}`}>
-            <rect className="fig-hit" x={x0 - 70} y={cy - step / 2} width={x1 - x0 + 80} height={step} />
-            <text className="fig-text fig-small fig-muted" x={x0 - 22} y={cy + 6} textAnchor="end">{r.id.replace("aaa00", "#")}</text>
-            <line className="fig-link" x1={x(Math.min(r.spread, r.ice))} x2={x(Math.max(r.spread, r.ice))} y1={cy} y2={cy} />
-            <rect className="fig-ink fig-dot" x={x(r.ice) - 7} y={cy - 7} width="14" height="14" />
-            <circle className="fig-accent fig-dot" cx={x(r.spread)} cy={cy} r="8.5" />
+          <g key={row.key}>
+            <text className="fig-text fig-label" x="40" y={cy - 4}>{row.name}</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{row.sub}</text>
+            {truemargin.cases.map((c, j) => (
+              <circle key={c.id} className={`${row.cls} fig-dot fig-soft`} cx={x(c[row.key])} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7"
+                data-tip={`Lung case ${c.id.replace("case", "")}: ${row.name.toLowerCase()} ${fmt(c[row.key], 2)}. Mean landmark error ${row.key === "coarse" ? c.error_before_mm : c.error_after_mm} mm.`} />
+            ))}
+            <line className="fig-ink fig-mean" x1={x(row.median)} x2={x(row.median)} y1={cy - 36} y2={cy + 36} />
+            <text className="fig-text fig-small" x={x(row.median) + 8} y={cy - 30}>{fmt(row.median, 2)}</text>
           </g>
         );
       })}
-      <text className="fig-text fig-small fig-muted" x={x0 - 22} y={top + step * 9 + 46} textAnchor="end">anatomy</text>
-      <g className="fig-text fig-small">
-        <circle className="fig-accent fig-dot" cx="150" cy="474" r="7.5" /><text x="166" y="480">disagreement between alignments</text>
-        <rect className="fig-ink fig-dot" x="540" y="467" width="13" height="13" /><text x="562" y="480">round-trip check</text>
-      </g>
     </Frame>
   );
 }

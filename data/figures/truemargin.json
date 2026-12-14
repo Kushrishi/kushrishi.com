@@ -1,61 +1,259 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "59acefb89cb48a186249f83d2c2f5c990775c66c",
+  "commit": "d55a0b68b4533acc61921ef408fb6cc763285194",
   "files": [
-   "research/M5_CHARACTERIZATION.json"
+   "results/open_lung_elastix/compare.json",
+   "results/open_lung_elastix/summary.json"
   ]
  },
- "anatomies": [
+ "cohort": "Lung-DIR-QA",
+ "landmarks": 36941,
+ "cases": [
   {
-   "id": "aaa0044",
-   "spread": 0.8804,
-   "ice": 0.7248
+   "id": "case1",
+   "coarse": 0.5668,
+   "spread": 0.5339,
+   "ice": 0.581,
+   "error_before_mm": 2.14,
+   "error_after_mm": 0.56
   },
   {
-   "id": "aaa0051",
-   "spread": 0.61,
-   "ice": 0.7158
+   "id": "case2",
+   "coarse": 0.2671,
+   "spread": 0.7791,
+   "ice": 0.7557,
+   "error_before_mm": 3.45,
+   "error_after_mm": 1.89
   },
   {
-   "id": "aaa0053",
-   "spread": 0.8902,
-   "ice": 0.9165
+   "id": "case3",
+   "coarse": -0.3292,
+   "spread": 0.4292,
+   "ice": 0.387,
+   "error_before_mm": 5.53,
+   "error_after_mm": 0.5
   },
   {
-   "id": "aaa0060",
-   "spread": 0.2244,
-   "ice": 0.2829
+   "id": "case4",
+   "coarse": 0.0171,
+   "spread": 0.8036,
+   "ice": 0.8082,
+   "error_before_mm": 6.91,
+   "error_after_mm": 6.83
   },
   {
-   "id": "aaa0064",
-   "spread": 0.7924,
-   "ice": 0.9064
+   "id": "case5",
+   "coarse": 0.3186,
+   "spread": 0.7759,
+   "ice": 0.8517,
+   "error_before_mm": 5.02,
+   "error_after_mm": 5.86
   },
   {
-   "id": "aaa0069",
-   "spread": 0.0334,
-   "ice": -0.0976
+   "id": "case6",
+   "coarse": -0.1407,
+   "spread": 0.5666,
+   "ice": 0.5385,
+   "error_before_mm": 10.51,
+   "error_after_mm": 0.64
   },
   {
-   "id": "aaa0071",
-   "spread": 0.7048,
-   "ice": 0.7951
+   "id": "case7",
+   "coarse": -0.3206,
+   "spread": 0.7162,
+   "ice": 0.7013,
+   "error_before_mm": 10.96,
+   "error_after_mm": 16.06
   },
   {
-   "id": "aaa0072",
-   "spread": 0.6634,
-   "ice": 0.5898
+   "id": "case8",
+   "coarse": 0.5846,
+   "spread": 0.6376,
+   "ice": 0.4247,
+   "error_before_mm": 14.07,
+   "error_after_mm": 1.05
   },
   {
-   "id": "aaa0086",
-   "spread": 0.7763,
-   "ice": 0.7832
+   "id": "case9",
+   "coarse": -0.1863,
+   "spread": 0.4609,
+   "ice": 0.6943,
+   "error_before_mm": 7.57,
+   "error_after_mm": 13.48
   },
   {
-   "id": "aaa0087",
-   "spread": 0.3048,
-   "ice": 0.3463
+   "id": "case10",
+   "coarse": 0.2002,
+   "spread": 0.4594,
+   "ice": 0.4274,
+   "error_before_mm": 5.6,
+   "error_after_mm": 0.54
+  },
+  {
+   "id": "case11",
+   "coarse": -0.1625,
+   "spread": 0.6451,
+   "ice": 0.673,
+   "error_before_mm": 9.16,
+   "error_after_mm": 14.41
+  },
+  {
+   "id": "case12",
+   "coarse": 0.484,
+   "spread": 0.5623,
+   "ice": 0.7273,
+   "error_before_mm": 16.2,
+   "error_after_mm": 18.06
+  },
+  {
+   "id": "case13",
+   "coarse": 0.3907,
+   "spread": 0.7977,
+   "ice": 0.8178,
+   "error_before_mm": 6.54,
+   "error_after_mm": 3.24
+  },
+  {
+   "id": "case14",
+   "coarse": 0.4629,
+   "spread": 0.5604,
+   "ice": 0.4813,
+   "error_before_mm": 7.74,
+   "error_after_mm": 0.98
+  },
+  {
+   "id": "case15",
+   "coarse": -0.1416,
+   "spread": 0.7829,
+   "ice": 0.5615,
+   "error_before_mm": 9.71,
+   "error_after_mm": 2.43
+  },
+  {
+   "id": "case16",
+   "coarse": -0.1835,
+   "spread": 0.698,
+   "ice": 0.7414,
+   "error_before_mm": 8.47,
+   "error_after_mm": 11.53
+  },
+  {
+   "id": "case17",
+   "coarse": 0.3221,
+   "spread": 0.6181,
+   "ice": 0.709,
+   "error_before_mm": 7.87,
+   "error_after_mm": 8.41
+  },
+  {
+   "id": "case18",
+   "coarse": 0.0892,
+   "spread": 0.3708,
+   "ice": 0.6239,
+   "error_before_mm": 22.02,
+   "error_after_mm": 7.78
+  },
+  {
+   "id": "case19",
+   "coarse": 0.6759,
+   "spread": 0.7229,
+   "ice": 0.7335,
+   "error_before_mm": 7.2,
+   "error_after_mm": 4.61
+  },
+  {
+   "id": "case20",
+   "coarse": 0.7767,
+   "spread": 0.5987,
+   "ice": 0.6818,
+   "error_before_mm": 12.58,
+   "error_after_mm": 5.91
+  },
+  {
+   "id": "case21",
+   "coarse": 0.4115,
+   "spread": 0.5798,
+   "ice": 0.6002,
+   "error_before_mm": 4.55,
+   "error_after_mm": 1.84
+  },
+  {
+   "id": "case22",
+   "coarse": 0.5262,
+   "spread": 0.4488,
+   "ice": 0.4754,
+   "error_before_mm": 3.37,
+   "error_after_mm": 1.22
+  },
+  {
+   "id": "case23",
+   "coarse": 0.0912,
+   "spread": 0.3827,
+   "ice": -0.173,
+   "error_before_mm": 9.06,
+   "error_after_mm": 7.15
+  },
+  {
+   "id": "case24",
+   "coarse": 0.5282,
+   "spread": 0.6124,
+   "ice": 0.698,
+   "error_before_mm": 7.5,
+   "error_after_mm": 3.32
+  },
+  {
+   "id": "case25",
+   "coarse": 0.4333,
+   "spread": 0.7106,
+   "ice": 0.5396,
+   "error_before_mm": 4.93,
+   "error_after_mm": 4.03
+  },
+  {
+   "id": "case26",
+   "coarse": 0.875,
+   "spread": 0.7356,
+   "ice": 0.7224,
+   "error_before_mm": 7.07,
+   "error_after_mm": 2.09
+  },
+  {
+   "id": "case27",
+   "coarse": 0.1023,
+   "spread": 0.6806,
+   "ice": 0.7321,
+   "error_before_mm": 6.27,
+   "error_after_mm": 3.55
+  },
+  {
+   "id": "case29",
+   "coarse": 0.5562,
+   "spread": 0.3333,
+   "ice": 0.5633,
+   "error_before_mm": 4.75,
+   "error_after_mm": 0.93
+  },
+  {
+   "id": "case30",
+   "coarse": 0.0004,
+   "spread": 0.5612,
+   "ice": 0.6615,
+   "error_before_mm": 4.1,
+   "error_after_mm": 1.36
   }
- ]
+ ],
+ "median": {
+  "coarse": 0.3186,
+  "spread": 0.6124,
+  "ice": 0.673
+ },
+ "spread_median_95": [
+  0.56,
+  0.7
+ ],
+ "error_median_mm": {
+  "before": 7.2,
+  "after": 3.32
+ }
 }

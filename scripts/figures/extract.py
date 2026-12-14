@@ -38,13 +38,26 @@ rows = [
 ]
 write("capsule", "capsule-review-public", [path], {"budget_percent": 10, "exams": rows})
 
-# TrueMargin: median within-anatomy Spearman correlation with known error.
-path = "research/M5_CHARACTERIZATION.json"
-m5 = json.loads((repos / "truemargin" / path).read_text())
-rows = sorted(m5["anatomy_order_by_sigma_rank_informativeness"], key=lambda r: r["patient"])
-write("truemargin", "truemargin", [path], {"anatomies": [
-    {"id": r["patient"], "spread": round(r["sigma_median_case_spearman"], 4), "ice": round(r["ice_median_case_spearman"], 4)}
-    for r in rows]})
+# TrueMargin: per-case Spearman correlation with real lung CT landmark error
+# (Lung-DIR-QA), first registration against the elastix backbone.
+paths = ["results/open_lung_elastix/compare.json", "results/open_lung_elastix/summary.json"]
+cmp_ = json.loads((repos / "truemargin" / paths[0]).read_text())["ldq"]
+summ = json.loads((repos / "truemargin" / paths[1]).read_text())["cohorts"]["ldq"]["primary"]
+cases = []
+for cid, c in sorted(cmp_["cases"].items(), key=lambda kv: int(kv[0].replace("case", ""))):
+    sig = summ["cases"][cid]["signals"]
+    cases.append({"id": cid, "coarse": round(c["baseline_spread_rho"], 4), "spread": round(c["elastix_spread_rho"], 4),
+                  "ice": round(sig["ice"]["rho"], 4), "error_before_mm": round(c["baseline_mean_error_mm"], 2),
+                  "error_after_mm": round(c["elastix_mean_error_mm"], 2)})
+acc = cmp_["accuracy_mean_error"]
+write("truemargin", "truemargin", paths, {
+    "cohort": "Lung-DIR-QA", "landmarks": summ["summary"]["landmarks"], "cases": cases,
+    "median": {"coarse": round(statistics.median(c["coarse"] for c in cases), 4),
+               "spread": round(summ["summary"]["spread_median_rho"], 4),
+               "ice": round(summ["summary"]["comparators"]["ice"]["median_rho"], 4)},
+    "spread_median_95": [round(v, 2) for v in summ["summary"]["spread_median_rho_95"]],
+    "error_median_mm": {"before": round(acc["baseline_median_case_mean_error_mm"], 2), "after": round(acc["elastix_median_case_mean_error_mm"], 2)},
+})
 
 # BreathLens: per-record mean absolute error of the hybrid estimator, 64 s windows.
 def record_errors(name):
