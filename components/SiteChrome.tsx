@@ -18,6 +18,7 @@ export function Header({ guideAnchor }: { guideAnchor?: GuideAnchorId } = {}) {
       <nav aria-label="Primary navigation">
         <Link href="/#work">Work</Link>
         <Link href="/#about">About</Link>
+        <Link href="/notes">Notes</Link>
         <Link href="/cv">Academic CV</Link>
         <a href="#contact">Contact</a>
       </nav>
@@ -54,6 +55,8 @@ export function Footer() {
             <a href="https://github.com/Kushrishi">GitHub</a>
             <a href="https://orcid.org/0009-0005-5799-1268">ORCID</a>
             <Link href="/cv">Academic CV</Link>
+            <Link href="/notes">Notes</Link>
+            <a href="/notes/feed.xml">RSS</a>
             <a href="/audio/NOTICE.txt">Music credits</a>
           </nav>
           <details>

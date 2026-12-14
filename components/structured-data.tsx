@@ -1,4 +1,5 @@
 import { atlasProjects, type AtlasProjectId } from "./atlas/projects";
+import { notesByDate, type Note } from "./notes/notes";
 
 // One identity record feeds every page's JSON-LD, so search engines and
 // citation tools see the same person, profiles and affiliations everywhere.
@@ -145,6 +146,57 @@ export function projectGraph(id: AtlasProjectId, stack: string, links: { label: 
         about: { "@id": `${page}#software` },
         author: byPerson,
         breadcrumb: breadcrumbs([["Selected work", `/#${project.anchor}`], [project.title, project.href]]),
+      },
+      person,
+      website,
+    ],
+  };
+}
+
+export function notesIndexGraph() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${SITE}/notes#blog`,
+        url: `${SITE}/notes`,
+        name: "Kush Rishi, Notes",
+        author: byPerson,
+        isPartOf: { "@id": WEBSITE_ID },
+        blogPost: notesByDate.map(note => ({ "@id": `${SITE}/notes/${note.slug}#post` })),
+      },
+      person,
+      website,
+    ],
+  };
+}
+
+export function noteGraph(note: Note) {
+  const url = `${SITE}/notes/${note.slug}`;
+  const project = atlasProjects[note.project];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        url,
+        mainEntityOfPage: url,
+        headline: note.title,
+        description: note.description,
+        datePublished: note.published,
+        author: byPerson,
+        publisher: byPerson,
+        isPartOf: { "@id": `${SITE}/notes#blog` },
+        about: { "@id": `${SITE}${project.href}#software` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        breadcrumb: breadcrumbs([["Notes", "/notes"], [note.title, `/notes/${note.slug}`]]),
       },
       person,
       website,

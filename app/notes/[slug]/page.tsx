@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Header, Footer } from "@/components/SiteChrome";
+import { JsonLd, noteGraph } from "@/components/structured-data";
+import { notes, formatNoteDate } from "@/components/notes/notes";
+import { atlasProjects } from "@/components/atlas/projects";
+import styles from "@/components/notes/Notes.module.css";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return notes.map(note => ({ slug: note.slug }));
+}
+
+function find(slug: string) {
+  return notes.find(note => note.slug === slug);
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const note = find((await params).slug);
+  if (!note) return {};
+  const title = `${note.title} | Kush Rishi`;
+  const url = `/notes/${note.slug}`;
+  return {
+    title,
+    description: note.description,
+    alternates: { canonical: url, types: { "application/rss+xml": [{ url: "/notes/feed.xml", title: "Kush Rishi, Notes" }] } },
+    openGraph: { title, description: note.description, url, type: "article", publishedTime: note.published, authors: ["https://kushrishi.com/"] },
+    twitter: { card: "summary_large_image", title, description: note.description },
+  };
+}
+
+export default async function NotePage({ params }: { params: Promise<{ slug: string }> }) {
+  const note = find((await params).slug);
+  if (!note) notFound();
+  const project = atlasProjects[note.project];
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <JsonLd data={noteGraph(note)} />
+      <Header />
+      <main id="main" className={styles.page}>
+        <p className={styles.label}><Link href="/notes">Notes</Link></p>
+        <article>
+          <h1 className={styles.title}>{note.title}</h1>
+          <p className={styles.meta}>Kush Rishi · <time dateTime={note.published}>{formatNoteDate(note.published)}</time> · From <Link href={project.href}>{project.title}</Link></p>
+          <div className={styles.article}>{note.body}</div>
+        </article>
+        <nav className={styles.footer} aria-label="Related">
+          <Link href={project.href}>Read the full {project.title} study</Link>
+          <a href={project.code}>Code and data records</a>
+          <Link href="/notes">All notes</Link>
+        </nav>
+      </main>
+      <Footer />
+    </>
+  );
+}
