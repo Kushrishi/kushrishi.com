@@ -51,7 +51,25 @@ Only scroll-driven reveals and the field. All motion sits behind
 ## Words
 
 Plain language, short sentences, numbers copied from the repos. No em dashes.
-Project wording lives only in `lib/work.ts`.
+Project wording lives only in `lib/work.ts`; GitHub READMEs, the profile README
+and the LinkedIn kit copy it word for word.
+
+- **Questions are questions.** Every `question` in `lib/work.ts` ends in a
+  question mark (a browser test checks this).
+- **One number, one form.** A result keeps the same digits everywhere it
+  appears: 49.4%, not 49% on one page and 49.35% on another. Use the precision
+  of the repository's results table.
+- **One term per idea.** Capsule Review: *bleeding run* (a stretch of images
+  labelled as blood, not a confirmed lesion). TrueMargin: *registration* for the
+  method, *aligning two scans* the first time it is explained, *round-trip check*
+  for inverse consistency. Navigation & Replay: *image preparation*, *original
+  code* and *new code*. BreathLens: *pulse oximeter* or *fingertip pulse sensor*,
+  *90% range* for a single reading, *95% interval* for a study result.
+- **Canadian spelling.** colour, centre, labelled, favour, licence (noun), and
+  -ize endings (randomized, normalized). A browser test catches the common slips.
+- **Sound like a person.** Say what was done and what was found. Avoid stock
+  words that read as generated (delve, leverage, robust, seamless, crucial,
+  furthermore, honest); the test list is in `tests/browser/site.spec.ts`.
 
 ## Social images
 

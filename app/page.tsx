@@ -10,9 +10,10 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
+  { when: "Dec 2026", what: "TrueMargin: ran the lung CT landmark study with a pretrained AI registration. Its disagreement ranked error better than the round-trip check, 0.66 against 0.51.", href: "/research/truemargin" },
+  { when: "Dec 2026", what: "BreathLens: every reading now comes with a 90% range, tested once on 93 held-out patients. There is also a version that runs on a phone camera.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: repeated the lung CT landmark study with a stronger registration. Error fell from 7.2 to 3.3 mm and disagreement ranked it in all 29 cases.", href: "/research/truemargin" },
-  { when: "Dec 2026", what: "BreathLens: tested on three public datasets, including 35 surgical recordings held out until the method was fixed.", href: "/research/breathlens" },
-  { when: "Dec 2026", what: "Navigation & Replay: reran the speed test on public KITTI data with 40 randomised pairs and exact confidence intervals.", href: "/projects/navigation-replay" },
+  { when: "Dec 2026", what: "Navigation & Replay: reran the speed test on public KITTI data with 40 randomized pairs and exact confidence intervals.", href: "/projects/navigation-replay" },
   { when: "June 2026", what: "Joined Xona Space Systems as a GNSS Analyst, and graduated from the University of Calgary with distinction." },
 ];
 

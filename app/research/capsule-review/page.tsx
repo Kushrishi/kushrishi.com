@@ -20,7 +20,7 @@ export default function Page() {
           body: (
             <>
               <p>In capsule endoscopy a patient swallows a pill-sized camera that takes tens of thousands of images on its way through the gut. A doctor has to review them, and most images show nothing of interest. A common idea is to let a model score each image and show the reviewer only the most suspicious ones.</p>
-              <p>The catch is how you count success. A model can fill a short list with many near-identical images from one bleeding episode and miss a second episode entirely. So I counted episodes reached, not images kept.</p>
+              <p>The catch is how you count success. A model can fill a short list with near-identical images from one stretch of bleeding and miss a second stretch entirely. So I counted bleeding runs reached, not images kept. A run is a stretch of consecutive images labelled as blood in the dataset.</p>
             </>
           ),
         },
@@ -43,8 +43,8 @@ export default function Page() {
           body: (
             <>
               <p>I fixed the comparison before looking at the results: with room for 10% of each examination’s images, compare picking the highest-scoring image in each stretch of the video against picking evenly spaced images.</p>
-              <p>On ten examinations from the public Galar dataset (163,161 images), six contained bleeding episodes. Picking by score reached 49.35% of episodes on average. Evenly spaced picking reached 50.62%. Score did better in two examinations, worse in two and tied in two.</p>
-              <p>A second result is clearer. Ranking purely by highest score found nearly twice as many bleeding images (305 against 170) but reached fewer than half as many separate episodes (28 against 63 of 154). Counting images would have told the opposite story.</p>
+              <p>On ten examinations from the public Galar dataset (163,161 images), six contained bleeding runs. Picking by score reached 49.4% of runs on average. Evenly spaced picking reached 50.6%. Score did better in two examinations, worse in two and tied in two.</p>
+              <p>A second result is clearer. Ranking purely by highest score found nearly twice as many bleeding images (305 against 170) but reached fewer than half as many separate runs (28 against 63 of 154). Counting images would have told the opposite story.</p>
             </>
           ),
         },
@@ -54,7 +54,7 @@ export default function Page() {
           body: (
             <ul>
               <li>Six examinations are too few to tell the two methods apart. The 95% interval for the difference runs from −11.5 to +9.0 percentage points. That is not evidence that they perform the same.</li>
-              <li>An episode here is a run of consecutive images labelled positive in the dataset, not a confirmed lesion.</li>
+              <li>A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion.</li>
               <li>Nothing here measures whether a doctor would read faster or miss less. I have not tested the viewer with new users.</li>
               <li>This is research software, not a medical device.</li>
             </ul>
@@ -63,7 +63,7 @@ export default function Page() {
         {
           id: "next",
           title: "What comes next",
-          body: <p>A detector aimed at short bleeding episodes, developed on examinations 1 to 60, followed by one test fixed in advance on examinations 61 to 80. The dataset authors reserve those twenty as a test set, and I have not used their labels.</p>,
+          body: <p>A detector aimed at short bleeding runs, developed on examinations 1 to 60, followed by one test fixed in advance on examinations 61 to 80. The dataset authors reserve those twenty as a test set, and I have not used their labels.</p>,
         },
         {
           id: "try",
@@ -85,11 +85,11 @@ capsule-review --data-dir ./demo-workspace serve`}</pre>
           title: "Details",
           body: (
             <>
-              <p>Each method saw the same number of images per examination. “By score” took the highest-scoring image from each equal-length chronological bin, using a compact CNN fixed before the evaluation data were inspected. “Evenly spaced” took the bin midpoints. An episode counts as reached when at least one chosen image falls inside it. Each examination counts equally in the mean, as specified in the analysis plan.</p>
-              <div className="table-wrap" role="region" aria-label="Images found against episodes reached" tabIndex={0}>
+              <p>Each method saw the same number of images per examination. “By score” took the highest-scoring image from each equal-length chronological bin, using a compact CNN fixed before the evaluation data were inspected. “Evenly spaced” took the bin midpoints. A run counts as reached when at least one chosen image falls inside it. Each examination counts equally in the mean, as specified in the analysis plan.</p>
+              <div className="table-wrap" role="region" aria-label="Images found against runs reached" tabIndex={0}>
                 <table>
                   <caption className="visually-hidden">Pooled over all ten examinations at a 10% budget</caption>
-                  <thead><tr><th>Pooled, 10% of images</th><th className="num">Bleeding images found</th><th className="num">Episodes reached</th></tr></thead>
+                  <thead><tr><th>Pooled, 10% of images</th><th className="num">Bleeding images found</th><th className="num">Runs reached</th></tr></thead>
                   <tbody>
                     <tr><td>Evenly spaced</td><td className="num">170</td><td className="num">63 of 154</td></tr>
                     <tr><td>Highest score overall</td><td className="num">305</td><td className="num">28 of 154</td></tr>

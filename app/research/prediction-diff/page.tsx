@@ -53,7 +53,7 @@ export default function Page() {
           title: "What it does not show",
           body: (
             <ul>
-              <li>The tool shows which answers changed, not why. A separate study, using two constructed benchmarks, found that simple label overlap pointed to a planted training change as well as or better than gradient-based methods. Two benchmarks are too few to generalise.</li>
+              <li>The tool shows which answers changed, not why. A separate study, using two constructed benchmarks, found that simple label overlap pointed to a planted training change as well as or better than gradient-based methods. Two benchmarks are too few to generalize from.</li>
               <li>The limits are engineering choices. The statistics only say whether the test data can support them.</li>
               <li>The method is not peer reviewed.</li>
             </ul>

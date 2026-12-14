@@ -44,7 +44,7 @@ function CapsuleFigure({ label }: { label: string }) {
       {exams.map(e => {
         const cls = e.model > e.uniform + 1e-9 ? "fig-accent" : e.model < e.uniform - 1e-9 ? "fig-mark" : "fig-quiet";
         return (
-          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} episodes. Evenly spaced reached ${pct(e.uniform)}, chosen by model ${pct(e.model)}.`}>
+          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} bleeding runs. Evenly spaced reached ${pct(e.uniform)}, chosen by model ${pct(e.model)}.`}>
             <line className="fig-hit" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <line className="fig-line" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <circle className="fig-dot" cx={left} cy={y(e.uniform)} r="9" />
@@ -59,7 +59,7 @@ function CapsuleFigure({ label }: { label: string }) {
       <text className="fig-text fig-label" x={left} y={462} textAnchor="middle">Evenly spaced</text>
       <text className="fig-text fig-label" x={right} y={462} textAnchor="middle">Chosen by model</text>
       <text className="fig-text fig-small fig-muted" x={right + 46} y={y(mean("model")) + 7}>mean</text>
-      <text className="fig-text fig-title" x="40" y="52">Bleeding episodes reached with 10% of images</text>
+      <text className="fig-text fig-title" x="40" y="52">Bleeding runs reached with 10% of images</text>
       <g className="fig-text fig-small">
         <circle className="fig-accent fig-dot" cx="600" cy="170" r="8" /><text x="618" y="177">model higher</text>
         <circle className="fig-mark fig-dot" cx="600" cy="210" r="8" /><text x="618" y="217">model lower</text>
@@ -179,7 +179,7 @@ function PredictionDiffFigure({ label }: { label: string }) {
   );
 }
 
-/* Navigation & Replay: stage time per frame, original against current code. */
+/* Navigation & Replay: stage time per frame, original against new code. */
 function NavigationFigure({ label }: { label: string }) {
   const x0 = 220, x1 = 740;
   const base = navigation.ms_per_frame.baseline, cand = navigation.ms_per_frame.candidate;
@@ -205,9 +205,9 @@ function NavigationFigure({ label }: { label: string }) {
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">Milliseconds per frame, by stage</text>
       <text className="fig-text fig-label" x="40" y="157">Original</text>
-      <text className="fig-text fig-label" x="40" y="297">Current</text>
+      <text className="fig-text fig-label" x="40" y="297">New</text>
       {bar(base, 110, "Original")}
-      {bar(cand, 250, "Current")}
+      {bar(cand, 250, "New")}
       <text className="fig-text fig-small fig-ink-text" x={x(base.decode) + 10} y="218">{fmt(base.preprocess)} ms</text>
       <text className="fig-text fig-small fig-ink-text" x={x(cand.decode) + 10} y="358">{fmt(cand.preprocess)} ms</text>
       <g className="fig-text fig-small">
@@ -215,7 +215,7 @@ function NavigationFigure({ label }: { label: string }) {
         <rect className="fig-mark fig-dot" x="170" y="425" width="13" height="13" /><text x="192" y="438">prepare image</text>
         <rect className="fig-quiet2 fig-dot" x="365" y="425" width="13" height="13" /><text x="387" y="438">run model</text>
       </g>
-      <text className="fig-text fig-small fig-muted" x="40" y="482">Prepare step {fmt(red.median_reduction_percent, 0)}% faster · outputs identical in all {navigation.pairs * 2} runs</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="482">Prepare step {fmt(red.median_reduction_percent, 1)}% faster · outputs identical in all {navigation.pairs * 2} runs</text>
     </Frame>
   );
 }

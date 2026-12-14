@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "8041beff0f716e9932c5dab2b28eb47fe2cc9cca",
+  "commit": "06ec408e836290b2d3cb2f8c21cbb40badc0ed10",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
@@ -48,7 +48,7 @@
     "The same cases were analysed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -84,7 +84,83 @@
    "limits": [
     "The interval rules out a large advantage either way, not a small one"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_elastix_result.md"
+  },
+  {
+   "id": "lung-ai-registration",
+   "question": "With a pretrained AI registration, does disagreement beat the round-trip check?",
+   "status": "shown",
+   "answer": "Yes, with this network. Using the uniGradICON foundation model, disagreement ranked landmark error better than mapping each point there and back, and was positive in all 30 cases.",
+   "measure": "median paired difference in correlation, disagreement minus round-trip check",
+   "unit": "",
+   "value": {
+    "value": 0.15,
+    "text": "0.15"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "case bootstrap, 10,000 resamples",
+    "low": {
+     "value": 0.08,
+     "text": "0.08"
+    },
+    "high": {
+     "value": 0.18,
+     "text": "0.18"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 expert landmarks; the network was used as published, without retraining or tuning",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "The network is trained to be inverse consistent, which may make its round-trip check less informative; with elastix the two signals were level",
+    "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
+    "Ranking is not accuracy"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_learned_result.md"
+  },
+  {
+   "id": "lung-trained-combination",
+   "question": "Does a trained model of all the signals beat disagreement alone?",
+   "status": "unclear",
+   "answer": "Not established. A random forest trained on half the cases ranked error slightly better than disagreement alone on the other half, but the interval includes no gain. It did estimate the error in millimetres better than a fixed guess.",
+   "measure": "median paired difference in correlation on held-out cases, forest minus disagreement (uniGradICON registration)",
+   "unit": "",
+   "value": {
+    "value": 0.04,
+    "text": "0.04"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "case bootstrap, 10,000 resamples",
+    "low": {
+     "value": -0.01,
+     "text": "−0.01"
+    },
+    "high": {
+     "value": 0.12,
+     "text": "0.12"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "15 even-numbered Lung-DIR-QA cases held out from training; the forest was trained on the 15 odd-numbered cases",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "With elastix registration the forest did beat both disagreement and the round-trip check, by about 0.05, but that analysis was not blind",
+    "Five hand-made features; not the published models of Sokooti et al.",
+    "Trained and tested on one dataset"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/open_lung_learned_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -120,7 +196,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -157,7 +233,7 @@
     "Coverage was checked only on synthetic warps",
     "Not tested on real landmarks"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/06ec408e836290b2d3cb2f8c21cbb40badc0ed10/docs/m6_phase_b_evaluation_result.md"
   }
  ]
 }
