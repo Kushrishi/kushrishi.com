@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/model-regression-forensics",
-  "commit": "f5dc57842fe7c04344a971d863e7f163e59f9d61",
+  "commit": "f4698b0133c137b85fed5b878cd1d0f4dfe1cfed",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Prediction Diff",
  "nextCheck": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
- "report": "https://github.com/Kushrishi/model-regression-forensics/blob/f5dc57842fe7c04344a971d863e7f163e59f9d61/trust/README.md",
+ "report": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/trust/README.md",
  "claims": [
   {
    "id": "overall-limit",
@@ -46,7 +46,7 @@
     "One model and one kind of update",
     "Treats test cases as independent"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f5dc57842fe7c04344a971d863e7f163e59f9d61/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/deployment-comparison.md"
   },
   {
    "id": "per-intent-limits",
@@ -69,7 +69,7 @@
    "limits": [
     "Says the test set is too small to tell, not that any intent got worse"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f5dc57842fe7c04344a971d863e7f163e59f9d61/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/deployment-comparison.md"
   },
   {
    "id": "false-alarms",
@@ -93,7 +93,7 @@
     "The candidate model is simulated",
     "Groups come from five metadata columns derived from the text"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f5dc57842fe7c04344a971d863e7f163e59f9d61/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/find-regressed-groups.md"
   },
   {
    "id": "detection",
@@ -116,7 +116,7 @@
    "limits": [
     "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f5dc57842fe7c04344a971d863e7f163e59f9d61/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/find-regressed-groups.md"
   }
  ]
 }

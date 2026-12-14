@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "6c374643a4a4f7a0169fdb77b0edc5696f8be345",
+  "commit": "37c091bcb178019794956870a825677802eca6a7",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "BreathLens",
  "nextCheck": "Give each reading its own 90% range, calibrated on CapnoBase and BIDMC and tested once on fresh VitalDB cases, then test on phone-camera recordings with a breathing reference.",
- "report": "https://github.com/Kushrishi/breathlens/blob/6c374643a4a4f7a0169fdb77b0edc5696f8be345/trust/README.md",
+ "report": "https://github.com/Kushrishi/breathlens/blob/37c091bcb178019794956870a825677802eca6a7/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/6c374643a4a4f7a0169fdb77b0edc5696f8be345/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/37c091bcb178019794956870a825677802eca6a7/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -83,7 +83,7 @@
    "limits": [
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/6c374643a4a4f7a0169fdb77b0edc5696f8be345/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/37c091bcb178019794956870a825677802eca6a7/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -119,7 +119,7 @@
    "limits": [
     "35 recordings cannot rule out a difference of up to about 1 breath per minute"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/6c374643a4a4f7a0169fdb77b0edc5696f8be345/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/37c091bcb178019794956870a825677802eca6a7/docs/benchmark.md"
   }
  ]
 }

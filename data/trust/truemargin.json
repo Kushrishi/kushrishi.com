@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "ad2907897173b422ecc91953f4fecaca7591bd48",
+  "commit": "8041beff0f716e9932c5dab2b28eb47fe2cc9cca",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
@@ -48,7 +48,7 @@
     "The same cases were analysed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -84,7 +84,7 @@
    "limits": [
     "The interval rules out a large advantage either way, not a small one"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/open_lung_elastix_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -120,7 +120,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -157,7 +157,7 @@
     "Coverage was checked only on synthetic warps",
     "Not tested on real landmarks"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/8041beff0f716e9932c5dab2b28eb47fe2cc9cca/docs/m6_phase_b_evaluation_result.md"
   }
  ]
 }

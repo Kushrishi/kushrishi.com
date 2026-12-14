@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/autonomy-simulation-lab",
-  "commit": "6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3",
+  "commit": "046c5afa8970cbea3791e88d434aa52c439177fc",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Navigation & Replay",
  "nextCheck": "Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.",
- "report": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3/trust/README.md",
+ "report": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/046c5afa8970cbea3791e88d434aa52c439177fc/trust/README.md",
  "claims": [
   {
    "id": "preprocessing-speed",
@@ -46,7 +46,7 @@
     "One host, one model (MobileNetV2), one recording",
     "Apple silicon and other machines are untested"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/046c5afa8970cbea3791e88d434aa52c439177fc/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "whole-run-speed",
@@ -82,7 +82,7 @@
    "limits": [
     "Whole-run gains depend on the model and machine"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/046c5afa8970cbea3791e88d434aa52c439177fc/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "untouched-stage",
@@ -118,7 +118,7 @@
    "limits": [
     "Rules out large drift during the runs, not every kind of host effect"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/046c5afa8970cbea3791e88d434aa52c439177fc/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "open-workload",
@@ -154,7 +154,7 @@
    "limits": [
     "Synthetic images only stand in for timing, not for content"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/6c5c95487a5b20fa90cd3f6ebce6c0c943051dd3/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/046c5afa8970cbea3791e88d434aa52c439177fc/native/PAIRED_BENCHMARK.md"
   }
  ]
 }
