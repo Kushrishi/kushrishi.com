@@ -61,6 +61,7 @@ export default function Page() {
           title: "Try it",
           body: (
             <>
+              <p><a href="/breathe">Try it with your phone camera</a>: rest a fingertip on the back camera and light for about a minute and get your breathing rate with a 90% range. It runs on the phone and uploads nothing. A breathing guide lets you check the reading against a known rate. On hospital signals made to look like a phone camera the range held the true rate 84% of the time, not 90%, and it has not yet been tested on real phones against a breathing sensor (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md">how it was tested</a>).</p>
               <p><a href="/examples/breathlens">Run it on your own recording</a>: choose a CSV of pulse oximeter samples and get the breathing rate for each minute, with the evidence behind each one. It runs in your browser and uploads nothing. Or press “Try a public recording” to see it beside the hospital reference.</p>
               <p><a href="/examples/breathlens/modulation-lab.html">The worked example</a> walks through one minute where the reading was held back. On the command line, with Python 3.11 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .

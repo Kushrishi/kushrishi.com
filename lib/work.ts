@@ -74,7 +74,7 @@ export const work: Work[] = [
     finding:
       "On 35 surgical recordings it never saw during development, the median error was 1.9 breaths per minute, with a reading in every window.",
     code: "https://github.com/Kushrishi/breathlens",
-    demo: { href: "/examples/breathlens", label: "Try it on your recording" },
+    demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
       alt: "Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.",
       caption:
