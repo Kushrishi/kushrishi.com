@@ -3,6 +3,7 @@ import { test, expect, type Page, type TestInfo } from "@playwright/test";
 const routes = [
   "/", "/cv", "/research/capsule-review", "/research/truemargin",
   "/research/prediction-diff", "/projects/navigation-replay",
+  "/notes", "/notes/agreement-is-not-accuracy",
 ];
 
 async function documentScrollObservations(page: Page) {
@@ -108,11 +109,11 @@ async function checkHeaderReflow(page: Page, testInfo: TestInfo, name: string, c
   // The integrated guide adds a distinct Ask Kush control while retaining Search.
   // Assert every accessible label so a missing, duplicated or renamed control fails.
   const expectedControls = [
-    "Kush Rishi, home", "Work", "About", "Academic CV", "Contact",
+    "Kush Rishi, home", "Work", "About", "Notes", "Academic CV", "Contact",
     "Colour theme", "Sound", "Search portfolio", "Ask Kush",
   ];
   if (JSON.stringify(layout.controls.map(control => control.label)) !== JSON.stringify(expectedControls))
-    failures.push("Header controls do not match the nine expected accessible labels");
+    failures.push("Header controls do not match the ten expected accessible labels");
   layout.controls.forEach((control, index) => {
     if (!contained(control.bounds, layout.header)) failures.push(`${control.label} escapes the header`);
     if (control.textLines.some(line => line.left < control.bounds.left - .01 || line.right > control.bounds.right + .01))

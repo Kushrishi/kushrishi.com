@@ -9,6 +9,9 @@ const routes = [
   "/research/truemargin",
   "/research/prediction-diff",
   "/projects/navigation-replay",
+  "/notes",
+  "/notes/agreement-is-not-accuracy",
+  "/notes/frames-are-not-findings",
 ];
 test("unknown routes show a branded, noindex 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
@@ -473,4 +476,20 @@ test("every route publishes one linked identity in structured data", async ({ re
   expect(llms.headers()["content-type"]).toContain("text/plain");
   const text = await llms.text();
   for (const route of routes.slice(2)) expect(text).toContain(`https://kushrishi.com${route}`);
+});
+
+test("notes publish an RSS feed that lists every note", async ({ page, request }) => {
+  const feed = await request.get("/notes/feed.xml");
+  expect(feed.status()).toBe(200);
+  expect(feed.headers()["content-type"]).toContain("application/rss+xml");
+  const xml = await feed.text();
+  await page.goto("/notes");
+  await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute("href", /\/notes\/feed\.xml$/);
+  const links = await page.locator("main li h2 a").evaluateAll(anchors => anchors.map(anchor => (anchor as HTMLAnchorElement).pathname));
+  expect(links.length).toBeGreaterThan(0);
+  for (const path of links) {
+    expect(xml).toContain(`<link>https://kushrishi.com${path}</link>`);
+    const note = await request.get(path);
+    expect(note.status()).toBe(200);
+  }
 });
