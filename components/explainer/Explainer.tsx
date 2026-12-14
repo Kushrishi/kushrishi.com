@@ -15,6 +15,8 @@ import { ErrorFigure, MarginFigure, ScatterFigure, TriageFigure } from "./DataFi
 const repo = "https://github.com/Kushrishi/truemargin";
 const int = (n: number) => n.toLocaleString("en-US");
 const f = (v: number, d: number) => v.toFixed(d);
+// Signed, with a real minus sign, for interval ends that can fall below zero.
+const fs = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2));
 const med = (values: number[]) => {
   const s = [...values].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -38,6 +40,8 @@ export function Explainer() {
   const initial = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "truemargin", `${middle.id}.json`), "utf8")) as CaseData;
   const m = index.median_rho;
   const cal = index.calibration_spread["90"];
+  const u = index.unigradicon;
+  const forest = index.forest;
   return (
     <CaseProvider initial={initial}>
       <p>Doctors often compare two scans of the same person: one before treatment and one after, or one this year and one the next. The body does not hold still in between. The patient lies a little differently, the heart beats, and the lungs fill and empty.</p>
@@ -65,13 +69,14 @@ export function Explainer() {
       <p>Point C is the one that worries me. Both checks look for inconsistency, and a mistake that every run makes in the same way is perfectly consistent. In an <Link href="/notes/agreement-is-not-accuracy">earlier test with simulated warps</Link>, where the true answer was known everywhere, 39 of 1,500 sampled points looked just like C.</p>
 
       <h2>Does disagreement find the errors?</h2>
-      <p>Below is every marked point in one lung pair, its warning against its real error. It opens on the middle pair. Use the strip above it to move through all {facts.pairs}, and switch between the warning signs.</p>
+      <p>Below is every marked point in one lung pair, its warning against its real error. It opens on the middle pair. Use the strip above it to move through all {facts.pairs}, and switch between three registrations and the two warning signs.</p>
 
       <ScatterFigure />
 
       <p>The score I use is a rank correlation within each pair: 1 if the points with the loudest warnings are always the ones with the largest errors, 0 if the warning tells you nothing. With my first, simpler registration, disagreement was a weak guide. The median pair scored {f(m.coarse_spread, 2)}, and {facts.coarseNegative} of the {facts.pairs} pairs scored below zero.</p>
-      <p>With the elastix setup, the median rose to {f(m.elastix_spread, 2)} (95% interval {f(index.spread_median_rho_95[0], 2)} to {f(index.spread_median_rho_95[1], 2)}), above zero in all {index.spread_positive_cases} pairs. A better registration did not only make smaller errors. Its doubt lined up better with them.</p>
-      <p>The round trip, though, did just as well: a median of {f(m.elastix_ice, 2)}, and no established difference between the two. Both have blind spots. Out of {int(index.landmarks)} points, {index.blind_spots.elastix_spread} had a large error and little disagreement, and {index.blind_spots.elastix_ice} had a large error and a small round-trip miss.</p>
+      <p>With the elastix setup, the median rose to {f(m.elastix_spread, 2)} (95% interval {f(index.spread_median_rho_95[0], 2)} to {f(index.spread_median_rho_95[1], 2)}), above zero in all {index.spread_positive_cases} pairs. It is tempting to say that a better registration also has better doubt, but this comparison cannot show that. The first registration’s nine runs varied its settings, while the elastix runs varied the starting position, so two things changed at once.</p>
+      <p>With elastix, the round trip did just as well: a median of {f(m.elastix_ice, 2)}, and no established difference between the two. Both have blind spots. Out of {int(index.landmarks)} points, {index.blind_spots.elastix_spread} had a large error and little disagreement, and {index.blind_spots.elastix_ice} had a large error and a small round-trip miss.</p>
+      <p>A third registration changed that picture. uniGradICON is a neural network trained in advance to align many kinds of medical scans, run here as it comes, with the same nine starting offsets. On all {u.cases} pairs its typical error was {f(u.median_error_mm, 2)} mm, with no established difference in accuracy from elastix. Its disagreement ranked error at a median of {f(u.spread_median_rho, 2)} ({f(u.spread_median_rho_95[0], 2)} to {f(u.spread_median_rho_95[1], 2)}), but its round trip fell to {f(u.ice_median_rho, 2)}, and disagreement beat it by {f(u.spread_minus_ice, 2)} ({f(u.spread_minus_ice_95[0], 2)} to {f(u.spread_minus_ice_95[1], 2)}). My best guess, which the study did not test, is that the network is trained to be consistent in both directions, so its round trip stays small wherever it is confident, right or wrong. That is point C again, built in.</p>
 
       <h2>If you can only check a few</h2>
       <p>A correlation is abstract. A more practical question: if someone can only review some of the points, does starting with the most doubtful ones help?</p>
@@ -85,21 +90,22 @@ export function Explainer() {
 
       <MarginFigure />
 
-      <p>At a 90% target the margin held on average and nearly held in the worst pair, but its median radius was {f(cal.median_of_case_median_radius_mm!, 1)} mm, close to three times the typical error. At 95% it gave no finite answer at all. A margin that honest is not yet useful.</p>
+      <p>At a 90% target the margin held on average and nearly held in the worst pair, but its median radius was {f(cal.median_of_case_median_radius_mm!, 1)} mm, close to three times the typical error. At 95% it gave no finite answer at all. With uniGradICON the median radius shrank to {f(u.calibration_90.median_radius_mm, 1)} mm, but coverage in its worst pair fell to {(u.calibration_90.min_coverage * 100).toFixed(1)}%. Neither margin is ready to plan around.</p>
 
       <h2>What I take from this</h2>
       <ul>
         <li>Disagreement between registrations carries real information about where they fail, on real scans. It is not a guarantee.</li>
-        <li>How good the warning is depends on how good the registration is. A weak registration’s doubt is weak too.</li>
-        <li>A cheaper check did as well. Any new way of estimating registration uncertainty should be compared with the round trip before it claims more.</li>
+        <li>Across three registrations, the more accurate ones had the better warnings. That is a pattern over three, with a change of method mixed in, not a tested rule.</li>
+        <li>Whether the cheap round trip is good enough depends on the registration: as good as disagreement with elastix, clearly worse with a network trained to be consistent. Any new uncertainty estimate should be compared with it, registration by registration.</li>
         <li>Both checks miss errors that every run makes the same way. The points to inspect are not only the doubtful ones.</li>
       </ul>
 
       <h2>What this does not show</h2>
-      <p>The marked points come from a registration-assisted pipeline, so agreeing with them means agreeing with that pipeline, not with a person. The analysis used a 2 mm grid, and the two largest scans in the study ran out of memory and could not be scored. Nothing here has been tested in a clinical task, and the work has not been peer reviewed. Next I am comparing these checks with trained error predictors, with that protocol written down before the run.</p>
+      <p>The marked points come from a registration-assisted pipeline, so agreeing with them means agreeing with that pipeline, not with a person. The analysis used a 2 mm grid, and the two largest scans in the study ran out of memory and could not be scored. Nothing here has been tested in a clinical task, and the work has not been peer reviewed.</p>
+      <p>I also trained a small model (a random forest) to combine the warning signs, on the odd-numbered pairs, and tested it on the even ones. With elastix it ranked error a little better than disagreement alone, by {f(forest.elastix.minus_spread, 2)} ({f(forest.elastix.minus_spread_95[0], 2)} to {f(forest.elastix.minus_spread_95[1], 2)}), and its estimates in millimetres beat a constant guess ({f(forest.elastix.mae_mm, 1)} against {f(forest.elastix.constant_mae_mm, 1)} mm typical miss). But I had already seen the elastix results when I designed it. With uniGradICON, the one test run blind, no gain over disagreement was established ({f(forest.unigradicon.minus_spread, 2)}, {fs(forest.unigradicon.minus_spread_95[0])} to {f(forest.unigradicon.minus_spread_95[1], 2)}).</p>
 
       <h2>About the figures</h2>
-      <p>Figures 1 and 3 are drawings. Every dot, bar and curve in figures 2, 4, 5 and 6 is drawn in your browser from the per-point records of the TrueMargin lung studies (<a href={`${repo}/tree/${index.source.commit}/results`}>commit {index.source.commit.slice(0, 7)}</a>). The correlations and blind-spot counts are copied from the studies’ summary files; the build checks that the drawn data reproduces them. The <Link href="/research/truemargin">project page</Link> has the full study, and the <a href={`${repo}/blob/main/docs/open_lung_elastix_result.md`}>result document</a> has every table.</p>
+      <p>Figures 1 and 3 are drawings. Every dot, bar and curve in figures 2, 4, 5 and 6 is drawn in your browser from the per-point records of the TrueMargin lung studies (<a href={`${repo}/tree/${index.source.commit}/results`}>commit {index.source.commit.slice(0, 7)}</a>). The correlations and blind-spot counts are copied from the studies’ summary files; the build checks that the drawn data reproduces them. The <Link href="/research/truemargin">project page</Link> has the full study, and the result documents for <a href={`${repo}/blob/main/docs/open_lung_elastix_result.md`}>elastix</a> and for <a href={`${repo}/blob/main/docs/open_lung_learned_result.md`}>uniGradICON and the forest</a> have every table. The figures draw the {facts.pairs} pairs that all three registrations scored.</p>
     </CaseProvider>
   );
 }

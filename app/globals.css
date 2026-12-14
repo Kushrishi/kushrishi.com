@@ -440,3 +440,4 @@ code { font: .9em var(--mono); }
 .ex-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 6px; stroke-linejoin: round; }
 .ex-leader { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 3; }
 .ex-state { font-weight: 600; color: var(--ink); min-width: 7.5rem; font-variant-numeric: tabular-nums; }
+.ex-seg label[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }

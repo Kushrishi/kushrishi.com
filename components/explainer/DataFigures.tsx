@@ -124,21 +124,31 @@ export function ErrorFigure() {
 }
 
 /* Figure 4: disagreement against measured error, every point in one pair. */
-type Sig = "coarse" | "spread" | "ice";
-const published = (c: (typeof CASES)[number], k: Sig) => (k === "coarse" ? c.published.coarse.spread : k === "spread" ? c.published.elastix.spread : c.published.elastix.ice);
-// Medians over the 29 pairs drawn in the strip.
-const stripMedian = (k: Sig) => median(CASES.map(c => published(c, k).rho));
-const SIGNALS: { key: Sig; label: string; axis: string; median: number }[] = [
-  { key: "coarse", label: "Nine runs, first registration", axis: "Disagreement between nine runs (mm)", median: stripMedian("coarse") },
-  { key: "spread", label: "Nine runs, elastix", axis: "Disagreement between nine runs (mm)", median: stripMedian("spread") },
-  { key: "ice", label: "Round trip, elastix", axis: "Round-trip error (mm)", median: stripMedian("ice") },
+type Reg = "coarse" | "elastix" | "unigradicon";
+type Warn = "spread" | "ice";
+const REGS: { key: Reg; label: string }[] = [
+  { key: "coarse", label: "First registration" },
+  { key: "elastix", label: "elastix" },
+  { key: "unigradicon", label: "uniGradICON" },
 ];
+const AXIS: Record<Warn, string> = { spread: "Disagreement between nine runs (mm)", ice: "Round-trip error (mm)" };
+// The first registration's round trip is undefined at some points, so only its disagreement is drawn.
+const warnFor = (reg: Reg, warn: Warn): Warn => (reg === "coarse" ? "spread" : warn);
+function published(c: (typeof CASES)[number], reg: Reg, warn: Warn) {
+  if (reg === "coarse") return c.published.coarse.spread;
+  return c.published[reg][warn];
+}
+// Medians over the 29 pairs drawn in the strip.
+const stripMedian = (reg: Reg, warn: Warn) => median(CASES.map(c => published(c, reg, warn).rho));
 
 export function ScatterFigure() {
   const { id, setId, info, data } = useCase();
-  const [sig, setSig] = useState<Sig>("spread");
+  const [reg, setReg] = useState<Reg>("elastix");
+  const [warnChoice, setWarn] = useState<Warn>("spread");
+  const warn = warnFor(reg, warnChoice);
   const [hover, setHover] = useState<number | null>(null);
-  const S = SIGNALS.find(s => s.key === sig)!;
+  const axis = AXIS[warn];
+  const stripMid = stripMedian(reg, warn);
   const VW = 800, VH = 560, px0 = 92, px1 = 772, py0 = 24, py1 = 488;
   const LO = -2, HI = 2;
   const sx = (v: number) => px0 + ((Math.min(Math.max(log(Math.max(v, 1e-4)), LO), HI) - LO) / (HI - LO)) * (px1 - px0);
@@ -146,8 +156,9 @@ export function ScatterFigure() {
 
   const plot = useMemo(() => {
     if (!data) return null;
-    const score = sig === "coarse" ? data.coarse.spread : sig === "spread" ? data.elastix.spread : data.elastix.ice;
-    const error = sig === "coarse" ? data.coarse.error : data.elastix.error;
+    const run = reg === "coarse" ? data.coarse : data[reg];
+    const score = warn === "ice" && reg !== "coarse" ? data[reg].ice : run.spread;
+    const error = run.error;
     const qs = quantile(score, 0.25), qe = quantile(error, 0.75);
     const normal: [number, number][] = [], blind: [number, number][] = [];
     const xy: [number, number][] = score.map((s, i) => [sx(s), sy(error[i])]);
@@ -155,7 +166,7 @@ export function ScatterFigure() {
     return { score, error, qs, qe, xy, normal: circles(normal, 3), blind: circles(blind, 3.6), blindCount: blind.length };
     // sx and sy are fixed functions of constants.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, sig]);
+  }, [data, reg, warn]);
 
   function move(e: PointerEvent<SVGSVGElement>) {
     if (!plot) return;
@@ -167,19 +178,28 @@ export function ScatterFigure() {
     setHover(best >= 0 ? best : null);
   }
 
-  const rho = published(info, sig);
-  const short = sig === "ice" ? "round-trip error" : "disagreement";
-  const sentence = `Pair ${caseNumber(id)}: ${int(info.landmarks)} points. Rank correlation between ${short} and error ${fmt(rho.rho, 2)}. Blind spots ${rho.blind_spots}.`;
-  const sorted = [...CASES].sort((a, b) => published(a, sig).rho - published(b, sig).rho);
+  const rho = published(info, reg, warn);
+  const short = warn === "ice" ? "round-trip error" : "disagreement";
+  const regName = REGS.find(r => r.key === reg)!.label.replace("First registration", "first registration");
+  const sentence = `Pair ${caseNumber(id)}, ${regName}: ${int(info.landmarks)} points. Rank correlation between ${short} and error ${fmt(rho.rho, 2)}. Blind spots ${rho.blind_spots}.`;
+  const sorted = [...CASES].sort((a, b) => published(a, reg, warn).rho - published(b, reg, warn).rho);
 
   // Strip of all 29 pairs.
   const rx = (v: number) => 40 + ((v + 0.4) / 1.4) * 720;
   return (
     <figure className="ex-fig" aria-labelledby="ex-f4-cap">
       <div className="ex-controls ex-controls-top">
+        <div className="ex-seg" role="radiogroup" aria-label="Registration">
+          {REGS.map(r => (
+            <label key={r.key}><input type="radio" name="ex-f4-reg" checked={reg === r.key} onChange={() => { setReg(r.key); setHover(null); }} /><span>{r.label}</span></label>
+          ))}
+        </div>
         <div className="ex-seg" role="radiogroup" aria-label="Warning sign">
-          {SIGNALS.map(s => (
-            <label key={s.key}><input type="radio" name="ex-f4-sig" checked={sig === s.key} onChange={() => { setSig(s.key); setHover(null); }} /><span>{s.label}</span></label>
+          {(["spread", "ice"] as const).map(w => (
+            <label key={w} aria-disabled={reg === "coarse" && w === "ice"}>
+              <input type="radio" name="ex-f4-warn" checked={warn === w} disabled={reg === "coarse" && w === "ice"} onChange={() => { setWarn(w); setHover(null); }} />
+              <span>{w === "spread" ? "Nine runs" : "Round trip"}</span>
+            </label>
           ))}
         </div>
         <CasePicker />
@@ -187,7 +207,7 @@ export function ScatterFigure() {
       </div>
       <div className="ex-panel">
         <svg viewBox="0 0 800 132" className="ex-svg" role="img"
-          aria-label={`All 29 lung pairs placed by rank correlation, from ${fmt(published(sorted[0], sig).rho, 2)} to ${fmt(published(sorted[sorted.length - 1], sig).rho, 2)}, median ${fmt(S.median, 2)}. Pair ${caseNumber(id)} is selected.`}>
+          aria-label={`All 29 lung pairs placed by rank correlation, from ${fmt(published(sorted[0], reg, warn).rho, 2)} to ${fmt(published(sorted[sorted.length - 1], reg, warn).rho, 2)}, median ${fmt(stripMid, 2)}. Pair ${caseNumber(id)} is selected.`}>
           <rect width="800" height="132" className="fig-bg" />
           <text x="40" y="30" className="ex-row-label">All 29 pairs. Pick one.</text>
           {[0, 0.5, 1].map(v => (
@@ -196,21 +216,21 @@ export function ScatterFigure() {
               <text x={rx(v)} y={120} textAnchor="middle" className="ex-tick">{fmt(v, 1)}</text>
             </g>
           ))}
-          <line x1={rx(S.median)} x2={rx(S.median)} y1={44} y2={100} className="ex-median" />
-          <text x={rx(S.median) + 6} y={46} className="ex-tick ex-ink ex-halo">median {fmt(S.median, 2)}</text>
+          <line x1={rx(stripMid)} x2={rx(stripMid)} y1={44} y2={100} className="ex-median" />
+          <text x={rx(stripMid) + 6} y={46} className="ex-tick ex-ink ex-halo">median {fmt(stripMid, 2)}</text>
           {CASES.map((c, j) => {
             const on = c.id === id;
             const cy = 72 + (((j * 37) % 9) - 4) * 4.2;
             return (
               <g key={c.id} className="ex-pick" onClick={() => setId(c.id)}>
-                <circle cx={rx(published(c, sig).rho)} cy={cy} r="12" className="ex-hit" />
-                <circle cx={rx(published(c, sig).rho)} cy={cy} r={on ? 8 : 5.5} className={on ? "ex-pick-on" : "ex-pick-dot"} />
+                <circle cx={rx(published(c, reg, warn).rho)} cy={cy} r="12" className="ex-hit" />
+                <circle cx={rx(published(c, reg, warn).rho)} cy={cy} r={on ? 8 : 5.5} className={on ? "ex-pick-on" : "ex-pick-dot"} />
               </g>
             );
           })}
         </svg>
         <svg viewBox={`0 0 ${VW} ${VH}`} className="ex-svg" role="img" onPointerMove={move} onPointerDown={move} onPointerLeave={e => { if (e.pointerType === "mouse") setHover(null); }}
-          aria-label={`Scatter plot of ${S.axis.toLowerCase()} against measured error for every point in lung pair ${caseNumber(id)}, both on logarithmic scales from 0.01 to 100 millimetres. The shaded corner holds blind spots: large error, little warning. ${sentence}`}>
+          aria-label={`Scatter plot of ${axis.toLowerCase()} against measured error for every point in lung pair ${caseNumber(id)}, both on logarithmic scales from 0.01 to 100 millimetres. The shaded corner holds blind spots: large error, little warning. ${sentence}`}>
           <rect width={VW} height={VH} className="fig-bg" />
           {[0.01, 0.1, 1, 10, 100].map(v => (
             <g key={v}>
@@ -231,7 +251,7 @@ export function ScatterFigure() {
               )}
             </>
           )}
-          <text x={(px0 + px1) / 2} y={VH - 14} textAnchor="middle" className="ex-axis-title">{S.axis}</text>
+          <text x={(px0 + px1) / 2} y={VH - 14} textAnchor="middle" className="ex-axis-title">{axis}</text>
           <text transform={`translate(22 ${(py0 + py1) / 2}) rotate(-90)`} textAnchor="middle" className="ex-axis-title">Measured error (mm)</text>
         </svg>
       </div>
@@ -241,7 +261,7 @@ export function ScatterFigure() {
           : sentence}
       </p>
       <figcaption id="ex-f4-cap" className="ex-caption">
-        <strong>Figure 4.</strong> Each dot is one marked point. Further right means a louder warning; higher means a larger real error. A perfect warning would put the dots on a rising line. The shaded corner holds the points among the quarter with the largest error and the quarter with the quietest warning. Point at a dot for its values. Correlations and blind-spot counts are the study’s published values.
+        <strong>Figure 4.</strong> Each dot is one marked point, with the registration and warning chosen above. Further right means a louder warning; higher means a larger real error. A perfect warning would put the dots on a rising line. The shaded corner holds the points among the quarter with the largest error and the quarter with the quietest warning. Point at a dot for its values. Correlations and blind-spot counts are the study’s published values.
       </figcaption>
     </figure>
   );
@@ -265,12 +285,14 @@ function foundCurve(score: number[], error: number[]) {
 export function TriageFigure() {
   const { id, info, data } = useCase();
   const [c, setC] = useState(25);
+  const [reg, setReg] = useState<"elastix" | "unigradicon">("elastix");
   const VW = 800, VH = 470, x0 = 84, x1 = 770, y0 = 30, y1 = 400;
   const X = (f: number) => x0 + f * (x1 - x0), Y = (f: number) => y1 - f * (y1 - y0);
   const res = useMemo(() => {
     if (!data) return null;
-    return { spread: foundCurve(data.elastix.spread, data.elastix.error), ice: foundCurve(data.elastix.ice, data.elastix.error) };
-  }, [data]);
+    const run = data[reg];
+    return { spread: foundCurve(run.spread, run.error), ice: foundCurve(run.ice, run.error) };
+  }, [data, reg]);
   const at = (curve: number[]) => curve[Math.round((c / 100) * (curve.length - 1))];
   const path = (curve: number[]) => {
     const n = curve.length - 1, step = Math.max(1, Math.floor(n / 200));
@@ -283,11 +305,18 @@ export function TriageFigure() {
   if (res) {
     const share = res.spread.share;
     const perfect = Math.min(1, c / 100 / share);
-    sentence = `Checking the ${c}% of points with the most disagreement finds ${pct(at(res.spread.curve))} of the worst quarter in pair ${caseNumber(id)}. Starting from the largest round-trip error finds ${pct(at(res.ice.curve))}. Picking at random finds about ${c}%, and a perfect warning would find ${pct(perfect)}.`;
+    sentence = `Checking the ${c}% of points with the most disagreement finds ${pct(at(res.spread.curve))} of the worst quarter in pair ${caseNumber(id)} with ${reg === "elastix" ? "elastix" : "uniGradICON"}. Starting from the largest round-trip error finds ${pct(at(res.ice.curve))}. Picking at random finds about ${c}%, and a perfect warning would find ${pct(perfect)}.`;
   }
   return (
     <figure className="ex-fig" aria-labelledby="ex-f5-cap">
-      <div className="ex-controls ex-controls-top"><CasePicker /><Status /></div>
+      <div className="ex-controls ex-controls-top">
+        <div className="ex-seg" role="radiogroup" aria-label="Registration">
+          {(["elastix", "unigradicon"] as const).map(r => (
+            <label key={r}><input type="radio" name="ex-f5-reg" checked={reg === r} onChange={() => setReg(r)} /><span>{r === "elastix" ? "elastix" : "uniGradICON"}</span></label>
+          ))}
+        </div>
+        <CasePicker /><Status />
+      </div>
       <div className="ex-panel">
         <svg viewBox={`0 0 ${VW} ${VH}`} className="ex-svg ex-drag" role="img" {...drag}
           aria-label={`Line chart for lung pair ${caseNumber(id)}: share of the worst quarter of points found against share of points checked, for disagreement, round trip, random and perfect ordering. ${sentence}`}>
@@ -327,7 +356,7 @@ export function TriageFigure() {
       </div>
       <p className="ex-readout" aria-live="polite">{sentence || " "}</p>
       <figcaption id="ex-f5-cap" className="ex-caption">
-        <strong>Figure 5.</strong> Sort the points of one pair by their warning, loudest first, and check them in that order. The curve shows how much of the worst quarter (the points with the largest real error) you have found so far. Both warnings use the elastix registration.
+        <strong>Figure 5.</strong> Sort the points of one pair by their warning, loudest first, and check them in that order. The curve shows how much of the worst quarter (the points with the largest real error) you have found so far. Switch the registration to see the round trip fall behind with uniGradICON.
       </figcaption>
     </figure>
   );

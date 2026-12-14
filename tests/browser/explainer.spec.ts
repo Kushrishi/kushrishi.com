@@ -11,7 +11,7 @@ test("the explainer draws six figures from the real landmark data", async ({ pag
   for (let n = 1; n <= 6; n++) await expect(page.locator("figcaption", { hasText: `Figure ${n}.` })).toHaveCount(1);
   // The middle pair opens every data figure, with the study's published values.
   await expect(page.locator("figure.ex-fig select").first()).toHaveValue("case24");
-  await expect(page.getByText("Pair 24: 1,419 points. Rank correlation between disagreement and error 0.61. Blind spots 10.")).toBeVisible();
+  await expect(page.getByText("Pair 24, elastix: 1,419 points. Rank correlation between disagreement and error 0.61. Blind spots 10.")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -21,8 +21,8 @@ test("choosing another lung pair loads it and updates every figure", async ({ pa
   await page.locator("figure.ex-fig select").first().selectOption("case7");
   await load;
   for (const select of await page.locator("figure.ex-fig select").all()) await expect(select).toHaveValue("case7");
-  await expect(page.getByText(/Pair 7: 1,595 points\. Rank correlation between disagreement and error 0\.72\. Blind spots 1\./)).toBeVisible();
-  await expect(page.getByText(/finds \d+% of the worst quarter in pair 7/)).toBeVisible();
+  await expect(page.getByText(/Pair 7, elastix: 1,595 points\. Rank correlation between disagreement and error 0\.72\. Blind spots 1\./)).toBeVisible();
+  await expect(page.getByText(/finds \d+% of the worst quarter in pair 7 with elastix/)).toBeVisible();
   await expect(page.getByText(/of 1,595 points \(\d+%\) are more than/)).toBeVisible();
 });
 
@@ -32,10 +32,14 @@ test("controls change what the figures say", async ({ page }) => {
   const before = await readout.innerText();
   await page.getByRole("slider", { name: "Too far off" }).fill("90");
   await expect(readout).not.toHaveText(before);
-  await page.getByRole("radio", { name: "Round trip, elastix" }).check();
-  await expect(page.getByText("Rank correlation between round-trip error and error 0.70.")).toBeVisible();
-  await page.getByRole("radio", { name: "Nine runs, first registration" }).check();
-  await expect(page.getByText(/Pair 24: 1,419 points\. Rank correlation between disagreement and error 0\.53\./)).toBeVisible();
+  const fig4 = page.locator("figure.ex-fig").nth(3);
+  await fig4.getByRole("radio", { name: "Round trip" }).check();
+  await expect(page.getByText(/Pair 24, elastix: .*round-trip error and error 0\.70\./)).toBeVisible();
+  await fig4.getByRole("radio", { name: "uniGradICON" }).check();
+  await expect(page.getByText(/Pair 24, uniGradICON: .*round-trip error and error 0\.57\. Blind spots 13\./)).toBeVisible();
+  await fig4.getByRole("radio", { name: "First registration" }).check();
+  await expect(fig4.getByRole("radio", { name: "Round trip" })).toBeDisabled();
+  await expect(page.getByText(/Pair 24, first registration: 1,419 points\. Rank correlation between disagreement and error 0\.53\./)).toBeVisible();
   await page.getByRole("radio", { name: "Aim for 95%" }).check();
   await expect(page.getByText(/cannot promise 95% at any finite distance/)).toBeVisible();
   await page.getByRole("radio", { name: "Point A" }).check();

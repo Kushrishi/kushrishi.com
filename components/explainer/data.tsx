@@ -11,6 +11,7 @@ export type CaseData = {
   initial: number[];
   elastix: { error: number[]; spread: number[]; ice: number[] };
   coarse: { error: number[]; spread: number[] };
+  unigradicon: { error: number[]; spread: number[]; ice: number[] };
 };
 export type CaseInfo = (typeof index.cases)[number];
 

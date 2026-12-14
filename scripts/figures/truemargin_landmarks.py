@@ -24,7 +24,7 @@ site = Path(__file__).resolve().parents[2]
 out_cases = site / "public" / "data" / "truemargin"
 out_cases.mkdir(parents=True, exist_ok=True)
 
-STUDIES = {"coarse": "results/open_lung", "elastix": "results/open_lung_elastix"}
+STUDIES = {"coarse": "results/open_lung", "elastix": "results/open_lung_elastix", "unigradicon": "results/open_lung_unigradicon"}
 commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
 
 
@@ -79,13 +79,14 @@ for cid in sorted(summaries["elastix"]["cases"], key=lambda c: int(c.replace("ca
     if summaries["elastix"]["cases"][cid].get("status") != "complete":
         continue
     rec = {k: json.loads((repo / p / "cases" / f"ldq_{cid}.json").read_text())["readings"]["primary"]["values"] for k, p in STUDIES.items()}
-    if rec["coarse"]["initial_error_mm"] != rec["elastix"]["initial_error_mm"]:
-        failures.append(f"{cid}: the two studies list different landmarks")
+    if not rec["coarse"]["initial_error_mm"] == rec["elastix"]["initial_error_mm"] == rec["unigradicon"]["initial_error_mm"]:
+        failures.append(f"{cid}: the studies list different landmarks")
         continue
     data = {
         "initial": r5(rec["elastix"]["initial_error_mm"]),
         "elastix": {"error": r5(rec["elastix"]["error_mm"]), "spread": r5(rec["elastix"]["spread_mm"]), "ice": r5(rec["elastix"]["ice_mm"])},
         "coarse": {"error": r5(rec["coarse"]["error_mm"]), "spread": r5(rec["coarse"]["spread_mm"])},
+        "unigradicon": {"error": r5(rec["unigradicon"]["error_mm"]), "spread": r5(rec["unigradicon"]["spread_mm"]), "ice": r5(rec["unigradicon"]["ice_mm"])},
     }
     published = {}
     for study in STUDIES:
@@ -93,7 +94,7 @@ for cid in sorted(summaries["elastix"]["cases"], key=lambda c: int(c.replace("ca
         published[study] = {}
         # The first registration's round-trip check is undefined at some
         # landmarks; the page only draws disagreement for it.
-        for name in (("spread", "ice") if study == "elastix" else ("spread",)):
+        for name in (("spread",) if study == "coarse" else ("spread", "ice")):
             rho, blind = sig[name]["rho"], sig[name]["blind_spots"]
             got_rho = spearman(data[study][name], data[study]["error"])
             got_blind = blind_spots(data[study]["error"], data[study][name])
@@ -112,6 +113,14 @@ if failures:
 
 s = summaries["elastix"]["summary"]
 calibration = json.loads((repo / STUDIES["elastix"] / "summary.json").read_text())["cohorts"]["ldq"]["calibration"]
+# uniGradICON scored all 30 pairs; its study-wide numbers are quoted as published.
+u = summaries["unigradicon"]["summary"]
+u_cal = json.loads((repo / STUDIES["unigradicon"] / "summary.json").read_text())["cohorts"]["ldq"]["calibration"]["spread"]["90"]
+u_vs_base = json.loads((repo / STUDIES["unigradicon"] / "compare_baseline.json").read_text())["ldq"]["accuracy_mean_error"]
+u_vs_elx = json.loads((repo / STUDIES["unigradicon"] / "compare_elastix.json").read_text())["ldq"]
+learned = {b: json.loads((repo / "results" / "open_lung_learned" / f"{b}.json").read_text())["cohorts"]["ldq"] for b in ("elastix", "unigradicon")}
+r2 = lambda v: round(v, 2)
+ci = lambda d: [r2(v) for v in d["median_95"]]
 payload = {
     "source": {"repository": "github.com/Kushrishi/truemargin", "commit": commit,
                "files": [f"{p}/summary.json" for p in STUDIES.values()] + [f"{p}/cases/ldq_<case>.json" for p in STUDIES.values()]},
@@ -127,6 +136,23 @@ payload = {
     "ice_verdict": s["comparators"]["ice"]["verdict"],
     "calibration_spread": {str(k): calibration["spread"][str(k)] for k in (90, 95)} | {
         "calibration_cases": calibration["spread"]["calibration_cases_used"], "evaluation_cases": calibration["spread"]["evaluation_cases_used"]},
+    "unigradicon": {
+        "cases": u["assessable_cases"], "landmarks": u["landmarks"],
+        "median_error_mm": r2(u_vs_base["unigradicon_median_case_mean_error_mm"]),
+        "accuracy_vs_elastix_verdict": u_vs_elx["accuracy_mean_error"]["verdict"],
+        "spread_median_rho": r2(u["spread_median_rho"]), "spread_median_rho_95": [r2(v) for v in u["spread_median_rho_95"]],
+        "ice_median_rho": r2(u["comparators"]["ice"]["median_rho"]),
+        "spread_minus_ice": r2(u["comparators"]["ice"]["spread_minus_comparator_median"]),
+        "spread_minus_ice_95": [r2(v) for v in u["comparators"]["ice"]["spread_minus_comparator_95"]],
+        "ice_verdict": u["comparators"]["ice"]["verdict"],
+        "blind_spots": {"spread": u["spread_blind_spots"], "ice": u["comparators"]["ice"]["blind_spots"]},
+        "calibration_90": {"median_radius_mm": r2(u_cal["median_of_case_median_radius_mm"]), "mean_coverage": u_cal["mean_case_coverage"], "min_coverage": u_cal["min_case_coverage"]},
+    },
+    "forest": {b: {"evaluation_cases": learned[b]["evaluation_cases"],
+                   "minus_spread": r2(learned[b]["learned_minus_spread_rho"]["median"]), "minus_spread_95": ci(learned[b]["learned_minus_spread_rho"]),
+                   "minus_spread_verdict": learned[b]["learned_minus_spread_rho"]["verdict"],
+                   "mae_mm": r2(learned[b]["median_learned_mae_mm"]), "constant_mae_mm": r2(learned[b]["median_constant_mae_mm"])}
+               for b in learned},
     "cases": index,
 }
 (site / "data" / "figures" / "truemargin-landmarks.json").write_text(json.dumps(payload, indent=1) + "\n")
