@@ -36,10 +36,10 @@ export const GUIDE_DESTINATIONS: Record<GuideAnchorId, string> = {
   "code-correlation.peak": "/#code-correlation",
   "imaging-optics.overview": "/#imaging-optics",
   "imaging-optics.lens": "/#imaging-optics",
-  "breathlens.overview": "/#modulation-lab",
+  "breathlens.overview": "/research/breathlens#case-title",
   "breathlens.install": breathlensReadme,
-  "breathlens.methods": breathlensReadme,
-  "breathlens.limits": "/#modulation-lab",
+  "breathlens.methods": "/research/breathlens#method",
+  "breathlens.limits": "/research/breathlens#limits",
 };
 
 export const PROJECT_GUIDE: Partial<Record<AtlasProjectId, {
@@ -59,5 +59,8 @@ export const PROJECT_GUIDE: Partial<Record<AtlasProjectId, {
   } },
   spatial: { overview: "navigation.overview", summary: "navigation.results", sections: {
     native: ["navigation.replay"], method: ["navigation.methods"], limits: ["navigation.limits"],
+  } },
+  breathlens: { overview: "breathlens.overview", sections: {
+    method: ["breathlens.methods"], reproduce: ["breathlens.install"], limits: ["breathlens.limits"],
   } },
 };

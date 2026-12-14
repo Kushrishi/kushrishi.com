@@ -71,6 +71,24 @@ export const atlasProjects = {
     exercise: "Choose a destination",
     position: { left: "59%", top: "57%" },
   },
+  breathlens: {
+    anchor: "breathlens",
+    subject: "Biomedical signals",
+    exhibit: { href: "/examples/breathlens/modulation-lab.html", label: "Open the example" },
+    thumbnail: "/research/breathlens/opengraph-image",
+    label: "Breathing rate",
+    category: "Biomedical signal processing",
+    title: "BreathLens",
+    question: "Why was this breathing rate trusted, or withheld?",
+    description: "Estimate breathing rate from a raw pulse-oximeter signal and trace each estimate back to the three channels behind it, including when and why it was withheld.",
+    status: "Research prerelease",
+    evidence: "On 64-second windows, the opt-in hybrid estimator had median per-record errors of 0.51, 1.83 and 1.88 breaths/min on CapnoBase, BIDMC and VitalDB, with an estimate in every window. Only VitalDB is a clean held-out test, and on BIDMC the hybrid did not beat the default.",
+    href: "/research/breathlens",
+    action: "Read the benchmark",
+    code: "https://github.com/Kushrishi/breathlens",
+    exercise: "",
+    position: { left: "33%", top: "74%" },
+  },
 } as const;
 
 export type AtlasProjectId = keyof typeof atlasProjects;
