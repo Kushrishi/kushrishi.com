@@ -57,3 +57,21 @@ Project wording lives only in `lib/work.ts`.
 
 Share 2400 × 1260, GitHub 2560 × 1280, figures 2400 × 1500. Latest set:
 `/mnt/project-files/site-kit/` in the project workspace.
+
+## Interactive explainers
+
+`/notes/how-far-to-trust-an-alignment` is a note with `interactive: true`, built
+from `components/explainer/`. Drawings (figures 1 and 3) say "A drawing, not a
+scan" on the figure. Real-data figures read per-point records from
+`public/data/truemargin/<case>.json`, written with the case index
+`data/figures/truemargin-landmarks.json` by:
+
+```bash
+python3 scripts/figures/truemargin_landmarks.py <truemargin checkout>
+```
+
+The script stops if the drawn data does not reproduce the published per-case
+correlations and blind-spot counts. Rerun it whenever the truemargin lung
+results change. Every number in the essay text is computed from that index,
+not typed. Controls are native inputs, motion only starts on Play and is off
+under reduced motion, and the figures render without JavaScript.

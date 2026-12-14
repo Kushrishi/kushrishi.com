@@ -16,3 +16,9 @@
 .article h2{font:400 clamp(1.6rem,3vw,2.2rem)/1.15 var(--display);letter-spacing:-.015em;margin:2.25rem 0 .75rem}
 .footer{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem}
 .deck a{color:var(--accent);text-decoration:underline;text-underline-offset:.15em}
+.article ul{margin:0 0 1.15rem;padding-left:1.2rem;max-width:68ch}
+.article li+li{margin-top:.45rem}
+.article a{color:var(--accent)}
+.standfirst{margin-bottom:1.25rem}
+/* Interactive notes: figures may grow wider than the text column. */
+.interactive .article{counter-reset:none}

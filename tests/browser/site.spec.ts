@@ -11,14 +11,16 @@ const projects = [
   { title: "Prediction Diff", path: "/research/prediction-diff" },
   { title: "Navigation & Replay", path: "/projects/navigation-replay" },
 ];
-const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
+const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 
 test("every page loads without errors or broken images", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
   for (const route of routes) {
-    const response = await page.goto(route);
+    // Let link prefetches finish before moving on: WebKit logs a prefetch that
+    // the next navigation cancels as a console error, which is not a page fault.
+    const response = await page.goto(route, { waitUntil: "networkidle" });
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     const broken = await page.locator("main img").evaluateAll(imgs =>
