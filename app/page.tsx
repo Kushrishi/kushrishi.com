@@ -34,7 +34,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">Measurement · Medical imaging · Signals</p>
             <h1 id="name">Kush Rishi</h1>
-            <p className="lead">I build open research software for medical images and physiological signals, and test how far each measurement can be trusted.</p>
+            <p className="lead">I build open research software for medical images and physiological signals, and test <Link href="/trust">how far each measurement can be trusted</Link>.</p>
             <p className="sub">By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. I bring the same habits to every project here: state the question, fix the test in advance and report the limits.</p>
             <div className="links">
               <a href={`mailto:${EMAIL}`}>Email</a>

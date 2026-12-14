@@ -11,7 +11,7 @@ const projects = [
   { title: "Prediction Diff", path: "/research/prediction-diff" },
   { title: "Navigation & Replay", path: "/projects/navigation-replay" },
 ];
-const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings"];
+const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 
 test("every page loads without errors or broken images", async ({ page }) => {
   const errors: string[] = [];
@@ -87,7 +87,7 @@ test("project pages share one layout and link to each other", async ({ page }) =
   for (const [i, p] of projects.entries()) {
     await page.goto(p.path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
-    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "Cite"]) {
+    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "How far to trust this", "Cite"]) {
       await expect(page.getByRole("heading", { level: 2, name: section, exact: true }), `${p.path}: ${section}`).toBeVisible();
     }
     await expect(page.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
@@ -221,4 +221,21 @@ test.describe("on a touch phone", () => {
     await mark.tap({ force: true });
     await expect(page.locator(".tip").first()).toContainText(/Expected/);
   });
+});
+
+test("every project reports its results in the shared trust format", async ({ page }) => {
+  for (const p of projects) {
+    await page.goto(p.path);
+    const section = page.locator("#trust");
+    const cards = section.locator("article");
+    expect(await cards.count(), p.path).toBeGreaterThan(0);
+    for (const card of await cards.all()) {
+      await expect(card.locator("h3")).not.toBeEmpty();
+      for (const row of ["Number", "Uncertainty", "Checked on", "Does not show"]) await expect(card.getByText(row, { exact: true })).toBeVisible();
+      await expect(card.getByRole("img", { name: /^Evidence level [1-5] of 5$/ })).toBeVisible();
+    }
+    await expect(section.getByRole("link", { name: "About this format" })).toHaveAttribute("href", "/trust");
+  }
+  await page.goto("/trust");
+  await expect(page.getByRole("img", { name: "Every result by evidence level" })).toBeVisible();
 });

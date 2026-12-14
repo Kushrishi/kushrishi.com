@@ -1,0 +1,163 @@
+{
+ "source": {
+  "repository": "github.com/Kushrishi/truemargin",
+  "commit": "ad2907897173b422ecc91953f4fecaca7591bd48",
+  "files": [
+   "trust/report.json"
+  ]
+ },
+ "format": "trust-report/1",
+ "project": "TrueMargin",
+ "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
+ "report": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/trust/README.md",
+ "claims": [
+  {
+   "id": "lung-landmarks",
+   "question": "Does disagreement point to where a lung alignment is wrong?",
+   "status": "shown",
+   "answer": "Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.",
+   "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
+   "unit": "",
+   "value": {
+    "value": 0.61,
+    "text": "0.61"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "case bootstrap, 10,000 resamples",
+    "low": {
+     "value": 0.56,
+     "text": "0.56"
+    },
+    "high": {
+     "value": 0.7,
+     "text": "0.70"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Ranking is not accuracy: it says where errors are larger, not how large",
+    "One registration setting (published elastix lung parameters); 1 of 30 cases ran out of memory",
+    "The same cases were analysed earlier with a coarser registration",
+    "Landmark error is not a clinical outcome"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/open_lung_elastix_result.md"
+  },
+  {
+   "id": "lung-vs-simple-check",
+   "question": "Does it beat a simpler round-trip check?",
+   "status": "unclear",
+   "answer": "No difference was established. Mapping each point there and back (inverse consistency) ranked errors about as well.",
+   "measure": "median paired difference in correlation, disagreement minus round-trip check",
+   "unit": "",
+   "value": {
+    "value": -0.02,
+    "text": "−0.02"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "case bootstrap, 10,000 resamples",
+    "low": {
+     "value": -0.05,
+     "text": "−0.05"
+    },
+    "high": {
+     "value": 0.01,
+     "text": "0.01"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "the same 29 Lung-DIR-QA cases",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "The interval rules out a large advantage either way, not a small one"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/open_lung_elastix_result.md"
+  },
+  {
+   "id": "known-answer-ranking",
+   "question": "Does disagreement rank error when the true error is known exactly?",
+   "status": "shown",
+   "answer": "Yes. On prostate MRI warped by a known amount, disagreement ranked error in all 10 held-out anatomies.",
+   "measure": "median, across anatomies, of the Spearman correlation between disagreement and true error",
+   "unit": "",
+   "value": {
+    "value": 0.68,
+    "text": "0.68"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "anatomy bootstrap",
+    "low": {
+     "value": 0.3,
+     "text": "0.30"
+    },
+    "high": {
+     "value": 0.83,
+     "text": "0.83"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 1,
+    "data": "30 synthetic deformations of 10 held-out prostate MRI anatomies",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Synthetic warps are smoother and simpler than real anatomy changes"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/hyperparameter_known_gt_result.md"
+  },
+  {
+   "id": "error-radius",
+   "question": "Can it give a usable error radius in millimetres?",
+   "status": "not shown",
+   "answer": "Only a loose one. Radii set for 90% coverage on separate anatomies covered 97.7% of errors, so they are wider than needed, and one anatomy got a 70.7 mm radius.",
+   "measure": "median radius at a 90% coverage target, Prostate-3T held-out anatomies",
+   "unit": "mm",
+   "value": {
+    "value": 3.9,
+    "text": "3.9"
+   },
+   "range": {
+    "kind": "spread",
+    "level": null,
+    "label": "Middle half of anatomies",
+    "method": "interquartile range of per-anatomy median radii",
+    "low": {
+     "value": 3.2,
+     "text": "3.2"
+    },
+    "high": {
+     "value": 4.8,
+     "text": "4.8"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 1,
+    "data": "known synthetic warps; 30 calibration and 30 held-out prostate MRI anatomies",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Coverage was checked only on synthetic warps",
+    "Not tested on real landmarks"
+   ],
+   "details": "https://github.com/Kushrishi/truemargin/blob/ad2907897173b422ecc91953f4fecaca7591bd48/docs/m6_phase_b_evaluation_result.md"
+  }
+ ]
+}

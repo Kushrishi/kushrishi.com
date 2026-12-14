@@ -203,6 +203,26 @@ export function noteGraph(note: Note) {
   };
 }
 
+export function trustGraph() {
+  const url = `${SITE}/trust`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: "How far to trust a number",
+        author: byPerson,
+        isPartOf: { "@id": WEBSITE_ID },
+        breadcrumb: breadcrumbs([["How far to trust a number", "/trust"]]),
+      },
+      person,
+      website,
+    ],
+  };
+}
+
 export function JsonLd({ data }: { data: object }) {
   return (
     <script
