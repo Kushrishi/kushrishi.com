@@ -194,3 +194,14 @@ test("the signature field can be paused and takes a reading on click", async ({ 
   await field.locator("svg").click({ position: { x: 120, y: 120 } });
   await expect(field.locator(".field-readout")).toContainText("1 yours");
 });
+
+test.describe("on a touch phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test("tapping a figure mark shows its value", async ({ page }) => {
+    await page.goto("/research/prediction-diff");
+    const mark = page.locator(".project-lead .tips [data-tip], .tips [data-tip]").first();
+    await mark.scrollIntoViewIfNeeded();
+    await mark.tap({ force: true });
+    await expect(page.locator(".tip").first()).toContainText(/Expected/);
+  });
+});

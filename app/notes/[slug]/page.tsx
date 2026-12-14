@@ -22,12 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!note) return {};
   const title = `${note.title} | Kush Rishi`;
   const url = `/notes/${note.slug}`;
+  // A note shares the image of the project it explains.
+  const project = workById[note.project];
+  const image = { url: `${project.href}/opengraph-image.png`, width: 1200, height: 630, alt: `${project.title}: ${project.question}` };
   return {
     title,
     description: note.description,
     alternates: { canonical: url, types: { "application/rss+xml": [{ url: "/notes/feed.xml", title: "Kush Rishi, Notes" }] } },
-    openGraph: { title, description: note.description, url, type: "article", publishedTime: note.published, authors: ["https://kushrishi.com/"] },
-    twitter: { card: "summary_large_image", title, description: note.description },
+    openGraph: { title, description: note.description, url, type: "article", publishedTime: note.published, authors: ["https://kushrishi.com/"], images: [image] },
+    twitter: { card: "summary_large_image", title, description: note.description, images: [image] },
   };
 }
 

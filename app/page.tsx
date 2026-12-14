@@ -107,7 +107,8 @@ export default function Home() {
             <div className="prose">
               <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same question of medical data: how sure can we be about an alignment between two scans, a breathing rate read from a fingertip sensor, or a model’s choice of which images a doctor should see?</p>
               <p>Each project on this site is open source, runs on public data where it can, and says plainly what it has not shown yet.</p>
-              <p>Outside work I follow the Lakers, collect retro games and stay active. I swam competitively in high school and built my first PC at five.</p>
+              <h3 className="off-title">Off the clock</h3>
+              <p>I built my first PC at five, and I still write software for fun to look at signals, images and maps. I swam competitively at the provincial level in high school and still stay active. I’m a Lakers fan and I collect retro games.</p>
             </div>
             <div>
               <ul className="plain-list" aria-label="Experience and education">
