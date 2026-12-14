@@ -30,7 +30,8 @@ function Tips({ children }: { children: ReactNode }) {
     setTip({ text: mark.getAttribute("data-tip") || "", x, y, flip: x > rect.width * 0.55 });
   }
   return (
-    <div ref={box} className="tips" onPointerMove={move} onPointerLeave={() => setTip(null)}>
+    <div ref={box} className="tips" onPointerMove={move} onPointerDown={move}
+      onPointerLeave={event => { if (event.pointerType === "mouse") setTip(null); }}>
       {children}
       {tip && (
         <div ref={tipBox} className="tip" role="presentation">
@@ -51,11 +52,13 @@ export function FigureCard({ title, href, caption, source, children }: {
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  // The enlarged copy is only built once someone asks for it.
+  const [opened, setOpened] = useState(false);
   const titleId = `zoom-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div className="thumb">
       <Tips>{href ? <Link href={href} tabIndex={-1} aria-hidden="true">{children}</Link> : children}</Tips>
-      <button type="button" className="zoom" aria-label={`Enlarge the ${title} figure`} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+      <button type="button" className="zoom" aria-label={`Enlarge the ${title} figure`} aria-haspopup="dialog" onClick={() => { setOpened(true); dialog.current?.showModal(); }}>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" strokeWidth="1.8" />
           <path d="m15 15 5.5 5.5M10.5 8v5M8 10.5h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -68,8 +71,8 @@ export function FigureCard({ title, href, caption, source, children }: {
           <button type="button" className="lightbox-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
         </div>
         <figure style={{ margin: 0 }}>
-          <Tips>{children}</Tips>
-          <figcaption>{caption} Point at any mark for its value. <a href={source}>Source data</a>.</figcaption>
+          {opened && <Tips>{children}</Tips>}
+          <figcaption>{caption} Point at or tap any mark for its value. <a href={source}>Source data</a>.</figcaption>
         </figure>
       </dialog>
     </div>

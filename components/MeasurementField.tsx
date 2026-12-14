@@ -52,6 +52,17 @@ export function MeasurementField() {
   const [running, setRunning] = useState(true);
   const [reduced, setReduced] = useState(false);
   const random = useRef(rng(2026));
+  const root = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  // Only animate while the field is on screen.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -62,12 +73,12 @@ export function MeasurementField() {
   }, []);
 
   useEffect(() => {
-    if (reduced || !running) return;
+    if (reduced || !running || !visible) return;
     const id = window.setInterval(() => {
       setPoints(ps => (ps.length >= MAX ? initial() : [...ps, reading(random.current)]));
     }, 420);
     return () => window.clearInterval(id);
-  }, [reduced, running]);
+  }, [reduced, running, visible]);
 
   function addAt(event: MouseEvent<SVGSVGElement>) {
     const box = event.currentTarget.getBoundingClientRect();
@@ -78,8 +89,8 @@ export function MeasurementField() {
   const e = estimate(points);
   const own = points.filter(p => p.own).length;
   return (
-    <figure className="field" aria-labelledby="field-caption">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" onClick={addAt} aria-hidden="true">
+    <figure ref={root} className="field" aria-labelledby="field-caption">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" onClick={addAt} aria-hidden="true">
         <defs>
           <pattern id="field-grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" className="field-grid" />
@@ -97,7 +108,7 @@ export function MeasurementField() {
         <span>95% ellipse {(e.rx / 40).toFixed(2)} × {(e.ry / 40).toFixed(2)} m</span>
       </div>
       <figcaption id="field-caption" className="field-caption">
-        <span>Each dot is a noisy position reading. The ring shows how sure the estimate is, and it tightens as evidence arrives. Click the field to add a reading of your own.</span>
+        <span>Each dot is a noisy position reading. The ring shows how sure the estimate is, and it tightens as evidence arrives. Tap or click the field to add a reading of your own.</span>
         {!reduced && (
           <button type="button" className="field-toggle" onClick={() => setRunning(r => !r)} aria-pressed={!running} aria-label="Pause the animation">
             {running ? "Pause" : "Resume"}

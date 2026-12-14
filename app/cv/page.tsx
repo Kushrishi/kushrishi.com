@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   title: "CV | Kush Rishi",
   description,
   alternates: { canonical: "/cv" },
-  openGraph: { title: "CV | Kush Rishi", description, url: "/cv" },
-  twitter: { card: "summary_large_image", title: "CV | Kush Rishi", description },
+  openGraph: { title: "CV | Kush Rishi", description, url: "/cv", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: "CV | Kush Rishi", description, images: ["/opengraph-image.png"] },
 };
 
 function Entry({ title, date, role, children }: { title: string; date: string; role?: string; children?: React.ReactNode }) {

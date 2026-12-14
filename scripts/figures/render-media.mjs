@@ -26,7 +26,11 @@ async function shoot(scale, jobs) {
   await page.evaluate(() => document.fonts.ready);
   for (const [id, path] of jobs) {
     mkdirSync(join(path, ".."), { recursive: true });
-    await page.locator(`#${id}`).screenshot({ path });
+    // Clip to whole CSS pixels so a 1200x630 card is exactly 1200x630.
+    const el = page.locator(`#${id}`);
+    await el.scrollIntoViewIfNeeded();
+    const b = await el.boundingBox();
+    await page.screenshot({ path, clip: { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) } });
   }
   await page.close();
 }
