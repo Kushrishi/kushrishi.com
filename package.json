@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "test:browser": "playwright test",
     "figures": "python3 scripts/figures/extract.py",
-    "media": "node scripts/figures/render-media.mjs"
+    "media": "node scripts/figures/render-media.mjs",
+    "cv": "node scripts/cv/render-pdf.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
