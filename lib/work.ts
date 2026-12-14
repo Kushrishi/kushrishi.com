@@ -39,7 +39,7 @@ export const work: Work[] = [
     figure: {
       alt: "Paired dot chart for six examinations. Each line joins the share of bleeding episodes reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
       caption:
-        "Share of bleeding episodes that at least one chosen image landed in, for each of the six Galar examinations that had any. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
+        "Share of bleeding episodes that at least one chosen image landed in, for each of the six Galar examinations that had any. An episode is a run of images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
     },
   },
   {
