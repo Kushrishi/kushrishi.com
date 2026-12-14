@@ -20,7 +20,6 @@ export function GET() {
     "## Selected work",
     "",
     ...projects,
-    "- [BreathLens Modulation Lab 0.1.0rc2](https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2): a research prerelease that reads precomputed 4 Hz pulse traces and shows why they can give different breathing rates. The development version also starts from raw PPG; on 64-second windows its opt-in hybrid estimator gave median per-record errors of 0.51, 1.83 and 1.88 breaths/min on CapnoBase, BIDMC and VitalDB (only VitalDB is a clean held-out test; https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md). Clinical performance is unverified.",
     "",
     "## Notes",
     "",

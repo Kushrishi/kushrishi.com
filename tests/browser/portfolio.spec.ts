@@ -9,6 +9,7 @@ const routes = [
   "/research/truemargin",
   "/research/prediction-diff",
   "/projects/navigation-replay",
+  "/research/breathlens",
   "/notes",
   "/notes/agreement-is-not-accuracy",
   "/notes/frames-are-not-findings",

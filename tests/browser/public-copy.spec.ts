@@ -7,6 +7,7 @@ const routes = [
   "/research/truemargin",
   "/research/prediction-diff",
   "/projects/navigation-replay",
+  "/research/breathlens",
 ];
 
 // Check rendered content: shared components can otherwise restore obsolete copy.

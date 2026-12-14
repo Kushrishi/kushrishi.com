@@ -482,8 +482,8 @@ export function FieldAtlas() {
             </div>
           </div>
         </div>
-        <p id="modulation-lab" className={styles.releaseNote}>Also in the lab · <a href="https://github.com/Kushrishi/breathlens/releases/tag/v0.1.0rc2">BreathLens Modulation Lab 0.1.0rc2</a>. <a href="/examples/breathlens/modulation-lab.html">Open the generated example</a> to see why three pulse traces can give different breathing rates. The 0.1.0rc2 prerelease reads precomputed 4 Hz traces. The development version also starts from a raw pulse signal and is <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md">benchmarked on CapnoBase, BIDMC and VitalDB</a>, where VitalDB is the only clean held-out test. Clinical performance is unverified.</p>
-        <GuideLinks anchors={["breathlens.overview", "breathlens.install", "breathlens.methods", "breathlens.limits"]} label="Explore the public BreathLens prerelease with Ask Kush" />
+        <p id="modulation-lab" className={styles.releaseNote}>Also in the lab · <a href="/research/breathlens">BreathLens</a> estimates breathing rate from a raw pulse signal and shows why three pulse traces can give different rates. <a href="/examples/breathlens/modulation-lab.html">Open the generated example</a> or <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md">read the benchmark on CapnoBase, BIDMC and VitalDB</a>, where VitalDB is the only clean held-out test. Clinical performance is unverified.</p>
+        <GuideLinks anchors={["breathlens.overview", "breathlens.install", "breathlens.methods", "breathlens.limits"]} label="Explore BreathLens with Ask Kush" />
         <noscript>
           <style>{`.${styles.exhibit},.${styles.inspect},.${styles.heading} p {display:none}.${styles.layout}{display:block}`}</style>
         </noscript>
