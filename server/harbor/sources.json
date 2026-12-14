@@ -572,6 +572,11 @@
         "id": "predictions-p04"
       },
       {
+        "cue": "confidence interval statistics significance enough cases sample size per intent slice limit shown met inconclusive Tango Bonferroni McNemar CI gate fail-on",
+        "text": "Each release limit is also checked with simultaneous 95% confidence intervals. In the Banking77 example the all-case limit is shown met, but all 77 per-intent limits are inconclusive: with 7 to 37 cases per intent, the data cannot confirm a 5-point drop limit. The negative flip rate is 3/1,969 (exact 95% CI 0.03% to 0.44%), and the tool can fail a CI job with --fail-on.",
+        "id": "predictions-p10"
+      },
+      {
         "cue": "overview purpose practical significance why care explain prediction diff",
         "text": "Prediction Diff makes changed classifier decisions visible case by case. In the published example, the total accuracy stayed the same even though some cases improved and others became wrong. The report lets a reader inspect that exchange.",
         "id": "predictions-p05",
@@ -700,7 +705,7 @@
       },
       {
         "cue": "results speed wall time performance runtime latency preprocessing unchanged outputs improvement faster measurement find found findings main findings outcome outcomes conclusion learned crop aware saves save timing benefit",
-        "text": "Across three paired 108-frame trials on one Linux host, crop-aware preprocessing reduced median whole-process runtime by 8.97% and preprocessing time by 57.52%, with identical recorded outputs.",
+        "text": "On the original 108-frame KITTI recording, 40 randomized paired runs showed the current code cut preprocessing by 80.1% (exact 95% CI 78.8% to 80.8%) and whole-process time by 13.0% (10.3% to 15.1%), with bit-identical model outputs. The original three-pair study on another host found 57.52% and 8.97% for the first change.",
         "id": "navigation-p03"
       },
       {
@@ -777,7 +782,7 @@
       },
       {
         "cue": "replay method verification identical outputs recording comparison reproducibility",
-        "text": "Replay makes the comparison concrete: both preprocessing paths process the recorded inputs, and their outputs can be compared. Here, three paired trials used 108 frames on one Linux host; the outputs matched in those recorded trials.",
+        "text": "Replay makes the comparison concrete: both preprocessing paths process the recorded inputs, and their outputs must be bit-identical before timing counts. The original study used three paired trials; the rerun used 40 randomized pairs per comparison on one cloud host, and outputs matched in every run.",
         "id": "navigation-p10",
         "kind": "project-fact",
         "depths": [
@@ -797,7 +802,7 @@
       },
       {
         "cue": "result runtime speed practical significance processing faster whole process",
-        "text": "The reported 57.52% preprocessing reduction is not the whole-program gain: median whole-process runtime fell 8.97%. These are different timed scopes from three paired trials on one Linux host, not guarantees for every machine or recording.",
+        "text": "Preprocessing and whole-process time are different scopes. The current code cut preprocessing by 80.1% but whole-process time by 13.0%, because decode and inference are unchanged. These come from one host and one recording, not guarantees for every machine; Apple-silicon timing is untested.",
         "id": "navigation-p11",
         "kind": "project-fact",
         "depths": [

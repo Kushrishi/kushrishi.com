@@ -56,7 +56,7 @@ test("MRF sample supports real case inspection and an offline downloaded workflo
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/research/prediction-diff");
   await expect(page.locator(".launch-metadata")).toContainText("Maintenance");
-  await expect(page.getByRole("link", { name: "Reproduce from source", exact: true })).toHaveAttribute("href", /8d72cc3afd07e93d5e3fb6906900c5b1b26078de/);
+  await expect(page.getByRole("link", { name: "Reproduce from source", exact: true })).toHaveAttribute("href", /b2154ab00c677535679783c847542108996fe6c0/);
 
   const downloadPending = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download report (HTML)", exact: true }).click();
