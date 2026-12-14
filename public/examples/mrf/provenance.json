@@ -1,9 +1,9 @@
 {
   "schema_version": "mrf-public-snapshot/1",
-  "snapshot_date": "2026-12-03",
+  "snapshot_date": "2026-12-14",
   "source": {
     "repository": "https://github.com/Kushrishi/model-regression-forensics",
-    "commit": "8d72cc3afd07e93d5e3fb6906900c5b1b26078de"
+    "commit": "b2154ab00c677535679783c847542108996fe6c0"
   },
   "fixtures": {
     "examples/deployment_comparison/policy.json": {
@@ -21,10 +21,10 @@
   },
   "generator": {
     "path": "src/model_forensics/investigation_report.py",
-    "sha256": "b6c03b68d69e621b209d41227dce85f6e9fea4e68cba50fee99e2fd4ad184aff",
-    "generated_report_sha256": "661fd75183e0d3d7cfbe34808abff8f723817440e700b9ff12e52380ddce97c2",
-    "published_report_sha256": "e343af0d9657a2960edbd2d17be1a60b18bdf6204b3ca3fb6866831b484852c4",
-    "published_report_bytes": 1351140,
+    "sha256": "71bcf449d869f6516c866bed7bcc919cdfaa84633b7e13fe744b3ff87a3f49bf",
+    "generated_report_sha256": "b650f8565462763133a7011f218c855e1e9de9f5042a94d46d56c274670090df",
+    "published_report_sha256": "ffe7aefd620106734a96fcacd19e44eb62707887f8ff59a36674405a7d1b24c3",
+    "published_report_bytes": 1356887,
     "modifications": [
       "Caller-supplied Banking77 attribution embedded by the existing renderer",
       "Added navigation and a visible saved-snapshot notice before the report heading",
@@ -33,7 +33,7 @@
     ]
   },
   "reproduction_environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "packages": {
       "pydantic": "2.14.4",
       "pydantic-core": "2.50.5",

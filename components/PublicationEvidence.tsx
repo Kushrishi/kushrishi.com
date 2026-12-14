@@ -112,6 +112,7 @@ export function NativeBenchmarkPublication() {
       <p>
         The separately measured preprocessing stage had a 57.52% median paired reduction. Whole-process timing includes startup;
         cache and scheduling were not fully controlled. Results apply to this workload, not to inference systems generally.
+        A later rerun with 40 randomized pairs on another host gave 56.7% and 8.5%, with exact 95% intervals that contain both original medians.
       </p>
       <p>
         <a href="/projects/native-asl-matched-wall-time.png">Original figure</a>

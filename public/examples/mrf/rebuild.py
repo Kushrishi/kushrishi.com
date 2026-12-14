@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-COMMIT = "8d72cc3afd07e93d5e3fb6906900c5b1b26078de"
+COMMIT = "b2154ab00c677535679783c847542108996fe6c0"
 REPOSITORY = "https://github.com/Kushrishi/model-regression-forensics"
 FIXTURE_SHA256 = {
     "policy.json": "dd85b5a39066cb0028444c9dde2167ed94af226c008da0c7e1bebe793856e498",
@@ -40,7 +40,7 @@ NOTICE = (
     f'<a href="{REPOSITORY}/blob/{COMMIT}/docs/deployment-comparison.md">'
     "Reproduce from source</a></p></nav>"
     '<aside aria-label="Snapshot scope"><p><strong>Public saved-prediction snapshot.</strong> '
-    "Generated 3 December 2026 from the retained Banking77 example. "
+    "Generated 14 December 2026 from the retained Banking77 example. "
     "Source integrity was checked during generation. This HTML is a snapshot, "
     "not a live integrity monitor. Filtering and case-ID export work offline; "
     "no model runs and no data is uploaded.</p></aside>"
@@ -94,7 +94,7 @@ def main() -> None:
     shutil.copyfile(source / "LICENSE", output / "LICENSE.txt")
     manifest = {
         "schema_version": "mrf-public-snapshot/1",
-        "snapshot_date": "2026-12-03",
+        "snapshot_date": "2026-12-14",
         "source": {"repository": REPOSITORY, "commit": COMMIT},
         "fixtures": {
             f"examples/deployment_comparison/{name}": {

@@ -7,7 +7,10 @@ The messages come from the development selection rather than the official Bankin
 Overall accuracy stayed the same. Three corrections offset three new errors,
 and two messages changed between incorrect labels. Choose **Correct → incorrect**
 to inspect the three regressions. The candidate passed the example release
-policy. The example did not evaluate repairs.
+policy on observed accuracy. Simultaneous 95% confidence intervals show the
+all-case limit met, but leave all 77 per-intent limits inconclusive: with 7 to 37
+cases per intent, the data cannot confirm a 5-point limit. The example did not
+evaluate repairs.
 
 The HTML works offline with saved predictions. It runs no model and uploads no
 data. Source hashes were checked when the report was generated. Opening the
@@ -16,8 +19,8 @@ The original software and its package use the name Model Regression Forensics.
 
 ## Source and reproduction
 
-MRF source: [8d72cc3afd07e93d5e3fb6906900c5b1b26078de](https://github.com/Kushrishi/model-regression-forensics/tree/8d72cc3afd07e93d5e3fb6906900c5b1b26078de).
-The [upstream walkthrough](https://github.com/Kushrishi/model-regression-forensics/blob/8d72cc3afd07e93d5e3fb6906900c5b1b26078de/docs/deployment-comparison.md)
+MRF source: [b2154ab00c677535679783c847542108996fe6c0](https://github.com/Kushrishi/model-regression-forensics/tree/b2154ab00c677535679783c847542108996fe6c0).
+The [upstream walkthrough](https://github.com/Kushrishi/model-regression-forensics/blob/b2154ab00c677535679783c847542108996fe6c0/docs/deployment-comparison.md)
 rebuilds the report using the existing importer and renderer.
 
 To reproduce this website snapshot, download `rebuild.py` from this directory.
