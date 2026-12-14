@@ -14,3 +14,13 @@ Respiration Dataset 1.0.0 (PhysioNet, doi:10.13026/C2208R, ODC-BY 1.0) and its
 per-minute breath-count reference. The page loads Pyodide from jsDelivr and reads
 your file in the browser; nothing is uploaded. Source and provenance:
 [web/README.md](https://github.com/Kushrishi/breathlens/blob/main/web/README.md).
+
+## Breathing rate from a phone camera
+
+`camera/` is the repository's `web/camera` folder at commit
+[ba4dd34](https://github.com/Kushrishi/breathlens/tree/ba4dd344d5899e2b32315e7b6bc24262652788e0/web/camera),
+copied unchanged (without its package.json). Short link: kushrishi.com/breathe. It runs
+on the phone and uploads nothing. Its quality model is fitted to BUT PPG 2.0.0
+(Nemcova et al., PhysioNet, CC BY 4.0) and its stored example is derived from BIDMC
+record 01 (ODC-BY 1.0). How it was tested:
+[docs/camera.md](https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md).

@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/research/model-regression-forensics/:path*", destination: "/research/prediction-diff/:path*", permanent: true },
       { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/navigation-replay/:path*", permanent: true },
+      // The phone-camera page loads its scripts relative to its own file.
+      { source: "/breathe", destination: "/examples/breathlens/camera/index.html", permanent: false },
+      { source: "/examples/breathlens/camera", destination: "/examples/breathlens/camera/index.html", permanent: false },
     ];
   },
   async rewrites() {
