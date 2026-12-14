@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/model-regression-forensics",
-  "commit": "f4698b0133c137b85fed5b878cd1d0f4dfe1cfed",
+  "commit": "27cb806e7cd58d5f6ef056c6a0999d81ed8cb011",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Prediction Diff",
  "nextCheck": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
- "report": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/trust/README.md",
+ "report": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/trust/README.md",
  "claims": [
   {
    "id": "overall-limit",
@@ -46,7 +46,7 @@
     "One model and one kind of update",
     "Treats test cases as independent"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/docs/deployment-comparison.md"
   },
   {
    "id": "per-intent-limits",
@@ -69,7 +69,7 @@
    "limits": [
     "Says the test set is too small to tell, not that any intent got worse"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/docs/deployment-comparison.md"
   },
   {
    "id": "false-alarms",
@@ -93,7 +93,7 @@
     "The candidate model is simulated",
     "Groups come from five metadata columns derived from the text"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/docs/find-regressed-groups.md"
   },
   {
    "id": "detection",
@@ -116,7 +116,32 @@
    "limits": [
     "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
    ],
-   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/f4698b0133c137b85fed5b878cd1d0f4dfe1cfed/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/docs/find-regressed-groups.md"
+  },
+  {
+   "id": "discover-hidden-group",
+   "question": "When the group that got worse is not a column anyone logged, does the similarity search find it?",
+   "status": "shown",
+   "answer": "Often. When one intent lost 60% of its correct answers and the intent was not logged, the similarity search found it in 74.2% of runs; a search over the columns that were logged found it in 3.6%.",
+   "measure": "share of 500 simulated runs in which the planted intent was found by mrf-discover",
+   "unit": "%",
+   "value": {
+    "value": 74.2,
+    "text": "74.2"
+   },
+   "range": null,
+   "noRangeBecause": "the simulation error of 500 runs is not reported",
+   "evidence": {
+    "level": 1,
+    "data": "1,969 real Banking77 messages and baseline predictions, simulated candidate; false reports in 2.0% of no-change runs",
+    "planFixedFirst": false
+   },
+   "limits": [
+    "The candidate model is simulated",
+    "The built-in text embedding groups by shared words, not meaning",
+    "Found in 45.0% of runs at 40%"
+   ],
+   "details": "https://github.com/Kushrishi/model-regression-forensics/blob/27cb806e7cd58d5f6ef056c6a0999d81ed8cb011/docs/find-groups-without-metadata.md"
   }
  ]
 }

@@ -9,7 +9,7 @@ Copied unchanged from `examples/Modulation_Lab.html` at commit [d0fef92](https:/
 ## Run it on your own recording
 
 `index.html` is the browser version of BreathLens from the repository's `web/`
-folder at commit [6c89e30](https://github.com/Kushrishi/breathlens/tree/6c89e305677ab745e674ddba9900835f626bd05a), with its package wheel and a public example: record 01 of the BIDMC PPG and
+folder at commit [a6ec996](https://github.com/Kushrishi/breathlens/tree/a6ec9966950d9d1bd8c197d5c2856d4332388e8b), with its package wheel and a public example: record 01 of the BIDMC PPG and
 Respiration Dataset 1.0.0 (PhysioNet, doi:10.13026/C2208R, ODC-BY 1.0) and its
 per-minute breath-count reference. The page loads Pyodide from jsDelivr and reads
 your file in the browser; nothing is uploaded. Source and provenance:

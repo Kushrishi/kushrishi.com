@@ -27,6 +27,7 @@ export default function Page() {
           body: (
             <>
               <p>BreathLens reads a raw pulse-oximeter signal, extracts the three breathing-related features and estimates a rate from each. When the three disagree too much, it holds the reading back instead of averaging a bad answer. Every reading can be traced to the samples behind it in an offline viewer that runs in the browser.</p>
+              <p>Two learned parts sit on top. A small tree model reads 30 measures of signal quality and predicts how far off each reading is likely to be, which becomes a 90% range for that minute. A small neural network reads the three breathing traces directly and gives its own rate, shown beside the classical one.</p>
               <p>The core counting method is adapted from the published RRest toolbox. A test runs RRest’s original code in GNU Octave and checks that BreathLens gives the same rates on 237 fixed windows.</p>
               <Shot src="/projects/breathlens-modulation-lab.webp" width={1440} height={900}
                 alt="The BreathLens viewer showing three synchronised breathing-related traces for one minute, with the rate from each and a held-back combined reading."
@@ -41,6 +42,7 @@ export default function Page() {
             <>
               <p>I tested on three public datasets that record breathing independently, using 64-second windows. To keep the test honest, I chose the method on one dataset, checked it on a second, and opened the third only after the method was fixed.</p>
               <p>On that untouched third dataset, 35 surgical recordings from VitalDB, the median error per recording was 1.88 breaths per minute, with a reading in every window. On the other two the medians were 0.51 (CapnoBase, where the method was chosen) and 1.83 (BIDMC).</p>
+              <p>The learned parts were tested once, on 93 more VitalDB patients kept aside until both models and the test plan were committed. The 90% range held the true rate 87.2% of the time (95% interval 82.6 to 91.2) and was 43% narrower than a fixed range. The neural network’s typical error per patient was 0.19 breaths per minute against 1.60 for the classical estimate, and it was better for 90 of the 93 (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/learned.md">details</a>).</p>
             </>
           ),
         },
@@ -52,6 +54,7 @@ export default function Page() {
               <li>This is a research benchmark, not a clinical validation.</li>
               <li>Most VitalDB patients were on a ventilator breathing at a steady rate, which is easier than natural breathing.</li>
               <li>On BIDMC the new combined method did not beat the simpler default.</li>
+              <li>The neural network was trained partly on other VitalDB patients, and has only been checked on natural breathing with BIDMC held out (0.50 against 1.91). Its own estimate has no calibrated range yet.</li>
               <li>Published results for classical methods are close but not directly comparable, because each study processes its reference differently.</li>
             </ul>
           ),
@@ -62,7 +65,7 @@ export default function Page() {
           body: (
             <>
               <p><a href="/breathe">Try it with your phone camera</a>: rest a fingertip on the back camera and light for about a minute and get your breathing rate with a 90% range. It runs on the phone and uploads nothing. A breathing guide lets you check the reading against a known rate. On hospital signals made to look like a phone camera the range held the true rate 84% of the time, not 90%, and it has not yet been tested on real phones against a breathing sensor (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md">how it was tested</a>).</p>
-              <p><a href="/examples/breathlens">Run it on your own recording</a>: choose a CSV of pulse oximeter samples and get the breathing rate for each minute, with the evidence behind each one. It runs in your browser and uploads nothing. Or press “Try a public recording” to see it beside the hospital reference.</p>
+              <p><a href="/examples/breathlens">Run it on your own recording</a>: choose a CSV of pulse oximeter samples and get the breathing rate for each minute, with a 90% range, the neural network’s estimate and the evidence behind each one. It runs in your browser and uploads nothing. Or press “Try a public recording” to see it beside the hospital reference.</p>
               <p><a href="/examples/breathlens/modulation-lab.html">The worked example</a> walks through one minute where the reading was held back. On the command line, with Python 3.11 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .
 breathlens-modulation demo --minutes 8 --out example-run
