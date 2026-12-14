@@ -114,8 +114,18 @@ test("copy stays plain: no em dashes or stock phrases", async ({ page }) => {
     await page.goto(route);
     const text = await page.locator("main").innerText();
     expect(text, route).not.toMatch(/—/);
-    expect(text, route).not.toMatch(/\b(delve|leverag|cutting-edge|seamless|robust solution|state-of-the-art|passionate|unlock|empower|game-chang)/i);
+    expect(text, route).not.toMatch(/\b(delve|leverag|cutting-edge|seamless|robust solution|state-of-the-art|passionate|unlock|empower|game-chang|showcas|harness(?! the)|tapestry|pivotal|crucial|furthermore|moreover|additionally|it'?s worth noting|holistic|synerg|paradigm|meticulous|testament|in conclusion|in summary|deep dive|world-class|best-in-class|effortless|actionable|embark|honest(ly)?)\b/i);
+    // Canadian spelling: -our, -re and -ize (colour, centre, randomized).
+    expect(text, route).not.toMatch(/\b(randomis|summaris|generalis|organis|optimis|normalis|synchronis|recognis|minimis|maximis|visualis)\w*/i);
+    expect(text, route).not.toMatch(/\b(color|colors|favor|favored|behavior|neighbor)\b/i);
   }
+});
+
+test("every project leads with a question", async () => {
+  const src = readFileSync(join(process.cwd(), "lib/work.ts"), "utf8");
+  const questions = [...src.matchAll(/question: "([^"]+)"/g)].map(m => m[1]);
+  expect(questions).toHaveLength(projects.length);
+  for (const q of questions) expect(q, q).toMatch(/\?$/);
 });
 
 test("share images exist for every page type", async ({ page, request }) => {

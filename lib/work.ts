@@ -34,12 +34,12 @@ export const work: Work[] = [
     summary:
       "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
     finding:
-      "With room for 10% of the images, picking by model score reached 49% of bleeding episodes and evenly spaced picks reached 51%. Six examinations cannot separate the two.",
+      "With room for 10% of the images, picking by model score reached 49.4% of bleeding runs and evenly spaced picks reached 50.6%. Six examinations are too few to tell the two apart.",
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
-      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding episodes reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
+      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
       caption:
-        "Share of bleeding episodes that at least one chosen image landed in, for each of the six Galar examinations that had any. An episode is a run of images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
+        "Share of bleeding runs that at least one chosen image landed in, for each of the six Galar examinations that had any. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
     },
   },
   {
@@ -51,9 +51,9 @@ export const work: Work[] = [
     status: "Lung landmark studies complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
-      "A study of whether disagreement between image alignments shows where an alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
+      "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
     finding:
-      "On real lung CT scans with a stronger registration, disagreement ranked landmark error in every case (median correlation 0.61), but no better than a simpler round-trip check. With known warps, the alignments sometimes agreed and were still far off.",
+      "On real lung CT scans, disagreement ranked landmark error in every case. With a published elastix setup it did no better than a simpler round-trip check (median correlation 0.61 against 0.67). With a pretrained AI registration it did better (0.66 against 0.51).",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.",
@@ -68,11 +68,11 @@ export const work: Work[] = [
     field: "Biomedical signals",
     year: "2026",
     status: "Research preview",
-    question: "Breathing rate from a fingertip pulse sensor, with the reason behind each reading.",
+    question: "Can a fingertip pulse sensor measure breathing rate and show its work?",
     summary:
-      "Open software that estimates breathing rate from a pulse oximeter signal and shows which of three signal features each reading came from, or why it was held back.",
+      "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "On 35 surgical recordings it never saw during development, the median error was 1.9 breaths per minute, with a reading in every window.",
+      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, the 90% range held the true rate 87.2% of the time.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
@@ -108,17 +108,17 @@ export const work: Work[] = [
     field: "Navigation and vision",
     year: "2026",
     status: "Maintained",
-    question: "Faster image processing for recorded driving data, checked to give identical results.",
+    question: "Can image preparation for a vision model run faster without changing a single output?",
     summary:
-      "A browser route-planning simulator and a C++/Python tool that replays recorded camera data to check that a code change keeps every model output the same.",
+      "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator.",
     finding:
-      "On a public KITTI driving recording, the current code cut image preparation time by 80% across 40 randomised runs, with model outputs bit-for-bit identical in every run.",
+      "On a public KITTI driving recording, the new code cut image preparation time by 80.1% over 40 randomized pairs of runs, and the model's outputs were bit-for-bit identical in every run.",
     code: "https://github.com/Kushrishi/autonomy-simulation-lab",
     demo: { href: "https://kushrishi.github.io/autonomy-simulation-lab/", label: "Open the simulator" },
     figure: {
       alt: "Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.",
       caption:
-        "Median time per frame for each stage, original code against current code, over 40 randomised pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.",
+        "Median time per frame for each stage, original code against new code, over 40 randomized pairs of runs on 108 KITTI frames. Decode and model time act as controls and barely move.",
     },
   },
 ];

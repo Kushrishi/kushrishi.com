@@ -59,7 +59,7 @@ export default function TrustPage() {
           </ol>
 
           <h2>Evidence levels</h2>
-          <p>The same five levels in every project. They describe the data a result was checked on, not how good the result is: an honest &ldquo;unclear&rdquo; at level 4 says more than a &ldquo;shown&rdquo; at level 1.</p>
+          <p>The same five levels in every project. They describe the data a result was checked on, not how good the result is: an &ldquo;unclear&rdquo; at level 4 says more than a &ldquo;shown&rdquo; at level 1.</p>
           <ol className={styles.levels}>
             {LEVELS.map(l => <li key={l.n}><Ladder level={l.n} /><strong>{l.name}.</strong> {l.text}</li>)}
           </ol>

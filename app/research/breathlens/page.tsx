@@ -30,7 +30,7 @@ export default function Page() {
               <p>Two learned parts sit on top. A small tree model reads 30 measures of signal quality and predicts how far off each reading is likely to be, which becomes a 90% range for that minute. A small neural network reads the three breathing traces directly and gives its own rate, shown beside the classical one.</p>
               <p>The core counting method is adapted from the published RRest toolbox. A test runs RRest’s original code in GNU Octave and checks that BreathLens gives the same rates on 237 fixed windows.</p>
               <Shot src="/projects/breathlens-modulation-lab.webp" width={1440} height={900}
-                alt="The BreathLens viewer showing three synchronised breathing-related traces for one minute, with the rate from each and a held-back combined reading."
+                alt="The BreathLens viewer showing three synchronized breathing-related traces for one minute, with the rate from each and a held-back combined reading."
                 caption="The offline viewer on a generated example. In this minute two features give 20 breaths per minute and one gives 40, so the combined reading is held back." />
             </>
           ),
@@ -40,7 +40,7 @@ export default function Page() {
           title: "What I found",
           body: (
             <>
-              <p>I tested on three public datasets that record breathing independently, using 64-second windows. To keep the test honest, I chose the method on one dataset, checked it on a second, and opened the third only after the method was fixed.</p>
+              <p>I tested on three public datasets that record breathing independently, using 64-second windows. I chose the method on one dataset, checked it on a second, and opened the third only after the method was fixed.</p>
               <p>On that untouched third dataset, 35 surgical recordings from VitalDB, the median error per recording was 1.88 breaths per minute, with a reading in every window. On the other two the medians were 0.51 (CapnoBase, where the method was chosen) and 1.83 (BIDMC).</p>
               <p>The learned parts were tested once, on 93 more VitalDB patients kept aside until both models and the test plan were committed. The 90% range held the true rate 87.2% of the time (95% interval 82.6 to 91.2) and was 43% narrower than a fixed range. The neural network’s typical error per patient was 0.19 breaths per minute against 1.60 for the classical estimate, and it was better for 90 of the 93 (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/learned.md">details</a>).</p>
             </>

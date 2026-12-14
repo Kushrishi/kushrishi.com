@@ -26,7 +26,7 @@ export default function Page() {
           body: (
             <>
               <p>A C++ tool that replays a recorded camera sequence through a model and records every output and timing, with Python scripts to compare two runs. The old code resized the whole image and then threw away the edges. The new code computes only the pixels the crop keeps.</p>
-              <p>A test runs the old and new code on 120 images of 40 different sizes and requires identical numbers, down to the last bit. A benchmark script runs the two versions in randomised, balanced pairs and refuses to report a timing if any output differs.</p>
+              <p>A test runs the old and new code on 120 images of 40 different sizes and requires identical numbers, down to the last bit. A benchmark script runs the two versions in randomized, balanced pairs and refuses to report a timing if any output differs.</p>
               <p>The tool can also make an 8-bit version of the model, calibrated on real frames, and check it frame by frame against the original: how often the answer changed, with an exact interval, and a ranked list of the frames most likely to have changed so a person can check those first.</p>
               <p>The same repository holds a browser simulator for route planning and position estimation, built as a teaching tool. You can edit terrain, add obstacles and watch the planner reroute.</p>
               <Shot src="/projects/asl-v1-current.webp" width={1280} height={900}
@@ -40,7 +40,7 @@ export default function Page() {
           title: "What I found",
           body: (
             <>
-              <p>On a public KITTI driving recording of 108 frames, I ran 40 randomised pairs of the original and current code. Image preparation was 80.1% faster (95% interval 78.8% to 80.8%), and the whole run, including start-up and the model itself, was 13.0% faster (10.2% to 15.1%). The model’s outputs were identical in all 80 runs.</p>
+              <p>On a public KITTI driving recording of 108 frames, I ran 40 randomized pairs of the original and new code. Image preparation was 80.1% faster (95% interval 78.8% to 80.8%), and the whole run, including start-up and the model itself, was 13.0% faster (10.2% to 15.1%). The model’s outputs were identical in all 80 runs.</p>
               <p>Decode time and model time, which the change does not touch, did not move. That is the check that the speed-up comes from the change and not from noise on the machine.</p>
               <p>On eight other KITTI recordings kept aside (1,662 frames), the 8-bit model ran inference 67% faster (95% interval 66% to 69%). Where the original model was sure of its answer it agreed on 181 of 182 frames; over all frames it agreed on 80.7%, mostly swapping classes that were close to tied (<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/INT8_FIDELITY.md">details</a>).</p>
             </>
