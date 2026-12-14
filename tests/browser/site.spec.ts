@@ -8,7 +8,7 @@ const projects = [
   { title: "Prediction Diff", path: "/research/prediction-diff" },
   { title: "Navigation & Replay", path: "/projects/navigation-replay" },
 ];
-const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings"];
+const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings"];
 
 test("every page loads without errors or broken images", async ({ page }) => {
   const errors: string[] = [];

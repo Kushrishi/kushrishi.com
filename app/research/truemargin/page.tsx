@@ -9,6 +9,7 @@ export default function Page() {
       id="truemargin"
       languages={["Python", "SimpleITK", "elastix"]}
       links={[
+        { label: "Interactive explainer", href: "/notes/how-far-to-trust-an-alignment" },
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
         { label: "Lung landmark result", href: `${repo}/blob/main/docs/open_lung_elastix_result.md` },
       ]}

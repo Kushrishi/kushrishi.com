@@ -43,10 +43,11 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       <a className="skip-link" href="#main">Skip to content</a>
       <JsonLd data={noteGraph(note)} />
       <Header current="notes" />
-      <main id="main" className={styles.page}>
+      <main id="main" className={note.interactive ? `${styles.page} ${styles.interactive}` : styles.page}>
         <p className={styles.label}><Link href="/notes">Notes</Link></p>
         <article>
           <h1 className={styles.title}>{note.title}</h1>
+          {note.interactive && <p className={`${styles.deck} ${styles.standfirst}`}>{note.description}</p>}
           <p className={styles.meta}>Kush Rishi · <time dateTime={note.published}>{formatNoteDate(note.published)}</time> · From <Link href={project.href}>{project.title}</Link></p>
           <div className={styles.article}>{note.body}</div>
         </article>

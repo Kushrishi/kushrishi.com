@@ -1,0 +1,839 @@
+{
+ "source": {
+  "repository": "github.com/Kushrishi/truemargin",
+  "commit": "28b101a6d3b0f023c0b97e105ff1fc08515b87d3",
+  "files": [
+   "results/open_lung/summary.json",
+   "results/open_lung_elastix/summary.json",
+   "results/open_lung/cases/ldq_<case>.json",
+   "results/open_lung_elastix/cases/ldq_<case>.json"
+  ]
+ },
+ "cohort": "Lung-DIR-QA",
+ "landmarks": 36941,
+ "cases_assessable": 29,
+ "median_rho": {
+  "elastix_spread": 0.6124,
+  "elastix_ice": 0.673,
+  "coarse_spread": 0.3204
+ },
+ "blind_spots": {
+  "elastix_spread": 330,
+  "elastix_ice": 345
+ },
+ "normalized_aurc": {
+  "elastix_spread": 0.27,
+  "elastix_ice": 0.24
+ },
+ "spread_median_rho_95": [
+  0.56,
+  0.7
+ ],
+ "spread_positive_cases": 29,
+ "ice_verdict": "no_established_difference",
+ "calibration_spread": {
+  "90": {
+   "finite": true,
+   "max_case_median_radius_mm": 33.36548499080325,
+   "mean_case_coverage": 0.9789794921290456,
+   "median_of_case_median_radius_mm": 9.254673551818488,
+   "min_case_coverage": 0.8930540242557883,
+   "threshold": 27.5663971542566
+  },
+  "95": {
+   "finite": false,
+   "max_case_median_radius_mm": null,
+   "mean_case_coverage": 1.0,
+   "median_of_case_median_radius_mm": null,
+   "min_case_coverage": 1.0,
+   "threshold": null
+  },
+  "calibration_cases": 15,
+  "evaluation_cases": 14
+ },
+ "cases": [
+  {
+   "id": "case1",
+   "landmarks": 891,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.5668,
+      "blind_spots": 5
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5339,
+      "blind_spots": 7
+     },
+     "ice": {
+      "rho": 0.581,
+      "blind_spots": 4
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 5.06,
+    "after": 0.56
+   },
+   "points_10mm_or_more_after": 0
+  },
+  {
+   "id": "case2",
+   "landmarks": 884,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.2671,
+      "blind_spots": 33
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7791,
+      "blind_spots": 0
+     },
+     "ice": {
+      "rho": 0.7557,
+      "blind_spots": 0
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 10.64,
+    "after": 1.89
+   },
+   "points_10mm_or_more_after": 37
+  },
+  {
+   "id": "case3",
+   "landmarks": 1284,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.3292,
+      "blind_spots": 118
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.4292,
+      "blind_spots": 28
+     },
+     "ice": {
+      "rho": 0.387,
+      "blind_spots": 37
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 10.53,
+    "after": 0.5
+   },
+   "points_10mm_or_more_after": 7
+  },
+  {
+   "id": "case4",
+   "landmarks": 1319,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.0171,
+      "blind_spots": 62
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.8036,
+      "blind_spots": 0
+     },
+     "ice": {
+      "rho": 0.8082,
+      "blind_spots": 0
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 14.13,
+    "after": 6.83
+   },
+   "points_10mm_or_more_after": 245
+  },
+  {
+   "id": "case5",
+   "landmarks": 1337,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.3186,
+      "blind_spots": 30
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7759,
+      "blind_spots": 0
+     },
+     "ice": {
+      "rho": 0.8517,
+      "blind_spots": 1
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 11.66,
+    "after": 5.86
+   },
+   "points_10mm_or_more_after": 342
+  },
+  {
+   "id": "case6",
+   "landmarks": 1546,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.1407,
+      "blind_spots": 185
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5666,
+      "blind_spots": 10
+     },
+     "ice": {
+      "rho": 0.5385,
+      "blind_spots": 15
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 9.73,
+    "after": 0.64
+   },
+   "points_10mm_or_more_after": 7
+  },
+  {
+   "id": "case7",
+   "landmarks": 1595,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.3206,
+      "blind_spots": 231
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7162,
+      "blind_spots": 1
+     },
+     "ice": {
+      "rho": 0.7013,
+      "blind_spots": 13
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 20.48,
+    "after": 16.06
+   },
+   "points_10mm_or_more_after": 879
+  },
+  {
+   "id": "case8",
+   "landmarks": 896,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.5846,
+      "blind_spots": 0
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.6376,
+      "blind_spots": 2
+     },
+     "ice": {
+      "rho": 0.4247,
+      "blind_spots": 3
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 17.96,
+    "after": 1.05
+   },
+   "points_10mm_or_more_after": 7
+  },
+  {
+   "id": "case9",
+   "landmarks": 1098,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.1863,
+      "blind_spots": 89
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.4609,
+      "blind_spots": 21
+     },
+     "ice": {
+      "rho": 0.6943,
+      "blind_spots": 11
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 19.51,
+    "after": 13.48
+   },
+   "points_10mm_or_more_after": 599
+  },
+  {
+   "id": "case10",
+   "landmarks": 1219,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.2002,
+      "blind_spots": 71
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.4594,
+      "blind_spots": 26
+     },
+     "ice": {
+      "rho": 0.4274,
+      "blind_spots": 16
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 14.02,
+    "after": 0.54
+   },
+   "points_10mm_or_more_after": 2
+  },
+  {
+   "id": "case11",
+   "landmarks": 1500,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.1625,
+      "blind_spots": 131
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.6451,
+      "blind_spots": 10
+     },
+     "ice": {
+      "rho": 0.673,
+      "blind_spots": 28
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 16.47,
+    "after": 14.41
+   },
+   "points_10mm_or_more_after": 831
+  },
+  {
+   "id": "case12",
+   "landmarks": 907,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.484,
+      "blind_spots": 21
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5623,
+      "blind_spots": 15
+     },
+     "ice": {
+      "rho": 0.7273,
+      "blind_spots": 7
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 27.19,
+    "after": 18.06
+   },
+   "points_10mm_or_more_after": 573
+  },
+  {
+   "id": "case13",
+   "landmarks": 1210,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.3907,
+      "blind_spots": 22
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7977,
+      "blind_spots": 0
+     },
+     "ice": {
+      "rho": 0.8178,
+      "blind_spots": 1
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 11.03,
+    "after": 3.24
+   },
+   "points_10mm_or_more_after": 108
+  },
+  {
+   "id": "case14",
+   "landmarks": 2135,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.4629,
+      "blind_spots": 27
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5604,
+      "blind_spots": 21
+     },
+     "ice": {
+      "rho": 0.4813,
+      "blind_spots": 31
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 12.49,
+    "after": 0.98
+   },
+   "points_10mm_or_more_after": 51
+  },
+  {
+   "id": "case15",
+   "landmarks": 2090,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.1416,
+      "blind_spots": 136
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7829,
+      "blind_spots": 0
+     },
+     "ice": {
+      "rho": 0.5615,
+      "blind_spots": 5
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 12.96,
+    "after": 2.43
+   },
+   "points_10mm_or_more_after": 139
+  },
+  {
+   "id": "case16",
+   "landmarks": 1292,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": -0.1835,
+      "blind_spots": 88
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.698,
+      "blind_spots": 1
+     },
+     "ice": {
+      "rho": 0.7414,
+      "blind_spots": 4
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 19.55,
+    "after": 11.53
+   },
+   "points_10mm_or_more_after": 553
+  },
+  {
+   "id": "case17",
+   "landmarks": 1658,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.3221,
+      "blind_spots": 50
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.6181,
+      "blind_spots": 13
+     },
+     "ice": {
+      "rho": 0.709,
+      "blind_spots": 8
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 14.3,
+    "after": 8.41
+   },
+   "points_10mm_or_more_after": 586
+  },
+  {
+   "id": "case18",
+   "landmarks": 1203,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.0892,
+      "blind_spots": 117
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.3708,
+      "blind_spots": 31
+     },
+     "ice": {
+      "rho": 0.6239,
+      "blind_spots": 8
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 31.39,
+    "after": 7.78
+   },
+   "points_10mm_or_more_after": 305
+  },
+  {
+   "id": "case19",
+   "landmarks": 1244,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.6759,
+      "blind_spots": 0
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7229,
+      "blind_spots": 4
+     },
+     "ice": {
+      "rho": 0.7335,
+      "blind_spots": 3
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 18.82,
+    "after": 4.61
+   },
+   "points_10mm_or_more_after": 171
+  },
+  {
+   "id": "case20",
+   "landmarks": 673,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.7767,
+      "blind_spots": 1
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5987,
+      "blind_spots": 4
+     },
+     "ice": {
+      "rho": 0.6818,
+      "blind_spots": 1
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 23.05,
+    "after": 5.91
+   },
+   "points_10mm_or_more_after": 128
+  },
+  {
+   "id": "case21",
+   "landmarks": 1125,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.4115,
+      "blind_spots": 40
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5798,
+      "blind_spots": 7
+     },
+     "ice": {
+      "rho": 0.6002,
+      "blind_spots": 10
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 9.53,
+    "after": 1.84
+   },
+   "points_10mm_or_more_after": 7
+  },
+  {
+   "id": "case22",
+   "landmarks": 1380,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.5262,
+      "blind_spots": 31
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.4488,
+      "blind_spots": 23
+     },
+     "ice": {
+      "rho": 0.4754,
+      "blind_spots": 23
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 3.99,
+    "after": 1.22
+   },
+   "points_10mm_or_more_after": 4
+  },
+  {
+   "id": "case23",
+   "landmarks": 878,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.0912,
+      "blind_spots": 58
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.3827,
+      "blind_spots": 33
+     },
+     "ice": {
+      "rho": -0.173,
+      "blind_spots": 56
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 17.1,
+    "after": 7.15
+   },
+   "points_10mm_or_more_after": 224
+  },
+  {
+   "id": "case24",
+   "landmarks": 1419,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.5282,
+      "blind_spots": 15
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.6124,
+      "blind_spots": 10
+     },
+     "ice": {
+      "rho": 0.698,
+      "blind_spots": 5
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 8.6,
+    "after": 3.32
+   },
+   "points_10mm_or_more_after": 101
+  },
+  {
+   "id": "case25",
+   "landmarks": 592,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.4333,
+      "blind_spots": 9
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7106,
+      "blind_spots": 1
+     },
+     "ice": {
+      "rho": 0.5396,
+      "blind_spots": 3
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 15.07,
+    "after": 4.03
+   },
+   "points_10mm_or_more_after": 64
+  },
+  {
+   "id": "case26",
+   "landmarks": 1185,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.875,
+      "blind_spots": 4
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.7356,
+      "blind_spots": 4
+     },
+     "ice": {
+      "rho": 0.7224,
+      "blind_spots": 7
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 21.49,
+    "after": 2.09
+   },
+   "points_10mm_or_more_after": 40
+  },
+  {
+   "id": "case27",
+   "landmarks": 1095,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.1023,
+      "blind_spots": 58
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.6806,
+      "blind_spots": 1
+     },
+     "ice": {
+      "rho": 0.7321,
+      "blind_spots": 6
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 19.36,
+    "after": 3.55
+   },
+   "points_10mm_or_more_after": 86
+  },
+  {
+   "id": "case29",
+   "landmarks": 1889,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.5562,
+      "blind_spots": 14
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.3333,
+      "blind_spots": 51
+     },
+     "ice": {
+      "rho": 0.5633,
+      "blind_spots": 30
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 37.71,
+    "after": 0.93
+   },
+   "points_10mm_or_more_after": 0
+  },
+  {
+   "id": "case30",
+   "landmarks": 1397,
+   "published": {
+    "coarse": {
+     "spread": {
+      "rho": 0.0004,
+      "blind_spots": 108
+     }
+    },
+    "elastix": {
+     "spread": {
+      "rho": 0.5612,
+      "blind_spots": 6
+     },
+     "ice": {
+      "rho": 0.6615,
+      "blind_spots": 9
+     }
+    }
+   },
+   "mean_error_mm": {
+    "before": 35.37,
+    "after": 1.36
+   },
+   "points_10mm_or_more_after": 6
+  }
+ ]
+}
