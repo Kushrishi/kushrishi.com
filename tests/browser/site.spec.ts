@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
 
 const projects = [
   { title: "Capsule Review", path: "/research/capsule-review" },
@@ -8,7 +11,7 @@ const projects = [
   { title: "Prediction Diff", path: "/research/prediction-diff" },
   { title: "Navigation & Replay", path: "/projects/navigation-replay" },
 ];
-const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings"];
+const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 
 test("every page loads without errors or broken images", async ({ page }) => {
   const errors: string[] = [];
@@ -84,7 +87,7 @@ test("project pages share one layout and link to each other", async ({ page }) =
   for (const [i, p] of projects.entries()) {
     await page.goto(p.path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
-    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "Cite"]) {
+    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "How far to trust this", "Cite"]) {
       await expect(page.getByRole("heading", { level: 2, name: section, exact: true }), `${p.path}: ${section}`).toBeVisible();
     }
     await expect(page.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
@@ -168,6 +171,20 @@ test("notes publish an RSS feed that lists every note", async ({ page, request }
   for (const path of links) expect(xml).toContain(`<link>https://kushrishi.com${path}</link>`);
 });
 
+test("CV PDFs were rendered from the current CV data", async ({ page }) => {
+  // scripts/cv/render-pdf.mjs records a hash of the text each PDF was printed from.
+  // If this fails, a fact in lib/cv.ts or lib/work.ts changed: run `npm run cv` and commit the PDFs.
+  const rendered = JSON.parse(readFileSync(join(__dirname, "../../data/cv/rendered.json"), "utf8")) as Record<string, { route: string; sha256: string }>;
+  for (const { route, sha256 } of Object.values(rendered)) {
+    await page.goto(route);
+    const text = await page.evaluate(() => {
+      const main = document.querySelector("main.sheet") as HTMLElement;
+      return `${main.dataset.footer}\n${(main.textContent ?? "").replace(/\s+/g, " ").trim()}`;
+    });
+    expect(createHash("sha256").update(text).digest("hex"), `${route}: run npm run cv`).toBe(sha256);
+  }
+});
+
 test("CV downloads are served as PDFs", async ({ request }) => {
   for (const path of ["/Kush-Rishi-Academic-CV.pdf", "/Kush-Rishi-Engineering-Resume.pdf"]) {
     const res = await request.get(path);
@@ -204,4 +221,21 @@ test.describe("on a touch phone", () => {
     await mark.tap({ force: true });
     await expect(page.locator(".tip").first()).toContainText(/Expected/);
   });
+});
+
+test("every project reports its results in the shared trust format", async ({ page }) => {
+  for (const p of projects) {
+    await page.goto(p.path);
+    const section = page.locator("#trust");
+    const cards = section.locator("article");
+    expect(await cards.count(), p.path).toBeGreaterThan(0);
+    for (const card of await cards.all()) {
+      await expect(card.locator("h3")).not.toBeEmpty();
+      for (const row of ["Number", "Uncertainty", "Checked on", "Does not show"]) await expect(card.getByText(row, { exact: true })).toBeVisible();
+      await expect(card.getByRole("img", { name: /^Evidence level [1-5] of 5$/ })).toBeVisible();
+    }
+    await expect(section.getByRole("link", { name: "About this format" })).toHaveAttribute("href", "/trust");
+  }
+  await page.goto("/trust");
+  await expect(page.getByRole("img", { name: "Every result by evidence level" })).toBeVisible();
 });

@@ -30,7 +30,7 @@ Navigation, the CV, the research summaries and project links work as HTML. Searc
 ## Update content
 
 - Edit a title, thumbnail or destination in [the project registry](components/atlas/projects.ts). The homepage, map and sitemap read it. For a new case study, add a registry entry and a page under `app/research/` or `app/projects/` with its canonical URL, social metadata and evidence. Custom map exercises and magnified details are optional.
-- Keep measured values with their units and sources. Update the relevant study page, figure, `data/` entry and approved search passages in [sources.json](server/harbor/sources.json) together. Edit the [biography](data/biography.json) and [CV page](app/cv/page.tsx) when professional facts change. Keep the historical PDF at `/Kush-Rishi-CV.pdf` for existing links.
+- Keep measured values with their units and sources. Update the relevant study page, figure, `data/` entry and approved search passages in [sources.json](server/harbor/sources.json) together. Professional facts live in [lib/cv.ts](lib/cv.ts) and project results in [lib/work.ts](lib/work.ts). The [CV page](app/cv/page.tsx) and both CV PDFs read from them. After a change, run `npm run build && npm run start`, then `npm run cv` to print the PDFs again; a browser test fails until you do. Keep the historical PDF at `/Kush-Rishi-CV.pdf` for existing links.
 - To regenerate share artwork, run `python scripts/art/export-social.py /absolute/path/to/checkout /absolute/path/to/output` with Pillow, FreeType WOFF2 support and Node. Inspect the exports at their display sizes and copy the website images to `app/harbor-cards/`. The script also produces LinkedIn and GitHub sizes.
 
 ## Verify changes
