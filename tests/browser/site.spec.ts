@@ -54,7 +54,7 @@ test("every project card has the same parts, in the same order", async ({ page }
   for (const [i, p] of projects.entries()) {
     const card = cards.nth(i);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(p.title);
-    await expect(card.locator(".thumb > a svg.fig")).toHaveCount(1);
+    await expect(card.locator(".thumb > .tips > a svg.fig")).toHaveCount(1);
     await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
     await expect(card.locator(".question")).not.toBeEmpty();
     await expect(card.locator(".finding")).toContainText("Result.");
@@ -98,7 +98,7 @@ test("content and navigation work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
-  await expect(page.locator("#work .thumb > a svg.fig")).toHaveCount(projects.length);
+  await expect(page.locator("#work .thumb > .tips > a svg.fig")).toHaveCount(projects.length);
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "CV" }).click();
   await expect(page).toHaveURL(/\/cv$/);
   await context.close();
@@ -174,4 +174,23 @@ test("CV downloads are served as PDFs", async ({ request }) => {
     expect(res.status(), path).toBe(200);
     expect(res.headers()["content-type"]).toContain("application/pdf");
   }
+});
+
+test("figure marks explain themselves on hover", async ({ page }) => {
+  await page.goto("/");
+  const mark = page.locator("#mrf .thumb [data-tip]").first();
+  await mark.scrollIntoViewIfNeeded();
+  await mark.hover({ force: true });
+  await expect(page.locator("#mrf .tip")).toContainText(/Expected/);
+});
+
+test("the signature field can be paused and takes a reading on click", async ({ page }) => {
+  await page.goto("/");
+  const field = page.locator("figure.field");
+  await expect(field).toBeVisible();
+  const pause = page.getByRole("button", { name: "Pause the animation" });
+  await pause.click();
+  await expect(pause).toHaveAttribute("aria-pressed", "true");
+  await field.locator("svg").click({ position: { x: 120, y: 120 } });
+  await expect(field.locator(".field-readout")).toContainText("1 yours");
 });

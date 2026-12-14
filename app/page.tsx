@@ -3,10 +3,18 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, homeGraph } from "@/components/structured-data";
 import { WorkFigure } from "@/components/WorkFigure";
+import { MeasurementField } from "@/components/MeasurementField";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
 import { work } from "@/lib/work";
 import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
+
+const recent = [
+  { when: "Dec 2026", what: "TrueMargin: finished the lung CT landmark study on 35 public cases, under a protocol fixed before any error was computed.", href: "/research/truemargin" },
+  { when: "Dec 2026", what: "BreathLens: tested on three public datasets, including 35 surgical recordings held out until the method was fixed.", href: "/research/breathlens" },
+  { when: "Dec 2026", what: "Navigation & Replay: reran the speed test on public KITTI data with 40 randomised pairs and exact confidence intervals.", href: "/projects/navigation-replay" },
+  { when: "June 2026", what: "Joined Xona Space Systems as a GNSS Analyst, and graduated from the University of Calgary with distinction." },
+];
 
 const background = [
   { when: "2026 – now", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
@@ -24,6 +32,7 @@ export default function Home() {
       <main id="main">
         <section className="wrap intro" aria-labelledby="name">
           <div>
+            <p className="eyebrow">Measurement · Medical imaging · Signals</p>
             <h1 id="name">Kush Rishi</h1>
             <p className="lead">I build open research software for medical images and physiological signals, and test how far each measurement can be trusted.</p>
             <p className="sub">By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. I bring the same habits to every project here: state the question, fix the test in advance and report the limits.</p>
@@ -38,15 +47,17 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="wrap"><MeasurementField /></div>
+
         <section id="work" className="section" aria-labelledby="work-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="work-title">Selected work</h2></div>
+            <div className="section-head"><h2 id="work-title"><span className="num" aria-hidden="true">01</span>Selected work</h2></div>
             <ul className="work-list">
-              {work.map(project => (
-                <li key={project.id} id={project.id} className="work-item">
+              {work.map((project, i) => (
+                <li key={project.id} id={project.id} className="work-item reveal">
                   <WorkFigure project={project} />
                   <div>
-                    <p className="eyebrow">{project.field} · {project.year}</p>
+                    <p className="eyebrow"><span className="index">{String(i + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
                     <h3><Link href={project.href}>{project.title}</Link></h3>
                     <p className="question">{project.question}</p>
                     <p className="summary">{project.summary}</p>
@@ -65,13 +76,22 @@ export default function Home() {
 
         <section className="section" aria-labelledby="notes-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="notes-title">Notes</h2><Link href="/notes">All notes</Link></div>
+            <div className="section-head"><h2 id="notes-title"><span className="num" aria-hidden="true">02</span>Recent</h2></div>
+            <ul className="plain-list">
+              {recent.map(item => (
+                <li key={item.what}>
+                  <span className="when">{item.when}</span>
+                  <p className="news">{item.href ? <Link href={item.href}>{item.what}</Link> : item.what}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="section-head sub-head"><h3 className="sub-title">Notes</h3><Link href="/notes">All notes</Link></div>
             <ul className="plain-list">
               {notesByDate.slice(0, 3).map(note => (
                 <li key={note.slug}>
                   <span className="when"><time dateTime={note.published}>{formatNoteDate(note.published)}</time></span>
                   <div>
-                    <h3><Link href={`/notes/${note.slug}`}>{note.title}</Link></h3>
+                    <h4><Link href={`/notes/${note.slug}`}>{note.title}</Link></h4>
                     <p>{note.description}</p>
                   </div>
                 </li>
@@ -82,7 +102,7 @@ export default function Home() {
 
         <section id="about" className="section" aria-labelledby="about-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="about-title">About</h2></div>
+            <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">03</span>About</h2></div>
             <div className="about">
             <div className="prose">
               <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same question of medical data: how sure can we be about an alignment between two scans, a breathing rate read from a fingertip sensor, or a model’s choice of which images a doctor should see?</p>

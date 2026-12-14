@@ -99,8 +99,9 @@ code { font: .9em var(--mono); }
 .links a:hover { text-decoration: underline; color: var(--accent-strong); }
 
 /* Intro */
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 9vw, 6.5rem); }
-.intro h1 { font: 400 clamp(3.25rem, 8vw, 5.5rem)/.95 var(--display); letter-spacing: -.025em; margin-bottom: 1.5rem; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.intro h1 { font: 400 clamp(3.75rem, 10vw, 7.5rem)/.9 var(--display); letter-spacing: -.03em; margin: .75rem 0 1.5rem; }
+.intro .eyebrow { color: var(--accent); }
 .intro .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 36rem; }
 .intro .sub { color: var(--muted); max-width: 36rem; margin-top: 1rem; }
 .intro .links { margin-top: 1.75rem; }
@@ -125,7 +126,8 @@ code { font: .9em var(--mono); }
 @media (max-width: 760px) { .work-item { grid-template-columns: minmax(0, 1fr); } }
 
 /* Figure thumbnail + magnifier, identical for every project */
-.thumb { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--rule); background: var(--panel); }
+.thumb { position: relative; border-radius: var(--radius); border: 1px solid var(--rule); background: var(--panel); }
+.thumb .fig, .thumb > .tips > a { border-radius: var(--radius); overflow: hidden; }
 .thumb > a { display: block; }
 .thumb .fig { width: 100%; aspect-ratio: 8 / 5; }
 .zoom {
@@ -182,9 +184,12 @@ code { font: .9em var(--mono); }
 .plain-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .plain-list > li { padding-block: 1.25rem; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .25rem 1.5rem; }
 .plain-list .when { color: var(--muted); font-size: .95rem; padding-top: .2rem; }
-.plain-list h3 { font: 600 1.05rem/1.4 var(--sans); }
-.plain-list h3 a { text-decoration: none; }
-.plain-list h3 a:hover { text-decoration: underline; }
+.plain-list h3, .plain-list h4 { font: 600 1.05rem/1.4 var(--sans); margin: 0; }
+.plain-list h3 a, .plain-list h4 a, .plain-list .news a { text-decoration: none; }
+.plain-list h3 a:hover, .plain-list h4 a:hover, .plain-list .news a:hover { text-decoration: underline; }
+.plain-list .news { color: var(--ink); max-width: var(--measure); margin: 0; }
+.sub-head { margin: 2.75rem 0 1rem; }
+.sub-title { font: 400 1.6rem/1.1 var(--display); }
 .plain-list p { color: var(--muted); max-width: var(--measure); margin-top: .2rem; }
 @media (max-width: 640px) { .plain-list > li { grid-template-columns: minmax(0, 1fr); } }
 
@@ -279,3 +284,45 @@ code { font: .9em var(--mono); }
 /* Not found */
 .not-found { padding-block: clamp(4rem, 12vw, 8rem); }
 .not-found h1 { font: 400 clamp(2.75rem, 6vw, 4rem)/1 var(--display); margin-bottom: 1rem; }
+
+/* Section numbers and project index */
+.num { font: 500 .85rem/1 var(--sans); letter-spacing: .08em; color: var(--accent); vertical-align: super; margin-right: .6rem; font-variant-numeric: tabular-nums; }
+.eyebrow .index { color: var(--accent); margin-right: .6rem; font-variant-numeric: tabular-nums; }
+
+/* Signature field */
+.field { position: relative; margin: 0 0 clamp(1rem, 3vw, 2rem); border-radius: 10px; overflow: hidden; background: #16201d; color: #ecede8; }
+.field svg { width: 100%; height: clamp(220px, 28vw, 340px); cursor: crosshair; }
+.field-bg { fill: #16201d; }
+.field-grid { fill: none; stroke: #ffffff; stroke-opacity: .05; stroke-width: 1; }
+.field-contour { fill: none; stroke: #7cc3ae; stroke-opacity: .12; stroke-width: 1.2; }
+.field-dot { fill: #e0a060; }
+.field-own { fill: #ffffff; stroke: #e0a060; stroke-width: 2; }
+.field-ellipse { fill: #7cc3ae; fill-opacity: .14; stroke: #7cc3ae; stroke-width: 2.5; transition: all .35s ease; }
+.field-cross { stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; }
+.field-readout { position: absolute; top: 1rem; left: 1.25rem; display: grid; gap: .15rem; font: 600 .78rem/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #a7b1ac; font-variant-numeric: tabular-nums; pointer-events: none; }
+.field-readout span:first-child { color: #ecede8; }
+.field-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.25rem 1rem; font-size: .92rem; color: #c4ccc8; border-top: 1px solid #2b3532; }
+.field-toggle { flex: none; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #5f726b; background: transparent; color: #ecede8; font: 500 .9rem var(--sans); cursor: pointer; }
+.field-toggle:hover { background: #ecede8; color: #16201d; }
+.field :focus-visible { outline-color: #7cc3ae; }
+@media (prefers-reduced-motion: reduce) { .field-ellipse { transition: none; } }
+
+/* Figure tooltips */
+.tips { position: relative; }
+.tip { position: absolute; z-index: 3; max-width: min(22rem, calc(100% - 12px)); width: max-content; padding: .5rem .7rem; border-radius: 6px; background: var(--ink); color: var(--paper); font: 500 .85rem/1.4 var(--sans); pointer-events: none; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+.fig-hit { fill: transparent; stroke: transparent; stroke-width: 18; }
+.fig [data-tip] { cursor: help; }
+.thumb { transition: box-shadow .25s ease, transform .25s ease; }
+.thumb:hover { box-shadow: 0 10px 30px rgb(22 32 29 / .10); transform: translateY(-2px); }
+
+/* Motion: cards rise in and figures draw as they scroll into view (CSS only). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise both linear; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .reveal .fig-line, .reveal .fig-link { stroke-dasharray: 1000; animation: draw both linear; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+    .reveal .fig-dot, .reveal .fig-bar, .reveal .fig-cell { animation: appear both linear; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
