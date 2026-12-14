@@ -5,7 +5,7 @@ import { JsonLd, homeGraph } from "@/components/structured-data";
 import { WorkFigure } from "@/components/WorkFigure";
 import { MeasurementField } from "@/components/MeasurementField";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
-import { work } from "@/lib/work";
+import { work, groups, workIn } from "@/lib/work";
 import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
@@ -33,7 +33,7 @@ export default function Home() {
       <main id="main">
         <section className="wrap intro" aria-labelledby="name">
           <div>
-            <p className="eyebrow">Measurement · Medical imaging · Signals</p>
+            <p className="eyebrow">Medical imaging · Biomedical signals · Measurement</p>
             <h1 id="name">Kush Rishi</h1>
             <p className="lead">I build open research software for medical images and physiological signals, and test <Link href="/trust">how far each measurement can be trusted</Link>.</p>
             <p className="sub">By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. I bring the same habits to every project here: state the question, fix the test in advance and report the limits.</p>
@@ -50,34 +50,39 @@ export default function Home() {
 
         <div className="wrap"><MeasurementField /></div>
 
-        <section id="work" className="section" aria-labelledby="work-title">
-          <div className="wrap">
-            <div className="section-head"><h2 id="work-title"><span className="num" aria-hidden="true">01</span>Selected work</h2></div>
-            <ul className="work-list">
-              {work.map((project, i) => (
-                <li key={project.id} id={project.id} className="work-item reveal">
-                  <WorkFigure project={project} />
-                  <div>
-                    <p className="eyebrow"><span className="index">{String(i + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
-                    <h3><Link href={project.href}>{project.title}</Link></h3>
-                    <p className="question">{project.question}</p>
-                    <p className="summary">{project.summary}</p>
-                    <p className="finding"><strong>Result.</strong> {project.finding}</p>
-                    <div className="links">
-                      <Link href={project.href}>Project page</Link>
-                      <a href={project.code}>Code</a>
-                      {project.demo && <a href={project.demo.href}>{project.demo.label}</a>}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <div id="work">
+          {groups.map((group, g) => (
+            <section key={group.id} id={group.id} className="section" aria-labelledby={`${group.id}-title`}>
+              <div className="wrap">
+                <div className="section-head"><h2 id={`${group.id}-title`}><span className="num" aria-hidden="true">{String(g + 1).padStart(2, "0")}</span>{group.title}</h2></div>
+                <p className="section-intro">{group.intro}</p>
+                <ul className="work-list">
+                  {workIn(group.id).map(project => (
+                    <li key={project.id} id={project.id} className="work-item reveal">
+                      <WorkFigure project={project} />
+                      <div>
+                        <p className="eyebrow"><span className="index">{String(work.indexOf(project) + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
+                        <h3><Link href={project.href}>{project.title}</Link></h3>
+                        <p className="question">{project.question}</p>
+                        <p className="summary">{project.summary}</p>
+                        <p className="finding"><strong>Result.</strong> {project.finding}</p>
+                        <div className="links">
+                          <Link href={project.href}>Project page</Link>
+                          <a href={project.code}>Code</a>
+                          {project.demo && <a href={project.demo.href}>{project.demo.label}</a>}
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
 
         <section className="section" aria-labelledby="notes-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="notes-title"><span className="num" aria-hidden="true">02</span>Recent</h2></div>
+            <div className="section-head"><h2 id="notes-title"><span className="num" aria-hidden="true">03</span>Recent</h2></div>
             <ul className="plain-list">
               {recent.map(item => (
                 <li key={item.what}>
@@ -103,7 +108,7 @@ export default function Home() {
 
         <section id="about" className="section" aria-labelledby="about-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">03</span>About</h2></div>
+            <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
               <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same question of medical data: how sure can we be about an alignment between two scans, a breathing rate read from a fingertip sensor, or a model’s choice of which images a doctor should see?</p>

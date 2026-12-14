@@ -4,7 +4,7 @@ import "./cv-sheet.css";
 import { EMAIL, ORCID, SITE, profiles } from "@/lib/site";
 import {
   CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates,
-  cvWork, stack, short, type Entry,
+  cvWork, cvResearch, cvSoftware, stack, short, type Entry,
 } from "@/lib/cv";
 
 const linkedin = profiles.find(p => p.name === "LinkedIn")!.url;
@@ -60,14 +60,31 @@ export function AcademicCV() {
       </section>
 
       <section>
-        <Head n={++n}>Independent research and software</Head>
-        {cvWork.map(p => (
+        <Head n={++n}>Independent medical research</Head>
+        {cvResearch.map(p => (
           <div className="item project" key={p.id}>
             <div className="line">
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
               <span className="date">{p.year}</span>
             </div>
             <p>{p.summary}</p>
+            <p><strong>Result.</strong> {p.finding}</p>
+            <p className="links">
+              <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
+              <a href={p.code}>{short(p.code)}</a>
+            </p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <Head n={++n}>Open-source engineering tools</Head>
+        {cvSoftware.map(p => (
+          <div className="item project" key={p.id}>
+            <div className="line">
+              <h3>{p.title}<span className="org"> · {p.field}</span></h3>
+              <span className="date">{p.year}</span>
+            </div>
             <p><strong>Result.</strong> {p.finding}</p>
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>

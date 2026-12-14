@@ -4,8 +4,12 @@
 
 export type WorkId = "capsule" | "truemargin" | "breathlens" | "mrf" | "navigation";
 
+/** Medical measurement leads; the engineering tools come from the same habit of checking. */
+export type WorkGroup = "medicine" | "engineering";
+
 export type Work = {
   id: WorkId;
+  group: WorkGroup;
   title: string;
   href: string;
   field: string;
@@ -24,26 +28,8 @@ export type Work = {
 
 export const work: Work[] = [
   {
-    id: "capsule",
-    title: "Capsule Review",
-    href: "/research/capsule-review",
-    field: "Medical imaging",
-    year: "2026",
-    status: "Active",
-    question: "Can a model pick which capsule-camera images a reviewer should see first?",
-    summary:
-      "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
-    finding:
-      "With room for 10% of the images, picking by model score reached 49.4% of bleeding runs and evenly spaced picks reached 50.6%. Six examinations are too few to tell the two apart.",
-    code: "https://github.com/Kushrishi/capsule-review-public",
-    figure: {
-      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
-      caption:
-        "Share of bleeding runs that at least one chosen image landed in, for each of the six Galar examinations that had any. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
-    },
-  },
-  {
     id: "truemargin",
+    group: "medicine",
     title: "TrueMargin",
     href: "/research/truemargin",
     field: "Medical imaging",
@@ -63,6 +49,7 @@ export const work: Work[] = [
   },
   {
     id: "breathlens",
+    group: "medicine",
     title: "BreathLens",
     href: "/research/breathlens",
     field: "Biomedical signals",
@@ -82,7 +69,28 @@ export const work: Work[] = [
     },
   },
   {
+    id: "capsule",
+    group: "medicine",
+    title: "Capsule Review",
+    href: "/research/capsule-review",
+    field: "Medical imaging",
+    year: "2026",
+    status: "Active",
+    question: "Can a model pick which capsule-camera images a reviewer should see first?",
+    summary:
+      "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
+    finding:
+      "With room for 10% of the images, picking by model score reached 49.4% of bleeding runs and evenly spaced picks reached 50.6%. Six examinations are too few to tell the two apart.",
+    code: "https://github.com/Kushrishi/capsule-review-public",
+    figure: {
+      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
+      caption:
+        "Share of bleeding runs that at least one chosen image landed in, for each of the six Galar examinations that had any. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
+    },
+  },
+  {
     id: "mrf",
+    group: "engineering",
     title: "Prediction Diff",
     href: "/research/prediction-diff",
     field: "Model evaluation",
@@ -103,6 +111,7 @@ export const work: Work[] = [
   },
   {
     id: "navigation",
+    group: "engineering",
     title: "Navigation & Replay",
     href: "/projects/navigation-replay",
     field: "Navigation and vision",
@@ -122,6 +131,21 @@ export const work: Work[] = [
     },
   },
 ];
+
+export const groups: { id: WorkGroup; title: string; intro: string }[] = [
+  {
+    id: "medicine",
+    title: "Medical measurement",
+    intro: "Three open studies of medical images and physiological signals, each asking how far the result can be trusted.",
+  },
+  {
+    id: "engineering",
+    title: "Engineering tools",
+    intro: "Two tools from the same habit of checking, one for model updates and one for vision code.",
+  },
+];
+
+export const workIn = (group: WorkGroup) => work.filter(w => w.group === group);
 
 export const workById = Object.fromEntries(work.map(w => [w.id, w])) as Record<WorkId, Work>;
 
