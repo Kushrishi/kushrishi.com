@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
       { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/navigation-replay/:path*", permanent: true },
     ];
   },
+  async rewrites() {
+    return [
+      // Browser tools are static folders; serve their index without a trailing slash.
+      { source: "/examples/:tool(prediction-diff|breathlens)", destination: "/examples/:tool/index.html" },
+    ];
+  },
   async headers() {
     return [
       {

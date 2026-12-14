@@ -74,7 +74,7 @@ export const work: Work[] = [
     finding:
       "On 35 surgical recordings it never saw during development, the median error was 1.9 breaths per minute, with a reading in every window.",
     code: "https://github.com/Kushrishi/breathlens",
-    demo: { href: "/examples/breathlens/modulation-lab.html", label: "Open the example" },
+    demo: { href: "/examples/breathlens", label: "Try it on your recording" },
     figure: {
       alt: "Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.",
       caption:
@@ -90,11 +90,11 @@ export const work: Work[] = [
     status: "Maintained",
     question: "When a model update leaves accuracy unchanged, which answers changed anyway?",
     summary:
-      "A command-line tool that compares two versions of a classifier case by case and writes a report anyone can open in a browser.",
+      "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
       "After compressing a banking-intent model, accuracy stayed at 88.07%, yet 8 of 1,969 answers changed: 3 fixed, 3 newly wrong and 2 swapped one wrong label for another.",
     code: "https://github.com/Kushrishi/model-regression-forensics",
-    demo: { href: "/examples/mrf/report.html", label: "Open the sample report" },
+    demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
       alt: "A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
       caption:
