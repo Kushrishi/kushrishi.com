@@ -56,7 +56,7 @@ export default function Kit() {
         .kit-text{flex:1;display:flex;flex-direction:column;height:100%;justify-content:center;gap:.9em}
         .kit-name{font:600 15px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#59645f}
         .kit-title{font-family:var(--display);line-height:1;letter-spacing:-.02em;color:#16201d}
-        .kit-question{font-family:var(--sans);line-height:1.35;color:#16201d}
+        .kit-question{font-family:var(--sans);line-height:1.35;color:#16201d;text-wrap:balance}
         .kit-url{font:600 15px/1 var(--sans);color:#1f5c4f;margin-top:auto}
         .kit-fig{border-radius:8px;overflow:hidden;border:1px solid #dfddd4;flex:none}
         .kit-home{display:flex;flex-direction:column;gap:18px;height:100%;box-sizing:border-box}
