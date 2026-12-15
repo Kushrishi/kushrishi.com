@@ -299,7 +299,11 @@ code { font: .9em var(--mono); }
 .field svg { display: block; width: 100%; height: clamp(220px, 28vw, 340px); cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .field-bg { fill: #16201d; }
 .field-grid { fill: none; stroke: #ffffff; stroke-opacity: .05; stroke-width: 1; }
-.field-contour { fill: none; stroke: #7cc3ae; stroke-opacity: .12; stroke-width: 1.2; }
+.next-step { margin: 1.25rem 0 0; max-width: 44rem; color: var(--muted); }
+.next-step .eyebrow { margin-right: .6rem; color: var(--accent); }
+.field-anatomy * { fill: none; stroke: #7cc3ae; stroke-opacity: .16; stroke-width: 1.4; }
+.field-anatomy .field-lung { fill: #0e1513; fill-opacity: .55; stroke-opacity: .22; }
+.field-anatomy .field-vessel { stroke: #e0a060; stroke-opacity: .30; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .field-dot { fill: #e0a060; }
 .field-own { fill: #ffffff; stroke: #e0a060; stroke-width: 2; }
 .field-ellipse { fill: #7cc3ae; fill-opacity: .14; stroke: #7cc3ae; stroke-width: 2.5; transition: all .35s ease; }
