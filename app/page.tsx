@@ -10,6 +10,7 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
+  { when: "Dec 2026", what: "Prediction Diff: repeated the melanoma check on 966 melanomas from two other hospitals, with the plan fixed first. The update passed, but both versions found only about 1 in 8 of them.", href: "/research/prediction-diff" },
   { when: "Dec 2026", what: "Prediction Diff: checked a retrained skin-lesion classifier group by group, with every rule fixed first. Melanoma accuracy held at 48.8%, yet 27 of 123 melanoma answers changed.", href: "/research/prediction-diff" },
   { when: "Dec 2026", what: "TrueMargin: ran the lung CT landmark study with a pretrained AI registration. Its disagreement ranked error better than the round-trip check, 0.66 against 0.51.", href: "/research/truemargin" },
   { when: "Dec 2026", what: "BreathLens: every reading now comes with a 90% range, tested once on 93 held-out patients. There is also a version that runs on a phone camera.", href: "/research/breathlens" },
