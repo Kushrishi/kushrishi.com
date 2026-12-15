@@ -52,9 +52,9 @@ export const experience: Entry[] = [
     ],
   },
   {
-    title: "Survey Assistant",
-    org: "McElhanney",
-    date: "May – Aug 2024",
+    title: "Survey Technician",
+    org: "McElhanney, Edmonton",
+    date: "May 2024 – Aug 2024",
     points: [
       "Collected control, layout and as-built measurements for the Valley Line West LRT extension with GNSS receivers, total stations and digital levels.",
     ],
@@ -119,7 +119,7 @@ export const service: Entry[] = [
   { title: "Engineering Students’ Society", org: "Board member", date: "May 2025 – Apr 2026" },
   {
     title: "UCalgary Relectric Car Team",
-    org: "Documented GNSS, IMU and LiDAR measurements to support component placement",
+    org: "Geomatics Team Lead: documented GNSS, IMU and LiDAR measurements to support component placement",
     date: "Sep 2023 – Apr 2026",
   },
   { title: "Hindu Students Council", org: "Vice President", date: "Sep 2023 – Apr 2026" },
@@ -129,6 +129,7 @@ export const certificates: { year: string; text: string }[] = [
   { year: "2026", text: "CBEPS Certificate of Completion of Academic Requirements for Professional Surveyors" },
   { year: "2025", text: "Certificate in Engineering Leadership, University of Calgary" },
   { year: "2024", text: "Certificate in Engineering Entrepreneurship, University of Calgary" },
+  { year: "2024", text: "Standard First Aid with CPR/AED, Canadian Red Cross (valid to 2027)" },
 ];
 
 /** Tools named on the one-page résumé, per project. */
