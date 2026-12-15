@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     # A cold Ubuntu dependency install can take five minutes before the
     # roughly ten-minute browser suite. Leave room to retain its evidence.
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +30,7 @@ jobs:
       - name: Browser regression suite
         id: browser
         run: npm run test:browser -- --output=test-results/standard
-        timeout-minutes: 15
+        timeout-minutes: 25
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/standard
       - name: Retain browser report
