@@ -106,7 +106,7 @@ export const work: Work[] = [
     summary:
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
-      "When a skin-lesion classifier was retrained on twice the data, melanoma accuracy stayed at 48.8%, yet 27 of 123 melanoma answers changed. Ruling out a 5-point drop would take more test melanomas than the whole dataset holds.",
+      "When a skin-lesion classifier was retrained on twice the data, melanoma accuracy stayed at 48.8%, yet 27 of 123 melanoma answers changed. On 966 melanomas from other hospitals the update passed its check, but both versions found only about 1 in 8.",
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
