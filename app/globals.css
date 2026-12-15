@@ -304,6 +304,8 @@ code { font: .9em var(--mono); }
 .field-cross { stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; }
 .field-readout { position: absolute; top: 1rem; left: 1.25rem; display: grid; gap: .15rem; font: 600 .78rem/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #a7b1ac; font-variant-numeric: tabular-nums; pointer-events: none; }
 .field-readout span:first-child { color: #ecede8; }
+.field-readout span + span { text-transform: none; letter-spacing: .02em; }
+.field-readout var { font-style: normal; }
 .field-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.25rem 1rem; font-size: .92rem; color: #c4ccc8; border-top: 1px solid #2b3532; }
 .field-toggle { flex: none; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #5f726b; background: transparent; color: #ecede8; font: 500 .9rem var(--sans); cursor: pointer; }
 .field-toggle:hover { background: #ecede8; color: #16201d; }
