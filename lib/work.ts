@@ -106,13 +106,13 @@ export const work: Work[] = [
     summary:
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
-      "After compressing a banking-intent model, accuracy stayed at 88.07%, yet 8 of 1,969 answers changed: 3 fixed, 3 newly wrong and 2 swapped one wrong label for another.",
+      "When a skin-lesion classifier was retrained on twice the data, melanoma accuracy stayed at 48.8%, yet 27 of 123 melanoma answers changed. Ruling out a 5-point drop would take more test melanomas than the whole dataset holds.",
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
-      alt: "A grid of 1,969 small squares, one per question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
+      alt: "A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.",
       caption:
-        "Every question in the Banking77 comparison (1,969 development messages), one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.",
+        "Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.",
     },
   },
   {
@@ -128,7 +128,7 @@ export const work: Work[] = [
     summary:
       "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator.",
     finding:
-      "On a public KITTI driving recording, the new code cut image preparation time by 80.1% over 40 randomized pairs of runs, and the model's outputs were bit-for-bit identical in every run.",
+      "The new code cut image preparation time by 80.1% on a public driving recording and by 58.2% on 300 skin-lesion images, over 40 randomized pairs of runs each, and the model outputs were bit-for-bit identical in every run.",
     code: "https://github.com/Kushrishi/navigation-replay",
     demo: { href: "https://kushrishi.github.io/navigation-replay/", label: "Open the simulator" },
     figure: {
