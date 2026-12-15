@@ -9,7 +9,7 @@ export default function Page() {
       id="breathlens"
       languages={["Python", "NumPy", "SciPy", "GNU Octave"]}
       links={[{ label: "Benchmark", href: `${repo}/blob/main/docs/benchmark.md` }]}
-      cite="Rishi, K. (2026). BreathLens Modulation Lab (Version 0.2.0rc1) [Software]. https://github.com/Kushrishi/breathlens"
+      cite="Rishi, K. (2026). BreathLens (Version 0.2.0rc1) [Software]. https://github.com/Kushrishi/breathlens"
       sections={[
         {
           id: "problem",
