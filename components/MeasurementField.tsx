@@ -16,9 +16,11 @@ import ct from "@/data/figures/hero-ct.json";
 // along it. Tap to add one and watch the ring respond. Images come from
 // scripts/figures/hero_ct.py.
 
-const W = ct.zoom.width, H = ct.zoom.height;
-const MM = ct.zoom.pxPerMm;
-const [LX, LY] = ct.zoom.landmark;
+// Drawing units: the enlarged view is 936 units wide whatever the image's pixel size.
+const K = 936 / ct.zoom.width;
+const W = 936, H = ct.zoom.height * K;
+const MM = ct.zoom.pxPerMm * K;
+const [LX, LY] = ct.zoom.landmark.map(v => v * K);
 const ANGLE = (ct.zoom.vesselDeg * Math.PI) / 180;
 const ALONG = 2.4 * MM, ACROSS = 0.95 * MM; // simulated spread, 1 standard deviation
 const START = 10, MAX = 40;
@@ -121,16 +123,21 @@ export function MeasurementField() {
   return (
     <figure ref={root} className="field" aria-labelledby="field-caption">
       <div className="field-views">
-        <svg className="field-slice" viewBox={`0 0 ${SW + GUTTER} ${SH}`} aria-hidden="true">
-          <image href="/media/hero/ct-slice.webp" width={SW} height={SH} />
-          <rect x={BX} y={BY} width={BW} height={BH} className="field-box" />
-          <path d={`M${BX + BW} ${BY}L${SW + GUTTER} 0M${BX + BW} ${BY + BH}L${SW + GUTTER} ${SH}`} className="field-link" />
-          <text x="6" y="24" className="field-side">R</text>
-          <text x={SW - 6} y="24" className="field-side" textAnchor="end">L</text>
-        </svg>
+        {/* Plain lazy images, so the scan never competes with the page text for bandwidth. */}
+        <div className="field-slice">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/hero/ct-slice-1x.webp" srcSet="/media/hero/ct-slice-1x.webp 1x, /media/hero/ct-slice.webp 2x" width={SW} height={SH} alt="" loading="lazy" decoding="async" />
+          <svg viewBox={`0 0 ${SW + GUTTER} ${SH}`} aria-hidden="true">
+            <rect x={BX} y={BY} width={BW} height={BH} className="field-box" />
+            <path d={`M${BX + BW} ${BY}L${SW + GUTTER} 0M${BX + BW} ${BY + BH}L${SW + GUTTER} ${SH}`} className="field-link" />
+            <text x="6" y="24" className="field-side">R</text>
+            <text x={SW - 6} y="24" className="field-side" textAnchor="end">L</text>
+          </svg>
+        </div>
         <div className="field-zoom">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/hero/ct-zoom.webp" width={W} height={H} alt="" loading="lazy" decoding="async" />
           <svg viewBox={`0 0 ${W} ${H}`} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (press.current = null)} aria-hidden="true" data-testid="field">
-            <image href="/media/hero/ct-zoom.webp" width={W} height={H} />
             <ellipse cx={e.mx} cy={e.my} rx={e.a} ry={e.b} transform={`rotate(${e.theta} ${e.mx} ${e.my})`} className="field-ellipse" />
             {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 11 : 7} className={p.own ? "field-own" : "field-dot"} style={{ opacity: p.own ? 1 : 0.45 + 0.55 * ((i + 1) / points.length) }} />)}
             <g className="field-mark">
@@ -151,8 +158,8 @@ export function MeasurementField() {
       </div>
       <figcaption id="field-caption" className="field-caption">
         <div>
-          <p>One slice of a real chest CT, with the boxed area enlarged. The cross marks where a lung blood vessel branches. To compare two scans of the same lungs, software aligns them, and each dot is where one alignment puts this branch. The ring holds 95% of the dots, so it shows how far one alignment can be off. The alignments are simulated. Tap the enlarged view to add one.</p>
-          <p className="field-credit">Scan: <a href="https://doi.org/10.5281/zenodo.8200423">Lung-DIR-QA</a> case 20 (Criscuolo et al., 2024, CC BY 4.0), originally from <a href="https://doi.org/10.7937/K9/TCIA.2016.JGNIHEP5">TCGA-LUAD</a> (The Cancer Imaging Archive, CC BY 3.0). Cropped and shown in a lung window; the enlarged view is the brightest voxel through a {ct.zoom.slabMm} mm slab.</p>
+          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them: how far one alignment can be off. Tap to add your own.</p>
+          <p className="field-credit">Alignments are simulated. Scan: <a href="https://doi.org/10.5281/zenodo.8200423">Lung-DIR-QA</a> case 20 (Criscuolo et al., 2024, CC BY 4.0), originally from <a href="https://doi.org/10.7937/K9/TCIA.2016.JGNIHEP5">TCGA-LUAD</a> (The Cancer Imaging Archive, CC BY 3.0), shown in a lung window. The enlarged view is the brightest voxel through a {ct.zoom.slabMm} mm slab, smoothly resampled.</p>
         </div>
         {!reduced && (
           <button type="button" className="field-toggle" onClick={() => setRunning(r => !r)} aria-pressed={!running} aria-label="Pause the animation">

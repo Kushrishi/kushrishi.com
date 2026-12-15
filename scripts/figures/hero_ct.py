@@ -15,7 +15,7 @@ a maximum-intensity view of a 5.7 mm slab (9 slices) resampled with cubic
 interpolation. Landmark rows are read as zero-based (i, j, k) = (x, y, z - 1),
 the convention truemargin checked on voxel data.
 
-Writes public/media/hero/ct-slice.webp, ct-zoom.webp and
+Writes public/media/hero/ct-slice.webp (2x), ct-slice-1x.webp, ct-zoom.webp and
 data/figures/hero-ct.json (geometry the component needs).
 """
 import hashlib
@@ -32,7 +32,7 @@ LANDMARK = 198
 SLAB = 4            # slices either side of the landmark's slice
 HALF = (36, 24)     # enlarged view half size in voxels (columns, rows)
 SHIFT = -9          # move the enlarged view this many voxels toward the patient's right (viewer's left)
-ZOOM = 13           # resample factor for the enlarged view
+ZOOM = 20           # resample factor for the enlarged view
 LO, HI = -1150.0, 150.0  # display window, HU
 
 site = Path(__file__).resolve().parents[2]
@@ -59,7 +59,7 @@ ic = i - SHIFT
 slab = hu[ic - hx:ic + hx, j - hy:j + hy, k - SLAB:k + SLAB + 1].max(axis=2)
 z = disp(slab)
 big = ndimage.zoom(z, ZOOM, order=3)
-Image.fromarray(gray(big)).save(site / "public/media/hero/ct-zoom.webp", quality=76, method=6)
+Image.fromarray(gray(big)).save(site / "public/media/hero/ct-zoom.webp", quality=84, method=6)
 lx = (ic + hx - 1 - i + 0.5) * ZOOM
 ly = (j + hy - 1 - j + 0.5) * ZOOM
 
@@ -83,7 +83,9 @@ crop = disp(s[i0:i1, j0:j1])
 alpha = ndimage.gaussian_filter(disp(body[i0:i1, j0:j1]).astype(np.float32), 0.8)
 rgba = np.dstack([gray(crop)] * 3 + [(np.clip(alpha, 0, 1) * 255).astype(np.uint8)])
 H, W = crop.shape
-Image.fromarray(rgba, "RGBA").resize((W * 2, H * 2), Image.LANCZOS).save(site / "public/media/hero/ct-slice.webp", quality=76, method=6)
+slice_img = Image.fromarray(rgba, "RGBA")
+slice_img.save(site / "public/media/hero/ct-slice-1x.webp", quality=76, method=6)
+slice_img.resize((W * 2, H * 2), Image.LANCZOS).save(site / "public/media/hero/ct-slice.webp", quality=76, method=6)
 # Enlarged area on the slice, in slice voxels (display coordinates).
 bx = (i1 - 1) - (ic + hx - 1)
 by = (j1 - 1) - (j + hy - 1)
