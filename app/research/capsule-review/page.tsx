@@ -76,7 +76,7 @@ cd capsule-review-public
 python3 -m venv .venv && . .venv/bin/activate
 python -m pip install -e .
 capsule-review --data-dir ./demo-workspace serve`}</pre>
-              <p>Open http://127.0.0.1:8765 and choose Open test sequence. The <a href={`${repo}/blob/main/docs/SUPERVISOR_DEMO.md`}>walkthrough</a> covers Windows and moving a saved review between machines.</p>
+              <p>Open http://127.0.0.1:8765 and choose Open test sequence. The <a href={`${repo}/blob/main/docs/USER_GUIDE.md`}>user guide</a> covers Windows and moving a saved review between machines.</p>
             </>
           ),
         },
