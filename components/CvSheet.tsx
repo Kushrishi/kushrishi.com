@@ -155,8 +155,8 @@ export function EngineeringResume() {
         {resumeWork.map(p => (
           <div className="item" key={p.id}>
             <div className="line">
-              <h3>{p.title}<span className="org"> · {stack[p.id]}</span></h3>
-              <a className="date" href={p.code}>{short(p.code)}</a>
+              <h3>{p.title}<span className="org"> · {stack[p.id]} · <a href={p.code}>{short(p.code)}</a></span></h3>
+              <span className="date">{projectDates(p)}</span>
             </div>
             <p><strong>{resumeLead[p.id]}</strong> {p.finding}</p>
           </div>
@@ -173,7 +173,7 @@ export function EngineeringResume() {
           <ul>
             <li>{degree.points![0]}</li>
             <li>Capstone: {capstone.points![0].charAt(0).toLowerCase() + capstone.points![0].slice(1)}</li>
-            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} ({service[1].date.replace(" – 20", "–")}).</li>
+            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} (2025–26).</li>
           </ul>
         </div>
       </section>

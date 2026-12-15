@@ -16,7 +16,7 @@ export const education: Entry[] = [
   {
     title: "BSc, Geomatics Engineering, with distinction",
     org: "University of Calgary",
-    date: "June 2026",
+    date: "Jun 2026",
     points: [
       "Final 60 graded credits: GPA 3.62 / 4.00. Final term: 3.94 / 4.00.",
       "Selected courses: Digital Imaging and Applications (A), Data Analysis in Engineering (A), Wireless Location (A), Estimation and Statistical Testing (A−).",
@@ -114,15 +114,14 @@ export const service: Entry[] = [
   {
     title: "Geomatics Engineering Students’ Society",
     org: "President (2025–26), Exposition Commissioner (2024–25), Events Officer (2023–24)",
-    date: "2023 – 2026",
+    date: "Sep 2023 – Apr 2026",
   },
-  { title: "Engineering Students’ Society", org: "Board member", date: "2025 – 2026" },
+  { title: "Engineering Students’ Society", org: "Board member", date: "May 2025 – Apr 2026" },
   {
     title: "UCalgary Relectric Car Team",
     org: "Documented GNSS, IMU and LiDAR measurements to support component placement",
-    date: "2023 – 2026",
+    date: "Sep 2023 – Apr 2026",
   },
-  { title: "Hindu Students Council", org: "Vice President", date: "2023 – 2026" },
 ];
 
 export const certificates: { year: string; text: string }[] = [
