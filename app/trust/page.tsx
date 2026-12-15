@@ -53,6 +53,9 @@ export default function TrustPage() {
           <p>{all.length} results across five projects. {fixed} were checked under a plan fixed before the result was seen. None has yet been used by someone else on their own data, which is the next step for each project.</p>
           <Overview />
 
+          <h2 id="how-i-work">How I work</h2>
+          <p>I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. I use AI coding assistants to help write and fix code, improve the documentation and suggest ideas; the commit history shows where, I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.</p>
+
           <h2>The five parts</h2>
           <ol>
             {parts.map(([name, text]) => <li key={name}><strong>{name}.</strong> {text}</li>)}
