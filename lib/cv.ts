@@ -81,6 +81,7 @@ export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a study of whether agreement among image registrations predicts their error, publishing each protocol before computing any landmark error.",
     "Found that on 29 lung CT pairs, disagreement among elastix runs ranked landmark error in every case but trailed a simpler round-trip check (median correlation 0.61 against 0.67); with uniGradICON, a pretrained deep-learning model, it led (0.66 against 0.51).",
+    "Tested it on abdominal and liver CT with a protocol fixed in advance: it ranked error again (median correlation 0.67 and 0.46), and an error model trained only on lung beat it on both organs.",
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
@@ -106,6 +107,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a lung CT registration study, publishing each protocol before computing any error.",
     "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (correlation 0.61 against 0.67); with uniGradICON it led (0.66 against 0.51).",
+    "On abdominal and liver CT, in a test fixed in advance, it ranked error again (0.67 and 0.46).",
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
