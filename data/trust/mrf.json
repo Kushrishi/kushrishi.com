@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/prediction-diff",
-  "commit": "153efc356cbcd82d23e790027b7ae8599b144675",
+  "commit": "0d179823b4f2a49c53b9adc5a87d5f309aa44956",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Prediction Diff",
  "nextCheck": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
- "report": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/trust/README.md",
+ "report": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/trust/README.md",
  "claims": [
   {
    "id": "overall-limit",
@@ -46,7 +46,7 @@
     "One model and one kind of update",
     "Treats test cases as independent"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/deployment-comparison.md"
   },
   {
    "id": "per-intent-limits",
@@ -69,7 +69,7 @@
    "limits": [
     "Says the test set is too small to tell, not that any intent got worse"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/deployment-comparison.md"
   },
   {
    "id": "skin-lesion-plan",
@@ -93,7 +93,7 @@
     "One public dataset from two centres, mostly light skin, no skin-tone labels",
     "Some patients have several lesions, so test cases are not fully independent"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/medical-device-update.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/medical-device-update.md"
   },
   {
    "id": "skin-lesion-melanoma",
@@ -129,7 +129,7 @@
    "limits": [
     "Says the test set is too small to tell, not that melanoma got worse"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/medical-device-update.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/medical-device-update.md"
   },
   {
    "id": "skin-lesion-melanoma-outside",
@@ -166,7 +166,7 @@
     "The duplicate screen catches near-identical images, not the same lesion photographed twice",
     "Both versions find few of these melanomas, so the limit sits on a low base"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
   },
   {
    "id": "skin-lesion-other-hospitals",
@@ -202,7 +202,7 @@
    "limits": [
     "A small demonstration model on frozen MobileNetV2 features, not a clinical tool"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
   },
   {
    "id": "vendor-update-flash",
@@ -237,9 +237,9 @@
    },
    "limits": [
     "Exam-style questions, not patient data",
-    "HELM ran each snapshot once, so answer changes with no update are not measured"
+    "Settled on 1,089 other medical questions by a second plan: a drop, shown in vendor-update-flash-mmlu"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/vendor-updates-medqa.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/vendor-updates-medqa.md"
   },
   {
    "id": "vendor-update-flips",
@@ -273,9 +273,83 @@
     "planFixedFirst": true
    },
    "limits": [
-    "Some API models are not fully deterministic at temperature 0, so part of the change may be run-to-run noise"
+    "Reruns with no update changed none of 6,000 answers (no-update-control), so the changes are the update's, as far as those reruns show"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/vendor-updates-medqa.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/vendor-updates-medqa.md"
+  },
+  {
+   "id": "vendor-update-flash-mmlu",
+   "question": "On 1,089 other medical questions, did the Gemini 1.5 Flash update lower accuracy by more than 1 point?",
+   "status": "shown",
+   "answer": "Yes. Under a second plan fixed before download, accuracy on six medical MMLU subjects fell from 82.6% to 74.0%, and 148 right answers became wrong. College biology and professional medicine were shown to break their 5-point limits.",
+   "measure": "accuracy change, gemini-1.5-flash-001 to -002, on medical MMLU questions",
+   "unit": "points",
+   "value": {
+    "value": -8.5,
+    "text": "−8.5"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "Tango score interval for paired accuracy change",
+    "low": {
+     "value": -11.1,
+     "text": "−11.1"
+    },
+    "high": {
+     "value": -6.1,
+     "text": "−6.1"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "HELM's public answers of two Gemini 1.5 Flash snapshots to 1,089 MMLU questions in six medical subjects",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Exam-style questions, not patient data",
+    "Why college biology dropped so much is not known"
+   ],
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/vendor-updates-medical.md"
+  },
+  {
+   "id": "no-update-control",
+   "question": "When a model was sent the same medical questions again with no update, did any answers change?",
+   "status": "shown",
+   "answer": "No. Six reruns stored by MedHELM (three models, MedQA and MedMCQA) changed none of 6,000 answers, while each of five vendor updates turned 0.9% to 13.6% of right answers wrong. Changed answers in these updates are the update's doing.",
+   "measure": "share of 6,000 rerun questions answered right the first time and wrong the second (negative flip rate)",
+   "unit": "%",
+   "value": {
+    "value": 0.0,
+    "text": "0.00"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "Clopper-Pearson exact interval, answers treated as independent",
+    "low": {
+     "value": 0.0,
+     "text": "0.00"
+    },
+    "high": {
+     "value": 0.06,
+     "text": "0.06"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "6 MedHELM reruns of 1,000 questions each; 15 more stored repeats were copies and are excluded",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "The reruns used other questions and a different deployment from the updates",
+    "Three models, two question sets"
+   ],
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update"
   },
   {
    "id": "false-alarms",
@@ -299,7 +373,7 @@
     "The candidate model is simulated",
     "Groups come from five metadata columns derived from the text"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/find-regressed-groups.md"
   },
   {
    "id": "detection",
@@ -322,7 +396,7 @@
    "limits": [
     "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/find-regressed-groups.md"
   },
   {
    "id": "discover-hidden-group",
@@ -347,7 +421,7 @@
     "The built-in text embedding groups by shared words, not meaning",
     "Found in 45.0% of runs at 40%"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/153efc356cbcd82d23e790027b7ae8599b144675/docs/find-groups-without-metadata.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/0d179823b4f2a49c53b9adc5a87d5f309aa44956/docs/find-groups-without-metadata.md"
   }
  ]
 }
