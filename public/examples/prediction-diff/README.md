@@ -2,7 +2,7 @@
 
 [Open it](https://kushrishi.com/examples/prediction-diff) · [Source code](https://github.com/Kushrishi/prediction-diff/tree/main/web)
 
-Built with `python web/build.py` from the Prediction Diff repository at commit [16e1d12](https://github.com/Kushrishi/prediction-diff/tree/16e1d12a2859885b336e1e2512f8d698adaa772c): the page, the
+Built with `python web/build.py` from the Prediction Diff repository at commit [5ae10c3](https://github.com/Kushrishi/prediction-diff/tree/5ae10c3cfe69613380c8070f7c386ac3fd018257): the page, the
 package wheel, the digits example from `examples/slice_finder` and the SciFact search
 example (claim IDs and hit or miss outcomes only; SciFact is CC BY-NC 2.0) from
 `docs/assets/search-example`. The page loads
