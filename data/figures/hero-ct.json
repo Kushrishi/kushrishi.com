@@ -1,0 +1,31 @@
+{
+  "source": {
+    "dataset": "Lung-DIR-QA",
+    "case": "case20",
+    "scan": "image1",
+    "landmark": 198,
+    "nii_sha256": "310ac56195904e60fed8cf54af1b3028b6e653aaa0a63dc8fabaa928627f8930"
+  },
+  "spacingMm": 0.59375,
+  "slice": {
+    "width": 512,
+    "height": 456,
+    "box": [
+      340,
+      294,
+      72,
+      48
+    ]
+  },
+  "zoom": {
+    "width": 936,
+    "height": 624,
+    "pxPerMm": 21.894736842105264,
+    "landmark": [
+      578.5,
+      305.5
+    ],
+    "vesselDeg": 9.7,
+    "slabMm": 5.7
+  }
+}
