@@ -1,4 +1,5 @@
-// Confidence ellipse for the mean of 2D readings, as in a least-squares
+// Confidence ellipse for the mean of 2D readings (and, below, the region that
+// holds the readings themselves), as in a least-squares
 // network adjustment with the variance factor estimated from the data.
 //
 // 1. Sample covariance S of the readings (n - 1 in the denominator).
@@ -63,4 +64,29 @@ export function errorEllipse(points: Point[], p = 0.95): Ellipse | null {
 // Azimuth of the semi-major axis, clockwise from north (screen up), in [0, 180).
 export function azimuth(theta: number) {
   return (theta + 90) % 180;
+}
+
+// Region expected to hold a share p of the readings themselves (a prediction
+// ellipse), not the mean. A new reading x from the same normal distribution
+// satisfies (x - mean)' S^-1 (x - mean) <= (n + 1)/n * T^2(p), with T^2 as in
+// hotellingK2. This is what the home page draws: about 95% of the dots fall
+// inside it, which the confidence ellipse of the mean does not promise.
+export function predictionK2(n: number, p = 0.95) {
+  if (n < 3) return Infinity;
+  return ((n + 1) / n) * hotellingK2(n, p);
+}
+
+export function spreadEllipse(points: Point[], p = 0.95): Ellipse | null {
+  if (points.length < 3) return null;
+  const c = covariance(points);
+  const { l1, l2, theta } = eigen(c.sxx, c.syy, c.sxy);
+  const k = Math.sqrt(predictionK2(c.n, p));
+  return { n: c.n, mx: c.mx, my: c.my, a: k * Math.sqrt(l1), b: k * Math.sqrt(l2), theta, k };
+}
+
+// Is the point inside the ellipse (on the edge counts)?
+export function inside(e: Ellipse, q: Point) {
+  const t = (e.theta * Math.PI) / 180, dx = q.x - e.mx, dy = q.y - e.my;
+  const along = dx * Math.cos(t) + dy * Math.sin(t), across = -dx * Math.sin(t) + dy * Math.cos(t);
+  return (along / e.a) ** 2 + (across / Math.max(e.b, 1e-12)) ** 2 <= 1;
 }
