@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   authors: [{ name: "Kush Rishi", url: "https://kushrishi.com" }],
   creator: "Kush Rishi",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/notes/feed.xml", title: "Kush Rishi, Notes" }] } },
   openGraph: { title: siteTitle, description: siteDescription, url: "/", siteName: "Kush Rishi", type: "website" },
   twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
   robots: { index: indexable, follow: indexable },

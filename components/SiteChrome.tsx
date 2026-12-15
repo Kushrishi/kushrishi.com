@@ -30,7 +30,6 @@ export function Footer() {
           {profiles.map(p => <a key={p.name} href={p.url}>{p.name}</a>)}
           <Link href="/cv">CV</Link>
           <Link href="/trust">How far to trust a number</Link>
-          <a href="/notes/feed.xml">RSS</a>
         </div>
         <p className="colophon">Set in Instrument Serif and Manrope. Every figure is drawn from the project’s own result files, and its Source data link names the exact commit. The field at the top is real statistics: its ring is a 95% prediction ellipse, the region expected to hold 95% of the readings.</p>
         <p className="colophon copy">© 2026 Kush Rishi. All rights reserved.</p>
