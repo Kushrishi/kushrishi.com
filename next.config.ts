@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   env: { PORTFOLIO_INDEXABLE: String(indexable) },
   async redirects() {
     return [
+      // Exact paths first: the :path* rules below add a trailing slash for the
+      // bare path, which costs search crawlers a second redirect.
+      { source: "/research/model-regression-forensics", destination: "/research/prediction-diff", permanent: true },
+      { source: "/projects/autonomy-simulation-lab", destination: "/projects/navigation-replay", permanent: true },
       { source: "/research/model-regression-forensics/:path*", destination: "/research/prediction-diff/:path*", permanent: true },
       { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/navigation-replay/:path*", permanent: true },
       // The old CV file had out-of-date results; keep its links working.

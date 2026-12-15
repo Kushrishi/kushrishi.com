@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 const manrope = localFont({
   src: "./fonts/manrope.woff2",
@@ -21,8 +22,7 @@ const instrument = localFont({
 
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
-const siteDescription =
-  "Kush Rishi builds independent open research software for medical images and physiological signals, and tests how far each measurement can be trusted.";
+const siteDescription = SITE_DESCRIPTION;
 
 export const viewport: Viewport = {
   themeColor: [
