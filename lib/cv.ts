@@ -116,7 +116,7 @@ export const service: Entry[] = [
     org: "President (2025–26), Exposition Commissioner (2024–25), Events Officer (2023–24)",
     date: "Sep 2023 – Apr 2026",
   },
-  { title: "Engineering Students’ Society", org: "Board member", date: "May 2025 – Apr 2026" },
+  { title: "Engineering Students’ Society", org: "Board of Directors", date: "May 2025 – Apr 2026" },
   {
     title: "UCalgary Relectric Car Team",
     org: "Geomatics Team Lead",
@@ -129,7 +129,7 @@ export const certificates: { year: string; text: string }[] = [
   { year: "2026", text: "CBEPS Certificate of Completion of Academic Requirements for Professional Surveyors" },
   { year: "2025", text: "Certificate in Engineering Leadership, University of Calgary" },
   { year: "2024", text: "Certificate in Engineering Entrepreneurship, University of Calgary" },
-  { year: "2024", text: "Standard First Aid with CPR/AED, Canadian Red Cross (valid to 2027)" },
+  { year: "2024", text: "CPR, AED & First Aid Certification, Canadian Red Cross (expires May 2027)" },
 ];
 
 /** Tools named on the one-page résumé, per project. */

@@ -175,7 +175,7 @@ export function EngineeringResume() {
           <ul>
             <li>{degree.points![0]}</li>
             <li>Capstone: {capstone.points![0].charAt(0).toLowerCase() + capstone.points![0].slice(1)}</li>
-            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} (2025–26).</li>
+            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org} (2025–26).</li>
           </ul>
         </div>
       </section>
