@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 COMMIT = "b2154ab00c677535679783c847542108996fe6c0"
-REPOSITORY = "https://github.com/Kushrishi/model-regression-forensics"
+REPOSITORY = "https://github.com/Kushrishi/prediction-diff"
 FIXTURE_SHA256 = {
     "policy.json": "dd85b5a39066cb0028444c9dde2167ed94af226c008da0c7e1bebe793856e498",
     "predictions.csv": "7347170ba9d8e9be437d53a51a8c4ca1a1b76f506fa672fec6365ba9722a4426",
@@ -35,8 +35,8 @@ ATTRIBUTION = (
 )
 NOTICE = (
     '<nav aria-label="Sample report navigation"><p>'
-    '<a href="https://kushrishi.com/research/model-regression-forensics">'
-    "About Model Regression Forensics</a> · "
+    '<a href="https://kushrishi.com/research/prediction-diff">'
+    "About Prediction Diff</a> · "
     f'<a href="{REPOSITORY}/blob/{COMMIT}/docs/deployment-comparison.md">'
     "Reproduce from source</a></p></nav>"
     '<aside aria-label="Snapshot scope"><p><strong>Public saved-prediction snapshot.</strong> '

@@ -1,6 +1,6 @@
 # Prediction Diff example report
 
-[Open report](https://kushrishi.com/examples/mrf/report.html) · [Project](https://kushrishi.com/research/model-regression-forensics) · [Provenance](https://kushrishi.com/examples/mrf/provenance.json)
+[Open report](https://kushrishi.com/examples/mrf/report.html) · [Project](https://kushrishi.com/research/prediction-diff) · [Provenance](https://kushrishi.com/examples/mrf/provenance.json)
 
 The report compares two classifier releases on the same 1,969 Banking77 messages.
 The messages come from the development selection rather than the official Banking77 test split.
@@ -15,12 +15,12 @@ evaluate repairs.
 The HTML works offline with saved predictions. It runs no model and uploads no
 data. Source hashes were checked when the report was generated. Opening the
 saved HTML does not authenticate the original producer or recheck the source files.
-The original software and its package use the name Model Regression Forensics.
+Earlier versions of the software used the name Model Regression Forensics.
 
 ## Source and reproduction
 
-MRF source: [b2154ab00c677535679783c847542108996fe6c0](https://github.com/Kushrishi/model-regression-forensics/tree/b2154ab00c677535679783c847542108996fe6c0).
-The [upstream walkthrough](https://github.com/Kushrishi/model-regression-forensics/blob/b2154ab00c677535679783c847542108996fe6c0/docs/deployment-comparison.md)
+MRF source: [b2154ab00c677535679783c847542108996fe6c0](https://github.com/Kushrishi/prediction-diff/tree/b2154ab00c677535679783c847542108996fe6c0).
+The [upstream walkthrough](https://github.com/Kushrishi/prediction-diff/blob/b2154ab00c677535679783c847542108996fe6c0/docs/deployment-comparison.md)
 rebuilds the report using the existing importer and renderer.
 
 To reproduce this website snapshot, download `rebuild.py` from this directory.
@@ -30,8 +30,8 @@ from that clean pinned checkout. For the recorded dependency versions:
 ```sh
 python -m venv mrf-env
 . mrf-env/bin/activate
-python -m pip install /absolute/path/to/model-regression-forensics pydantic==2.14.4 pydantic-core==2.50.5 PyYAML==6.0.4
-python /absolute/path/to/rebuild.py /absolute/path/to/model-regression-forensics /absolute/path/to/new-snapshot
+python -m pip install /absolute/path/to/prediction-diff pydantic==2.14.4 pydantic-core==2.50.5 PyYAML==6.0.4
+python /absolute/path/to/rebuild.py /absolute/path/to/prediction-diff /absolute/path/to/new-snapshot
 ```
 
 The script checks the Git commit, clean tracked source and all three fixture

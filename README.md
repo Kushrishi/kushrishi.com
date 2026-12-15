@@ -9,8 +9,8 @@ I build open research software for medical images and physiological signals, and
 | [Capsule Review](https://kushrishi.com/research/capsule-review) | Can a model pick which capsule-camera images a reviewer should see first? | [capsule-review-public](https://github.com/Kushrishi/capsule-review-public) |
 | [TrueMargin](https://kushrishi.com/research/truemargin) | When several ways of aligning two scans agree, is the alignment right? | [truemargin](https://github.com/Kushrishi/truemargin) |
 | [BreathLens](https://kushrishi.com/research/breathlens) | Can a fingertip pulse sensor measure breathing rate and show its work? | [breathlens](https://github.com/Kushrishi/breathlens) |
-| [Prediction Diff](https://kushrishi.com/research/prediction-diff) | When a model update leaves accuracy unchanged, which answers changed anyway? | [model-regression-forensics](https://github.com/Kushrishi/model-regression-forensics) |
-| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | Can image preparation for a vision model run faster without changing a single output? | [autonomy-simulation-lab](https://github.com/Kushrishi/autonomy-simulation-lab) |
+| [Prediction Diff](https://kushrishi.com/research/prediction-diff) | When a model update leaves accuracy unchanged, which answers changed anyway? | [prediction-diff](https://github.com/Kushrishi/prediction-diff) |
+| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | Can image preparation for a vision model run faster without changing a single output? | [navigation-replay](https://github.com/Kushrishi/navigation-replay) |
 
 Two tools run in the browser with nothing to install: [Prediction Diff](https://kushrishi.com/examples/prediction-diff/) and [BreathLens](https://kushrishi.com/examples/breathlens/), which also has a [phone-camera version](https://kushrishi.com/breathe).
 

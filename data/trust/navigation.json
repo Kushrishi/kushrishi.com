@@ -1,6 +1,6 @@
 {
  "source": {
-  "repository": "github.com/Kushrishi/autonomy-simulation-lab",
+  "repository": "github.com/Kushrishi/navigation-replay",
   "commit": "896b46a7fa1550f74f4413d013c5e65acc72dbae",
   "files": [
    "trust/report.json"
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Navigation & Replay",
  "nextCheck": "Repeat the 40-pair benchmark on Apple silicon and on a second driving recording, run by someone other than the author.",
- "report": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/trust/README.md",
+ "report": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/trust/README.md",
  "claims": [
   {
    "id": "preprocessing-speed",
@@ -46,7 +46,7 @@
     "One host, one model (MobileNetV2), one recording",
     "Apple silicon and other machines are untested"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "whole-run-speed",
@@ -82,7 +82,7 @@
    "limits": [
     "Whole-run gains depend on the model and machine"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "untouched-stage",
@@ -118,7 +118,7 @@
    "limits": [
     "Rules out large drift during the runs, not every kind of host effect"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "open-workload",
@@ -154,7 +154,7 @@
    "limits": [
     "Synthetic images only stand in for timing, not for content"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "int8-confident-agreement",
@@ -192,7 +192,7 @@
     "Agreement between models, not with ground truth",
     "One ImageNet classifier on one CPU"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/INT8_FIDELITY.md"
   },
   {
    "id": "int8-inference-speed",
@@ -229,7 +229,7 @@
     "One host and one ONNX Runtime version; Apple silicon untested",
     "Whole-run wall time fell less: 31.0%"
    ],
-   "details": "https://github.com/Kushrishi/autonomy-simulation-lab/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/896b46a7fa1550f74f4413d013c5e65acc72dbae/native/INT8_FIDELITY.md"
   }
  ]
 }

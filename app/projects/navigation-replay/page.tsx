@@ -1,6 +1,6 @@
 import { ProjectPage, Shot, projectMetadata } from "@/components/ProjectPage";
 
-const repo = "https://github.com/Kushrishi/autonomy-simulation-lab";
+const repo = "https://github.com/Kushrishi/navigation-replay";
 export const metadata = projectMetadata("navigation");
 
 export default function Page() {
@@ -9,7 +9,7 @@ export default function Page() {
       id="navigation"
       languages={["C++", "Python", "TypeScript"]}
       links={[{ label: "Benchmark method", href: `${repo}/blob/main/native/PAIRED_BENCHMARK.md` }]}
-      cite="Rishi, K. (2026). Navigation & Replay (Version 1.0.2) [Software]. https://github.com/Kushrishi/autonomy-simulation-lab"
+      cite="Rishi, K. (2026). Navigation & Replay (Version 1.0.2) [Software]. https://github.com/Kushrishi/navigation-replay"
       sections={[
         {
           id: "problem",
@@ -42,7 +42,7 @@ export default function Page() {
             <>
               <p>On a public KITTI driving recording of 108 frames, I ran 40 randomized pairs of the original and new code. Image preparation was 80.1% faster (95% interval 78.8% to 80.8%), and the whole run, including start-up and the model itself, was 13.0% faster (10.2% to 15.1%). The model’s outputs were identical in all 80 runs.</p>
               <p>Decode time and model time, which the change does not touch, did not move. That is the check that the speed-up comes from the change and not from noise on the machine.</p>
-              <p>On eight other KITTI recordings kept aside (1,662 frames), the 8-bit model ran inference 67% faster (95% interval 66% to 69%). Where the original model was sure of its answer it agreed on 181 of 182 frames; over all frames it agreed on 80.7%, mostly swapping classes that were close to tied (<a href="https://github.com/Kushrishi/autonomy-simulation-lab/blob/main/native/INT8_FIDELITY.md">details</a>).</p>
+              <p>On eight other KITTI recordings kept aside (1,662 frames), the 8-bit model ran inference 67% faster (95% interval 66% to 69%). Where the original model was sure of its answer it agreed on 181 of 182 frames; over all frames it agreed on 80.7%, mostly swapping classes that were close to tied (<a href="https://github.com/Kushrishi/navigation-replay/blob/main/native/INT8_FIDELITY.md">details</a>).</p>
             </>
           ),
         },
@@ -61,7 +61,7 @@ export default function Page() {
         {
           id: "try",
           title: "Try it",
-          body: <p><a href="https://kushrishi.github.io/autonomy-simulation-lab/">Open the simulator</a> in your browser. The <a href={`${repo}/blob/main/native/README.md`}>native quickstart</a> covers building the replay tool and running the benchmark on the open synthetic workload.</p>,
+          body: <p><a href="https://kushrishi.github.io/navigation-replay/">Open the simulator</a> in your browser. The <a href={`${repo}/blob/main/native/README.md`}>native quickstart</a> covers building the replay tool and running the benchmark on the open synthetic workload.</p>,
         },
         {
           id: "details",
