@@ -4,7 +4,7 @@ import "./cv-sheet.css";
 import { EMAIL, ORCID, SITE, profiles } from "@/lib/site";
 import {
   CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates,
-  cvWork, cvResearch, cvSoftware, stack, short, type Entry,
+  resumeWork, cvResearch, cvSoftware, stack, short, role, resumeLead, manuscripts, languages, type Entry,
 } from "@/lib/cv";
 
 const linkedin = profiles.find(p => p.name === "LinkedIn")!.url;
@@ -67,7 +67,8 @@ export function AcademicCV() {
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
               <span className="date">{p.year}</span>
             </div>
-            <p>{p.summary}</p>
+            <p className="question">{p.question}</p>
+            <p><strong>My part.</strong> {role[p.id]}</p>
             <p><strong>Result.</strong> {p.finding}</p>
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
@@ -75,6 +76,13 @@ export function AcademicCV() {
             </p>
           </div>
         ))}
+      </section>
+
+      <section>
+        <Head n={++n}>Manuscripts</Head>
+        <ul className="plain">
+          {manuscripts.map(m => <li key={m.title}>Rishi K. {m.title}. <em>{m.status}.</em></li>)}
+        </ul>
       </section>
 
       <section>
@@ -103,6 +111,7 @@ export function AcademicCV() {
         <Head n={++n}>Technical skills</Head>
         <ul className="plain">
           {skills.map(s => <li key={s.label}><strong>{s.label}.</strong> {s.text}</li>)}
+          <li><strong>Languages.</strong> {languages}</li>
         </ul>
       </section>
 
@@ -142,13 +151,13 @@ export function EngineeringResume() {
 
       <section>
         <Head n={++n}>Selected projects</Head>
-        {cvWork.map(p => (
+        {resumeWork.map(p => (
           <div className="item" key={p.id}>
             <div className="line">
               <h3>{p.title}<span className="org"> · {stack[p.id]}</span></h3>
               <a className="date" href={p.code}>{short(p.code)}</a>
             </div>
-            <p>{p.finding}</p>
+            <p><strong>{resumeLead[p.id]}</strong> {p.finding}</p>
           </div>
         ))}
       </section>
@@ -162,7 +171,7 @@ export function EngineeringResume() {
           </div>
           <ul>
             <li>{degree.points![0]}</li>
-            <li>{capstone.points![0]}</li>
+            <li>Capstone, {capstone.title.replace("Capstone: ", "")}: {capstone.points![0]}</li>
             <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} ({service[1].date.replace(" – 20", "–")}).</li>
           </ul>
         </div>

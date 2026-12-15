@@ -10,6 +10,7 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
+  { when: "Dec 2026", what: "BreathLens: a second test, fixed in advance, held for 149 patients on a ventilator (88.7%) but failed for 292 breathing on their own (73.3% against a target of 85%).", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: ran the lung CT landmark study with a pretrained AI registration. Its disagreement ranked error better than the round-trip check, 0.66 against 0.51.", href: "/research/truemargin" },
   { when: "Dec 2026", what: "BreathLens: every reading now comes with a 90% range, tested once on 93 held-out patients. There is also a version that runs on a phone camera.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: repeated the lung CT landmark study with a stronger registration. Error fell from 7.2 to 3.3 mm and disagreement ranked it in all 29 cases.", href: "/research/truemargin" },

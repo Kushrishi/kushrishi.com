@@ -69,3 +69,12 @@ export function rangeText(c: Claim): string {
 
 export const withUnit = (text: string, unit: string) =>
   unit === "%" ? `${text}%` : unit ? `${text} ${unit}` : text;
+
+/**
+ * A count reads as "9 of 21" when its measure says "out of 21", so a bare number
+ * never stands alone. Other values are shown with their unit.
+ */
+export const valueText = (c: { value: { text: string }; unit: string; measure: string }) => {
+  const total = c.measure.match(/out of ([\d,]+)\s*$/)?.[1];
+  return total ? withUnit(`${c.value.text} of ${total}`, c.unit) : withUnit(c.value.text, c.unit);
+};

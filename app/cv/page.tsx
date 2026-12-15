@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, cvGraph } from "@/components/structured-data";
-import { CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates, cvResearch, cvSoftware, type Entry as CvEntry } from "@/lib/cv";
+import { CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates, cvResearch, cvSoftware, role, manuscripts, languages, type Entry as CvEntry } from "@/lib/cv";
 import { EMAIL, ORCID } from "@/lib/site";
 
 const description = "Kush Rishi’s education, experience, research software and technical skills.";
@@ -67,11 +67,19 @@ export default function CVPage() {
             <Entry key={p.id} title={p.title} date={p.year} role={p.field}>
               <ul>
                 <li>{p.summary}</li>
+                <li>{role[p.id]}</li>
                 <li>{p.finding}</li>
               </ul>
               <p className="no-print" style={{ marginTop: ".35rem" }}><Link href={p.href}>Project page</Link> · <a href={p.code}>Code</a></p>
             </Entry>
           ))}
+        </section>
+
+        <section aria-labelledby="cv-manuscripts">
+          <h2 id="cv-manuscripts">Manuscripts</h2>
+          <ul>
+            {manuscripts.map(m => <li key={m.title}>{m.title}. <em>{m.status}.</em></li>)}
+          </ul>
         </section>
 
         <section aria-labelledby="cv-software">
@@ -80,6 +88,7 @@ export default function CVPage() {
             <Entry key={p.id} title={p.title} date={p.year} role={p.field}>
               <ul>
                 <li>{p.summary}</li>
+                <li>{role[p.id]}</li>
                 <li>{p.finding}</li>
               </ul>
               <p className="no-print" style={{ marginTop: ".35rem" }}><Link href={p.href}>Project page</Link> · <a href={p.code}>Code</a></p>
@@ -96,6 +105,7 @@ export default function CVPage() {
           <h2 id="cv-skills">Technical skills</h2>
           <ul>
             {skills.map(s => <li key={s.label}><strong>{s.label}:</strong> {s.text}</li>)}
+            <li><strong>Languages:</strong> {languages}</li>
           </ul>
         </section>
 
