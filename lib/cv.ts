@@ -5,7 +5,7 @@
 
 import { workIn, type Work, type WorkId } from "@/lib/work";
 
-export const CV_UPDATED = "December 2026";
+export const CV_UPDATED = "Dec 2026";
 
 export const interests =
   "Medical image analysis, biomedical signal processing, measurement uncertainty and spatial estimation.";

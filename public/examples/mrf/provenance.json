@@ -23,13 +23,14 @@
     "path": "src/model_forensics/investigation_report.py",
     "sha256": "71bcf449d869f6516c866bed7bcc919cdfaa84633b7e13fe744b3ff87a3f49bf",
     "generated_report_sha256": "b650f8565462763133a7011f218c855e1e9de9f5042a94d46d56c274670090df",
-    "published_report_sha256": "1041a79a2660be483c328643e765fa1bfd7ccb4ffe25660451f56523cd453b38",
-    "published_report_bytes": 1356854,
+    "published_report_sha256": "286fc6d7c65ac85e6f4911b4e80cd06a0b0d1eef8d81f5143ceb7765b3502743",
+    "published_report_bytes": 1357746,
     "modifications": [
       "Caller-supplied Banking77 attribution embedded by the existing renderer",
       "Added navigation and a visible saved-snapshot notice before the report heading",
       "Allowed long attribution URLs to wrap on narrow screens",
-      "Embedded original MIT licence in an HTML comment"
+      "Embedded original MIT licence in an HTML comment",
+      "Wrapped the report in a main landmark and added a description and share tags"
     ]
   },
   "reproduction_environment": {
