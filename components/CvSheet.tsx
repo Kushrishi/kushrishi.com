@@ -10,8 +10,10 @@ import {
 
 const linkedin = profiles.find(p => p.name === "LinkedIn")!.url;
 
-function Head({ n, children }: { n: number; children: React.ReactNode }) {
-  return <h2><span className="n">{String(n).padStart(2, "0")}</span>{children}</h2>;
+// Plain section headings: no numbers and no letter-spacing, so PDF text
+// extraction (application portals, screen readers) reads whole words.
+function Head({ children }: { n?: number; children: React.ReactNode }) {
+  return <h2>{children}</h2>;
 }
 
 function Item({ e, inline }: { e: Entry; inline?: boolean }) {
@@ -173,7 +175,7 @@ export function EngineeringResume() {
           <ul>
             <li>{degree.points![0]}</li>
             <li>Capstone: {capstone.points![0].charAt(0).toLowerCase() + capstone.points![0].slice(1)}</li>
-            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} (2025–26).</li>
+            <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org} (2025–26).</li>
           </ul>
         </div>
       </section>

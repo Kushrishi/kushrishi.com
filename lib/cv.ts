@@ -44,7 +44,7 @@ export const researchExperience: Entry[] = [
 export const experience: Entry[] = [
   {
     title: "GNSS Analyst",
-    org: "Xona Space Systems",
+    org: "Xona Space Systems, Montreal",
     date: "Jun 2026 – present",
     points: [
       "Develop Python workflows on Linux to collect, monitor and validate GNSS measurements.",
@@ -93,7 +93,7 @@ export const resumeLead: Record<WorkId, string> = {
   breathlens: "Built a breathing-rate estimator with a learned 90% range and an offline viewer.",
   capsule: "Built an offline capsule endoscopy viewer and a pipeline that scores image-selection rules.",
   mrf: "Built a command-line tool, CI check and offline report that compare two model versions case by case.",
-  navigation: "Rewrote image preparation in C++ and proved the outputs bit-for-bit identical in randomized benchmarks.",
+  navigation: "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with a randomized benchmark that refuses to time runs whose outputs differ.",
 };
 
 /** Written-up studies. Titles follow the current drafts; venue added only once submitted. */
@@ -116,10 +116,10 @@ export const service: Entry[] = [
     org: "President (2025–26), Exposition Commissioner (2024–25), Events Officer (2023–24)",
     date: "Sep 2023 – Apr 2026",
   },
-  { title: "Engineering Students’ Society", org: "Board member", date: "May 2025 – Apr 2026" },
+  { title: "Engineering Students’ Society", org: "Board of Directors", date: "May 2025 – Apr 2026" },
   {
     title: "UCalgary Relectric Car Team",
-    org: "Geomatics Team Lead: documented GNSS, IMU and LiDAR measurements to support component placement",
+    org: "Geomatics Team Lead",
     date: "Sep 2023 – Apr 2026",
   },
   { title: "Hindu Students Council", org: "Vice President", date: "Sep 2023 – Apr 2026" },
@@ -129,7 +129,7 @@ export const certificates: { year: string; text: string }[] = [
   { year: "2026", text: "CBEPS Certificate of Completion of Academic Requirements for Professional Surveyors" },
   { year: "2025", text: "Certificate in Engineering Leadership, University of Calgary" },
   { year: "2024", text: "Certificate in Engineering Entrepreneurship, University of Calgary" },
-  { year: "2024", text: "Standard First Aid with CPR/AED, Canadian Red Cross (valid to 2027)" },
+  { year: "2024", text: "CPR, AED & First Aid Certification, Canadian Red Cross (expires May 2027)" },
 ];
 
 /** Tools named on the one-page résumé, per project. */
