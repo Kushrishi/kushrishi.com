@@ -88,7 +88,11 @@ def cov(part, records, test, group):
     return {"test": test, "group": group, "records": records,
             "learned": round(lv["learned"]["coverage"], 4),
             "learned_95": [round(v, 4) for v in lv["learned"]["coverage_ci"]],
-            "fixed": round(lv["constant"]["coverage"], 4)}
+            "fixed": round(lv["constant"]["coverage"], 4),
+            # Mean half-width in breaths/min: coverage alone hides that the
+            # learned range is much narrower than the fixed one.
+            "learned_half_width": round(lv["learned"]["mean_half_width"], 2),
+            "fixed_half_width": round(lv["constant"]["mean_half_width"], 2)}
 coverage = [
     cov(t1["result"], t1["result"]["records"], "First test", "mostly ventilated"),
     cov(t2["general_middle"], t2["general_middle"]["records"], "Second test", "ventilated"),
