@@ -128,8 +128,8 @@ export const service: Entry[] = [
 
 export const certificates: { year: string; text: string }[] = [
   { year: "2026", text: "CBEPS Certificate of Completion of Academic Requirements for Professional Surveyors" },
-  { year: "2025", text: "Engineering Leadership Certificate, University of Calgary" },
-  { year: "2024", text: "Engineering Entrepreneurship Certificate, University of Calgary" },
+  { year: "2025", text: "Certificate in Engineering Leadership, University of Calgary" },
+  { year: "2024", text: "Certificate in Engineering Entrepreneurship, University of Calgary" },
 ];
 
 /** Tools named on the one-page résumé, per project. */
