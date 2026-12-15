@@ -8,3 +8,8 @@ example (claim IDs and hit or miss outcomes only; SciFact is CC BY-NC 2.0) from
 `docs/assets/search-example`. The page loads
 Pyodide from jsDelivr, installs the wheel, and compares the files you choose inside
 the browser; nothing is uploaded. MIT License; see LICENSE.txt.
+
+## Changes on this site
+
+`index.html` adds the site's fonts (served from `/fonts/`) and a one-line link
+back to the site. The comparison code is unchanged.
