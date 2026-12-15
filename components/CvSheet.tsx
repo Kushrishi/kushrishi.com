@@ -134,7 +134,7 @@ export function AcademicCV() {
 export function EngineeringResume() {
   let n = 0;
   const [xona, ...restExp] = experience;
-  const roles = [xona, researchExperience[0], ...restExp.filter(e => e.title === "Survey Assistant")];
+  const roles = [xona, researchExperience[0], ...restExp.filter(e => e.title === "Survey Technician")];
   const degree = education[0];
   const capstone = researchExperience[1];
   return (
