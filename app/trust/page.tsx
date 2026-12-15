@@ -4,7 +4,7 @@ import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, trustGraph } from "@/components/structured-data";
 import { Overview } from "@/components/trust/Overview";
 import { Ladder, StatusTag } from "@/components/trust/Trust";
-import { LEVELS, rangeLabel, rangeText, trustById, withUnit } from "@/lib/trust";
+import { LEVELS, rangeLabel, rangeText, trustById, valueText } from "@/lib/trust";
 import { work } from "@/lib/work";
 import notes from "@/components/notes/Notes.module.css";
 import styles from "@/components/trust/Trust.module.css";
@@ -75,7 +75,7 @@ export default function TrustPage() {
                 {trustById[p.id].claims.map(c => (
                   <li key={c.id}>
                     <StatusTag status={c.status} />
-                    <span>{c.question} <span className={styles.num}>{withUnit(c.value.text, c.unit)}{c.range ? `, ${rangeLabel(c).toLowerCase()} ${rangeText(c)}` : ""}.</span> Level {c.evidence.level}.</span>
+                    <span>{c.question} <span className={styles.num}>{valueText(c)}{c.range ? `, ${rangeLabel(c).toLowerCase()} ${rangeText(c)}` : ""}.</span> Level {c.evidence.level}.</span>
                   </li>
                 ))}
               </ul>
