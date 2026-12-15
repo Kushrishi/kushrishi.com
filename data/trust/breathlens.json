@@ -1,15 +1,15 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "c89c9b2ca17a0388c5532da35662ea4b1e34f618",
+  "commit": "54de1c5b3a2e428997177175b6315c59ab59e797",
   "files": [
    "trust/report.json"
   ]
  },
  "format": "trust-report/1",
  "project": "BreathLens",
- "nextCheck": "Retrain the range with spontaneous-breathing data and test it on new patients; test on phone-camera recordings with a breathing reference.",
- "report": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/trust/README.md",
+ "nextCheck": "Range v2 (calibrated per breathing mode) on new MIMIC-III-Ext-PPG patients, and a 40-session real-phone test of the camera page.",
+ "report": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/benchmark.md"
   },
   {
    "id": "device-figures",
@@ -85,7 +85,7 @@
     "This way of scoring was chosen after the held-out errors were known",
     "35 recordings; more would narrow the interval"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -121,7 +121,7 @@
    "limits": [
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -157,7 +157,7 @@
    "limits": [
     "35 recordings cannot rule out a difference of up to about 1 breath per minute"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -196,13 +196,13 @@
     "Does not hold on simulated phone-camera signals (81% and 72%)",
     "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/learned.md"
   },
   {
    "id": "neural-error",
    "question": "Is the neural network's estimate more accurate than the hybrid on unseen patients?",
    "status": "shown",
-   "answer": "Yes, on these patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93.",
+   "answer": "Yes, on these mostly ventilated patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93. For patients breathing on their own the gap is smaller: 1.65 against 2.76 (second test).",
    "measure": "median over patients of (network minus hybrid) mean absolute error, 60-second windows",
    "unit": "breaths/min",
    "value": {
@@ -234,13 +234,13 @@
     "Smaller gain for patients breathing on their own (1.65 against 2.76)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/learned.md"
   },
   {
    "id": "range-spontaneous",
    "question": "Does the 90% range hold for patients breathing on their own?",
    "status": "not shown",
-   "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time, short of the 85% the test required.",
+   "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time. That failed the pre-set target of 85%.",
    "measure": "share of one-minute windows whose learned 90% range contained the capnography reference, middle segment",
    "unit": "%",
    "value": {
@@ -269,9 +269,10 @@
    },
    "limits": [
     "A fixed-width range also under-covered here (81%)",
-    "Not refitted: a fix needs new training data and new patients"
+    "Not refitted on these patients",
+    "Next test: range v2, calibrated per breathing mode, on new MIMIC-III-Ext-PPG patients"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/learned.md"
   },
   {
    "id": "neural-spontaneous",
@@ -308,7 +309,7 @@
     "Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states",
     "Patients in hospital, not awake people at home"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/c89c9b2ca17a0388c5532da35662ea4b1e34f618/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/54de1c5b3a2e428997177175b6315c59ab59e797/docs/learned.md"
   }
  ]
 }

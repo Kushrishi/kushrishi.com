@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/navigation-replay",
-  "commit": "30fd34df1a06539e1d3451abbc0ce686af284c20",
+  "commit": "d4a18db81d1dd206bd3da88dc0babb16da17671e",
   "files": [
    "trust/report.json"
   ]
@@ -9,14 +9,14 @@
  "format": "trust-report/1",
  "project": "Navigation & Replay",
  "nextCheck": "Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.",
- "report": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/trust/README.md",
+ "report": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/trust/README.md",
  "claims": [
   {
    "id": "preprocessing-speed",
-   "question": "How much faster is image preprocessing on a real driving recording?",
+   "question": "How much faster is image preparation on a real driving recording?",
    "status": "shown",
-   "answer": "About 80% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
-   "measure": "median reduction in preprocessing time, new code against the original, 40 randomized pairs",
+   "answer": "80.1% less time, faster in all 40 pairs of runs, with bit-identical model outputs in every run.",
+   "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
    "unit": "%",
    "value": {
     "value": 80.1,
@@ -46,13 +46,13 @@
     "One host, one model (MobileNetV2), one recording",
     "Apple silicon and other machines are untested"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "whole-run-speed",
    "question": "How much faster is the whole run?",
    "status": "shown",
-   "answer": "About 13% less time, because preprocessing is only part of the run.",
+   "answer": "13.0% less time, because image preparation is only part of the run.",
    "measure": "median reduction in whole-process time, 40 randomized pairs",
    "unit": "%",
    "value": {
@@ -82,7 +82,68 @@
    "limits": [
     "Whole-run gains depend on the model and machine"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+  },
+  {
+   "id": "dermoscopy-identical",
+   "question": "On real skin-lesion images and a skin-lesion classifier, does the faster image preparation change anything?",
+   "status": "shown",
+   "answer": "No. On 300 dermoscopy images the old and new code produced identical tensors for every image, and the classifier's outputs were identical in all 80 measured runs.",
+   "measure": "dermoscopy images whose prepared tensor was identical between old and new code, out of 300",
+   "unit": "images",
+   "value": {
+    "value": 300.0,
+    "text": "300"
+   },
+   "range": null,
+   "noRangeBecause": "a count of images checked, not an estimate",
+   "evidence": {
+    "level": 4,
+    "data": "HAM10000 dermoscopy (Zenodo 7895907), 300 test-split lesions, never used while developing the code; Prediction Diff's version 2 skin-lesion classifier",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Identical outputs say nothing about whether the classifier is accurate",
+    "One model and one host"
+   ],
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/DERMOSCOPY_REPLAY.md"
+  },
+  {
+   "id": "dermoscopy-speed",
+   "question": "How much faster is image preparation on those dermoscopy images?",
+   "status": "shown",
+   "answer": "About 58% less time, faster in all 40 pairs of runs. Less than on driving frames, as predicted, because these images are closer to square and less is cropped away.",
+   "measure": "median reduction in image preparation time, new code against the original, 40 randomized pairs",
+   "unit": "%",
+   "value": {
+    "value": 58.2,
+    "text": "58.2"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "exact distribution-free interval for the median of paired runs",
+    "low": {
+     "value": 57.8,
+     "text": "57.8"
+    },
+    "high": {
+     "value": 58.3,
+     "text": "58.3"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "the same 300 dermoscopy images; one 4-core cloud host",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "One host and one model",
+    "The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated"
+   ],
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/DERMOSCOPY_REPLAY.md"
   },
   {
    "id": "untouched-stage",
@@ -118,14 +179,14 @@
    "limits": [
     "Rules out large drift during the runs, not every kind of host effect"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "open-workload",
    "question": "Can anyone rerun it without the licensed driving data?",
    "status": "shown",
-   "answer": "Yes. An open synthetic workload at the same image size gives the same preprocessing gain.",
-   "measure": "median reduction in preprocessing time on 108 synthetic frames, 40 randomized pairs",
+   "answer": "Yes. An open synthetic workload at the same image size gives the same image preparation gain.",
+   "measure": "median reduction in image preparation time on 108 synthetic frames, 40 randomized pairs",
    "unit": "%",
    "value": {
     "value": 79.4,
@@ -154,14 +215,14 @@
    "limits": [
     "Synthetic images only stand in for timing, not for content"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "other-chips",
    "question": "Does the speed-up hold on other kinds of processor?",
    "status": "shown",
    "answer": "Yes. On hosted Apple silicon, Arm Linux and x86-64 Linux runners, image preparation was 78% to 82% faster in all 40 pairs on each, with identical outputs.",
-   "measure": "median reduction in preprocessing time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
+   "measure": "median reduction in image preparation time on Arm Linux (ubuntu-24.04-arm), 108 synthetic frames, 40 randomized pairs",
    "unit": "%",
    "value": {
     "value": 81.77,
@@ -190,7 +251,7 @@
    "limits": [
     "Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "int8-confident-agreement",
@@ -228,7 +289,7 @@
     "Agreement between models, not with ground truth",
     "One ImageNet classifier on one CPU"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/INT8_FIDELITY.md"
   },
   {
    "id": "int8-inference-speed",
@@ -265,7 +326,7 @@
     "One host and one ONNX Runtime version; Apple silicon untested",
     "Whole-run wall time fell less: 31.0%"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/30fd34df1a06539e1d3451abbc0ce686af284c20/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/INT8_FIDELITY.md"
   }
  ]
 }

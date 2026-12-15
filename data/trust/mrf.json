@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/prediction-diff",
-  "commit": "cc22498760ae73adf01870a969ef2d80718f1d89",
+  "commit": "5e4035c51e86e8179fac3bb6f30237dc2f409106",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Prediction Diff",
  "nextCheck": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
- "report": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/trust/README.md",
+ "report": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/trust/README.md",
  "claims": [
   {
    "id": "overall-limit",
@@ -46,7 +46,7 @@
     "One model and one kind of update",
     "Treats test cases as independent"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/deployment-comparison.md"
   },
   {
    "id": "per-intent-limits",
@@ -69,7 +69,67 @@
    "limits": [
     "Says the test set is too small to tell, not that any intent got worse"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/deployment-comparison.md"
+  },
+  {
+   "id": "skin-lesion-plan",
+   "question": "When a skin-lesion classifier was retrained on twice the data, could the test set show that no patient group got worse?",
+   "status": "not shown",
+   "answer": "Not for every group. Version 2 was more accurate overall and no group was shown worse, but 9 of 21 group limits could not be settled with 1,493 test lesions, so the update fails a plan that needs all of them shown met.",
+   "measure": "group limits left inconclusive, out of 21",
+   "unit": "",
+   "value": {
+    "value": 9.0,
+    "text": "9"
+   },
+   "range": null,
+   "noRangeBecause": "this is a count of limits, not an estimate",
+   "evidence": {
+    "level": 3,
+    "data": "HAM10000 dermoscopy, 1,493 test lesions kept aside by lesion; versions built here, not a real product",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "One public dataset from two centres, mostly light skin, no skin-tone labels",
+    "Some patients have several lesions, so test cases are not fully independent"
+   ],
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/medical-device-update.md"
+  },
+  {
+   "id": "skin-lesion-melanoma",
+   "question": "In the same update, is a melanoma accuracy drop of more than 5 points ruled out?",
+   "status": "unclear",
+   "answer": "No. Melanoma accuracy stayed at 48.8%, but 27 of 123 answers changed and a drop of up to 12.8 points is still possible. Settling it would take about 693 test melanomas; the whole dataset has 614.",
+   "measure": "largest melanoma accuracy drop not ruled out",
+   "unit": "points",
+   "value": {
+    "value": 12.8,
+    "text": "12.8"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "Tango score interval for paired accuracy change, simultaneous over all 21 declared limits",
+    "low": {
+     "value": -12.8,
+     "text": "−12.8"
+    },
+    "high": {
+     "value": 12.8,
+     "text": "12.8"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 3,
+    "data": "the same HAM10000 comparison, 123 test melanomas",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Says the test set is too small to tell, not that melanoma got worse"
+   ],
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/medical-device-update.md"
   },
   {
    "id": "false-alarms",
@@ -93,7 +153,7 @@
     "The candidate model is simulated",
     "Groups come from five metadata columns derived from the text"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/find-regressed-groups.md"
   },
   {
    "id": "detection",
@@ -116,7 +176,7 @@
    "limits": [
     "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/find-regressed-groups.md"
   },
   {
    "id": "discover-hidden-group",
@@ -141,7 +201,7 @@
     "The built-in text embedding groups by shared words, not meaning",
     "Found in 45.0% of runs at 40%"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/cc22498760ae73adf01870a969ef2d80718f1d89/docs/find-groups-without-metadata.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/5e4035c51e86e8179fac3bb6f30237dc2f409106/docs/find-groups-without-metadata.md"
   }
  ]
 }
