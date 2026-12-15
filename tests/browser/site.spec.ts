@@ -62,7 +62,9 @@ test("every project card has the same parts, in the same order", async ({ page }
     await expect(card.locator(".thumb > .tips > a svg.fig")).toHaveCount(1);
     await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
     await expect(card.locator(".question")).not.toBeEmpty();
-    await expect(card.locator(".finding")).toContainText("Result.");
+    // The result reads as a plain sentence: no bold run-in label.
+    await expect(card.locator(".finding")).not.toBeEmpty();
+    await expect(card.locator(".finding strong")).toHaveCount(0);
     await expect(card.getByRole("link", { name: "Project page" })).toHaveAttribute("href", p.path);
     await expect(card.getByRole("link", { name: "Code" })).toHaveAttribute("href", /^https:\/\/github\.com\/Kushrishi\//);
   }

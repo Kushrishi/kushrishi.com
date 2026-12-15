@@ -125,7 +125,6 @@ code { font: .9em var(--mono); }
 .work-item .question { color: var(--muted); font-style: italic; margin-bottom: .75rem; }
 .work-item .summary { max-width: var(--measure); }
 .work-item .finding { max-width: var(--measure); margin-top: .6rem; }
-.work-item .finding strong { font-weight: 650; }
 .work-item .links { margin-top: .85rem; }
 @media (max-width: 760px) { .work-item { grid-template-columns: minmax(0, 1fr); } }
 
