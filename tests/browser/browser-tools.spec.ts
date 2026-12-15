@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // The browser tools are static pages copied from the project repositories, where
 // their full Pyodide runs are tested. Here: they are served, linked and complete.
 const tools = [
-  { path: "/examples/prediction-diff", project: "/research/prediction-diff", files: ["model_regression_forensics-0.0.1-py3-none-any.whl", "example/policy.json", "example/predictions.csv", "example/metadata.csv", "example/search-outcomes.csv"] },
+  { path: "/examples/prediction-diff", project: "/research/prediction-diff", files: ["prediction_diff-0.0.1-py3-none-any.whl", "example/policy.json", "example/predictions.csv", "example/metadata.csv", "example/search-outcomes.csv"] },
   { path: "/examples/breathlens", project: "/research/breathlens", files: ["breathlens_modulation-0.2.0rc1-py3-none-any.whl", "example-bidmc_01.csv", "example-reference.json"] },
 ];
 
