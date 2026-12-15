@@ -101,12 +101,15 @@ export function ErrorFigure() {
                 <line x1={x0} x2={x1} y1={top + 120} y2={top + 120} className="fig-axis" />
                 <path d={under} className={cls} />
                 <path d={above} className="ex-bar-mark" />
-                <line x1={m} x2={m} y1={top + 18} y2={top + 128} className="ex-median" />
-                <text x={m + 6} y={top + 30} className="ex-tick ex-ink ex-halo">median {fmt(row.median, 1)} mm</text>
+                <line x1={m} x2={m} y1={top + 18} y2={top + 130} className="ex-median" />
               </g>
             );
           })}
           <line x1={X(T)} x2={X(T)} y1={30} y2={345} className="ex-threshold" />
+          {/* Median labels sit under each baseline, clear of the bars, and over the threshold line. */}
+          {rows && ([["before", 50], ["after", 200]] as const).map(([k, top]) => (
+            <text key={k} x={X(rows[k].median) + 6} y={top + 144} className="ex-tick ex-ink ex-halo">median {fmt(rows[k].median, 1)} mm</text>
+          ))}
           <text x={X(T) + (X(T) > 640 ? -8 : 8)} y={24} textAnchor={X(T) > 640 ? "end" : "start"} className="ex-tick ex-mark-text ex-halo">{tLabel} mm</text>
         </svg>
       </div>
@@ -406,7 +409,7 @@ export function MarginFigure() {
       </div>
       <p className="ex-readout" aria-live="polite">
         {target === "90"
-          ? `On the ${cal.evaluation_cases} test pairs the margin covered ${(cal["90"].mean_case_coverage * 100).toFixed(1)}% of points on average and ${(cal["90"].min_case_coverage * 100).toFixed(1)}% in the worst pair.`
+          ? `On the ${cal.evaluation_cases} test pairs the margin covered ${(cal["90"].mean_case_coverage * 100).toFixed(1)}% of points on average and ${(cal["90"].min_case_coverage * 100).toFixed(1)}% in the worst pair. Covering more than the 90% asked for means the margin is wider than it needs to be.`
           : `With ${cal.calibration_cases} calibration pairs, the method keeps a 1 in ${cal.calibration_cases + 1} allowance for an unbounded miss, so it cannot promise 95% at any finite distance.`}
       </p>
       <figcaption id="ex-f6-cap" className="ex-caption">

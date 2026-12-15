@@ -8,7 +8,9 @@ import { useReducedMotion } from "./motion";
 // The drawings crop to the lungs so they stay large on a phone.
 const VIEW = { x: 120, y: 36, w: 560, h: 444 };
 const viewBox = `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`;
-const NOTE = { x: VIEW.x + VIEW.w - 14, y: VIEW.y + VIEW.h - 14 };
+// The note sits in the gap between the lungs, on two lines, so it never
+// crosses an outline (it did in the bottom-right corner).
+const NOTE = { x: 422, y: VIEW.y + VIEW.h - 36 };
 
 function Arrow({ from, to, className }: { from: Pt; to: Pt; className: string }) {
   const len = Math.hypot(to.x - from.x, to.y - from.y);
@@ -77,7 +79,7 @@ export function BreathingFigure() {
               </g>
             );
           })}
-          <text x={NOTE.x} y={NOTE.y} textAnchor="end" className="ex-svg-note ex-halo">A drawing, not a scan</text>
+          <text x={NOTE.x} y={NOTE.y} textAnchor="middle" className="ex-svg-note ex-halo"><tspan x={NOTE.x}>A drawing,</tspan><tspan x={NOTE.x} dy="1.2em">not a scan</tspan></text>
         </svg>
       </div>
       <div className="ex-controls">
@@ -196,7 +198,7 @@ export function NineAnswersFigure() {
               </g>
             );
           })}
-          <text x={NOTE.x} y={NOTE.y} textAnchor="end" className="ex-svg-note ex-halo">A drawing, not a scan</text>
+          <text x={NOTE.x} y={NOTE.y} textAnchor="middle" className="ex-svg-note ex-halo"><tspan x={NOTE.x}>A drawing,</tspan><tspan x={NOTE.x} dy="1.2em">not a scan</tspan></text>
         </svg>
       </div>
       <p className="ex-readout" aria-live="polite"><strong>Point {focus}.</strong> {mode === "spread" ? probe.spread : probe.trip}</p>
