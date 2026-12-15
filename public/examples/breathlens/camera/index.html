@@ -10,6 +10,10 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+.crumb{font-size:.9rem;color:var(--muted);margin:0 0 18px}.crumb a{color:var(--accent)}
+
 :root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0;--band:rgba(31,92,79,.16)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -76,6 +80,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 </head>
 <body>
 <main>
+<p class="crumb"><a href="/">Kush Rishi</a> / <a href="/research/breathlens">BreathLens</a></p>
 <h1>Breathing rate from your fingertip</h1>
 <p class="lede">Rest a fingertip on your phone's back camera for about a minute. The camera sees your pulse in the light that passes through your finger, and breathing slightly changes that pulse. BreathLens finds the breathing rhythm in it and tells you how far to trust the number.</p>
 <p class="note">Runs on your phone. No video is recorded or sent anywhere. Research software, not a medical device: do not use it for health decisions.</p>
