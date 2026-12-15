@@ -110,7 +110,7 @@ export const work: Work[] = [
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
-      alt: "A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.",
+      alt: "A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right, and 47 are pale because both gave the same wrong answer. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.",
       caption:
         "Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.",
     },
