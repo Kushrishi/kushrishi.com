@@ -5,7 +5,9 @@ import "./globals.css";
 const manrope = localFont({
   src: "./fonts/manrope.woff2",
   variable: "--font-sans",
-  display: "swap",
+  // Optional, not swap: on a slow first visit the page keeps the fallback
+  // instead of reflowing when the font arrives late (layout shift).
+  display: "optional",
   weight: "200 800",
 });
 

@@ -55,3 +55,30 @@ jobs:
             test-results/**/*.md
           if-no-files-found: ignore
           retention-days: 14
+
+  lighthouse:
+    # Lighthouse's phone profile (slow 4G, 4x slower CPU) with score and
+    # Core Web Vitals budgets on the main pages: scripts/ci/lighthouse.mjs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - name: Start the site
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3012 &
+          npx --yes wait-on@8 http://127.0.0.1:3012 --timeout 60000
+      - run: node scripts/ci/lighthouse.mjs http://127.0.0.1:3012
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          retention-days: 14
