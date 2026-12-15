@@ -107,37 +107,50 @@ function TrueMarginFigure({ label }: { label: string }) {
   );
 }
 
-/* BreathLens: per-record error on three datasets. */
+/* BreathLens: how often the learned 90% range held the true rate, on every
+   pre-set held-out test, against a fixed-width range of the same nominal level. */
 function BreathLensFigure({ label }: { label: string }) {
-  const x0 = 220, x1 = 760, max = 6;
-  const x = (v: number) => x0 + (Math.min(v, max) / max) * (x1 - x0);
-  const rowsY = [150, 270, 390];
+  const x0 = 360, x1 = 760, lo = 0.6, hi = 1;
+  const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+  const { tests, target } = breathlens.range;
+  const rowsY = [160, 275, 390];
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">Error per recording, breaths per minute</text>
-      {[0, 2, 4, 6].map(v => (
+      <text className="fig-text fig-title" x="40" y="52">How often the 90% range held the true rate</text>
+      {[0.6, 0.7, 0.8, 0.9, 1].map(v => (
         <g key={v}>
-          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={92} y2={440} />
-          <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{v === max ? "6+" : v}</text>
+          <line className="fig-grid" x1={x(v)} x2={x(v)} y1={100} y2={440} />
+          <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{Math.round(v * 100)}%</text>
         </g>
       ))}
-      {breathlens.sets.map((set, i) => {
+      <line className="fig-axis" x1={x(target)} x2={x(target)} y1={92} y2={440} strokeDasharray="6 6" />
+      <text className="fig-text fig-small fig-muted" x={x(target) - 8} y={108} textAnchor="end">target {Math.round(target * 100)}%</text>
+      {tests.map((t, i) => {
         const cy = rowsY[i];
-        const held = set.role === "held out";
-        // Deterministic jitter so overlapping recordings stay visible.
+        const pass = t.learned >= target;
+        const cls = pass ? "fig-accent" : "fig-mark";
         return (
-          <g key={set.dataset}>
-            <text className="fig-text fig-label" x="40" y={cy - 4}>{set.dataset}</text>
-            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{set.role}</text>
-            {set.errors.map((e, j) => (
-              <circle key={j} className={`${held ? "fig-accent" : "fig-quiet"} fig-dot fig-soft`} cx={x(e)} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7"
-                data-tip={`${set.dataset} recording: average error ${e.toFixed(2)} breaths/min`} />
-            ))}
-            <line className="fig-ink fig-mean" x1={x(set.median)} x2={x(set.median)} y1={cy - 36} y2={cy + 36} />
-            <text className="fig-text fig-small" x={x(set.median) + 8} y={cy - 30}>{set.median.toFixed(2)}</text>
+          <g key={t.group}>
+            <text className="fig-text fig-label" x="40" y={cy - 4}>{t.test}</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{t.records} {t.group}</text>
+            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} patients (${t.group}): a fixed-width range held ${pct(t.fixed)}.`}>
+              <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
+              <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
+            </g>
+            <g className={cls} data-tip={`${t.test}, ${t.records} patients (${t.group}): the learned range held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
+              <line className="fig-hit" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
+              <line className="fig-line" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
+              <circle className="fig-dot" cx={x(t.learned)} cy={cy} r="11" />
+            </g>
+            <text className="fig-text fig-small" x={x(t.learned)} y={cy - 22} textAnchor="middle">{fmt(t.learned * 100)}%</text>
           </g>
         );
       })}
+      <g className="fig-text fig-small">
+        <line className="fig-accent fig-line" x1="44" x2="84" y1="448" y2="448" /><circle className="fig-accent fig-dot" cx="64" cy="448" r="9" />
+        <text x="98" y="455">learned range</text>
+        <g className="fig-quiet"><circle className="fig-ring" cx="64" cy="482" r="8" /></g><text x="98" y="489">fixed width</text>
+      </g>
     </Frame>
   );
 }
