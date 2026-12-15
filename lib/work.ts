@@ -38,12 +38,12 @@ export const work: Work[] = [
     field: "Medical imaging",
     year: "2026",
     started: "July 2026",
-    status: "Lung landmark studies complete",
+    status: "Lung, abdomen and liver studies complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
-      "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
+      "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On real lung CT scans with a published elastix setup, disagreement ranked landmark error in all 29 cases, but no better than a simpler round-trip check (median correlation 0.61 against 0.67). With uniGradICON, a pretrained deep-learning registration, it did better (0.66 against 0.51).",
+      "On real lung CT scans with a published elastix setup, disagreement ranked landmark error in all 29 cases, but no better than a simpler round-trip check (median correlation 0.61 against 0.67). With uniGradICON, a pretrained deep-learning registration, it did better (0.66 against 0.51). In a test fixed in advance on abdominal and liver CT, it ranked error again (median 0.67 and 0.46), and an error model trained only on lung beat it on both.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.",
@@ -64,7 +64,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, which failed the pre-set 85% target. The neural network was more accurate than the classical estimate in every group.",
+      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, which failed the pre-set 85% target. A range rebuilt around the neural network then held 87.6% for 67 adults at rest in a fresh open dataset, at under half the width.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {

@@ -33,6 +33,8 @@ ATTRIBUTION = (
     "No official test examples are included. No model was executed to generate "
     "this snapshot. Original MRF software is MIT-licensed; dataset terms remain separate.\n"
 )
+SHARE_TAGS = "<meta name=\"description\" content=\"Worked Prediction Diff report: two model releases compared case by case, recomputed from saved predictions.\">\n<link rel=\"canonical\" href=\"https://kushrishi.com/examples/mrf/report.html\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"Kush Rishi\">\n<meta property=\"og:title\" content=\"Prediction Diff \u00b7 Worked report\">\n<meta property=\"og:description\" content=\"Worked Prediction Diff report: two model releases compared case by case, recomputed from saved predictions.\">\n<meta property=\"og:url\" content=\"https://kushrishi.com/examples/mrf/report.html\">\n<meta property=\"og:image\" content=\"https://kushrishi.com/research/prediction-diff/opengraph-image.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
+
 NOTICE = (
     '<nav aria-label="Sample report navigation"><p>'
     '<a href="https://kushrishi.com/research/prediction-diff">'
@@ -87,6 +89,11 @@ def main() -> None:
     if html.count(heading) != 1:
         raise ValueError("Expected exactly one report heading")
     html = html.replace(heading, NOTICE + heading, 1)
+    html = html.replace(heading, "<main>\n" + heading, 1)
+    title = "<title>Model release investigation</title>\n"
+    html = html.replace(title, title + SHARE_TAGS, 1)
+    last_script = html.rindex("<script>")
+    html = html[:last_script] + "</main>\n" + html[last_script:]
     html = html.replace("color:#17212b}", "color:#17212b;overflow-wrap:anywhere}", 1)
     html = html.replace("<!doctype html>", "<!doctype html>\n<!--\n" + licence + "-->\n", 1)
     published = output / "report.html"
@@ -114,6 +121,7 @@ def main() -> None:
                 "Added navigation and a visible saved-snapshot notice before the report heading",
                 "Allowed long attribution URLs to wrap on narrow screens",
                 "Embedded original MIT licence in an HTML comment",
+                "Wrapped the report in a main landmark and added a description and share tags",
             ],
         },
         "reproduction_environment": {
