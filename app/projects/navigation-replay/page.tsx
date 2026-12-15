@@ -32,8 +32,8 @@ export default function Page() {
               <p>A test runs the old and new code on 120 images of 40 different sizes and requires identical numbers, down to the last bit. A benchmark script runs the two versions in randomized, balanced pairs and refuses to report a timing if any output differs.</p>
               <p>The tool can also make an 8-bit version of the model, calibrated on real frames, and check it frame by frame against the original: how often the answer changed, with an exact interval, and a ranked list of the frames most likely to have changed so a person can check those first.</p>
               <p>The same repository holds a browser simulator for route planning and position estimation, built as a teaching tool. You can edit terrain, add obstacles and watch the planner reroute.</p>
-              <Shot src="/projects/asl-v1-current.webp" width={1280} height={900}
-                alt="The browser simulator showing a weighted grid map with a planned route and position estimates."
+              <Shot src="/projects/navigation-simulator.webp" width={1280} height={1040}
+                alt="The browser simulator showing a weighted grid map with rough and slow zones, a planned A* route and the planner controls."
                 caption="The browser simulator: a weighted A* route across terrain with different movement costs." />
             </>
           ),

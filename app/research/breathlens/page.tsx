@@ -29,9 +29,9 @@ export default function Page() {
               <p>BreathLens reads a raw pulse-oximeter signal, extracts the three breathing-related features and estimates a rate from each. When the three disagree too much, it holds the reading back instead of averaging a bad answer. Every reading can be traced to the samples behind it in an offline viewer that runs in the browser.</p>
               <p>Two learned parts sit on top. A small tree model reads 30 measures of signal quality and predicts how far off each reading is likely to be, which becomes a 90% range for that minute. A small neural network reads the three breathing traces directly and gives its own rate, shown beside the classical one.</p>
               <p>The core counting method is adapted from the published RRest toolbox. A test runs RRest’s original code in GNU Octave and checks that BreathLens gives the same rates on 237 fixed windows.</p>
-              <Shot src="/projects/breathlens-modulation-lab.webp" width={1440} height={900}
-                alt="The BreathLens viewer showing three synchronized breathing-related traces for one minute, with the rate from each and a held-back combined reading."
-                caption="The offline viewer on a generated example. In this minute two features give 20 breaths per minute and one gives 40, so the combined reading is held back." />
+              <Shot src="/projects/breathlens-bidmc01.webp" width={1560} height={1292}
+                alt="The BreathLens viewer on public recording bidmc_01: three breathing-related traces for the first minute, the rate from each, and a held-back combined reading with a wide 90% range."
+                caption="The offline viewer on a public recording (BIDMC record 01, PhysioNet). In the first minute its six rate estimates span 9.4 to 24.9 breaths per minute, so the combined reading is held back and the 90% range is flagged as wide." />
             </>
           ),
         },
