@@ -5,7 +5,7 @@ import { EMAIL, ORCID, SITE, profiles } from "@/lib/site";
 import { projectDates } from "@/lib/work";
 import {
   CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates,
-  resumeWork, cvResearch, cvSoftware, stack, short, role, resumeLead, manuscripts, languages, type Entry,
+  resumeWork, cvResearch, cvSoftware, stack, short, bullets, resumeBullets, manuscripts, languages, type Entry,
 } from "@/lib/cv";
 
 const linkedin = profiles.find(p => p.name === "LinkedIn")!.url;
@@ -70,9 +70,7 @@ export function AcademicCV() {
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
               <span className="date">{projectDates(p)}</span>
             </div>
-            <p className="question">{p.question}</p>
-            <p><strong>My part.</strong> {role[p.id]}</p>
-            <p><strong>Result.</strong> {p.finding}</p>
+            <ul>{bullets[p.id].map(b => <li key={b}>{b}</li>)}</ul>
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
               <a href={p.code}>{short(p.code)}</a>
@@ -96,7 +94,7 @@ export function AcademicCV() {
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
               <span className="date">{projectDates(p)}</span>
             </div>
-            <p><strong>Result.</strong> {p.finding}</p>
+            <ul>{bullets[p.id].map(b => <li key={b}>{b}</li>)}</ul>
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
               <a href={p.code}>{short(p.code)}</a>
@@ -160,7 +158,7 @@ export function EngineeringResume() {
               <h3>{p.title}<span className="org"> · {stack[p.id]} · <a href={p.code}>{short(p.code)}</a></span></h3>
               <span className="date">{projectDates(p)}</span>
             </div>
-            <p><strong>{resumeLead[p.id]}</strong> {p.finding}</p>
+            <ul>{resumeBullets[p.id].map(b => <li key={b}>{b}</li>)}</ul>
           </div>
         ))}
       </section>

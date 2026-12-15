@@ -149,7 +149,7 @@ export const groups: { id: WorkGroup; title: string; intro: string }[] = [
   {
     id: "engineering",
     title: "Engineering tools",
-    intro: "Two tools from the same habit of checking, one for model updates and one for vision code.",
+    intro: "Two engineering tools: one checks what a model update changed, the other speeds up vision code without changing its output.",
   },
 ];
 
