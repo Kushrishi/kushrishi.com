@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, cvGraph } from "@/components/structured-data";
-import { CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates, cvResearch, cvSoftware, role, manuscripts, languages, type Entry as CvEntry } from "@/lib/cv";
+import { CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates, cvResearch, cvSoftware, bullets, manuscripts, languages, type Entry as CvEntry } from "@/lib/cv";
 import { EMAIL, ORCID } from "@/lib/site";
 import { projectDates } from "@/lib/work";
 
@@ -67,9 +67,7 @@ export default function CVPage() {
           {cvResearch.map(p => (
             <Entry key={p.id} title={p.title} date={projectDates(p)} role={p.field}>
               <ul>
-                <li>{p.summary}</li>
-                <li>{role[p.id]}</li>
-                <li>{p.finding}</li>
+                {bullets[p.id].map(b => <li key={b}>{b}</li>)}
               </ul>
               <p className="no-print" style={{ marginTop: ".35rem" }}><Link href={p.href}>Project page</Link> · <a href={p.code}>Code</a></p>
             </Entry>
@@ -88,9 +86,7 @@ export default function CVPage() {
           {cvSoftware.map(p => (
             <Entry key={p.id} title={p.title} date={projectDates(p)} role={p.field}>
               <ul>
-                <li>{p.summary}</li>
-                <li>{role[p.id]}</li>
-                <li>{p.finding}</li>
+                {bullets[p.id].map(b => <li key={b}>{b}</li>)}
               </ul>
               <p className="no-print" style={{ marginTop: ".35rem" }}><Link href={p.href}>Project page</Link> · <a href={p.code}>Code</a></p>
             </Entry>

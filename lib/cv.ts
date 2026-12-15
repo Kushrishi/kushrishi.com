@@ -62,7 +62,7 @@ export const experience: Entry[] = [
 ];
 
 export const skills: { label: string; text: string }[] = [
-  { label: "Imaging and machine learning", text: "PyTorch, SimpleITK, elastix, NumPy, SciPy, ONNX Runtime; image registration and computer vision." },
+  { label: "Imaging and machine learning", text: "PyTorch, SimpleITK, elastix, NumPy, SciPy, ONNX Runtime; image registration, computer vision." },
   { label: "Signals and estimation", text: "GNSS, least-squares estimation, Kalman filtering, statistical testing, physiological signal processing." },
   { label: "Research software", text: "Python, C++, TypeScript, Linux, Git, CI, FastAPI; reproducible evaluation and data validation." },
 ];
@@ -71,29 +71,56 @@ export const skills: { label: string; text: string }[] = [
 export const languages = "English (native), Punjabi (professional working), French and Hindi (limited working).";
 
 /**
- * What I did on each project, one line that starts with a verb. Admissions
- * readers and recruiters both look for the person's own part, not only the result.
+ * Project entries on the CV, the résumé and the /cv page: plain bullets that start
+ * with a past-tense verb and pair the action with its measured outcome (Harvard
+ * GSAS CV guide; UMich Robotics and MIT CAPD CV guidance). No run-in labels or
+ * questions. Every number in a project's lib/work.ts finding must appear here
+ * (check_public.py checks the PDFs).
  */
-export const role: Record<WorkId, string> = {
-  truemargin:
-    "Designed the study and wrote the code. Published each protocol before computing landmark error, then ran it with three registration methods.",
-  breathlens:
-    "Built the estimator, its learned 90% range and an offline viewer. Fixed each held-out test before opening its data.",
-  capsule:
-    "Built the offline viewer and a pipeline that scores each selection rule at the same image budget.",
-  mrf:
-    "Built the comparison tool, its offline report and CI check, and a group search that keeps the chance of any false alarm at 5%.",
-  navigation:
-    "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with a bit-exact test and a randomized benchmark that refuses to time runs whose outputs differ.",
+export const bullets: Record<WorkId, string[]> = {
+  truemargin: [
+    "Designed and coded a study of whether agreement among image registrations predicts their error, publishing each protocol before computing any landmark error.",
+    "Found that on 29 lung CT pairs, disagreement among elastix runs ranked landmark error in every case but trailed a simpler round-trip check (median correlation 0.61 against 0.67); with uniGradICON, a pretrained deep-learning model, it led (0.66 against 0.51).",
+  ],
+  breathlens: [
+    "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
+    "Ran held-out tests fixed in advance: the range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 patients breathing on their own (target 85%).",
+    "Rebuilt the range around the network; on 67 adults from an unused open dataset it held 87.6% at under half the earlier width.",
+  ],
+  capsule: [
+    "Built an offline viewer for capsule endoscopy images and a pipeline that scores image-selection rules at equal budgets.",
+    "Found that at a 10% image budget, picking by model score reached 49.4% of bleeding runs and even spacing 50.6%; six examinations cannot separate them.",
+  ],
+  mrf: [
+    "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
+    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+  ],
+  navigation: [
+    "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
+    "Cut preparation time by 80.1% on a public driving recording and 58.2% on 300 skin-lesion images (40 run pairs each).",
+  ],
 };
 
-/** The same, cut to one line for the one-page résumé. */
-export const resumeLead: Record<WorkId, string> = {
-  truemargin: "Designed and coded a lung CT study, with each protocol fixed before any error was computed.",
-  breathlens: "Built a breathing-rate estimator with a learned 90% range and an offline viewer.",
-  capsule: "Built an offline capsule endoscopy viewer and a pipeline that scores image-selection rules.",
-  mrf: "Built a command-line tool, CI check and offline report that compare two model versions case by case.",
-  navigation: "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with a randomized benchmark that refuses to time runs whose outputs differ.",
+/** The same, shorter, for the one-page résumé. Same rule: every finding number appears. */
+export const resumeBullets: Record<WorkId, string[]> = {
+  truemargin: [
+    "Designed and coded a lung CT registration study, publishing each protocol before computing any error.",
+    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (correlation 0.61 against 0.67); with uniGradICON it led (0.66 against 0.51).",
+  ],
+  breathlens: [
+    "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
+    "Tested it on held-out patients: its range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 breathing on their own (target 85%); a rebuilt range held 87.6% on 67 new adults at under half the width.",
+  ],
+  capsule: [
+    "Built an offline capsule endoscopy viewer; scoring by model reached 49.4% of bleeding runs at a 10% budget against 50.6% for even spacing.",
+  ],
+  mrf: [
+    "Built a CLI, CI check and report that compare two model versions answer by answer.",
+    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+  ],
+  navigation: [
+    "Rewrote image preparation in C++, cutting time by 80.1% on a driving recording and 58.2% on 300 skin-lesion images (40 randomized run pairs each) with bit-identical model outputs.",
+  ],
 };
 
 /** Written-up studies. Titles follow the current drafts; venue added only once submitted. */
