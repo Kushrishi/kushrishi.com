@@ -1,5 +1,5 @@
 import { work, workById, type WorkId } from "@/lib/work";
-import { SITE, ORCID, EMAIL } from "@/lib/site";
+import { SITE, ORCID, EMAIL, SITE_DESCRIPTION } from "@/lib/site";
 
 export { SITE, ORCID };
 import { notesByDate, type Note } from "./notes/notes";
@@ -21,6 +21,7 @@ export const person = {
   name: "Kush Rishi",
   givenName: "Kush",
   familyName: "Rishi",
+  description: SITE_DESCRIPTION,
   url: `${SITE}/`,
   image: `${SITE}/images/kush-rishi-91.jpg`,
   email: `mailto:${EMAIL}`,
