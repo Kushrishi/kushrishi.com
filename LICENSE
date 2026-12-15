@@ -5,7 +5,6 @@ reuse. You may read the code and link to the site.
 
 Third-party components keep their own licences:
 - public/examples/breathlens: GPL-3.0-or-later (see LICENSE.txt in that folder)
-- public/examples/mrf: see LICENSE.txt in that folder
-- fonts: see app/fonts
-- music: see public/audio/NOTICE.txt
+- public/examples/prediction-diff and public/examples/mrf: MIT (see LICENSE.txt in each folder)
+- fonts: SIL Open Font License (see app/fonts)
 - npm dependencies: see each package's licence
