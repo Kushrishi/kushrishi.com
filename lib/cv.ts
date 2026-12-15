@@ -122,8 +122,7 @@ export const service: Entry[] = [
     org: "Documented GNSS, IMU and LiDAR measurements to support component placement",
     date: "Sep 2023 – Apr 2026",
   },
-  // Months not known yet; LinkedIn lists this role without dates. Replace with "Mon YYYY – Mon YYYY" once Kush confirms.
-  { title: "Hindu Students Council", org: "Vice President", date: "2023 – 2026" },
+  { title: "Hindu Students Council", org: "Vice President", date: "Sep 2023 – Apr 2026" },
 ];
 
 export const certificates: { year: string; text: string }[] = [
