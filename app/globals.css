@@ -241,6 +241,15 @@ code { font: .9em var(--mono); }
 .prose .callout { border-left: 3px solid var(--accent); padding: .25rem 0 .25rem 1rem; font-size: 1.1rem; }
 .prose pre { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem; overflow-x: auto; font: .88rem/1.55 var(--mono); }
 .table-wrap { overflow-x: auto; margin-top: 1rem; }
+/* On a phone a wide table scrolls sideways; a soft shadow at the cut edge
+   shows there is more to see (the covers move with the content). */
+.table-wrap {
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .16), transparent) left / .8rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .16), transparent) right / .8rem 100% no-repeat scroll;
+}
 .prose table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--muted); font-size: .85rem; }
@@ -294,28 +303,39 @@ code { font: .9em var(--mono); }
 .num { font: 500 .85rem/1 var(--sans); letter-spacing: .08em; color: var(--accent); vertical-align: super; margin-right: .6rem; font-variant-numeric: tabular-nums; }
 .eyebrow .index { color: var(--accent); margin-right: .6rem; font-variant-numeric: tabular-nums; }
 
-/* Signature field */
+/* Signature field: a real CT slice and an enlarged view (components/MeasurementField.tsx) */
 .field { position: relative; margin: 0 0 clamp(1rem, 3vw, 2rem); border-radius: 10px; overflow: hidden; background: #16201d; color: #ecede8; }
-.field svg { display: block; width: 100%; height: clamp(220px, 28vw, 340px); cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.field-bg { fill: #16201d; }
-.field-grid { fill: none; stroke: #ffffff; stroke-opacity: .05; stroke-width: 1; }
-.next-step { margin: 1.25rem 0 0; max-width: 44rem; color: var(--muted); }
-.next-step .eyebrow { margin-right: .6rem; color: var(--accent); }
-.field-anatomy * { fill: none; stroke: #7cc3ae; stroke-opacity: .16; stroke-width: 1.4; }
-.field-anatomy .field-lung { fill: #0e1513; fill-opacity: .55; stroke-opacity: .22; }
-.field-anatomy .field-vessel { stroke: #e0a060; stroke-opacity: .30; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.field-dot { fill: #e0a060; }
-.field-own { fill: #ffffff; stroke: #e0a060; stroke-width: 2; }
-.field-ellipse { fill: #7cc3ae; fill-opacity: .14; stroke: #7cc3ae; stroke-width: 2.5; transition: all .35s ease; }
-.field-cross { stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; }
-.field-readout { position: absolute; top: 1rem; left: 1.25rem; display: grid; gap: .15rem; font: 600 .78rem/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #a7b1ac; font-variant-numeric: tabular-nums; pointer-events: none; }
-.field-readout span:first-child { color: #ecede8; }
-.field-readout span + span { text-transform: none; letter-spacing: .02em; }
-.field-readout var { font-style: normal; }
-.field-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.25rem 1rem; font-size: .92rem; color: #c4ccc8; border-top: 1px solid #2b3532; }
+/* Column widths follow each view's aspect ratio (556:456 and 3:2), so both are the same height. */
+.field-views { display: grid; grid-template-columns: 1.219fr 1.5fr; align-items: start; padding: clamp(.75rem, 2vw, 1.25rem) clamp(.75rem, 2vw, 1.25rem) 0; }
+.field-slice { position: relative; aspect-ratio: 556 / 456; }
+.field-slice img { position: absolute; top: 0; left: 0; width: calc(100% * 512 / 556); height: 100%; }
+.field-slice svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field-zoom > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field-box { fill: none; stroke: #7cc3ae; stroke-width: 2.5; }
+.field-link { fill: none; stroke: #7cc3ae; stroke-opacity: .45; stroke-width: 1.5; }
+.field-side { fill: #a7b1ac; font: 600 22px var(--sans); dominant-baseline: middle; }
+.field-zoom { position: relative; border: 2px solid #7cc3ae; border-radius: 4px; overflow: hidden; }
+.field-zoom svg { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.field-dot { fill: #e0a060; stroke: #16201d; stroke-width: 2; }
+.field-own { fill: #ffffff; stroke: #c0702a; stroke-width: 4; }
+.field-ellipse { fill: #7cc3ae; fill-opacity: .16; stroke: #7cc3ae; stroke-width: 4; transition: all .35s ease; }
+.field-mark { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; }
+.field-scale path { stroke: #ecede8; stroke-width: 5; }
+.field-scale text { fill: #ecede8; font: 600 26px var(--sans); }
+.field-readout { position: absolute; top: .6rem; left: .6rem; display: grid; gap: .1rem; padding: .45rem .7rem; border-radius: 6px; background: rgb(22 32 29 / .82); font: 600 .78rem/1.4 var(--sans); color: #c4ccc8; font-variant-numeric: tabular-nums; pointer-events: none; }
+.field-readout span:first-child { color: #ecede8; letter-spacing: .06em; text-transform: uppercase; }
+.field-caption { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.25rem; padding: .9rem 1.25rem 1rem; font-size: .92rem; color: #c4ccc8; }
+.field-caption p { max-width: 46em; }
+.field-credit { margin-top: .4rem; font-size: .78rem; color: #8d9994; }
+.field-credit a { color: inherit; text-decoration-color: #5f726b; }
 .field-toggle { flex: none; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #5f726b; background: transparent; color: #ecede8; font: 500 .9rem var(--sans); cursor: pointer; }
 .field-toggle:hover { background: #ecede8; color: #16201d; }
 .field :focus-visible { outline-color: #7cc3ae; }
+@media (max-width: 640px) {
+  .field-views { grid-template-columns: 1fr; row-gap: .5rem; }
+  .field-slice { width: min(13rem, 70%); margin-inline: auto; }
+  .field-link, .field-side { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .field-ellipse { transition: none; } }
 
 /* Figure tooltips */

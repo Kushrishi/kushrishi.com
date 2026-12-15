@@ -3,20 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { svgPoint } from "@/lib/svg-point";
-import { errorEllipse } from "@/lib/error-ellipse";
+import { spreadEllipse } from "@/lib/error-ellipse";
+import ct from "@/data/figures/hero-ct.json";
 
-// The site's signature, drawn on a stylized axial slice of a chest CT. Each dot
-// is where one alignment of two lung scans puts the same landmark (a vessel
-// branch point). As alignments arrive, the estimate settles and its 95%
-// confidence ellipse shrinks; tap to add a bad alignment and watch it pull the
-// estimate. This is TrueMargin's question, and the one behind every project.
-// Readings are simulated. The ellipse is computed as in a survey network
-// adjustment: see lib/error-ellipse.ts.
+// The site's signature: one slice of a real chest CT (Lung-DIR-QA case 20) and
+// an enlarged view of a point where a lung vessel branches, marked in the
+// dataset. Each dot is where one alignment of two scans of these lungs puts
+// that branch. The ring is the region expected to hold 95% of the dots (a
+// prediction ellipse, lib/error-ellipse.ts), so it is the answer to "how far
+// can one alignment be off here?". Alignments are simulated: they scatter more
+// along the vessel than across it, because a tube looks the same as you slide
+// along it. Tap to add one and watch the ring respond. Images come from
+// scripts/figures/hero_ct.py.
 
-const W = 1200, H = 340, TRUE = { x: 1040, y: 185 };
-const MAX = 48;
-const MAX_OWN = 12; // your readings kept when the field starts over
-const MM = 40; // one grid square is one millimetre
+// Drawing units: the enlarged view is 936 units wide whatever the image's pixel size.
+const K = 936 / ct.zoom.width;
+const W = 936, H = ct.zoom.height * K;
+const MM = ct.zoom.pxPerMm * K;
+const [LX, LY] = ct.zoom.landmark.map(v => v * K);
+const ANGLE = (ct.zoom.vesselDeg * Math.PI) / 180;
+const ALONG = 2.4 * MM, ACROSS = 0.95 * MM; // simulated spread, 1 standard deviation
+const START = 10, MAX = 40;
+const MAX_OWN = 12; // your readings kept when the view starts over
+const SW = ct.slice.width, SH = ct.slice.height, GUTTER = 44;
+const [BX, BY, BW, BH] = ct.slice.box;
 
 type P = { x: number; y: number; own?: boolean };
 
@@ -28,16 +38,17 @@ function gauss(r: () => number) {
   const u = Math.max(r(), 1e-9), v = r();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
-// Alignment errors are usually larger along one direction (here, along the
-// vessel), so readings spread more along one axis.
 function reading(r: () => number): P {
-  const a = 0.42, along = gauss(r) * 50, across = gauss(r) * 17;
-  return { x: TRUE.x + along * Math.cos(a) - across * Math.sin(a), y: TRUE.y + along * Math.sin(a) + across * Math.cos(a) };
+  const along = gauss(r) * ALONG, across = gauss(r) * ACROSS;
+  return { x: LX + along * Math.cos(ANGLE) - across * Math.sin(ANGLE), y: LY + along * Math.sin(ANGLE) + across * Math.cos(ANGLE) };
 }
-
 function initial() {
-  const r = rng(7);
-  return Array.from({ length: 6 }, () => reading(r));
+  const r = rng(11);
+  return Array.from({ length: START }, () => reading(r));
+}
+function median(values: number[]) {
+  const s = [...values].sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
 export function MeasurementField() {
@@ -47,10 +58,10 @@ export function MeasurementField() {
   const random = useRef(rng(2026));
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
-  // Marks the field as live once the script runs (tests wait for it).
+  // Marks the figure as live once the script runs (tests wait for it).
   useEffect(() => { root.current?.setAttribute("data-ready", ""); }, []);
 
-  // Only animate while the field is on screen.
+  // Only animate while the figure is on screen.
   useEffect(() => {
     const el = root.current;
     if (!el) return;
@@ -70,15 +81,13 @@ export function MeasurementField() {
   useEffect(() => {
     if (reduced || !running || !visible) return;
     const id = window.setInterval(() => {
-      // When the field fills up it starts over, but readings you added stay.
+      // When the view fills up it starts over, but readings you added stay.
       setPoints(ps => (ps.length >= MAX ? [...initial(), ...ps.filter(p => p.own).slice(-MAX_OWN)] : [...ps, reading(random.current)]));
-    }, 420);
+    }, 600);
     return () => window.clearInterval(id);
   }, [reduced, running, visible]);
 
-  // The SVG is cropped to fit its box (preserveAspectRatio slice), so a plain
-  // ratio of the box size puts the point in the wrong place. The screen
-  // transform maps the pointer exactly, whatever the crop, zoom or scroll.
+  // The screen transform maps the pointer exactly, whatever the size, zoom or scroll.
   function addAt(svg: SVGSVGElement, clientX: number, clientY: number) {
     const pt = svgPoint(svg, clientX, clientY);
     if (!pt) return;
@@ -108,38 +117,50 @@ export function MeasurementField() {
     addAt(event.currentTarget, start.x, start.y);
   }
 
-  const e = errorEllipse(points)!; // always 6 or more readings
+  const e = spreadEllipse(points)!; // always START or more readings
   const own = points.filter(p => p.own).length;
+  const miss = median(points.map(p => Math.hypot(p.x - LX, p.y - LY))) / MM;
   return (
     <figure ref={root} className="field" aria-labelledby="field-caption">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (press.current = null)} aria-hidden="true" data-testid="field">
-        <defs>
-          <pattern id="field-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" className="field-grid" />
-          </pattern>
-        </defs>
-        <rect width={W} height={H} className="field-bg" />
-        <rect width={W} height={H} fill="url(#field-grid)" />
-        <g className="field-anatomy">
-          <ellipse cx="860" cy="185" rx="430" ry="210" />
-          <path d="M650 25C570 45 525 140 532 230C540 300 600 330 690 318C740 312 760 290 752 262C745 238 775 225 782 190C792 130 775 55 725 28C703 15 672 16 650 25Z" className="field-lung" />
-          <path d="M1070 25C1150 45 1195 140 1188 230C1180 300 1120 330 1030 318C980 312 960 290 968 262C975 238 945 225 938 190C928 130 945 55 995 28C1017 15 1048 16 1070 25Z" className="field-lung" />
-          <ellipse cx="872" cy="232" rx="74" ry="58" />
-          <circle cx="905" cy="300" r="15" />
-          <circle cx="860" cy="318" r="26" />
-          <path d="M955 203L1040 185L1100 133M1040 185L1115 221M995 195L1012 287M1100 133L1125 95M1115 221L1150 262" className="field-vessel" />
-        </g>
-        {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 7 : 3.6} className={p.own ? "field-own" : "field-dot"} style={{ opacity: p.own ? 1 : 0.35 + 0.65 * ((i + 1) / points.length) }} />)}
-        <ellipse cx={e.mx} cy={e.my} rx={e.a} ry={e.b} transform={`rotate(${e.theta} ${e.mx} ${e.my})`} className="field-ellipse" />
-        <path d={`M${e.mx - 12} ${e.my}h24M${e.mx} ${e.my - 12}v24`} className="field-cross" />
-      </svg>
-      <div className="field-readout" aria-live="off">
-        <span>{e.n} alignments{own ? `, ${own} yours` : ""}</span>
-        <span>95% ellipse <var>a</var> {(e.a / MM).toFixed(2)} mm, <var>b</var> {(e.b / MM).toFixed(2)} mm</span>
-        <span>Simulated readings</span>
+      <div className="field-views">
+        {/* Plain lazy images, so the scan never competes with the page text for bandwidth. */}
+        <div className="field-slice">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/hero/ct-slice-1x.webp" srcSet="/media/hero/ct-slice-1x.webp 1x, /media/hero/ct-slice.webp 2x" width={SW} height={SH} alt="" loading="lazy" decoding="async" />
+          <svg viewBox={`0 0 ${SW + GUTTER} ${SH}`} aria-hidden="true">
+            <rect x={BX} y={BY} width={BW} height={BH} className="field-box" />
+            <path d={`M${BX + BW} ${BY}L${SW + GUTTER} 0M${BX + BW} ${BY + BH}L${SW + GUTTER} ${SH}`} className="field-link" />
+            <text x="6" y="24" className="field-side">R</text>
+            <text x={SW - 6} y="24" className="field-side" textAnchor="end">L</text>
+          </svg>
+        </div>
+        <div className="field-zoom">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/hero/ct-zoom.webp" width={W} height={H} alt="" loading="lazy" decoding="async" />
+          <svg viewBox={`0 0 ${W} ${H}`} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (press.current = null)} aria-hidden="true" data-testid="field">
+            <ellipse cx={e.mx} cy={e.my} rx={e.a} ry={e.b} transform={`rotate(${e.theta} ${e.mx} ${e.my})`} className="field-ellipse" />
+            {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 11 : 7} className={p.own ? "field-own" : "field-dot"} style={{ opacity: p.own ? 1 : 0.45 + 0.55 * ((i + 1) / points.length) }} />)}
+            <g className="field-mark">
+              <circle cx={LX} cy={LY} r="13" />
+              <path d={`M${LX - 30} ${LY}h17M${LX + 13} ${LY}h17M${LX} ${LY - 30}v17M${LX} ${LY + 13}v17`} />
+            </g>
+            <g className="field-scale" transform={`translate(36 ${H - 36})`}>
+              <path d={`M0 0h${5 * MM}`} />
+              <text x={(5 * MM) / 2} y="-14" textAnchor="middle">5 mm</text>
+            </g>
+          </svg>
+          <div className="field-readout" aria-live="off">
+            <span>{e.n} alignments{own ? `, ${own} yours` : ""}</span>
+            <span>Typical miss {miss.toFixed(1)} mm</span>
+            <span>95% land inside the ring</span>
+          </div>
+        </div>
       </div>
       <figcaption id="field-caption" className="field-caption">
-        <span>A slice of a chest scan. Each dot is where one alignment of two scans puts the same landmark, a branch in a lung vessel. The ring shows how far to trust its position, and it tightens as alignments agree. Tap or click to add one of your own.</span>
+        <div>
+          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them: how far one alignment can be off. Tap to add your own.</p>
+          <p className="field-credit">Alignments are simulated. Scan: <a href="https://doi.org/10.5281/zenodo.8200423">Lung-DIR-QA</a> case 20 (Criscuolo et al., 2024, CC BY 4.0), originally from <a href="https://doi.org/10.7937/K9/TCIA.2016.JGNIHEP5">TCGA-LUAD</a> (The Cancer Imaging Archive, CC BY 3.0), shown in a lung window. The enlarged view is the brightest voxel through a {ct.zoom.slabMm} mm slab, smoothly resampled.</p>
+        </div>
         {!reduced && (
           <button type="button" className="field-toggle" onClick={() => setRunning(r => !r)} aria-pressed={!running} aria-label="Pause the animation">
             {running ? "Pause" : "Resume"}

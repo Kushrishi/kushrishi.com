@@ -6,5 +6,9 @@ reuse. You may read the code and link to the site.
 Third-party components keep their own licences:
 - public/examples/breathlens: GPL-3.0-or-later (see LICENSE.txt in that folder)
 - public/examples/prediction-diff and public/examples/mrf: MIT (see LICENSE.txt in each folder)
+- public/media/hero (chest CT images): adapted from Lung-DIR-QA case 20
+  (Criscuolo et al. 2024, doi:10.5281/zenodo.8200423, CC BY 4.0), originally
+  TCGA-LUAD (The Cancer Imaging Archive, doi:10.7937/K9/TCIA.2016.JGNIHEP5,
+  CC BY 3.0); cropped, windowed and resampled. They stay under CC BY 4.0.
 - fonts: SIL Open Font License (see app/fonts)
 - npm dependencies: see each package's licence

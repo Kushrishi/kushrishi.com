@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { azimuth, chiSquare2, covariance, eigen, errorEllipse, hotellingK2 } from "../../lib/error-ellipse.ts";
+import { azimuth, chiSquare2, covariance, eigen, errorEllipse, hotellingK2, inside, predictionK2, spreadEllipse } from "../../lib/error-ellipse.ts";
 
 const close = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol, `${a} vs ${b}`);
 
@@ -67,4 +67,41 @@ test("covers the true mean about 95% of the time", () => {
 
 test("azimuth is clockwise from north", () => {
   close(azimuth(0), 90); close(azimuth(90), 0); close(azimuth(24), 114);
+});
+
+test("prediction scale is (n + 1)/n times the mean's and tends to chi-square", () => {
+  close(predictionK2(10), (11 / 10) * hotellingK2(10));
+  close(predictionK2(100000), chiSquare2(), 1e-3);
+  assert.equal(predictionK2(2), Infinity);
+});
+
+test("spread ellipse holds a new reading about 95% of the time", () => {
+  // Monte Carlo: fit on n readings, then check whether one more reading lands inside.
+  let s = 777;
+  const u = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  const g = () => Math.sqrt(-2 * Math.log(Math.max(u(), 1e-12))) * Math.cos(2 * Math.PI * u());
+  const draw = () => { const a = g() * 3, b = g(); return { x: a * 0.9 - b * 0.4, y: a * 0.4 + b * 0.9 }; };
+  for (const n of [6, 12, 40]) {
+    let hit = 0;
+    const runs = 6000;
+    for (let i = 0; i < runs; i++) {
+      const e = spreadEllipse(Array.from({ length: n }, draw))!;
+      if (inside(e, draw())) hit++;
+    }
+    const rate = hit / runs;
+    assert.ok(rate > 0.94 && rate < 0.96, `n=${n}: ${rate}`);
+  }
+});
+
+test("spread ellipse holds most of the readings it was fitted to", () => {
+  let s = 99;
+  const u = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  const g = () => Math.sqrt(-2 * Math.log(Math.max(u(), 1e-12))) * Math.cos(2 * Math.PI * u());
+  const pts = Array.from({ length: 400 }, () => ({ x: g() * 2, y: g() * 0.7 }));
+  const e = spreadEllipse(pts)!;
+  const share = pts.filter(p => inside(e, p)).length / pts.length;
+  assert.ok(share > 0.93 && share < 0.98, `${share}`);
+  // The mean's ellipse is far smaller and holds few of them.
+  const m = errorEllipse(pts)!;
+  assert.ok(pts.filter(p => inside(m, p)).length / pts.length < 0.1);
 });
