@@ -1,5 +1,5 @@
 .claims{display:grid;gap:1rem;margin:1.25rem 0}
-.claim{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);padding:1.1rem 1.2rem}
+.claim{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper);padding:1.1rem 1.2rem;overflow-wrap:anywhere}
 .claim header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .75rem}
 .claim h3{font:600 1.05rem/1.35 var(--sans);margin:0;flex:1 1 16rem}
 .answer{margin:.55rem 0 .75rem;line-height:1.55}
