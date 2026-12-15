@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { CASES, CasePicker, INDEX, caseNumber, fmt, median, pct, quantile, useCase } from "./data";
+import { svgPoint } from "@/lib/svg-point";
 
 const log = Math.log10;
 const int = (n: number) => n.toLocaleString("en-US");
@@ -24,8 +25,8 @@ function Status() {
 function useDrag(onX: (fraction: number) => void) {
   const dragging = useRef(false);
   function at(e: PointerEvent<SVGSVGElement>) {
-    const box = e.currentTarget.getBoundingClientRect();
-    onX((e.clientX - box.left) / box.width);
+    const p = svgPoint(e.currentTarget, e.clientX, e.clientY);
+    if (p) onX(p.x / e.currentTarget.viewBox.baseVal.width);
   }
   return {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); at(e); },
@@ -170,8 +171,9 @@ export function ScatterFigure() {
 
   function move(e: PointerEvent<SVGSVGElement>) {
     if (!plot) return;
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - box.left) / box.width) * VW, y = ((e.clientY - box.top) / box.height) * VH;
+    const p = svgPoint(e.currentTarget, e.clientX, e.clientY);
+    if (!p) return;
+    const { x, y } = p;
     const reach = e.pointerType === "mouse" ? 22 : 44; // a finger needs a bigger target
     let best = -1, bd = reach * reach;
     plot.xy.forEach(([a, b], i) => { const d = (a - x) ** 2 + (b - y) ** 2; if (d < bd) { bd = d; best = i; } });

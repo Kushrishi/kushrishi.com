@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { svgPoint } from "@/lib/svg-point";
 
 // The site's signature: noisy readings arrive, the estimate settles and its
 // 95% confidence ellipse shrinks. Click to add a reading and watch one bad
@@ -88,9 +89,8 @@ export function MeasurementField() {
   // ratio of the box size puts the point in the wrong place. The screen
   // transform maps the pointer exactly, whatever the crop, zoom or scroll.
   function addAt(svg: SVGSVGElement, clientX: number, clientY: number) {
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    const pt = svgPoint(svg, clientX, clientY);
+    if (!pt) return;
     const x = Math.min(Math.max(pt.x, 0), W), y = Math.min(Math.max(pt.y, 0), H);
     setPoints(ps => {
       const next = [...ps, { x, y, own: true }];

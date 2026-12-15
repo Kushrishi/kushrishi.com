@@ -13,5 +13,5 @@ Serve this folder over HTTPS (phones only allow the camera on secure pages).
 | `example-signal.json` | stored example: BIDMC record 01 (ODC-BY 1.0) made to look like a camera (`benchmark/camera/make_example.py`) |
 | `capture.js`, `app.js` | camera, torch, exposure lock, frame averaging, page logic |
 
-Write-up and test results: [docs/camera.md](../../docs/camera.md). Browser check:
+Write-up and test results: [docs/camera.md](https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md). Browser check:
 `python tools/check_camera.py web/camera --camera`.
