@@ -18,7 +18,7 @@ your file in the browser; nothing is uploaded. Source and provenance:
 ## Breathing rate from a phone camera
 
 `camera/` is the repository's `web/camera` folder at commit
-[ba4dd34](https://github.com/Kushrishi/breathlens/tree/ba4dd344d5899e2b32315e7b6bc24262652788e0/web/camera),
+[758993d](https://github.com/Kushrishi/breathlens/tree/758993dd264dc4a3f45e2181980133dd0a244e2d/web/camera),
 copied unchanged (without its package.json). Short link: kushrishi.com/breathe. It runs
 on the phone and uploads nothing. Its quality model is fitted to BUT PPG 2.0.0
 (Nemcova et al., PhysioNet, CC BY 4.0) and its stored example is derived from BIDMC

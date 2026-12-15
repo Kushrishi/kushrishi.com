@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // The phone-camera page is a static copy of the BreathLens repository's web/camera,
 // where the camera and example runs are tested. Here: the short link, files and links.
 const files = ["app.js", "capture.js", "core.js", "filters.js", "quality.js", "quality-model.json",
-  "range-model.json", "evidence.json", "example-signal.json"];
+  "range-model.json", "evidence.json", "example-signal.json", "manifest.webmanifest", "sw.js", "icon-192.png"];
 
 test("/breathe opens the phone-camera page with its files", async ({ page }) => {
   const response = await page.goto("/breathe");
