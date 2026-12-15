@@ -89,9 +89,9 @@ export const work: Work[] = [
       "With room for 10% of the images, model picks reached 49.4% of bleeding runs against 50.6% for even spacing. In a second locked test with a new detector they reached 77.2% against 67.3%, but p = 0.0625 missed the pre-set p < 0.05, so model picks are not shown to be better.",
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
-      alt: "Paired dot chart for six examinations. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. Two lines rise, two fall and two are flat.",
+      alt: "Two paired dot charts of six examinations each. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. In the first test two lines rise, two fall and two are flat. In the locked test four rise and two are flat.",
       caption:
-        "Share of bleeding runs that at least one chosen image landed in, for each of the six Galar examinations that had any. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced, 49.4% by model score.",
+        "Share of bleeding runs that at least one chosen image landed in, for each Galar examination that had any: six of exams 11–20 in the first test and six of exams 61–80 in the locked test of a new detector. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced and 49.4% by model in the first test; 67.3% and 77.2% in the locked test, where p = 0.0625 missed the pre-set p < 0.05.",
     },
   },
   {

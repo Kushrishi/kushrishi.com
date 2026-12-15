@@ -36,7 +36,19 @@ rows = [
      "uniform": round(r["uniform_run_recall"], 4), "model": round(r["score_bin_run_recall"], 4)}
     for r in agg["primary_per_examination"] if r["positive_annotation_runs"]
 ]
-write("capsule", "capsule-review-public", [path], {"budget_percent": 10, "exams": rows})
+# Second, locked test of a short-event detector on Galar examinations 61-80.
+path2 = "research/experiments/galar-61-80/aggregate.json"
+agg2 = json.loads((repos / "capsule-review-public" / path2).read_text())
+locked = []
+for exam, r in agg2["examinations"].items():
+    if not r["positive_annotation_runs"]:
+        continue
+    pol = next(x for x in r["review_results"] if x["review_percent"] == 10)["policies"]
+    locked.append({"exam": int(exam), "runs": r["positive_annotation_runs"],
+                   "uniform": round(pol["uniform"]["annotation_run_recall"], 4),
+                   "model": round(pol["score_bin"]["annotation_run_recall"], 4)})
+write("capsule", "capsule-review-public", [path, path2],
+      {"budget_percent": 10, "exams": rows, "locked": {"p": agg2["primary"]["one_sided_sign_flip_p"], "exams": locked}})
 
 # TrueMargin: per-case Spearman correlation with real lung CT landmark error
 # (Lung-DIR-QA), first registration against the elastix backbone.
