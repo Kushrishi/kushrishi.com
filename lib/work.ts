@@ -47,7 +47,7 @@ export const work: Work[] = [
     figure: {
       alt: "Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.",
       caption:
-        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 expert-checked landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67).",
+        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 expert landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67).",
     },
   },
   {
@@ -63,13 +63,13 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, the 90% range held the true rate 87.2% of the time, but only 73.3% for 292 patients breathing on their own, which failed the pre-set target.",
+      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, which failed the pre-set 85% target. The neural network was more accurate than the classical estimate in every group.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
-      alt: "Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.",
+      alt: "Dot chart of three held-out tests. The learned 90% range held the true rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 patients breathing on their own it held 73.3%, below the target. A fixed-width range held 90.6%, 91.5% and 81.2%.",
       caption:
-        "Average error for each recording, in breaths per minute, on 64-second windows. Lower is better. The method was tuned on CapnoBase, BIDMC had been seen before, and VitalDB was opened only after the method was fixed.",
+        "Share of one-minute readings whose 90% range contained the reference breathing rate, for VitalDB patients no model had seen. Lines are 95% intervals over patients. Open circles are a fixed-width range of the same nominal level. Both tests and the 85% target were set before the data were opened, and nothing was retrained between them.",
     },
   },
   {

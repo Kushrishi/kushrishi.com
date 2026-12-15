@@ -32,7 +32,7 @@ export default function Page() {
           body: (
             <>
               <p>A test bench that warps real prostate MRI scans by a known amount, so the true error is known at every point. A fixed set of nine registrations then tries to undo the warp. At sampled points I compare the true error with four warning signs: disagreement between the nine registrations, a round-trip check (map a point forward, map it back and see how far it lands from where it started), the leftover image difference, and how much the tissue appears to stretch.</p>
-              <p>I then moved to real lung CT scans with expert-checked landmarks, where the error is measured rather than simulated. I ran that study three times: with my own simple registration, with a published lung setup in elastix, and with uniGradICON, a pretrained AI registration network. In the third run I also trained a random forest to predict landmark error from all four warning signs at once. Each protocol was fixed and published before any landmark error was computed.</p>
+              <p>I then moved to real lung CT scans with expert-placed landmarks, where the error is measured rather than simulated. I ran that study three times: with my own simple registration, with a published lung setup in elastix, and with uniGradICON, a pretrained AI registration network. In the third run I also trained a random forest to predict landmark error from all four warning signs at once. Each protocol was fixed and published before any landmark error was computed.</p>
             </>
           ),
         },
