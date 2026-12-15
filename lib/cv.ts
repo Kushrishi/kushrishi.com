@@ -85,7 +85,7 @@ export const service: Entry[] = [
     org: "Documented GNSS, IMU and LiDAR measurements to support component placement",
     date: "2023 – 2026",
   },
-  { title: "Hindu Students Council", org: "Vice President", date: "" },
+  { title: "Hindu Students Council", org: "Vice President", date: "2023 – 2026" },
 ];
 
 export const certificates: { year: string; text: string }[] = [
