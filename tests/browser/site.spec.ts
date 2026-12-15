@@ -184,6 +184,10 @@ test("notes publish an RSS feed that lists every note", async ({ page, request }
   expect(feed.status()).toBe(200);
   const xml = await feed.text();
   await page.goto("/notes");
+  // Feed readers find the feed from the page; no visible link sends people to raw XML
+  // (Chrome 158 removed XSLT, so a styled feed is not an option).
+  await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute("href", /\/notes\/feed\.xml$/);
+  await expect(page.locator('a[href$="feed.xml"]')).toHaveCount(0);
   const links = await page.locator("main li h2 a").evaluateAll(as => as.map(a => (a as HTMLAnchorElement).pathname));
   expect(links.length).toBeGreaterThan(0);
   for (const path of links) expect(xml).toContain(`<link>https://kushrishi.com${path}</link>`);

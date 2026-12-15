@@ -26,7 +26,7 @@ export default function NotesIndex() {
       <main id="main" className={styles.page}>
         <p className={styles.label}>Notes</p>
         <h1 className={styles.title}>Notes</h1>
-        <p className={styles.deck}>Short explanations of what a result means and what it does not. Every number comes from a project page and its repository. <a href="/notes/feed.xml">Subscribe by RSS</a>.</p>
+        <p className={styles.deck}>Short explanations of what a result means and what it does not. Every number comes from a project page and its repository. To follow new notes, add kushrishi.com/notes to a feed reader such as Feedly or NetNewsWire.</p>
         <ul className={styles.list}>
           {notesByDate.map(note => (
             <li key={note.slug}>
