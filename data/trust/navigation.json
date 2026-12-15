@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/navigation-replay",
-  "commit": "d4a18db81d1dd206bd3da88dc0babb16da17671e",
+  "commit": "dbb76bebb2f79167de1bc3680bd1f13c579e3284",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Navigation & Replay",
  "nextCheck": "Repeat the 40-pair benchmark on real KITTI frames on Apple silicon and on a second driving recording, run by someone other than the author.",
- "report": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/trust/README.md",
+ "report": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/trust/README.md",
  "claims": [
   {
    "id": "preprocessing-speed",
@@ -46,7 +46,7 @@
     "One host, one model (MobileNetV2), one recording",
     "Apple silicon and other machines are untested"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "whole-run-speed",
@@ -82,7 +82,7 @@
    "limits": [
     "Whole-run gains depend on the model and machine"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "dermoscopy-identical",
@@ -106,7 +106,7 @@
     "Identical outputs say nothing about whether the classifier is accurate",
     "One model and one host"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/DERMOSCOPY_REPLAY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/DERMOSCOPY_REPLAY.md"
   },
   {
    "id": "dermoscopy-speed",
@@ -143,7 +143,7 @@
     "One host and one model",
     "The model-stage control moved by about 1%, so the whole-run saving may be slightly overstated"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/DERMOSCOPY_REPLAY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/DERMOSCOPY_REPLAY.md"
   },
   {
    "id": "untouched-stage",
@@ -179,7 +179,7 @@
    "limits": [
     "Rules out large drift during the runs, not every kind of host effect"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "open-workload",
@@ -215,7 +215,7 @@
    "limits": [
     "Synthetic images only stand in for timing, not for content"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "other-chips",
@@ -251,7 +251,7 @@
    "limits": [
     "Synthetic images and shared virtual machines; the Apple runner's control stages were about ten times noisier than on Linux"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/PAIRED_BENCHMARK.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/PAIRED_BENCHMARK.md"
   },
   {
    "id": "int8-confident-agreement",
@@ -289,7 +289,7 @@
     "Agreement between models, not with ground truth",
     "One ImageNet classifier on one CPU"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/INT8_FIDELITY.md"
   },
   {
    "id": "int8-inference-speed",
@@ -326,7 +326,7 @@
     "One host and one ONNX Runtime version; Apple silicon untested",
     "Whole-run wall time fell less: 31.0%"
    ],
-   "details": "https://github.com/Kushrishi/navigation-replay/blob/d4a18db81d1dd206bd3da88dc0babb16da17671e/native/INT8_FIDELITY.md"
+   "details": "https://github.com/Kushrishi/navigation-replay/blob/dbb76bebb2f79167de1bc3680bd1f13c579e3284/native/INT8_FIDELITY.md"
   }
  ]
 }
