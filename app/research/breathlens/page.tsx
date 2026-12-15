@@ -55,6 +55,7 @@ export default function Page() {
             <ul>
               <li>This is a research benchmark, not a clinical validation.</li>
               <li>The shipped 90% range does not hold for patients breathing on their own (73.3% against a target of 85%). The network-centred range that passed on Auricle is not yet the default.</li>
+              <li>The network-centred range also fails when the heart rhythm is irregular. In 14 intensive-care patients in atrial fibrillation it held 73.1% of the time (95% interval 56.8 to 88.2), below the pre-set 85%, against 91.5% for 12 patients without it (<a href={`${repo}/blob/main/docs/learned.md`}>result</a>).</li>
               <li>Most VitalDB patients were on a ventilator breathing at a steady rate, which is easier than natural breathing.</li>
               <li>On BIDMC the new combined method did not beat the simpler default.</li>
               <li>The neural network was trained partly on other VitalDB patients. Its own estimate has no calibrated range yet.</li>

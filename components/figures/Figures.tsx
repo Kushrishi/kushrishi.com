@@ -27,24 +27,18 @@ function Frame({ children, label }: { children: ReactNode; label: string }) {
   );
 }
 
-/* Capsule Review: paired dots per examination. */
-function CapsuleFigure({ label }: { label: string }) {
-  const left = 210, right = 480, top = 92, bottom = 412;
-  const y = (v: number) => bottom - v * (bottom - top);
-  const exams = capsule.exams;
+/* Capsule Review: paired dots per examination, one panel per test. */
+type CapsuleExam = { exam: number; runs: number; uniform: number; model: number };
+
+function CapsulePanel({ exams, left, right, title, y }: { exams: CapsuleExam[]; left: number; right: number; title: string; y: (v: number) => number }) {
   const mean = (k: "uniform" | "model") => exams.reduce((s, e) => s + e[k], 0) / exams.length;
   return (
-    <Frame label={label}>
-      {[0, 0.25, 0.5, 0.75, 1].map(v => (
-        <g key={v}>
-          <line className="fig-grid" x1={left - 60} x2={right + 60} y1={y(v)} y2={y(v)} />
-          <text className="fig-text fig-small fig-muted" x={left - 76} y={y(v) + 6} textAnchor="end">{v * 100}%</text>
-        </g>
-      ))}
+    <g>
+      <text className="fig-text fig-small" x={(left + right) / 2} y={140} textAnchor="middle">{title}</text>
       {exams.map(e => {
         const cls = e.model > e.uniform + 1e-9 ? "fig-accent" : e.model < e.uniform - 1e-9 ? "fig-mark" : "fig-quiet";
         return (
-          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} bleeding runs. Evenly spaced reached ${pct(e.uniform)}, chosen by model ${pct(e.model)}.`}>
+          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} bleeding runs. Evenly spaced reached ${pct(e.uniform)}, by model score ${pct(e.model)}.`}>
             <line className="fig-hit" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <line className="fig-line" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
             <circle className="fig-dot" cx={left} cy={y(e.uniform)} r="9" />
@@ -53,18 +47,35 @@ function CapsuleFigure({ label }: { label: string }) {
         );
       })}
       <g className="fig-ink">
-        <line className="fig-mean" x1={left - 34} x2={left + 34} y1={y(mean("uniform"))} y2={y(mean("uniform"))} />
-        <line className="fig-mean" x1={right - 34} x2={right + 34} y1={y(mean("model"))} y2={y(mean("model"))} />
+        <line className="fig-mean" x1={left - 30} x2={left + 30} y1={y(mean("uniform"))} y2={y(mean("uniform"))} />
+        <line className="fig-mean" x1={right - 30} x2={right + 30} y1={y(mean("model"))} y2={y(mean("model"))} />
       </g>
-      <text className="fig-text fig-label" x={left} y={462} textAnchor="middle">Evenly spaced</text>
-      <text className="fig-text fig-label" x={right} y={462} textAnchor="middle">Chosen by model</text>
-      <text className="fig-text fig-small fig-muted" x={right + 46} y={y(mean("model")) + 7}>mean</text>
+      <text className="fig-text fig-small fig-muted" x={right + 40} y={y(mean("model")) + 7}>mean</text>
+      <text className="fig-text fig-small" x={left} y={466} textAnchor="middle">Evenly spaced</text>
+      <text className="fig-text fig-small" x={right} y={466} textAnchor="middle">By model</text>
+    </g>
+  );
+}
+
+function CapsuleFigure({ label }: { label: string }) {
+  const top = 168, bottom = 420;
+  const y = (v: number) => bottom - v * (bottom - top);
+  return (
+    <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">Bleeding runs reached with 10% of images</text>
       <g className="fig-text fig-small">
-        <circle className="fig-accent fig-dot" cx="600" cy="170" r="8" /><text x="618" y="177">model higher</text>
-        <circle className="fig-mark fig-dot" cx="600" cy="210" r="8" /><text x="618" y="217">model lower</text>
-        <circle className="fig-quiet fig-dot" cx="600" cy="250" r="8" /><text x="618" y="257">tied</text>
+        <circle className="fig-accent fig-dot" cx="48" cy="90" r="8" /><text x="64" y="97">model higher</text>
+        <circle className="fig-mark fig-dot" cx="238" cy="90" r="8" /><text x="254" y="97">model lower</text>
+        <circle className="fig-quiet fig-dot" cx="418" cy="90" r="8" /><text x="434" y="97">tied</text>
       </g>
+      {[0, 0.25, 0.5, 0.75, 1].map(v => (
+        <g key={v}>
+          <line className="fig-grid" x1={110} x2={760} y1={y(v)} y2={y(v)} />
+          <text className="fig-text fig-small fig-muted" x={98} y={y(v) + 7} textAnchor="end">{v * 100}%</text>
+        </g>
+      ))}
+      <CapsulePanel exams={capsule.exams} left={165} right={325} title="First test, exams 11–20" y={y} />
+      <CapsulePanel exams={capsule.locked.exams} left={500} right={660} title="Locked test, exams 61–80" y={y} />
     </Frame>
   );
 }
