@@ -32,7 +32,7 @@ export default function Page() {
           body: (
             <>
               <p>A test bench that warps real prostate MRI scans by a known amount, so the true error is known at every point. A fixed set of nine registrations then tries to undo the warp. At sampled points I compare the true error with four warning signs: disagreement between the nine registrations, a round-trip check (map a point forward, map it back and see how far it lands from where it started), the leftover image difference, and how much the tissue appears to stretch.</p>
-              <p>I then moved to real lung CT scans with expert-placed landmarks, where the error is measured rather than simulated. I ran that study three times: with my own simple registration, with a published lung setup in elastix, and with uniGradICON, a pretrained AI registration network. In the third run I also trained a random forest to predict landmark error from all four warning signs at once. Each protocol was fixed and published before any landmark error was computed.</p>
+              <p>I then moved to real lung CT scans with dense landmarks (marked with a registration-assisted pipeline, so agreeing with them means agreeing with that pipeline), where the error is measured rather than simulated. I ran that study three times: with my own simple registration, with a published lung setup in elastix, and with uniGradICON, a pretrained AI registration network. In the third run I also trained a random forest to predict landmark error from all four warning signs at once. Each protocol was fixed and published before any landmark error was computed.</p>
             </>
           ),
         },
@@ -54,10 +54,10 @@ export default function Page() {
           body: (
             <ul>
               <li>The prostate results use synthetic warps, not real patient motion.</li>
-              <li>The elastix run (median error 3.3 mm on Lung-DIR-QA) is not the most accurate published setup, and its two largest scans ran out of memory. The AI registration scored all 30 cases, but on the five paired POPI cases elastix was more accurate.</li>
+              <li>The elastix run (median error 3.3 mm on Lung-DIR-QA) is not the most accurate published setup, and its two largest scans (one Lung-DIR-QA case, one POPI case) ran out of memory. The AI registration scored all 30 cases, but on the five paired POPI cases elastix was more accurate.</li>
               <li>The random-forest comparison with elastix was not blind: those results had been seen before the forest was designed.</li>
-              <li>Error radii from disagreement became usable at a 90% target on lung CT (median radius 3.9 mm with the AI registration), but not at 95%, and the worst case covered only 80% of landmarks.</li>
-              <li>Turning disagreement into an error radius in millimetres gave safe but often very wide bounds, up to 70.7 mm for one anatomy.</li>
+              <li>In a separate lung CT test with the AI registration, error radii set for 90% covered 94.3% of landmarks on average (median radius 3.9 mm), but the worst case covered only 80%, and no usable radius was found at 95%.</li>
+              <li>On the prostate test, turning disagreement into an error radius in millimetres gave safe but often very wide bounds, up to 70.7 mm for one anatomy.</li>
               <li>The technical report has not been peer reviewed.</li>
             </ul>
           ),
