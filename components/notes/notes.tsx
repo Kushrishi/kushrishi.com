@@ -41,7 +41,7 @@ export const notes: Note[] = [
         <p>The 95% interval for the paired difference between spread and inverse consistency ran from −0.09 to 0.07. It spans zero, so this study cannot say which of the two is better.</p>
         <h2>Agreement is not accuracy</h2>
         <p>The averages hide the cases that matter most. At 39 of 1,500 sampled locations, the nine alignments agreed closely and the spatial error was still large. Six of the 30 case-level correlations were negative. A reviewer who trusted agreement alone would have been confidently wrong at those points.</p>
-        <p>Error bounds have the same weakness from the other side. Calibrated on separate anatomies at nominal 90% coverage, they covered 97.7% and 99.7% of sampled errors in the two sources, with median radii of 3.9 mm and 4.4 mm. But one anatomy had a median radius of 70.7 mm. A bound that large is safe and nearly useless.</p>
+        <p>Error bounds have the same weakness from the other side. Calibrated on separate anatomies at nominal 90% coverage, they covered 97.7% of sampled errors in Prostate-3T and 99.7% in Prostate-Diagnosis, with median radii of 3.9 mm and 4.4 mm. But one anatomy had a median radius of 70.7 mm. A bound that large is safe and nearly useless.</p>
         <h2>Ten anatomies, not 1,500 points</h2>
         <p>Each anatomy appears in three deformation cases, and each case contributes many sampled points. Treating 1,500 points or 30 cases as independent would make the evidence look far stronger than ten anatomies can support. That is why every summary above is computed per anatomy first.</p>
         <h2>What this does not show</h2>
