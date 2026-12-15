@@ -1,4 +1,4 @@
-import { LEVELS, STATUS, rangeLabel, rangeText, withUnit, type Claim, type TrustReport } from "@/lib/trust";
+import { LEVELS, STATUS, rangeLabel, rangeText, valueText, withUnit, type Claim, type TrustReport } from "@/lib/trust";
 import styles from "./Trust.module.css";
 
 // One small number line per result: the value as a dot, the interval as a bar.
@@ -15,7 +15,7 @@ function Strip({ claim }: { claim: Claim }) {
   const x = (v: number) => pad + ((v - lo) / (hi - lo)) * (W - 2 * pad);
   const label = range
     ? `${rangeLabel(claim)} from ${withUnit(range.low.text, claim.unit)} to ${withUnit(range.high.text, claim.unit)}, value ${withUnit(value.text, claim.unit)}`
-    : `Value ${withUnit(value.text, claim.unit)}, no range`;
+    : `Value ${valueText(claim)}, no range`;
   return (
     <svg className={styles.strip} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
       <line className={styles.axis} x1={pad} x2={W - pad} y1={H / 2} y2={H / 2} />
@@ -55,7 +55,7 @@ export function ClaimCard({ claim }: { claim: Claim }) {
       </header>
       <p className={styles.answer}>{claim.answer}</p>
       <div className={styles.figure}>
-        <p className={styles.value}>{withUnit(claim.value.text, claim.unit)}</p>
+        <p className={styles.value}>{valueText(claim)}</p>
         <Strip claim={claim} />
       </div>
       <dl className={styles.rows}>
