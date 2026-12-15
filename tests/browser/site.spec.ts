@@ -215,8 +215,12 @@ test("figure marks explain themselves on hover", async ({ page }) => {
   await page.goto("/");
   const mark = page.locator("#mrf .thumb [data-tip]").first();
   await mark.scrollIntoViewIfNeeded();
-  await mark.hover({ force: true });
-  await expect(page.locator("#mrf .tip")).toContainText(/Expected/);
+  // Smooth scrolling can still be moving the figure when the pointer arrives,
+  // so the first hover may land beside the mark. A person just moves again.
+  await expect(async () => {
+    await mark.hover({ force: true });
+    await expect(page.locator("#mrf .tip")).toContainText(/Expected/, { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
 });
 
 test("the signature field can be paused and takes a reading on click", async ({ page }) => {
