@@ -89,7 +89,7 @@ export const bullets: Record<WorkId, string[]> = {
     "Rebuilt the range around the network; on 67 adults from an open dataset new to the project it held 87.6% at under half the earlier width.",
   ],
   capsule: [
-    "Built an offline viewer for capsule endoscopy images and a pipeline that scores image-selection rules at equal budgets.",
+    "Built a capsule endoscopy viewer and a gut-position model that placed 92.9% of images correctly (fixed guess 72.7%).",
     "Ran two tests fixed in advance at a 10% image budget: model picks reached 49.4% of bleeding runs against 50.6% for even spacing, then 77.2% against 67.3% with a new detector (p = 0.0625, short of the p < 0.05 bar).",
   ],
   mrf: [
