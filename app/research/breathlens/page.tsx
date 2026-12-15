@@ -43,6 +43,7 @@ export default function Page() {
               <p>I tested on three public datasets that record breathing independently, using 64-second windows. I chose the method on one dataset, checked it on a second, and opened the third only after the method was fixed.</p>
               <p>On that untouched third dataset, 35 surgical recordings from VitalDB, the median error per recording was 1.88 breaths per minute, with a reading in every window. On the other two the medians were 0.51 (CapnoBase, where the method was chosen) and 1.83 (BIDMC).</p>
               <p>The learned parts were tested once, on 93 more VitalDB patients kept aside until both models and the test plan were committed. The 90% range held the true rate 87.2% of the time (95% interval 82.6 to 91.2) and was 43% narrower than a fixed range. The neural network’s typical error per patient was 0.19 breaths per minute against 1.60 for the classical estimate, and it was better for 90 of the 93 (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/learned.md">details</a>).</p>
+              <p>A second test, fixed in advance, added 441 new patients. For 149 on a ventilator the range held 88.7% of the time. For 292 breathing on their own (spinal anaesthesia or sedation) it held only 73.3%. <strong>That failed the pre-set target of 85%.</strong> The neural network was still more accurate than the classical estimate in both groups: 1.65 against 2.76 breaths per minute for patients breathing on their own, better for 216 of 292. The range was not refitted on these patients. The next test is a range calibrated separately for each breathing mode, on new patients from MIMIC-III-Ext-PPG (<a href="https://github.com/Kushrishi/breathlens/blob/main/benchmark/learned/PROTOCOL_RANGE_V2.md">plan</a>).</p>
             </>
           ),
         },
@@ -52,9 +53,10 @@ export default function Page() {
           body: (
             <ul>
               <li>This is a research benchmark, not a clinical validation.</li>
+              <li>The 90% range does not hold for patients breathing on their own (73.3% against a target of 85%).</li>
               <li>Most VitalDB patients were on a ventilator breathing at a steady rate, which is easier than natural breathing.</li>
               <li>On BIDMC the new combined method did not beat the simpler default.</li>
-              <li>The neural network was trained partly on other VitalDB patients, and has only been checked on natural breathing with BIDMC held out (0.50 against 1.91). Its own estimate has no calibrated range yet.</li>
+              <li>The neural network was trained partly on other VitalDB patients. Its own estimate has no calibrated range yet.</li>
               <li>Published results for classical methods are close but not directly comparable, because each study processes its reference differently.</li>
             </ul>
           ),
@@ -64,7 +66,7 @@ export default function Page() {
           title: "Try it",
           body: (
             <>
-              <p><a href="/breathe">Try it with your phone camera</a>: rest a fingertip on the back camera and light for about a minute and get your breathing rate with a 90% range. It runs on the phone and uploads nothing. A breathing guide lets you check the reading against a known rate. On hospital signals made to look like a phone camera the range held the true rate 84% of the time, not 90%, and it has not yet been tested on real phones against a breathing sensor (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md">how it was tested</a>).</p>
+              <p><a href="/breathe">Try it with your phone camera</a>: rest a fingertip on the back camera and light for about a minute and get your breathing rate with a 90% range. It runs on the phone and uploads nothing. A breathing guide lets you check the reading against a known rate. On hospital signals made to look like a phone camera the range held the true rate 84% of the time, not 90%, and it has not yet been tested on real phones against a known rate; a 40-session real-phone test is planned (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md">how it was tested</a>).</p>
               <p><a href="/examples/breathlens">Run it on your own recording</a>: choose a CSV of pulse oximeter samples and get the breathing rate for each minute, with a 90% range, the neural network’s estimate and the evidence behind each one. It runs in your browser and uploads nothing. Or press “Try a public recording” to see it beside the hospital reference.</p>
               <p><a href="/examples/breathlens/modulation-lab.html">The worked example</a> walks through one minute where the reading was held back. On the command line, with Python 3.11 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .

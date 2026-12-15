@@ -59,7 +59,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, the 90% range held the true rate 87.2% of the time.",
+      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, the 90% range held the true rate 87.2% of the time, but only 73.3% for 292 patients breathing on their own, which failed the pre-set target.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
