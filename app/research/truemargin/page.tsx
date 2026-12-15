@@ -13,6 +13,7 @@ export default function Page() {
         { label: "Technical report", href: `${repo}/blob/main/docs/technical_report.md` },
         { label: "Lung landmark result", href: `${repo}/blob/main/docs/open_lung_elastix_result.md` },
         { label: "AI registration result", href: `${repo}/blob/main/docs/open_lung_learned_result.md` },
+        { label: "Abdomen and liver result", href: `${repo}/blob/main/docs/abdomen_liver_elastix_result.md` },
       ]}
       cite="Rishi, K. (2026). TrueMargin: does registration disagreement predict spatial error? (Version 0.1.0) [Software and technical report]. https://github.com/Kushrishi/truemargin"
       sections={[
@@ -45,6 +46,7 @@ export default function Page() {
               <p>The more useful finding is where disagreement fails. At 39 of 1,500 sampled points, the nine registrations agreed closely and were still far off. A reviewer who trusted agreement would have been confidently wrong there.</p>
               <p>On real lung CT landmarks, the answer depended on how good the registration was. With my first, coarse registration the link was weak: a median correlation of 0.32. With the stronger elastix setup, the median landmark error fell from 7.2 to 3.3 mm, and disagreement ranked the error in every one of 29 cases, with a median of 0.61 (95% interval 0.56 to 0.70). The round-trip check did as well (0.67).</p>
               <p>The AI registration changed that. It was about as accurate as elastix (median error 2.5 mm) and its disagreement ranked the error best so far: a median of 0.66 (0.62 to 0.72), positive in all 30 cases and 0.15 ahead of the round-trip check (0.08 to 0.18). One caution: this network is trained to be consistent in both directions, which may make its round-trip check less informative. The random forest beat both single signals with elastix, by about 0.05, but not disagreement with the AI registration.</p>
+              <p>I then repeated the test on two new body regions, fixed in advance and run with the lung settings unchanged: 27 abdominal CT cases (Abdominal-DIR-QA) and 37 liver CT cases (Liver-DIR-QA). Disagreement ranked the error again, with a median correlation of 0.67 (0.61 to 0.76) on abdomen, positive in 25 of 27 cases, and 0.46 (0.31 to 0.56) on liver. The round-trip check again did about as well. An error model trained only on lung beat disagreement on both organs (by 0.05 and 0.12). A closure test borrowed from surveying, which flags landmarks whose round trip fails a statistical check, picked out landmarks with 1.84 times the error on abdomen (19 of 20 cases); on liver the effect was smaller and did not hold under every reading of the landmark files.</p>
             </>
           ),
         },
@@ -58,6 +60,7 @@ export default function Page() {
               <li>The random-forest comparison with elastix was not blind: those results had been seen before the forest was designed.</li>
               <li>In a separate lung CT test with the AI registration, error radii set for 90% covered 94.3% of landmarks on average (median radius 3.9 mm), but the worst case covered only 80%, and no usable radius was found at 95%.</li>
               <li>On the prostate test, turning disagreement into an error radius in millimetres gave safe but often very wide bounds, up to 70.7 mm for one anatomy.</li>
+              <li>The lung settings aligned abdomen and liver poorly (median error 11.9 and 6.3 mm), so those results are on hard cases, not clinical-quality ones. An error radius fitted on lung covered 79% of abdominal landmarks at a 90% target, so it did not transfer there.</li>
               <li>The technical report has not been peer reviewed.</li>
             </ul>
           ),
