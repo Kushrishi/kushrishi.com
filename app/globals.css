@@ -230,6 +230,7 @@ code { font: .9em var(--mono); }
 .toc a:hover { color: var(--ink); }
 @media (max-width: 860px) { .project-body { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
 .prose { max-width: var(--measure); overflow-wrap: break-word; }
+.next-step { overflow-wrap: anywhere; }
 .prose section + section { margin-top: clamp(2.5rem, 5vw, 3.25rem); }
 .prose h2 { font: 400 clamp(1.75rem, 3vw, 2.2rem)/1.1 var(--display); letter-spacing: -.01em; margin-bottom: .85rem; }
 .prose h3 { font: 600 1.05rem/1.4 var(--sans); margin: 1.5rem 0 .4rem; }
