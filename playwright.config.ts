@@ -35,6 +35,8 @@ function forEngine(device: (typeof devices)[string]) {
 
 export default defineConfig({
   testDir: "./tests/browser",
+  // Visual baselines live next to the tests; see tests/browser/visual.spec.ts.
+  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
@@ -50,9 +52,11 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
       },
   projects: [
-    { name: "chromium", use: { browserName: "chromium", launchOptions: chromiumLaunch } },
-    { name: "firefox", use: { browserName: "firefox" } },
-    { name: "webkit", use: { browserName: "webkit", launchOptions: webkitLaunch } },
+    { name: "chromium", testIgnore: /visual\.spec\.ts/, use: { browserName: "chromium", launchOptions: chromiumLaunch } },
+    { name: "firefox", testIgnore: /visual\.spec\.ts/, use: { browserName: "firefox" } },
+    { name: "webkit", testIgnore: /visual\.spec\.ts/, use: { browserName: "webkit", launchOptions: webkitLaunch } },
+    // Pixel snapshots run in one engine on Linux (see visual.spec.ts).
+    { name: "visual", testMatch: /visual\.spec\.ts/, use: { browserName: "chromium", launchOptions: chromiumLaunch } },
     // Real device profiles (screen size, pixel ratio, touch, user agent) for the
     // touch, layout and navigation checks in devices.spec.ts. iPhone and iPad run
     // in WebKit, the Safari engine; Android in Chromium.
