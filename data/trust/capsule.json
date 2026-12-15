@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/capsule-review-public",
-  "commit": "4d1025e8a9a2611602654beacff408b7da116893",
+  "commit": "b2f2b62215e609d7b4942ade3cebfcb3095a6879",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Capsule Review",
  "nextCheck": "Run the single pre-registered test on the Galar authors' reserved examinations 61 to 80 with a stronger short-event detector, then a reader study with clinicians.",
- "report": "https://github.com/Kushrishi/capsule-review-public/blob/4d1025e8a9a2611602654beacff408b7da116893/trust/README.md",
+ "report": "https://github.com/Kushrishi/capsule-review-public/blob/b2f2b62215e609d7b4942ade3cebfcb3095a6879/trust/README.md",
  "claims": [
   {
    "id": "primary-comparison",
@@ -48,7 +48,7 @@
     "Examination IDs are not verified as distinct patients",
     "Examinations 11 to 20 have now been inspected and are no longer an untouched test set"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4d1025e8a9a2611602654beacff408b7da116893/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/b2f2b62215e609d7b4942ade3cebfcb3095a6879/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   },
   {
    "id": "top-scores",
@@ -71,7 +71,7 @@
    "limits": [
     "Counts runs pooled across examinations, so long examinations weigh more"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4d1025e8a9a2611602654beacff408b7da116893/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/b2f2b62215e609d7b4942ade3cebfcb3095a6879/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   }
  ]
 }

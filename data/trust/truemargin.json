@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "f59324d989f360c143758877cfefd109cb9cda1a",
+  "commit": "7d6cc90b2781e065c81816a81957057db5e15b0d",
   "files": [
    "trust/report.json"
   ]
@@ -9,13 +9,13 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
    "question": "Does disagreement point to where a lung alignment is wrong?",
    "status": "shown",
-   "answer": "Yes, moderately. Places where the nine registrations disagreed more tended to have larger errors at expert-marked landmarks, in all 29 cases.",
+   "answer": "Yes, moderately, once the registration is good. With published elastix lung settings, places where the nine registrations disagreed more tended to have larger landmark errors in all 29 cases. With the first, coarser registration this held in only 23 of 30 cases.",
    "measure": "median, across cases, of the Spearman correlation between disagreement and landmark error",
    "unit": "",
    "value": {
@@ -39,7 +39,7 @@
    "noRangeBecause": null,
    "evidence": {
     "level": 4,
-    "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 expert landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
+    "data": "Lung-DIR-QA, 29 lung CT cases with 36,941 registration-assisted, expert-checked landmarks. The method was built on other data and the registration uses published settings, not ones tuned here",
     "planFixedFirst": true
    },
    "limits": [
@@ -48,7 +48,7 @@
     "The same cases were analyzed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -84,7 +84,7 @@
    "limits": [
     "The interval rules out a large advantage either way, not a small one"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-ai-registration",
@@ -114,7 +114,7 @@
    "noRangeBecause": null,
    "evidence": {
     "level": 4,
-    "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 expert landmarks; the network was used as published, without retraining or tuning",
+    "data": "Lung-DIR-QA, 30 lung CT cases with 37,855 registration-assisted, expert-checked landmarks; the network was used as published, without retraining or tuning",
     "planFixedFirst": true
    },
    "limits": [
@@ -122,7 +122,7 @@
     "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/open_lung_learned_result.md"
   },
   {
    "id": "lung-trained-combination",
@@ -160,7 +160,7 @@
     "Five hand-made features; not the published models of Sokooti et al.",
     "Trained and tested on one dataset"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/open_lung_learned_result.md"
   },
   {
    "id": "lung-error-bar",
@@ -185,7 +185,7 @@
     "The published method's numbers come from its abstract; its code was not run here",
     "Lung CT only"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/open_lung_calibration_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/open_lung_calibration_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -221,7 +221,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -258,7 +258,7 @@
     "Coverage was checked only on synthetic warps",
     "Not tested on real landmarks"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/f59324d989f360c143758877cfefd109cb9cda1a/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7d6cc90b2781e065c81816a81957057db5e15b0d/docs/m6_phase_b_evaluation_result.md"
   }
  ]
 }
