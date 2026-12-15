@@ -46,6 +46,7 @@ export default function Page() {
               <p>On ten examinations from the public Galar dataset (163,161 images), six contained bleeding runs. Picking by score reached 49.4% of runs on average. Evenly spaced picking reached 50.6%. Score did better in two examinations, worse in two and tied in two.</p>
               <p>A second result is clearer. Ranking purely by highest score found nearly twice as many bleeding images (305 against 170) but reached fewer than half as many separate runs (28 against 63 of 154). Counting images would have told the opposite story.</p>
               <p>I then built a detector aimed at short bleeding runs on examinations 1 to 60 and ran one locked test on examinations 61 to 80, which the dataset authors reserve as a test set. Six of the twenty had bleeding runs. Picking by score reached 77.2% of runs and even spacing 67.3%, a mean gain of 9.9 points, better in four examinations and worse in none. The plan required a one-sided p below 0.05 and the test gave 0.0625, the smallest it could give with two ties, so the detector is <strong>not shown</strong> to beat even spacing (<a href={`${repo}/blob/main/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md`}>result</a>).</p>
+              <p>The same frozen detector, scored once and unchanged on 18,357 labelled still images from a Japanese hospital (SEE-AI), still ranked bleeding images above the rest: AUROC 0.968 under a plan fixed beforehand. Selected stills are easier than full video, and images from one procedure were treated as independent, so that interval is too narrow. It shows the detector is not specific to Galar, not that model-guided review beats even spacing (<a href={`${repo}/blob/main/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md`}>result</a>).</p>
             </>
           ),
         },
@@ -64,7 +65,7 @@ export default function Page() {
         {
           id: "next",
           title: "What comes next",
-          body: <p>Examinations 61 to 80 are now used, so a further test of blood detection needs a new source: next, the same frozen detector on labelled images from another hospital, under a plan already fixed, then a reader study with clinicians.</p>,
+          body: <p>Examinations 61 to 80 are now used, so a further test of blood detection needs a new source. The next step is a reader study with clinicians, which needs complete examinations and a collaborator.</p>,
         },
         {
           id: "try",

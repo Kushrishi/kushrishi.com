@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "053f941282c98078bcac0ec3a95bda78a44693ae",
+  "commit": "af3b8f42fd3ec98b2442f87d39e263e45f992b4b",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "BreathLens",
  "nextCheck": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
- "report": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/trust/README.md",
+ "report": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/benchmark.md"
   },
   {
    "id": "device-figures",
@@ -86,7 +86,7 @@
     "35 recordings; more would narrow the interval",
     "A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -122,7 +122,7 @@
    "limits": [
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -159,7 +159,7 @@
     "35 recordings cannot rule out a difference of up to about 1 breath per minute",
     "Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -198,7 +198,7 @@
     "Does not hold on simulated phone-camera signals (81% and 72%)",
     "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/learned.md"
   },
   {
    "id": "neural-error",
@@ -236,7 +236,7 @@
     "Smaller gain for patients breathing on their own (1.65 against 2.76)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/learned.md"
   },
   {
    "id": "range-spontaneous",
@@ -274,7 +274,7 @@
     "Not refitted on these patients",
     "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/learned.md"
   },
   {
    "id": "range-v3-fresh",
@@ -303,7 +303,7 @@
    },
    "noRangeBecause": null,
    "evidence": {
-    "level": 3,
+    "level": 4,
     "data": "Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG",
     "planFixedFirst": true
    },
@@ -312,7 +312,7 @@
     "Adults sitting at rest in a lab; not moving, children or phone cameras",
     "Interim test; the planned main test is MIMIC-III-Ext-PPG"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/learned.md"
   },
   {
    "id": "neural-spontaneous",
@@ -349,7 +349,7 @@
     "Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states",
     "Patients in hospital, not awake people at home"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/053f941282c98078bcac0ec3a95bda78a44693ae/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/af3b8f42fd3ec98b2442f87d39e263e45f992b4b/docs/learned.md"
   }
  ]
 }
