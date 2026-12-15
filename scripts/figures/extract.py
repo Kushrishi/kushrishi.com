@@ -72,7 +72,7 @@ def record_errors(name):
     return path, errs
 sets = []
 files = []
-for name, label, role in [("capnobase", "CapnoBase", "development"), ("bidmc", "BIDMC", "validation"), ("vitaldb", "VitalDB", "held out")]:
+for name, label, role in [("capnobase", "CapnoBase", "development"), ("bidmc", "BIDMC", "seen before"), ("vitaldb", "VitalDB", "held out")]:
     path, errs = record_errors(name)
     files.append(path)
     sets.append({"dataset": label, "role": role, "records": len(errs),

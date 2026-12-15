@@ -161,7 +161,7 @@ function PredictionDiffFigure({ label }: { label: string }) {
   const cells = <path className="fig-cell" d={same} />;
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">{codes.length.toLocaleString("en-CA")} test questions, same accuracy</text>
+      <text className="fig-text fig-title" x="40" y="52">{codes.length.toLocaleString("en-CA")} questions, same accuracy</text>
       {cells}
       {changed.map((p, i) => (
         <g key={i} className={cls[p.c]} data-tip={`${kind[p.c]}. “${detail[p.i].text}” Expected ${detail[p.i].expected}. Before: ${detail[p.i].before}. After: ${detail[p.i].after}.`}>

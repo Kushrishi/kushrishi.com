@@ -39,12 +39,12 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung CT landmarks.",
     finding:
-      "On real lung CT scans, disagreement ranked landmark error in every case. With a published elastix setup it did no better than a simpler round-trip check (median correlation 0.61 against 0.67). With a pretrained AI registration it did better (0.66 against 0.51).",
+      "On real lung CT scans with a published elastix setup, disagreement ranked landmark error in all 29 cases, but no better than a simpler round-trip check (median correlation 0.61 against 0.67). With uniGradICON, a pretrained deep-learning registration, it did better (0.66 against 0.51).",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart with three rows of 29 dots, one dot per lung CT case, on a scale from −0.4 to 1. Disagreement with the first registration has a median of 0.32. With a stronger registration it moves right to 0.61, with every case above zero. The round-trip check with the stronger registration sits at 0.67.",
       caption:
-        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 expert landmarks. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67).",
+        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 landmarks from a registration-assisted pipeline. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67).",
     },
   },
   {
@@ -59,7 +59,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, the 90% range held the true rate 87.2% of the time.",
+      "On 35 surgical recordings held out until the method was fixed, the median error was 1.88 breaths per minute, with a reading in every window. On 93 more patients, mostly on ventilators, the 90% range held the true rate 87.2% of the time. On 292 patients breathing on their own it held only 73.3%, so the range is not yet reliable for them.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
@@ -104,9 +104,9 @@ export const work: Work[] = [
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
-      alt: "A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
+      alt: "A grid of 1,969 small squares, one per question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
       caption:
-        "Every test question in the Banking77 comparison, one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.",
+        "Every question in the Banking77 comparison (1,969 development messages), one square each. Ringed squares changed between the original and compressed model. Overall accuracy was identical, so the score alone shows none of this.",
     },
   },
   {

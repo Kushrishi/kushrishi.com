@@ -44,7 +44,7 @@ export default function Page() {
           title: "What I found",
           body: (
             <>
-              <p>I compared a banking-intent classifier with a compressed (INT8) copy of itself on the Banking77 test set. Both versions got 1,734 of 1,969 questions right. Underneath, 8 answers changed: 3 were fixed, 3 became wrong, and 2 moved from one wrong answer to another.</p>
+              <p>I compared a banking-intent classifier with a compressed (INT8) copy of itself on 1,969 Banking77 messages from a development split (not the official test split). Both versions got 1,734 of the 1,969 right. Underneath, 8 answers changed: 3 were fixed, 3 became wrong, and 2 moved from one wrong answer to another.</p>
               <p>The new version passed every limit on the raw numbers. But with only 7 to 37 test questions per intent, the data could not confirm any of the 77 per-intent limits. Only the overall limit could be shown met. A pass on raw accuracy said less than it appeared to.</p>
               <p>On a public search benchmark (SciFact: 1,109 scientific claims and 5,183 paper abstracts), adding word stemming to a search engine raised the share of claims whose source paper came back in the top 10 from 80.7% to 83.0%, and the 21 claims it lost did not cluster in any group. Indexing only the first three sentences of each abstract cut it to 70.1%, and the losses gathered around papers whose key finding sits later in the abstract (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
             </>

@@ -36,7 +36,7 @@ export default function Home() {
             <p className="eyebrow">Medical imaging · Biomedical signals · Measurement</p>
             <h1 id="name">Kush Rishi</h1>
             <p className="lead">I build open research software for medical images and physiological signals, and test <Link href="/trust">how far each measurement can be trusted</Link>.</p>
-            <p className="sub">These are independent projects, done in my own time and separate from my job. By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. I bring the same habits to every project here: state the question, fix the test in advance and report the limits.</p>
+            <p className="sub">These are independent projects, done in my own time and separate from my job. By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. I bring the same habits to every project here: state the question, fix the test in advance and report the limits. I use AI coding assistants to help write and fix the code (<Link href="/trust#how-i-work">how I work</Link>).</p>
             <div className="links">
               <a href={`mailto:${EMAIL}`}>Email</a>
               <Link href="/cv">CV</Link>
