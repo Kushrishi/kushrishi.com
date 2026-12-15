@@ -3,7 +3,7 @@
     "route": "/cv/pdf/academic",
     "pdf": "/Kush-Rishi-Academic-CV.pdf",
     "pages": 2,
-    "sha256": "d56cccfd0a5a7aec1715420c7f284f99d37f7bd99aa4a36e7d16ba63dbb77fec"
+    "sha256": "7c80e5c72ddd8ced99f1a62dea2198aa701c19270e01bee9ccc9efd23604273a"
   },
   "resume": {
     "route": "/cv/pdf/resume",
