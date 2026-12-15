@@ -52,7 +52,7 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
           <p className="question">{p.question}</p>
           <dl className="facts">
             <div><dt>Status</dt><dd>{p.status}</dd></div>
-            <div><dt>Year</dt><dd>{p.year}</dd></div>
+            <div><dt>Started</dt><dd>{p.started}</dd></div>
             <div><dt>Built with</dt><dd>{languages.join(", ")}</dd></div>
             <div><dt>Links</dt><dd className="links">
               <a href={p.code}>Code</a>
@@ -60,6 +60,7 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
               {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
             </dd></div>
           </dl>
+          <p className="next-step"><span className="eyebrow">Next</span> {trustById[id].nextCheck}</p>
         </header>
         <figure className="lead-figure">
           <WorkFigure project={p} link={false} />

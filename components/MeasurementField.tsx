@@ -3,17 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { svgPoint } from "@/lib/svg-point";
-import { azimuth, errorEllipse } from "@/lib/error-ellipse";
+import { errorEllipse } from "@/lib/error-ellipse";
 
-// The site's signature: noisy readings arrive, the estimate settles and its
-// 95% confidence ellipse shrinks. Click to add a reading and watch one bad
-// measurement pull the estimate. It is the question behind every project here.
-// The ellipse is computed as in a network adjustment: see lib/error-ellipse.ts.
+// The site's signature, drawn on a stylized axial slice of a chest CT. Each dot
+// is where one alignment of two lung scans puts the same landmark (a vessel
+// branch point). As alignments arrive, the estimate settles and its 95%
+// confidence ellipse shrinks; tap to add a bad alignment and watch it pull the
+// estimate. This is TrueMargin's question, and the one behind every project.
+// Readings are simulated. The ellipse is computed as in a survey network
+// adjustment: see lib/error-ellipse.ts.
 
-const W = 1200, H = 340, TRUE = { x: 860, y: 175 };
+const W = 1200, H = 340, TRUE = { x: 1040, y: 185 };
 const MAX = 48;
 const MAX_OWN = 12; // your readings kept when the field starts over
-const M = 40; // one grid square is one metre
+const MM = 40; // one grid square is one millimetre
 
 type P = { x: number; y: number; own?: boolean };
 
@@ -25,9 +28,10 @@ function gauss(r: () => number) {
   const u = Math.max(r(), 1e-9), v = r();
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
-// Readings are spread more along one axis, as satellite positions usually are.
+// Alignment errors are usually larger along one direction (here, along the
+// vessel), so readings spread more along one axis.
 function reading(r: () => number): P {
-  const a = 0.42, along = gauss(r) * 62, across = gauss(r) * 20;
+  const a = 0.42, along = gauss(r) * 50, across = gauss(r) * 17;
   return { x: TRUE.x + along * Math.cos(a) - across * Math.sin(a), y: TRUE.y + along * Math.sin(a) + across * Math.cos(a) };
 }
 
@@ -116,18 +120,26 @@ export function MeasurementField() {
         </defs>
         <rect width={W} height={H} className="field-bg" />
         <rect width={W} height={H} fill="url(#field-grid)" />
-        {[260, 190, 130, 80].map(r => <ellipse key={r} cx={TRUE.x} cy={TRUE.y} rx={r * 1.9} ry={r} className="field-contour" transform={`rotate(24 ${TRUE.x} ${TRUE.y})`} />)}
+        <g className="field-anatomy">
+          <ellipse cx="860" cy="185" rx="430" ry="210" />
+          <path d="M650 25C570 45 525 140 532 230C540 300 600 330 690 318C740 312 760 290 752 262C745 238 775 225 782 190C792 130 775 55 725 28C703 15 672 16 650 25Z" className="field-lung" />
+          <path d="M1070 25C1150 45 1195 140 1188 230C1180 300 1120 330 1030 318C980 312 960 290 968 262C975 238 945 225 938 190C928 130 945 55 995 28C1017 15 1048 16 1070 25Z" className="field-lung" />
+          <ellipse cx="872" cy="232" rx="74" ry="58" />
+          <circle cx="905" cy="300" r="15" />
+          <circle cx="860" cy="318" r="26" />
+          <path d="M955 203L1040 185L1100 133M1040 185L1115 221M995 195L1012 287M1100 133L1125 95M1115 221L1150 262" className="field-vessel" />
+        </g>
         {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 7 : 3.6} className={p.own ? "field-own" : "field-dot"} style={{ opacity: p.own ? 1 : 0.35 + 0.65 * ((i + 1) / points.length) }} />)}
         <ellipse cx={e.mx} cy={e.my} rx={e.a} ry={e.b} transform={`rotate(${e.theta} ${e.mx} ${e.my})`} className="field-ellipse" />
         <path d={`M${e.mx - 12} ${e.my}h24M${e.mx} ${e.my - 12}v24`} className="field-cross" />
       </svg>
       <div className="field-readout" aria-live="off">
-        <span>{e.n} readings{own ? `, ${own} yours` : ""}</span>
-        <span>95% ellipse <var>a</var> {(e.a / M).toFixed(2)} m, <var>b</var> {(e.b / M).toFixed(2)} m</span>
-        <span>Azimuth {Math.round(azimuth(e.theta))}°</span>
+        <span>{e.n} alignments{own ? `, ${own} yours` : ""}</span>
+        <span>95% ellipse <var>a</var> {(e.a / MM).toFixed(2)} mm, <var>b</var> {(e.b / MM).toFixed(2)} mm</span>
+        <span>Simulated readings</span>
       </div>
       <figcaption id="field-caption" className="field-caption">
-        <span>Each dot is a noisy position reading. The ring shows how sure the estimate is, and it tightens as evidence arrives. Tap or click the field to add a reading of your own.</span>
+        <span>A slice of a chest scan. Each dot is where one alignment of two scans puts the same landmark, a branch in a lung vessel. The ring shows how far to trust its position, and it tightens as alignments agree. Tap or click to add one of your own.</span>
         {!reduced && (
           <button type="button" className="field-toggle" onClick={() => setRunning(r => !r)} aria-pressed={!running} aria-label="Pause the animation">
             {running ? "Pause" : "Resume"}
