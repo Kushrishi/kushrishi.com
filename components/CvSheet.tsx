@@ -10,8 +10,10 @@ import {
 
 const linkedin = profiles.find(p => p.name === "LinkedIn")!.url;
 
-function Head({ n, children }: { n: number; children: React.ReactNode }) {
-  return <h2><span className="n">{String(n).padStart(2, "0")}</span>{children}</h2>;
+// Plain section headings: no numbers and no letter-spacing, so PDF text
+// extraction (application portals, screen readers) reads whole words.
+function Head({ children }: { n?: number; children: React.ReactNode }) {
+  return <h2>{children}</h2>;
 }
 
 function Item({ e, inline }: { e: Entry; inline?: boolean }) {

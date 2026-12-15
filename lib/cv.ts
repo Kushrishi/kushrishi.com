@@ -44,7 +44,7 @@ export const researchExperience: Entry[] = [
 export const experience: Entry[] = [
   {
     title: "GNSS Analyst",
-    org: "Xona Space Systems",
+    org: "Xona Space Systems, Montreal",
     date: "Jun 2026 – present",
     points: [
       "Develop Python workflows on Linux to collect, monitor and validate GNSS measurements.",
@@ -93,7 +93,7 @@ export const resumeLead: Record<WorkId, string> = {
   breathlens: "Built a breathing-rate estimator with a learned 90% range and an offline viewer.",
   capsule: "Built an offline capsule endoscopy viewer and a pipeline that scores image-selection rules.",
   mrf: "Built a command-line tool, CI check and offline report that compare two model versions case by case.",
-  navigation: "Rewrote image preparation in C++ and proved the outputs bit-for-bit identical in randomized benchmarks.",
+  navigation: "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with a randomized benchmark that refuses to time runs whose outputs differ.",
 };
 
 /** Written-up studies. Titles follow the current drafts; venue added only once submitted. */
@@ -119,7 +119,7 @@ export const service: Entry[] = [
   { title: "Engineering Students’ Society", org: "Board member", date: "May 2025 – Apr 2026" },
   {
     title: "UCalgary Relectric Car Team",
-    org: "Geomatics Team Lead: documented GNSS, IMU and LiDAR measurements to support component placement",
+    org: "Geomatics Team Lead",
     date: "Sep 2023 – Apr 2026",
   },
   { title: "Hindu Students Council", org: "Vice President", date: "Sep 2023 – Apr 2026" },
