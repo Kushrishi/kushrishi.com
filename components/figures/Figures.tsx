@@ -173,7 +173,7 @@ function PredictionDiffFigure({ label }: { label: string }) {
     else if (c === "s") wrong += square;
     else changed.push({ x: cx + cell / 2, y: cy + cell / 2, c, i });
   });
-  const { right: nRight, fixed, broke, switched } = predictionDiff.counts;
+  const { right: nRight, same, fixed, broke, switched } = predictionDiff.counts;
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">{codes.length} test melanomas, same accuracy</text>
@@ -185,12 +185,13 @@ function PredictionDiffFigure({ label }: { label: string }) {
         </g>
       ))}
       <path className="fig-quiet2" d={right} data-tip={`Right in both versions: ${nRight}`} />
-      <path className="fig-cell" d={wrong} data-tip="Wrong in both versions, same answer" />
+      <path className="fig-cell" d={wrong} data-tip={`Wrong in both versions, same answer: ${same}`} />
       <g className="fig-text fig-small">
-        <rect className="fig-quiet2 fig-dot" x="90" y="440" width="13" height="13" /><text x="112" y="453">{nRight} right in both versions</text>
-        <rect className="fig-accent fig-dot" x="420" y="440" width="13" height="13" /><text x="442" y="453">{fixed} became right</text>
-        <rect className="fig-mark fig-dot" x="90" y="472" width="13" height="13" /><text x="112" y="485">{broke} became wrong</text>
-        <rect className="fig-ink fig-dot" x="420" y="472" width="13" height="13" /><text x="442" y="485">{switched} moved between wrong answers</text>
+        <rect className="fig-quiet2 fig-dot" x="90" y="420" width="13" height="13" /><text x="112" y="433">{nRight} right in both versions</text>
+        <rect className="fig-cell fig-dot" x="420" y="420" width="13" height="13" /><text x="442" y="433">{same} wrong in both, same answer</text>
+        <rect className="fig-accent fig-dot" x="90" y="448" width="13" height="13" /><text x="112" y="461">{fixed} became right</text>
+        <rect className="fig-mark fig-dot" x="420" y="448" width="13" height="13" /><text x="442" y="461">{broke} became wrong</text>
+        <rect className="fig-ink fig-dot" x="90" y="476" width="13" height="13" /><text x="112" y="489">{switched} moved between wrong answers</text>
       </g>
     </Frame>
   );
