@@ -241,6 +241,15 @@ code { font: .9em var(--mono); }
 .prose .callout { border-left: 3px solid var(--accent); padding: .25rem 0 .25rem 1rem; font-size: 1.1rem; }
 .prose pre { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem; overflow-x: auto; font: .88rem/1.55 var(--mono); }
 .table-wrap { overflow-x: auto; margin-top: 1rem; }
+/* On a phone a wide table scrolls sideways; a soft shadow at the cut edge
+   shows there is more to see (the covers move with the content). */
+.table-wrap {
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 30%, transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / .16), transparent) left / .8rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / .16), transparent) right / .8rem 100% no-repeat scroll;
+}
 .prose table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--muted); font-size: .85rem; }

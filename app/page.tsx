@@ -17,14 +17,14 @@ const recent = [
   { when: "Dec 2026", what: "BreathLens: every reading now comes with a 90% range, tested once on 93 held-out patients. There is also a version that runs on a phone camera.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: repeated the lung CT landmark study with a stronger registration. Error fell from 7.2 to 3.3 mm and disagreement ranked it in all 29 cases.", href: "/research/truemargin" },
   { when: "Dec 2026", what: "Navigation & Replay: repeated the speed test on 300 skin-lesion images the code had never seen. Outputs were identical in every run and image preparation was 58.2% faster.", href: "/projects/navigation-replay" },
-  { when: "June 2026", what: "Joined Xona Space Systems as a GNSS Analyst, and graduated from the University of Calgary with distinction." },
+  { when: "Jun 2026", what: "Joined Xona Space Systems as a GNSS Analyst, and graduated from the University of Calgary with distinction." },
 ];
 
 const background = [
-  { when: "2026 – now", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
-  { when: "2025 – 2026", what: "Research Assistant, University of Calgary", detail: "Point-cloud processing and quality measures for doctoral research in Professor Derek Lichti’s group." },
-  { when: "2026", what: "BSc Geomatics Engineering, with distinction", detail: "University of Calgary. Coursework in digital imaging, estimation and statistical testing, and data analysis." },
-  { when: "2024", what: "Survey Assistant, McElhanney", detail: "GNSS, total station and levelling work for the Valley Line West LRT extension." },
+  { when: "Jun 2026 – present", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
+  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Point-cloud processing and quality measures for doctoral research in Professor Derek Lichti’s group." },
+  { when: "Jun 2026", what: "BSc Geomatics Engineering, with distinction", detail: "University of Calgary. Coursework in digital imaging, estimation and statistical testing, and data analysis." },
+  { when: "May – Aug 2024", what: "Survey Assistant, McElhanney", detail: "GNSS, total station and levelling work for the Valley Line West LRT extension." },
 ];
 
 export default function Home() {
