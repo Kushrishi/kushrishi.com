@@ -9,6 +9,7 @@ export default function Page() {
       id="mrf"
       languages={["Python", "HTML"]}
       links={[
+        { label: "Skin-lesion study", href: `${repo}/blob/main/docs/medical-device-update.md` },
         { label: "Walkthrough", href: `${repo}/blob/main/docs/deployment-comparison.md` },
         { label: "Technical report", href: `${repo}/blob/main/research/M4_TECHNICAL_REPORT.md` },
       ]}
@@ -44,6 +45,8 @@ export default function Page() {
           title: "What I found",
           body: (
             <>
+              <p>I trained a skin-lesion classifier on half of the training lesions in HAM10000, a public set of 10,015 dermoscopy images, then retrained it on all of them: the kind of planned update that the US FDA’s guidance on change control plans for AI medical devices lets a maker agree in advance. Before testing, I fixed 21 limits: no more than a 1-point drop overall and no more than 5 points in any group by sex, age, body site, how the diagnosis was confirmed, or true diagnosis (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/examples/skin_lesion_update/PROTOCOL.md">protocol</a>).</p>
+              <p>On 1,493 test lesions, version 2 was more accurate (80.8% to 82.3%) and no group was shown to be worse. Even so, it would not pass the plan: 12 limits were shown met and 9 could not be settled. Melanoma is the clearest case. Both versions got 60 of 123 right, but 27 answers changed, and the data could not rule out a 13-point drop. Settling it would take about 693 test melanomas, more than the 614 in the whole dataset. Rare diagnoses, not the overall count, decide how big a test set has to be (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/medical-device-update.md">full result</a>).</p>
               <p>I compared a banking-intent classifier with a compressed (INT8) copy of itself on the Banking77 test set. Both versions got 1,734 of 1,969 questions right. Underneath, 8 answers changed: 3 were fixed, 3 became wrong, and 2 moved from one wrong answer to another.</p>
               <p>The new version passed every limit on the raw numbers. But with only 7 to 37 test questions per intent, the data could not confirm any of the 77 per-intent limits. Only the overall limit could be shown met. A pass on raw accuracy said less than it appeared to.</p>
               <p>On a public search benchmark (SciFact: 1,109 scientific claims and 5,183 paper abstracts), adding word stemming to a search engine raised the share of claims whose source paper came back in the top 10 from 80.7% to 83.0%, and the 21 claims it lost did not cluster in any group. Indexing only the first three sentences of each abstract cut it to 70.1%, and the losses gathered around papers whose key finding sits later in the abstract (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
@@ -57,6 +60,7 @@ export default function Page() {
             <ul>
               <li>The tool shows which answers changed, not why. A separate study, using two constructed benchmarks, found that simple label overlap pointed to a planted training change as well as or better than gradient-based methods. Two benchmarks are too few to generalize from.</li>
               <li>The limits are engineering choices. The statistics only say whether the test data can support them.</li>
+              <li>The skin-lesion versions were built for this study, not taken from a real product. HAM10000 comes from two centres, is mostly light skin and has no skin-tone labels, so the study says nothing about groups it does not record.</li>
               <li>The method is not peer reviewed.</li>
             </ul>
           ),
