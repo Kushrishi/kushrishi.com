@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { PointerEvent } from "react";
 
 // The site's signature: noisy readings arrive, the estimate settles and its
 // 95% confidence ellipse shrinks. Click to add a reading and watch one bad
@@ -9,6 +9,7 @@ import type { MouseEvent } from "react";
 
 const W = 1200, H = 340, TRUE = { x: 860, y: 175 };
 const MAX = 48;
+const MAX_OWN = 12; // your readings kept when the field starts over
 const CHI2_95 = 5.991; // chi-square, 2 degrees of freedom
 
 type P = { x: number; y: number; own?: boolean };
@@ -54,6 +55,8 @@ export function MeasurementField() {
   const random = useRef(rng(2026));
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  // Marks the field as live once the script runs (tests wait for it).
+  useEffect(() => { root.current?.setAttribute("data-ready", ""); }, []);
 
   // Only animate while the field is on screen.
   useEffect(() => {
@@ -75,22 +78,50 @@ export function MeasurementField() {
   useEffect(() => {
     if (reduced || !running || !visible) return;
     const id = window.setInterval(() => {
-      setPoints(ps => (ps.length >= MAX ? initial() : [...ps, reading(random.current)]));
+      // When the field fills up it starts over, but readings you added stay.
+      setPoints(ps => (ps.length >= MAX ? [...initial(), ...ps.filter(p => p.own).slice(-MAX_OWN)] : [...ps, reading(random.current)]));
     }, 420);
     return () => window.clearInterval(id);
   }, [reduced, running, visible]);
 
-  function addAt(event: MouseEvent<SVGSVGElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - box.left) / box.width) * W, y = ((event.clientY - box.top) / box.height) * H;
-    setPoints(ps => [...ps.slice(-(MAX - 1)), { x, y, own: true }]);
+  // The SVG is cropped to fit its box (preserveAspectRatio slice), so a plain
+  // ratio of the box size puts the point in the wrong place. The screen
+  // transform maps the pointer exactly, whatever the crop, zoom or scroll.
+  function addAt(svg: SVGSVGElement, clientX: number, clientY: number) {
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    const x = Math.min(Math.max(pt.x, 0), W), y = Math.min(Math.max(pt.y, 0), H);
+    setPoints(ps => {
+      const next = [...ps, { x, y, own: true }];
+      if (next.length <= MAX) return next;
+      // Drop the oldest generated reading first, so your own stay on screen.
+      const i = next.findIndex(p => !p.own);
+      return i === -1 ? next.slice(1) : [...next.slice(0, i), ...next.slice(i + 1)];
+    });
+  }
+
+  // Pointer events, not click: phone browsers move a tap's click toward the
+  // nearest tappable thing, which put readings beside the finger. A press that
+  // turns into a scroll is cancelled by the browser and adds nothing.
+  const press = useRef<{ id: number; x: number; y: number } | null>(null);
+  function onPointerDown(event: PointerEvent<SVGSVGElement>) {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    press.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  }
+  function onPointerUp(event: PointerEvent<SVGSVGElement>) {
+    const start = press.current;
+    press.current = null;
+    if (!start || start.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 12) return;
+    addAt(event.currentTarget, start.x, start.y);
   }
 
   const e = estimate(points);
   const own = points.filter(p => p.own).length;
   return (
     <figure ref={root} className="field" aria-labelledby="field-caption">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" onClick={addAt} aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (press.current = null)} aria-hidden="true" data-testid="field">
         <defs>
           <pattern id="field-grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" className="field-grid" />
@@ -99,7 +130,7 @@ export function MeasurementField() {
         <rect width={W} height={H} className="field-bg" />
         <rect width={W} height={H} fill="url(#field-grid)" />
         {[260, 190, 130, 80].map(r => <ellipse key={r} cx={TRUE.x} cy={TRUE.y} rx={r * 1.9} ry={r} className="field-contour" transform={`rotate(24 ${TRUE.x} ${TRUE.y})`} />)}
-        {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 6 : 3.6} className={p.own ? "field-own" : "field-dot"} style={{ opacity: 0.35 + 0.65 * ((i + 1) / points.length) }} />)}
+        {points.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.own ? 7 : 3.6} className={p.own ? "field-own" : "field-dot"} style={{ opacity: p.own ? 1 : 0.35 + 0.65 * ((i + 1) / points.length) }} />)}
         <ellipse cx={e.mx} cy={e.my} rx={e.rx} ry={e.ry} transform={`rotate(${e.angle} ${e.mx} ${e.my})`} className="field-ellipse" />
         <path d={`M${e.mx - 12} ${e.my}h24M${e.mx} ${e.my - 12}v24`} className="field-cross" />
       </svg>
