@@ -219,7 +219,7 @@ test("figure marks explain themselves on hover", async ({ page }) => {
   // so the first hover may land beside the mark. A person just moves again.
   await expect(async () => {
     await mark.hover({ force: true });
-    await expect(page.locator("#mrf .tip")).toContainText(/Expected/, { timeout: 1000 });
+    await expect(page.locator("#mrf .tip")).toContainText(/Melanoma/, { timeout: 1000 });
   }).toPass({ timeout: 10_000 });
 });
 
@@ -241,7 +241,7 @@ test.describe("on a touch phone", () => {
     const mark = page.locator(".project-lead .tips [data-tip], .tips [data-tip]").first();
     await mark.scrollIntoViewIfNeeded();
     await mark.tap({ force: true });
-    await expect(page.locator(".tip").first()).toContainText(/Expected/);
+    await expect(page.locator(".tip").first()).toContainText(/Melanoma/);
   });
 });
 
