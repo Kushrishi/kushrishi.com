@@ -14,7 +14,8 @@ export type Work = {
   href: string;
   field: string;
   year: string;
-  /** Month the public repository began (its first commit). */
+  /** Month the work began: first commit of the earliest repository, private
+   *  predecessors included (TrueMargin began in a private lab repo in July 2026). */
   started: string;
   status: string;
   /** The question in plain words. Shared word for word with LinkedIn. */
@@ -36,7 +37,7 @@ export const work: Work[] = [
     href: "/research/truemargin",
     field: "Medical imaging",
     year: "2026",
-    started: "September 2026",
+    started: "July 2026",
     status: "Lung landmark studies complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
@@ -167,3 +168,9 @@ const dataFiles: Record<WorkId, string> = {
 /** The JSON behind each figure, with the commit it was taken from. */
 export const figureSource = (id: WorkId) =>
   `https://github.com/Kushrishi/kushrishi.com/blob/main/data/figures/${dataFiles[id]}.json`;
+
+/** CV date range. Every project is still active, so each one ends in "present". */
+export function projectDates(p: Pick<Work, "started">): string {
+  const [month, year] = p.started.split(" ");
+  return `${month.slice(0, 3)} ${year} – present`;
+}

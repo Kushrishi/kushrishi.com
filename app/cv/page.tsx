@@ -4,6 +4,7 @@ import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, cvGraph } from "@/components/structured-data";
 import { CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates, cvResearch, cvSoftware, type Entry as CvEntry } from "@/lib/cv";
 import { EMAIL, ORCID } from "@/lib/site";
+import { projectDates } from "@/lib/work";
 
 const description = "Kush Rishi’s education, experience, research software and technical skills.";
 
@@ -64,7 +65,7 @@ export default function CVPage() {
         <section aria-labelledby="cv-research">
           <h2 id="cv-research">Independent medical research</h2>
           {cvResearch.map(p => (
-            <Entry key={p.id} title={p.title} date={p.year} role={p.field}>
+            <Entry key={p.id} title={p.title} date={projectDates(p)} role={p.field}>
               <ul>
                 <li>{p.summary}</li>
                 <li>{p.finding}</li>
@@ -77,7 +78,7 @@ export default function CVPage() {
         <section aria-labelledby="cv-software">
           <h2 id="cv-software">Open-source engineering tools</h2>
           {cvSoftware.map(p => (
-            <Entry key={p.id} title={p.title} date={p.year} role={p.field}>
+            <Entry key={p.id} title={p.title} date={projectDates(p)} role={p.field}>
               <ul>
                 <li>{p.summary}</li>
                 <li>{p.finding}</li>

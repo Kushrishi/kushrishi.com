@@ -45,7 +45,7 @@ export const experience: Entry[] = [
   {
     title: "GNSS Analyst",
     org: "Xona Space Systems",
-    date: "June 2026 – present",
+    date: "Jun 2026 – present",
     points: [
       "Develop Python workflows on Linux to collect, monitor and validate GNSS measurements.",
       "Implement data-quality checks and support receiver integration and troubleshooting.",

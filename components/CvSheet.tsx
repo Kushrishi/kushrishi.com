@@ -2,6 +2,7 @@
 // public/*.pdf. Everything on them comes from lib/cv.ts and lib/work.ts.
 import "./cv-sheet.css";
 import { EMAIL, ORCID, SITE, profiles } from "@/lib/site";
+import { projectDates } from "@/lib/work";
 import {
   CV_UPDATED, interests, education, researchExperience, experience, skills, service, certificates,
   cvWork, cvResearch, cvSoftware, stack, short, type Entry,
@@ -65,7 +66,7 @@ export function AcademicCV() {
           <div className="item project" key={p.id}>
             <div className="line">
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
-              <span className="date">{p.year}</span>
+              <span className="date">{projectDates(p)}</span>
             </div>
             <p>{p.summary}</p>
             <p><strong>Result.</strong> {p.finding}</p>
@@ -83,7 +84,7 @@ export function AcademicCV() {
           <div className="item project" key={p.id}>
             <div className="line">
               <h3>{p.title}<span className="org"> · {p.field}</span></h3>
-              <span className="date">{p.year}</span>
+              <span className="date">{projectDates(p)}</span>
             </div>
             <p><strong>Result.</strong> {p.finding}</p>
             <p className="links">
