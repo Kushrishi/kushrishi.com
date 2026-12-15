@@ -38,12 +38,20 @@ everything else. Section heads carry a two-digit number (`01`, `02`).
 
 ## Signature
 
-`components/MeasurementField.tsx`: a stylized chest CT slice. Simulated
-readings of one landmark (where each alignment of two scans puts a lung vessel
-branch) arrive and the 95% ellipse for the mean tightens (exact Hotelling
-scale, lib/error-ellipse.ts). It is decoration with a point: every project asks
-how far to trust a measurement, and it leads with the medical work. It pauses on request and is static under reduced
-motion.
+`components/MeasurementField.tsx`: one real axial chest CT slice (Lung-DIR-QA
+case 20, inspiration scan, CC BY 4.0; originally TCGA-LUAD, CC BY 3.0) with the
+area around landmark 198, a marked vessel branch, enlarged beside it. Simulated
+alignments of that landmark arrive as dots, spread more along the vessel than
+across it. The ring is the 95% prediction ellipse, the region expected to hold
+95% of the dots (lib/error-ellipse.ts `spreadEllipse`), not the much smaller
+confidence ellipse of their mean. The readout says how many alignments, the
+median miss from the marked point, and that 95% land inside the ring. The
+caption credits the data and says what was changed. Images and geometry come
+from `scripts/figures/hero_ct.py` (see its header for the source files). The
+view pauses on request and is static under reduced motion.
+
+Rules: keep the image real (no drawn anatomy), keep the credit line, say the
+alignments are simulated, and keep the ring a region for the dots.
 
 ## Motion
 

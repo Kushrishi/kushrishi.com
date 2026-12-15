@@ -85,7 +85,7 @@ test("your readings survive when the field starts over", async ({ page, hasTouch
   const box = (await svg.boundingBox())!;
   await press(page, box.x + box.width * 0.7, box.y + box.height * 0.3, hasTouch);
   await press(page, box.x + box.width * 0.8, box.y + box.height * 0.7, hasTouch);
-  // The field holds 48 readings and adds one every 420 ms, so 30 s covers a restart.
+  // The field holds 40 readings, starts with 10 and adds one every 600 ms, so 30 s covers a restart.
   await page.clock.runFor(30_000);
   await expect(page.locator("figure.field circle.field-own")).toHaveCount(2);
 });

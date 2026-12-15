@@ -1,7 +1,8 @@
 name: Outside links
-# Other sites move and break on their own, so every outside link on the live
-# site and in the repository's docs is checked weekly (internal links are
-# checked on every change by tests/browser/crawl.spec.ts).
+# Other sites move and break on their own, so every link on the live site,
+# in this repository's docs and in the docs of the six public project and
+# profile repositories is checked weekly (internal site links are checked on
+# every change by tests/browser/crawl.spec.ts).
 on:
   schedule:
     - cron: "23 7 * * 1"
@@ -15,6 +16,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Docs of the other public repositories
+        run: |
+          for r in truemargin breathlens capsule-review-public prediction-diff navigation-replay Kushrishi; do
+            git clone --depth 1 --quiet "https://github.com/Kushrishi/$r" "repos/$r"
+          done
       - name: Pages on the live site
         run: |
           curl -fsSL https://kushrishi.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' > pages.txt
@@ -24,13 +30,24 @@ jobs:
         id: lychee
         with:
           # LinkedIn answers robots with 999 and ORCID/DOI rate-limit, so those
-          # count as reachable when they answer at all.
+          # count as reachable when they answer at all. Excluded (checked by
+          # hand in a browser, 15 Dec 2026): fda.gov answers bots with 404;
+          # dated capsule records link the private predecessor repository;
+          # one Zenodo record and one Drive notebook are documented in their
+          # records as gone or private; datasets.simula.no sends an
+          # incomplete certificate chain that browsers repair.
           args: >-
             --no-progress --max-concurrency 4 --retry-wait-time 10 --max-retries 3
             --accept 200..=299,403,429,999
             --exclude-path node_modules
+            --exclude '^https?://(127\.0\.0\.1|localhost)'
+            --exclude '^https://www\.fda\.gov/'
+            --exclude '^https://github\.com/Kushrishi/capsule-review/'
+            --exclude '^https://zenodo\.org/records/21422606'
+            --exclude '^https://drive\.google\.com/file/d/1dxBJIbf9Mo6rhTwJtfgPvufwAFrAilQF'
+            --exclude '^https://datasets\.simula\.no/'
             --files-from pages.txt
-            README.md docs/
+            README.md docs/ 'repos/**/*.md' 'repos/**/*.cff'
           fail: true
           output: lychee.md
       - name: Open an issue when links break

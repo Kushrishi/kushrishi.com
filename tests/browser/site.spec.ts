@@ -230,7 +230,7 @@ test("the signature field can be paused and takes a reading on click", async ({ 
   const pause = page.getByRole("button", { name: "Pause the animation" });
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "true");
-  await field.locator("svg").click({ position: { x: 120, y: 120 } });
+  await field.getByTestId("field").click({ position: { x: 120, y: 120 } });
   await expect(field.locator(".field-readout")).toContainText("1 yours");
 });
 
