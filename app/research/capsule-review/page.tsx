@@ -32,8 +32,8 @@ export default function Page() {
               <p>A viewer that runs on the reviewer’s own computer. It shows the image sequence, lets the reviewer bookmark frames, mark intervals and write notes, and saves everything as one portable file that reopens on another machine. It also shows, for any shortened list, exactly which images were left out.</p>
               <p>Alongside it, a study pipeline that checks the source images, applies each selection rule with the same image budget and scores the result against the dataset’s annotations.</p>
               <Shot src="/images/capsule-review/viewer-desktop.png" width={1440} height={1180}
-                alt="The Capsule Review viewer showing a generated test image with frame navigation, bookmarks and note controls."
-                caption="The viewer with a generated test sequence. No patient images are published." />
+                alt="The Capsule Review viewer showing a generated capsule-style demo frame with frame navigation, bookmarks and note controls."
+                caption="The viewer with its generated demo sequence, made to look like a capsule camera view but containing no findings. No patient images are published." />
             </>
           ),
         },
