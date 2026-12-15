@@ -86,11 +86,11 @@ export const bullets: Record<WorkId, string[]> = {
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
     "Ran held-out tests fixed in advance: the range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 patients breathing on their own (target 85%).",
-    "Rebuilt the range around the network; on 67 adults from an unused open dataset it held 87.6% at under half the earlier width.",
+    "Rebuilt the range around the network; on 67 adults from an open dataset new to the project it held 87.6% at under half the earlier width.",
   ],
   capsule: [
     "Built an offline viewer for capsule endoscopy images and a pipeline that scores image-selection rules at equal budgets.",
-    "Found that at a 10% image budget, picking by model score reached 49.4% of bleeding runs and even spacing 50.6%; six examinations cannot separate them.",
+    "Ran two tests fixed in advance at a 10% image budget: model picks reached 49.4% of bleeding runs against 50.6% for even spacing, then 77.2% against 67.3% with a new detector (p = 0.0625, short of the p < 0.05 bar).",
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
@@ -114,7 +114,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
     "Tested it on held-out patients: its range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 breathing on their own (target 85%); a rebuilt range held 87.6% on 67 new adults at under half the width.",
   ],
   capsule: [
-    "Built an offline capsule endoscopy viewer; scoring by model reached 49.4% of bleeding runs at a 10% budget against 50.6% for even spacing.",
+    "Built an offline capsule endoscopy viewer; in a locked test, model picks reached 77.2% of bleeding runs at a 10% budget against 67.3% for even spacing, short of the pre-set bar.",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",

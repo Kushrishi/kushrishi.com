@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "cf71074fa35cd209997646a101dd5ab369946b5c",
+  "commit": "7140b516cb830e34a2a40c76d3c945e9ee941866",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
@@ -48,7 +48,7 @@
     "The same cases were analyzed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -85,7 +85,7 @@
     "The interval rules out a large advantage either way, not a small one",
     "The same held on abdomen and liver (differences −0.01 to +0.01)"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-ai-registration",
@@ -123,7 +123,7 @@
     "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/open_lung_learned_result.md"
   },
   {
    "id": "lung-trained-combination",
@@ -162,7 +162,7 @@
     "Trained and tested on one dataset",
     "On abdomen and liver, in a pre-registered test, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/open_lung_learned_result.md"
   },
   {
    "id": "abdomen-landmarks",
@@ -201,7 +201,7 @@
     "The simpler round-trip check ranked about as well on both organs",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "abdomen-trained-combination",
@@ -239,7 +239,7 @@
     "Its millimetre estimates were less accurate than the earlier version's on both organs",
     "Not better than the earlier version (v1) at ranking"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "sharper-than-constant",
@@ -264,7 +264,7 @@
     "Both bars are calibrated on the same organ, leaving each case out; this is not transfer from lung",
     "Coverage in the worst fifth of landmarks was no better than a fixed radius"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/learned_vs_constant_protocol.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/learned_vs_constant_protocol.md"
   },
   {
    "id": "radius-transfer",
@@ -302,7 +302,7 @@
     "The worst abdominal case was covered 18% of the time",
     "Radii are wide (median about 18 mm) because the lung settings register abdomen poorly"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "lung-error-bar",
@@ -327,7 +327,7 @@
     "The published method's numbers come from its abstract; its code was not run here",
     "Lung CT only"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/open_lung_calibration_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/open_lung_calibration_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -363,7 +363,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -401,7 +401,7 @@
     "Not tested on real landmarks",
     "Superseded by tests on real landmarks: see radius-transfer and sharper-than-constant"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/cf71074fa35cd209997646a101dd5ab369946b5c/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/7140b516cb830e34a2a40c76d3c945e9ee941866/docs/m6_phase_b_evaluation_result.md"
   }
  ]
 }

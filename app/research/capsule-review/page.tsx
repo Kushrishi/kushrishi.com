@@ -45,6 +45,7 @@ export default function Page() {
               <p>I fixed the comparison before looking at the results: with room for 10% of each examination’s images, compare picking the highest-scoring image in each stretch of the video against picking evenly spaced images.</p>
               <p>On ten examinations from the public Galar dataset (163,161 images), six contained bleeding runs. Picking by score reached 49.4% of runs on average. Evenly spaced picking reached 50.6%. Score did better in two examinations, worse in two and tied in two.</p>
               <p>A second result is clearer. Ranking purely by highest score found nearly twice as many bleeding images (305 against 170) but reached fewer than half as many separate runs (28 against 63 of 154). Counting images would have told the opposite story.</p>
+              <p>I then built a detector aimed at short bleeding runs on examinations 1 to 60 and ran one locked test on examinations 61 to 80, which the dataset authors reserve as a test set. Six of the twenty had bleeding runs. Picking by score reached 77.2% of runs and even spacing 67.3%, a mean gain of 9.9 points, better in four examinations and worse in none. The plan required a one-sided p below 0.05 and the test gave 0.0625, the smallest it could give with two ties, so the detector is <strong>not shown</strong> to beat even spacing (<a href={`${repo}/blob/main/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md`}>result</a>).</p>
             </>
           ),
         },
@@ -53,7 +54,7 @@ export default function Page() {
           title: "What it does not show",
           body: (
             <ul>
-              <li>Six examinations are too few to tell the two methods apart. The 95% interval for the difference runs from −11.5 to +9.0 percentage points. That is not evidence that they perform the same.</li>
+              <li>Six examinations with bleeding per test are too few to tell the two methods apart. In the first test the 95% interval for the difference runs from −11.5 to +9.0 percentage points; in the second the gain of 9.9 points did not reach the pre-set bar. Neither is evidence that they perform the same.</li>
               <li>A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion.</li>
               <li>Nothing here measures whether a doctor would read faster or miss less. I have not tested the viewer with new users.</li>
               <li>This is research software, not a medical device.</li>
@@ -63,7 +64,7 @@ export default function Page() {
         {
           id: "next",
           title: "What comes next",
-          body: <p>A detector aimed at short bleeding runs, developed on examinations 1 to 60, followed by one test fixed in advance on examinations 61 to 80. The dataset authors reserve those twenty as a test set, and I have not used their labels.</p>,
+          body: <p>Examinations 61 to 80 are now used, so a further test of blood detection needs a new source: next, the same frozen detector on labelled images from another hospital, under a plan already fixed, then a reader study with clinicians.</p>,
         },
         {
           id: "try",
