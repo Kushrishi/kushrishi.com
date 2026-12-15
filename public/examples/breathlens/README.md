@@ -24,3 +24,9 @@ on the phone and uploads nothing. Its quality model is fitted to BUT PPG 2.0.0
 (Nemcova et al., PhysioNet, CC BY 4.0) and its stored example is derived from BIDMC
 record 01 (ODC-BY 1.0). How it was tested:
 [docs/camera.md](https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md).
+
+## Changes on this site
+
+`index.html` and `camera/index.html` add two things to the repository files: the
+site's fonts (served from `/fonts/`) and a one-line link back to the site. The
+code that reads and analyses a recording is unchanged.

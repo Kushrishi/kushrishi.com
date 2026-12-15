@@ -81,8 +81,9 @@ function TrueMarginFigure({ label }: { label: string }) {
   const rowsY = [150, 270, 390];
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">How well each sign ranks real lung CT error, per case</text>
-      {[0, 0.5, 1].map(v => (
+      <text className="fig-text fig-title" x="40" y="52">How well each warning ranks lung CT error</text>
+      <text className="fig-text fig-small fig-muted" x="40" y={470}>rank correlation</text>
+      {[-0.4, 0, 0.5, 1].map(v => (
         <g key={v}>
           <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={92} y2={440} />
           <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{fmt(v)}</text>
@@ -113,7 +114,9 @@ function BreathLensFigure({ label }: { label: string }) {
   const x0 = 360, x1 = 760, lo = 0.6, hi = 1;
   const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   const { tests, target } = breathlens.range;
-  const rowsY = [160, 275, 390];
+  // Each row also states both widths: the learned range trades some coverage
+  // for a much narrower range, and coverage alone would make it look worse.
+  const rowsY = [145, 255, 365];
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How often the 90% range held the true rate</text>
@@ -133,11 +136,12 @@ function BreathLensFigure({ label }: { label: string }) {
           <g key={t.group}>
             <text className="fig-text fig-label" x="40" y={cy - 4}>{t.test}</text>
             <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{t.records} {t.group}</text>
-            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} patients (${t.group}): a fixed-width range held ${pct(t.fixed)}.`}>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 48}>range ±{fmt(t.learned_half_width)}/min (fixed ±{fmt(t.fixed_half_width)})</text>
+            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} patients (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
               <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
               <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
             </g>
-            <g className={cls} data-tip={`${t.test}, ${t.records} patients (${t.group}): the learned range held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
+            <g className={cls} data-tip={`${t.test}, ${t.records} patients (${t.group}): the learned range, ±${fmt(t.learned_half_width)} breaths/min on average, held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
               <line className="fig-hit" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <line className="fig-line" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <circle className="fig-dot" cx={x(t.learned)} cy={cy} r="11" />
@@ -198,9 +202,10 @@ function PredictionDiffFigure({ label }: { label: string }) {
 
 /* Navigation & Replay: stage time per frame, original against new code. */
 function NavigationFigure({ label }: { label: string }) {
-  const x0 = 220, x1 = 740;
+  const x0 = 220, x1 = 680;
   const base = navigation.ms_per_frame.baseline, cand = navigation.ms_per_frame.candidate;
   const total = base.decode + base.preprocess + base.inference;
+  const candTotal = cand.decode + cand.preprocess + cand.inference;
   const x = (v: number) => x0 + (v / total) * (x1 - x0);
   const stages = [
     { key: "decode", name: "decode", cls: "fig-quiet" },
@@ -225,14 +230,24 @@ function NavigationFigure({ label }: { label: string }) {
       <text className="fig-text fig-label" x="40" y="297">New</text>
       {bar(base, 110, "Original")}
       {bar(cand, 250, "New")}
-      <text className="fig-text fig-small fig-ink-text" x={x(base.decode) + 10} y="218">{fmt(base.preprocess)} ms</text>
-      <text className="fig-text fig-small fig-ink-text" x={x(cand.decode) + 10} y="358">{fmt(cand.preprocess)} ms</text>
+      {/* Prepare-step times sit just above their orange segment, clear of the axis. */}
+      <text className="fig-text fig-small fig-ink-text" x={x(base.decode)} y="100">prepare {fmt(base.preprocess)} ms</text>
+      <text className="fig-text fig-small fig-ink-text" x={x(cand.decode)} y="240">prepare {fmt(cand.preprocess)} ms</text>
+      {/* Totals, so the prepare-step labels are not read as the whole frame time. */}
+      <text className="fig-text fig-small fig-muted" x={x(total) + 8} y="157">{fmt(total)} ms</text>
+      <text className="fig-text fig-small fig-muted" x={x(candTotal) + 8} y="297">{fmt(candTotal)} ms</text>
+      {[0, 10, 20, 30, 40].filter(v => v <= total).map(v => (
+        <g key={v}>
+          <line className="fig-axis" x1={x(v)} x2={x(v)} y1={336} y2={344} />
+          <text className="fig-text fig-small fig-muted" x={x(v)} y={392} textAnchor="middle">{v === 0 ? "0 ms" : v}</text>
+        </g>
+      ))}
       <g className="fig-text fig-small">
         <rect className="fig-quiet fig-dot" x="40" y="425" width="13" height="13" /><text x="62" y="438">decode</text>
         <rect className="fig-mark fig-dot" x="170" y="425" width="13" height="13" /><text x="192" y="438">prepare image</text>
         <rect className="fig-quiet2 fig-dot" x="365" y="425" width="13" height="13" /><text x="387" y="438">run model</text>
       </g>
-      <text className="fig-text fig-small fig-muted" x="40" y="482">Prepare step {fmt(red.median_reduction_percent, 1)}% faster · outputs identical in all {navigation.pairs * 2} runs</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="482">{fmt(red.median_reduction_percent, 1)}% less preparation time · identical outputs in all {navigation.pairs * 2} runs</text>
     </Frame>
   );
 }

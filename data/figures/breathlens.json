@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "495fa409feda9b507147e94ac1027b6857faa655",
+  "commit": "b928313b9c524fed67f9895e8a7a51ace041a520",
   "files": [
    "benchmark/results/capnobase_w64_s3.json.gz",
    "benchmark/results/bidmc_w64_s3.json.gz",
@@ -183,7 +183,9 @@
      0.8255,
      0.9124
     ],
-    "fixed": 0.9058
+    "fixed": 0.9058,
+    "learned_half_width": 3.3,
+    "fixed_half_width": 5.77
    },
    {
     "test": "Second test",
@@ -194,7 +196,9 @@
      0.8551,
      0.9141
     ],
-    "fixed": 0.9147
+    "fixed": 0.9147,
+    "learned_half_width": 3.21,
+    "fixed_half_width": 5.77
    },
    {
     "test": "Second test",
@@ -205,7 +209,9 @@
      0.6948,
      0.7685
     ],
-    "fixed": 0.812
+    "fixed": 0.812,
+    "learned_half_width": 3.82,
+    "fixed_half_width": 5.77
    }
   ]
  }
