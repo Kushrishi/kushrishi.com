@@ -73,7 +73,7 @@ export default function Page() {
               <p><a href="/examples/prediction-diff">Open Prediction Diff in your browser</a> and choose two files: the test cases with their correct labels, and each version’s answers, or a single file of pass or fail outcomes. Python runs inside the page, so nothing is uploaded. Add a file of per-case details, such as source or length, and it also lists the groups of cases that got worse. <a href="/examples/mrf/report.html">Open the sample report</a> to see the Banking77 comparison above.</p>
               <p>On the command line, with Python 3.12 or later:</p>
               <pre tabIndex={0} aria-label="Install and run commands">{`python -m pip install .
-mrf-import examples/deployment_comparison/policy.json \\
+prediction-diff import examples/deployment_comparison/policy.json \\
   examples/deployment_comparison/predictions.csv deployment-investigation`}</pre>
               <p>In GitHub Actions, the repository is itself an action that writes the result to the job summary and fails the job when a limit is shown violated.</p>
             </>
