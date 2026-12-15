@@ -1,6 +1,6 @@
 {
  "source": {
-  "repository": "github.com/Kushrishi/autonomy-simulation-lab",
+  "repository": "github.com/Kushrishi/navigation-replay",
   "commit": "eb05a079a43944349b7fdd8e405cc12342eb0f03",
   "files": [
    "docs/assets/paired-benchmark/kitti-v0v2.json"

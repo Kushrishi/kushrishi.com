@@ -1,6 +1,6 @@
 {
  "source": {
-  "repository": "github.com/Kushrishi/model-regression-forensics",
+  "repository": "github.com/Kushrishi/prediction-diff",
   "commit": "b2154ab00c677535679783c847542108996fe6c0",
   "files": [
    "examples/deployment_comparison/policy.json",

@@ -81,10 +81,10 @@ write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median",
 
 # Prediction Diff: every case, classified by what the new model did to it.
 base = "examples/deployment_comparison/"
-policy = json.loads((repos / "model-regression-forensics" / base / "policy.json").read_text())
+policy = json.loads((repos / "prediction-diff" / base / "policy.json").read_text())
 expected = {c["case_id"]: c["expected"] for c in policy["cases"]}
 pred = {}
-for r in csv.DictReader(open(repos / "model-regression-forensics" / base / "predictions.csv")):
+for r in csv.DictReader(open(repos / "prediction-diff" / base / "predictions.csv")):
     pred.setdefault(r["case_id"], {})[r["release_id"]] = r["observed"]
 codes = []
 counts = {"same": 0, "fixed": 0, "broke": 0, "switched": 0}
@@ -93,25 +93,25 @@ for cid in sorted(expected):
     k = "same" if b == c else "fixed" if c == e else "broke" if b == e else "switched"
     counts[k] += 1
     codes.append("sfbw"["same fixed broke switched".split().index(k)])
-texts = json.loads((repos / "model-regression-forensics" / base / "case_inputs.json").read_text())
+texts = json.loads((repos / "prediction-diff" / base / "case_inputs.json").read_text())
 changed = []
 for i, cid in enumerate(sorted(expected)):
     if codes[i] != "s":
         changed.append({"index": i, "text": texts[cid]["text"], "expected": expected[cid],
                         "before": pred[cid]["baseline"], "after": pred[cid]["candidate"]})
-write("prediction-diff", "model-regression-forensics", [base + "policy.json", base + "predictions.csv", base + "case_inputs.json"],
+write("prediction-diff", "prediction-diff", [base + "policy.json", base + "predictions.csv", base + "case_inputs.json"],
       {"cases": len(codes), "counts": counts, "order": "case_id ascending", "codes": "".join(codes), "changed": changed})
 
 # Navigation & Replay: per-frame stage time, original vs current code, on KITTI.
 path = "docs/assets/paired-benchmark/kitti-v0v2.json"
-nav = json.loads((repos / "autonomy-simulation-lab" / path).read_text())
+nav = json.loads((repos / "navigation-replay" / path).read_text())
 def stage(arm, name):
     runs = [r for r in nav["runs"] if r["arm"] == arm and not r["label"].startswith("warmup")]
     return round(statistics.median(r["stage_totals_ms"][name] for r in runs) / r["frames"], 3)
 r = nav["runs"][0]
 stages = {arm: {s: stage(arm, s) for s in ("decode", "preprocess", "inference")} for arm in ("baseline", "candidate")}
 pre = nav["stage_totals"]["preprocess"]
-write("navigation", "autonomy-simulation-lab", [path], {
+write("navigation", "navigation-replay", [path], {
     "pairs": nav["pairs"], "frames": r["frames"], "ms_per_frame": stages,
     "preprocess_reduction": {k: round(pre[k], 1) for k in ("median_reduction_percent",)} | {"ci": [round(pre["median_ci"]["low_percent"], 1), round(pre["median_ci"]["high_percent"], 1)]},
     "exact_parity": nav["all_measured_runs_exact_parity"],

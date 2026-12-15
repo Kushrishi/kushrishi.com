@@ -16,8 +16,8 @@ REPOS = {
     "capsule": "capsule-review-public",
     "truemargin": "truemargin",
     "breathlens": "breathlens",
-    "mrf": "model-regression-forensics",
-    "navigation": "autonomy-simulation-lab",
+    "mrf": "prediction-diff",
+    "navigation": "navigation-replay",
 }
 
 repos = Path(sys.argv[1])

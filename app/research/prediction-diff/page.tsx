@@ -1,6 +1,6 @@
 import { ProjectPage, Shot, projectMetadata } from "@/components/ProjectPage";
 
-const repo = "https://github.com/Kushrishi/model-regression-forensics";
+const repo = "https://github.com/Kushrishi/prediction-diff";
 export const metadata = projectMetadata("mrf");
 
 export default function Page() {
@@ -12,7 +12,7 @@ export default function Page() {
         { label: "Walkthrough", href: `${repo}/blob/main/docs/deployment-comparison.md` },
         { label: "Technical report", href: `${repo}/blob/main/research/M4_TECHNICAL_REPORT.md` },
       ]}
-      cite="Rishi, K. (2026). Prediction Diff: case-by-case comparison of classifier releases (Version 0.0.1) [Software]. https://github.com/Kushrishi/model-regression-forensics"
+      cite="Rishi, K. (2026). Prediction Diff: case-by-case comparison of classifier releases (Version 0.0.1) [Software]. https://github.com/Kushrishi/prediction-diff"
       sections={[
         {
           id: "problem",
@@ -46,7 +46,7 @@ export default function Page() {
             <>
               <p>I compared a banking-intent classifier with a compressed (INT8) copy of itself on the Banking77 test set. Both versions got 1,734 of 1,969 questions right. Underneath, 8 answers changed: 3 were fixed, 3 became wrong, and 2 moved from one wrong answer to another.</p>
               <p>The new version passed every limit on the raw numbers. But with only 7 to 37 test questions per intent, the data could not confirm any of the 77 per-intent limits. Only the overall limit could be shown met. A pass on raw accuracy said less than it appeared to.</p>
-              <p>On a public search benchmark (SciFact: 1,109 scientific claims and 5,183 paper abstracts), adding word stemming to a search engine raised the share of claims whose source paper came back in the top 10 from 80.7% to 83.0%, and the 21 claims it lost did not cluster in any group. Indexing only the first three sentences of each abstract cut it to 70.1%, and the losses gathered around papers whose key finding sits later in the abstract (<a href="https://github.com/Kushrishi/model-regression-forensics/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
+              <p>On a public search benchmark (SciFact: 1,109 scientific claims and 5,183 paper abstracts), adding word stemming to a search engine raised the share of claims whose source paper came back in the top 10 from 80.7% to 83.0%, and the 21 claims it lost did not cluster in any group. Indexing only the first three sentences of each abstract cut it to 70.1%, and the losses gathered around papers whose key finding sits later in the abstract (<a href="https://github.com/Kushrishi/prediction-diff/blob/main/docs/pass-fail-outcomes.md">worked example</a>).</p>
             </>
           ),
         },

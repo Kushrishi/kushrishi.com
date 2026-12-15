@@ -101,7 +101,7 @@ export const work: Work[] = [
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
       "After compressing a banking-intent model, accuracy stayed at 88.07%, yet 8 of 1,969 answers changed: 3 fixed, 3 newly wrong and 2 swapped one wrong label for another.",
-    code: "https://github.com/Kushrishi/model-regression-forensics",
+    code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
       alt: "A grid of 1,969 small squares, one per test question. Eight are highlighted: three fixed, three newly wrong and two that changed between wrong answers.",
@@ -122,8 +122,8 @@ export const work: Work[] = [
       "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator.",
     finding:
       "On a public KITTI driving recording, the new code cut image preparation time by 80.1% over 40 randomized pairs of runs, and the model's outputs were bit-for-bit identical in every run.",
-    code: "https://github.com/Kushrishi/autonomy-simulation-lab",
-    demo: { href: "https://kushrishi.github.io/autonomy-simulation-lab/", label: "Open the simulator" },
+    code: "https://github.com/Kushrishi/navigation-replay",
+    demo: { href: "https://kushrishi.github.io/navigation-replay/", label: "Open the simulator" },
     figure: {
       alt: "Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.",
       caption:
