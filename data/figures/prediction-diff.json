@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/prediction-diff",
-  "commit": "eda685bb6a6ef136951eb9ad49188e8807ec3d0b",
+  "commit": "88610427fcb455a9e1ccbd408cd372f7a6b1dd76",
   "files": [
    "examples/skin_lesion_update/result.json"
   ]
