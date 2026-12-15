@@ -10,6 +10,9 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
+  { when: "Dec 2026", what: "Capsule Review: a second locked test, on examinations 61 to 80 with a new detector. Model picks reached 77.2% of bleeding runs against 67.3% for even spacing, but p = 0.0625 missed the pre-set 0.05.", href: "/research/capsule-review" },
+  { when: "Dec 2026", what: "BreathLens: tested the rebuilt 90% range on 67 adults from an open dataset new to the project. It held 87.6% of the time at under half the earlier width.", href: "/research/breathlens" },
+  { when: "Dec 2026", what: "TrueMargin: repeated the landmark test on abdominal and liver CT with the plan fixed first. Disagreement ranked error again (median 0.67 and 0.46), but an error model trained only on lung beat it on both.", href: "/research/truemargin" },
   { when: "Dec 2026", what: "BreathLens: a second pre-set test on 441 more held-out patients. The 90% range held 88.7% for ventilated patients but only 73.3% for 292 breathing on their own, which failed its target.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "Prediction Diff: repeated the melanoma check on 966 melanomas from two other hospitals, with the plan fixed first. The update passed, but both versions found only about 1 in 8 of them.", href: "/research/prediction-diff" },
   { when: "Dec 2026", what: "Prediction Diff: checked a retrained skin-lesion classifier group by group, with every rule fixed first. Melanoma accuracy held at 48.8%, yet 27 of 123 melanoma answers changed.", href: "/research/prediction-diff" },

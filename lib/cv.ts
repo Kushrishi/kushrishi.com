@@ -106,15 +106,14 @@ export const bullets: Record<WorkId, string[]> = {
 export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a lung CT registration study, publishing each protocol before computing any error.",
-    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (correlation 0.61 against 0.67); with uniGradICON it led (0.66 against 0.51).",
-    "On abdominal and liver CT, in a test fixed in advance, it ranked error again (0.67 and 0.46).",
+    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (correlation 0.61 against 0.67); with uniGradICON it led (0.66 against 0.51). On abdomen and liver, in a locked test, it ranked error again (0.67 and 0.46).",
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
     "Tested it on held-out patients: its range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 breathing on their own (target 85%); a rebuilt range held 87.6% on 67 new adults at under half the width.",
   ],
   capsule: [
-    "Built an offline capsule endoscopy viewer; in a locked test, model picks reached 77.2% of bleeding runs at a 10% budget against 67.3% for even spacing, short of the pre-set bar.",
+    "Built an offline capsule endoscopy viewer. In two locked tests at a 10% image budget, model picks reached 49.4% and 77.2% of bleeding runs against 50.6% and 67.3% for even spacing (p = 0.0625, short of the pre-set p < 0.05).",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
@@ -174,11 +173,8 @@ export const stack: Record<WorkId, string> = {
 export const cvResearch: Work[] = workIn("medicine");
 export const cvSoftware: Work[] = workIn("engineering");
 export const cvWork: Work[] = [...cvResearch, ...cvSoftware];
-/**
- * The one-page résumé keeps four projects. Capsule Review stays on the CV and the
- * site; its result is a careful negative that needs more room than one line gives.
- */
-export const resumeWork: Work[] = cvWork.filter(w => w.id !== "capsule");
+/** The one-page résumé keeps all five projects, medical ones first, like the CV. */
+export const resumeWork: Work[] = cvWork;
 
 /** "https://github.com/Kushrishi/truemargin" -> "github.com/Kushrishi/truemargin" */
 export const short = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
