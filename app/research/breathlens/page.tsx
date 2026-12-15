@@ -42,7 +42,8 @@ export default function Page() {
             <>
               <p>I tested on three public datasets that record breathing independently, using 64-second windows. I chose the method on one dataset, checked it on a second, and opened the third only after the method was fixed.</p>
               <p>On that untouched third dataset, 35 surgical recordings from VitalDB, the median error per recording was 1.88 breaths per minute, with a reading in every window. On the other two the medians were 0.51 (CapnoBase, where the method was chosen) and 1.83 (BIDMC).</p>
-              <p>The learned parts were tested once, on 93 more VitalDB patients kept aside until both models and the test plan were committed. The 90% range held the true rate 87.2% of the time (95% interval 82.6 to 91.2) and was 43% narrower than a fixed range. The neural network’s typical error per patient was 0.19 breaths per minute against 1.60 for the classical estimate, and it was better for 90 of the 93 (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/learned.md">details</a>).</p>
+              <p>The learned parts were tested once, on 93 more VitalDB patients kept aside until both models and the test plan were committed. The 90% range held the true rate 87.2% of the time (95% interval 82.6 to 91.2) and was 43% narrower than a fixed range. The neural network’s typical error per patient was 0.19 breaths per minute against 1.60 for the classical estimate, and it was better for 90 of the 93.</p>
+              <p>A second test, also fixed in advance, added 441 VitalDB patients no model had seen, with nothing retrained. For 149 ventilated patients the range held 88.7%. For 292 patients breathing on their own it held only 73.3%, which failed the pre-set 85% target, so the range is not yet reliable for natural breathing. The network was still more accurate than the classical estimate for 216 of those 292, with median error 1.65 against 2.76 (<a href="https://github.com/Kushrishi/breathlens/blob/main/docs/learned.md">details</a>).</p>
             </>
           ),
         },
@@ -52,9 +53,9 @@ export default function Page() {
           body: (
             <ul>
               <li>This is a research benchmark, not a clinical validation.</li>
-              <li>Most VitalDB patients were on a ventilator breathing at a steady rate, which is easier than natural breathing.</li>
+              <li>Most VitalDB patients were on a ventilator breathing at a steady rate, which is easier than natural breathing. For patients breathing on their own the 90% range held only 73.3%. A range set separately for each breathing mode is planned and will be tested on new patients.</li>
               <li>On BIDMC the new combined method did not beat the simpler default.</li>
-              <li>The neural network was trained partly on other VitalDB patients, and has only been checked on natural breathing with BIDMC held out (0.50 against 1.91). Its own estimate has no calibrated range yet.</li>
+              <li>The neural network was trained partly on other VitalDB patients, and on natural breathing has been checked with BIDMC held out (0.50 against 1.91) and on the 292 spontaneously breathing VitalDB patients (1.65 against 2.76). Its own estimate has no calibrated range yet.</li>
               <li>Published results for classical methods are close but not directly comparable, because each study processes its reference differently.</li>
             </ul>
           ),

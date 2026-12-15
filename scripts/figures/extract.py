@@ -77,7 +77,26 @@ for name, label, role in [("capnobase", "CapnoBase", "development"), ("bidmc", "
     files.append(path)
     sets.append({"dataset": label, "role": role, "records": len(errs),
                  "median": round(statistics.median(errs.values()), 2), "errors": sorted(errs.values())})
-write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median", "window_s": 64, "unit": "breaths/min", "sets": sets})
+# BreathLens 90% range: how often it held the reference rate on each pre-set
+# held-out test (middle of each recording, 60 s windows), learned against fixed width.
+first = "benchmark/results/learned/confidence_vitaldb_test_w60.json"
+second = "benchmark/results/learned/test2_summary.json"
+t1 = json.loads((repos / "breathlens" / first).read_text())
+t2 = json.loads((repos / "breathlens" / second).read_text())["parts"]
+def cov(part, records, test, group):
+    lv = part["level_0.9"]
+    return {"test": test, "group": group, "records": records,
+            "learned": round(lv["learned"]["coverage"], 4),
+            "learned_95": [round(v, 4) for v in lv["learned"]["coverage_ci"]],
+            "fixed": round(lv["constant"]["coverage"], 4)}
+coverage = [
+    cov(t1["result"], t1["result"]["records"], "First test", "mostly ventilated"),
+    cov(t2["general_middle"], t2["general_middle"]["records"], "Second test", "ventilated"),
+    cov(t2["spontaneous_middle"], t2["spontaneous_middle"]["records"], "Second test", "breathing on their own"),
+]
+files += [first, second]
+write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median", "window_s": 64, "unit": "breaths/min", "sets": sets,
+      "range": {"level": 0.9, "target": 0.85, "window_s": 60, "tests": coverage}})
 
 # Prediction Diff: every case, classified by what the new model did to it.
 base = "examples/deployment_comparison/"
