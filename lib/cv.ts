@@ -34,10 +34,10 @@ export const researchExperience: Entry[] = [
     ],
   },
   {
-    title: "Capstone: High Precision Network",
+    title: "Capstone: High-Precision Network Expansion",
     org: "University of Calgary. Advisor: Matthew Sakatch",
-    date: "2025 – 2026",
-    points: ["Led survey planning, network design and session analysis for a four-person static GNSS team. Grade: A."],
+    date: "Sep 2025 – Apr 2026",
+    points: ["Led survey planning, network design and static GNSS session analysis for a four-person team extending the university’s high-precision survey control network. Grade: A."],
   },
 ];
 

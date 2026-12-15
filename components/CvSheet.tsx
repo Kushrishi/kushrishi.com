@@ -162,7 +162,7 @@ export function EngineeringResume() {
           </div>
           <ul>
             <li>{degree.points![0]}</li>
-            <li>{capstone.points![0]}</li>
+            <li>Capstone: {capstone.points![0].charAt(0).toLowerCase() + capstone.points![0].slice(1)}</li>
             <li>{service[0].title}: {service[0].org}. {service[1].title}: {service[1].org.toLowerCase()} ({service[1].date.replace(" – 20", "–")}).</li>
           </ul>
         </div>
