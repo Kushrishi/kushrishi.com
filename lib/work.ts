@@ -14,6 +14,8 @@ export type Work = {
   href: string;
   field: string;
   year: string;
+  /** Month the public repository began (its first commit). */
+  started: string;
   status: string;
   /** The question in plain words. Shared word for word with LinkedIn. */
   question: string;
@@ -34,6 +36,7 @@ export const work: Work[] = [
     href: "/research/truemargin",
     field: "Medical imaging",
     year: "2026",
+    started: "September 2026",
     status: "Lung landmark studies complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
@@ -54,6 +57,7 @@ export const work: Work[] = [
     href: "/research/breathlens",
     field: "Biomedical signals",
     year: "2026",
+    started: "December 2026",
     status: "Research preview",
     question: "Can a fingertip pulse sensor measure breathing rate and show its work?",
     summary:
@@ -75,6 +79,7 @@ export const work: Work[] = [
     href: "/research/capsule-review",
     field: "Medical imaging",
     year: "2026",
+    started: "November 2026",
     status: "Active",
     question: "Can a model pick which capsule-camera images a reviewer should see first?",
     summary:
@@ -95,6 +100,7 @@ export const work: Work[] = [
     href: "/research/prediction-diff",
     field: "Model evaluation",
     year: "2026",
+    started: "August 2026",
     status: "Maintained",
     question: "When a model update leaves accuracy unchanged, which answers changed anyway?",
     summary:
@@ -116,6 +122,7 @@ export const work: Work[] = [
     href: "/projects/navigation-replay",
     field: "Navigation and vision",
     year: "2026",
+    started: "June 2026",
     status: "Maintained",
     question: "Can image preparation for a vision model run faster without changing a single output?",
     summary:

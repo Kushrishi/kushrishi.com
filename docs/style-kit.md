@@ -38,9 +38,11 @@ everything else. Section heads carry a two-digit number (`01`, `02`).
 
 ## Signature
 
-`components/MeasurementField.tsx`: noisy readings arrive and the 95% ellipse
-for the mean tightens. It is decoration with a point: every project asks how
-far to trust a measurement. It pauses on request and is static under reduced
+`components/MeasurementField.tsx`: a stylized chest CT slice. Simulated
+readings of one landmark (where each alignment of two scans puts a lung vessel
+branch) arrive and the 95% ellipse for the mean tightens (exact Hotelling
+scale, lib/error-ellipse.ts). It is decoration with a point: every project asks
+how far to trust a measurement, and it leads with the medical work. It pauses on request and is static under reduced
 motion.
 
 ## Motion
