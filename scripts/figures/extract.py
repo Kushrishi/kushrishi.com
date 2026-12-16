@@ -136,19 +136,22 @@ files += [first, second, third]
 write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median", "window_s": 64, "unit": "breaths/min", "sets": sets,
       "range": {"level": 0.9, "target": 0.85, "window_s": 60, "tests": coverage}})
 
-# Prediction Diff: what a retrained skin-lesion classifier did to each test melanoma.
-path = "examples/skin_lesion_update/result.json"
-grid = json.loads((repos / "prediction-diff" / path).read_text())["melanoma_grid"]
-names = {"akiec": "actinic keratosis", "bcc": "basal cell carcinoma", "bkl": "benign keratosis",
-         "df": "dermatofibroma", "mel": "melanoma", "nv": "mole", "vasc": "vascular lesion"}
-# r right in both, s wrong in both with the same answer, f became right, b became wrong,
-# w wrong in both with a different answer.
-codes = grid["codes"].replace("w", "s").replace("x", "w")
-counts = {k: codes.count(c) for k, c in [("right", "r"), ("same", "s"), ("fixed", "f"), ("broke", "b"), ("switched", "w")]}
-changed = [{"index": c["index"], "expected": "melanoma", "before": names[c["before"]], "after": names[c["after"]]}
-           for c in grid["changed"]]
+# Prediction Diff: what the Gemini 1.5 Flash update did to 1,000 MedQA answers (HELM).
+path = "examples/helm_medqa_updates/result.json"
+pair = next(p for p in json.loads((repos / "prediction-diff" / path).read_text())["pairs"]
+            if p["candidate"] == "gemini-1.5-flash-002")
+n = pair["questions"]
+right_before = round(pair["baseline_accuracy"] * n)
+counts = {"right": right_before - pair["newly_wrong"], "fixed": pair["newly_right"], "broke": pair["newly_wrong"],
+          "switched": pair["answers_changed"] - pair["newly_wrong"] - pair["newly_right"]}
+counts["same"] = n - sum(counts.values())
+# One code per question, grouped by outcome: r right in both, f became right, b became wrong,
+# w moved between wrong answers, s same wrong answer in both. Aggregates only.
+codes = "".join(c * counts[k] for k, c in [("right", "r"), ("fixed", "f"), ("broke", "b"), ("switched", "w"), ("same", "s")])
 write("prediction-diff", "prediction-diff", [path],
-      {"cases": len(codes), "counts": counts, "order": grid["order"], "codes": codes, "changed": changed})
+      {"cases": n, "counts": counts, "order": "grouped by outcome", "codes": codes,
+       "baseline": pair["baseline"], "candidate": pair["candidate"],
+       "accuracy": [pair["baseline_accuracy"], pair["candidate_accuracy"]], "changed": pair["answers_changed"]})
 
 # Navigation & Replay: per-frame stage time, original vs current code, on KITTI.
 path = "docs/assets/paired-benchmark/kitti-v0v2.json"

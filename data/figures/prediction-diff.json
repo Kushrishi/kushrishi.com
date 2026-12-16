@@ -1,183 +1,26 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/prediction-diff",
-  "commit": "001387345b08536ca3d6786b12685e81339cfc71",
+  "commit": "03a213bf32aa273b158368bff66dc5a75b51dde6",
   "files": [
-   "examples/skin_lesion_update/result.json"
+   "examples/helm_medqa_updates/result.json"
   ]
  },
- "cases": 123,
+ "cases": 1000,
  "counts": {
-  "right": 49,
-  "same": 47,
-  "fixed": 11,
-  "broke": 11,
-  "switched": 5
+  "right": 568,
+  "fixed": 76,
+  "broke": 88,
+  "switched": 62,
+  "same": 206
  },
- "order": "image ID ascending",
- "codes": "sfssrsrrsfssrrrbrsrfrwsssrbrrfsswbrbswfsrrsssrrrbsrsssssrrrwrsfwsssrrrrssrsbsrfrbsrrrrsrsfrrrsrfssrrrssrsrsbssfrrrbfrsbsrsb",
- "changed": [
-  {
-   "index": 1,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 9,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 15,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 19,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 21,
-   "expected": "melanoma",
-   "before": "benign keratosis",
-   "after": "basal cell carcinoma"
-  },
-  {
-   "index": 26,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 29,
-   "expected": "melanoma",
-   "before": "actinic keratosis",
-   "after": "melanoma"
-  },
-  {
-   "index": 32,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "benign keratosis"
-  },
-  {
-   "index": 33,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 35,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 37,
-   "expected": "melanoma",
-   "before": "benign keratosis",
-   "after": "mole"
-  },
-  {
-   "index": 38,
-   "expected": "melanoma",
-   "before": "benign keratosis",
-   "after": "melanoma"
-  },
-  {
-   "index": 48,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 59,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "benign keratosis"
-  },
-  {
-   "index": 62,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 63,
-   "expected": "melanoma",
-   "before": "benign keratosis",
-   "after": "basal cell carcinoma"
-  },
-  {
-   "index": 75,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 78,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 80,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "benign keratosis"
-  },
-  {
-   "index": 89,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 95,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 107,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 110,
-   "expected": "melanoma",
-   "before": "benign keratosis",
-   "after": "melanoma"
-  },
-  {
-   "index": 114,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "basal cell carcinoma"
-  },
-  {
-   "index": 115,
-   "expected": "melanoma",
-   "before": "mole",
-   "after": "melanoma"
-  },
-  {
-   "index": 118,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  },
-  {
-   "index": 122,
-   "expected": "melanoma",
-   "before": "melanoma",
-   "after": "mole"
-  }
- ]
+ "order": "grouped by outcome",
+ "codes": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+ "baseline": "gemini-1.5-flash-001",
+ "candidate": "gemini-1.5-flash-002",
+ "accuracy": [
+  0.656,
+  0.644
+ ],
+ "changed": 226
 }

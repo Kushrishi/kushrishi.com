@@ -43,7 +43,7 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On real lung CT scans with a published elastix setup, disagreement ranked landmark error in all 29 cases, but no better than a simpler round-trip check (median correlation 0.61 against 0.67). With uniGradICON, a pretrained deep-learning registration, it did better (0.66 against 0.51). In a test fixed in advance on abdominal and liver CT, it ranked error again (median 0.67 and 0.46), and an error model trained only on lung beat it on both. On 2,700 expert-placed landmarks from another centre (DIR-Lab), it still ranked error in all 9 cases, though no better than the round-trip check. Against two error bars published in 2026, on the same cases, it came second to each.",
+      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (median correlation 0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two methods published in 2026, it ranked error far better than one and slightly trailed the other.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32; with a stronger registration it moves right to 0.61, with every case above zero; the round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.",
@@ -64,7 +64,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, which failed the pre-set 85% target. A range rebuilt around the neural network then held 87.6% for 67 adults at rest in a fresh open dataset, at under half the width of the earlier range.",
+      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, short of the pre-set 85% target. A range rebuilt around the neural network then held 87.6% for 67 adults at rest in a fresh dataset, at under half the width.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
@@ -86,7 +86,7 @@ export const work: Work[] = [
     summary:
       "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
     finding:
-      "With room for 10% of the images, model picks reached 49.4% of bleeding runs against 50.6% for even spacing. In a second locked test with a new detector they reached 77.2% against 67.3%, but p = 0.0625 missed the pre-set p < 0.05, so model picks are not shown to be better.",
+      "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A separate gut-position model, trained only on exams from Germany, placed 97.7% of images correctly at two US hospitals, though 10 of 100 exams had large misses.",
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
       alt: "Two paired dot charts of six examinations each. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. In the first test two lines rise, two fall and two are flat. In the locked test four rise and two are flat.",
@@ -107,13 +107,13 @@ export const work: Work[] = [
     summary:
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
-      "When a skin-lesion classifier was retrained on twice the data, melanoma accuracy stayed at 48.8%, yet 27 of 123 melanoma answers changed. On 966 melanomas from other hospitals the update passed its check, but both versions found only about 1 in 8.",
+      "When Google updated Gemini 1.5 Flash, its accuracy on 1,000 medical exam questions moved by 1.2 points, yet 226 answers changed and 88 right answers became wrong. On 1,089 other medical questions it lost 8.5 points, while six reruns with no update changed none of 6,000 answers.",
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
-      alt: "A grid of 123 squares, one per test melanoma. Forty-nine are filled because both versions were right, and 47 are pale because both gave the same wrong answer. Twenty-seven are ringed: 11 became right, 11 became wrong and 5 moved between wrong answers.",
+      alt: "A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.",
       caption:
-        "Every test melanoma in the skin-lesion comparison (HAM10000), one square each. Ringed squares changed between version 1 and version 2. Melanoma accuracy was 48.8% in both, so the score alone shows none of this.",
+        "Every MedQA question in Stanford’s HELM Lite, one square each, before and after Google’s update of Gemini 1.5 Flash (001 to 002). Accuracy moved by 1.2 points, but 226 answers changed.",
     },
   },
   {

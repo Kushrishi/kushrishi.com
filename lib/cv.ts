@@ -80,8 +80,8 @@ export const languages = "English (native), Punjabi (professional working), Fren
 export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a study of whether agreement among image registrations predicts their error, publishing each protocol before computing any landmark error.",
-    "Found that on 29 lung CT pairs, disagreement among elastix runs ranked landmark error in every case but trailed a simpler round-trip check (median correlation 0.61 against 0.67); with uniGradICON, a pretrained deep-learning model, it led (0.66 against 0.51).",
-    "Tested it with locked protocols: it ranked error on abdominal and liver CT (0.67, 0.46; a lung-trained error model beat it) and in all 9 DIR-Lab cases (2,700 expert landmarks); two 2026 error bars came first.",
+    "Found that on 29 lung CT pairs, disagreement ranked landmark error in every case but trailed a round-trip check with elastix (median correlation 0.61 against 0.67) and led with uniGradICON (0.66 against 0.51).",
+    "Repeated it under locked protocols on abdominal and liver CT and on 9 DIR-Lab cases (2,700 expert landmarks); of two 2026 methods it out-ranked one and slightly trailed the other.",
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
@@ -89,12 +89,12 @@ export const bullets: Record<WorkId, string[]> = {
     "Rebuilt the range around the network; on 67 adults from an open dataset new to the project it held 87.6% at under half the earlier width.",
   ],
   capsule: [
-    "Built a capsule endoscopy viewer and a gut-position model that placed 92.9% of images correctly (fixed guess 72.7%).",
+    "Built a capsule endoscopy viewer and a gut-position model that, trained only on exams from Germany, placed 97.7% of images correctly at two US hospitals (10 of 100 exams had large misses).",
     "Ran two tests fixed in advance at a 10% image budget: model picks reached 49.4% of bleeding runs against 50.6% for even spacing, then 77.2% against 67.3% with a new detector (p = 0.0625, short of the p < 0.05 bar).",
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
-    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+    "Showed that Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points, then cost 8.5 points on 1,089 other questions (0 of 6,000 changed with no update).",
   ],
   navigation: [
     "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
@@ -105,19 +105,19 @@ export const bullets: Record<WorkId, string[]> = {
 /** The same, shorter, for the one-page résumé. Same rule: every finding number appears. */
 export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Coded a lung CT registration error study, publishing each protocol first; two 2026 methods beat its error bar.",
-    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (0.61 against 0.67); with uniGradICON it led (0.66 against 0.51). It held on abdomen, liver (0.67, 0.46) and 9 DIR-Lab cases (2,700 expert landmarks).",
+    "Coded a lung CT registration error study, publishing each protocol first; it out-ranked one 2026 method and trailed another.",
+    "Found that on 29 lung CT pairs, disagreement ranked error but trailed a round-trip check with elastix (0.61 against 0.67) and led with uniGradICON (0.66 against 0.51); it held on abdomen, liver and 9 DIR-Lab cases (2,700 expert landmarks).",
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
-    "Tested it on held-out patients: its range held the true rate 87.2% and 88.7% of the time on ventilated patients but 73.3% for 292 breathing on their own (target 85%); a rebuilt range held 87.6% on 67 new adults at under half the width.",
+    "On held-out patients its range held the true rate 87.2% and 88.7% of the time when ventilated but 73.3% for 292 breathing on their own (target 85%); a rebuilt range held 87.6% on 67 new adults at under half the width.",
   ],
   capsule: [
-    "Built an offline capsule endoscopy viewer. In two locked tests at a 10% image budget, model picks reached 49.4% and 77.2% of bleeding runs against 50.6% and 67.3% for even spacing (p = 0.0625, short of the pre-set p < 0.05).",
+    "Built a capsule endoscopy viewer whose gut-position model placed 97.7% of images correctly at two US hospitals (100 exams, 10 large misses); model picks reached 49.4% and 77.2% of bleeding runs vs 50.6% and 67.3% (p = 0.0625).",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
-    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+    "Showed that Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points, then cost 8.5 points on 1,089 other questions (0 of 6,000 changed with no update).",
   ],
   navigation: [
     "Rewrote image preparation in C++, cutting time by 80.1% on a driving recording and 58.2% on 300 skin-lesion images (40 randomized run pairs each) with bit-identical model outputs.",

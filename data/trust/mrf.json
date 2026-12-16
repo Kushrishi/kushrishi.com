@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/prediction-diff",
-  "commit": "41898f84a9b21f2c80424fe474782a5c0cb4b7b4",
+  "commit": "03a213bf32aa273b158368bff66dc5a75b51dde6",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Prediction Diff",
  "nextCheck": "Have a team outside this project run it on one of their own model updates and report whether it caught something their usual checks missed.",
- "report": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/trust/README.md",
+ "report": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/trust/README.md",
  "claims": [
   {
    "id": "overall-limit",
@@ -46,7 +46,7 @@
     "One model and one kind of update",
     "Treats test cases as independent"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/deployment-comparison.md"
   },
   {
    "id": "per-intent-limits",
@@ -69,7 +69,7 @@
    "limits": [
     "Says the test set is too small to tell, not that any intent got worse"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/deployment-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/deployment-comparison.md"
   },
   {
    "id": "skin-lesion-plan",
@@ -93,7 +93,7 @@
     "One public dataset from two centres, mostly light skin, no skin-tone labels",
     "Some patients have several lesions, so test cases are not fully independent"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md"
   },
   {
    "id": "skin-lesion-melanoma",
@@ -129,7 +129,7 @@
    "limits": [
     "Says the test set is too small to tell, not that melanoma got worse"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md"
   },
   {
    "id": "skin-lesion-melanoma-outside",
@@ -166,7 +166,7 @@
     "The duplicate screen catches near-identical images, not the same lesion photographed twice",
     "Both versions find few of these melanomas, so the limit sits on a low base"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
   },
   {
    "id": "skin-lesion-other-hospitals",
@@ -202,7 +202,7 @@
    "limits": [
     "A small demonstration model on frozen MobileNetV2 features, not a clinical tool"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md#follow-up-melanomas-from-other-hospitals"
   },
   {
    "id": "skin-lesion-v3",
@@ -239,7 +239,7 @@
     "A small demonstration model on frozen MobileNetV2 features, not a clinical tool",
     "Version 3 changed three things at once"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
   },
   {
    "id": "skin-lesion-v3-separation",
@@ -275,7 +275,7 @@
    "limits": [
     "Chosen after the plan's result was seen"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md#follow-up-2-a-version-3-trained-on-three-hospitals"
   },
   {
    "id": "skin-lesion-v4-separation",
@@ -313,7 +313,7 @@
     "356 melanomas, fewer than the size estimate assumed",
     "MILK10k's benign lesions were all biopsied"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/medical-device-update.md#follow-up-3-a-version-4-with-a-stronger-image-model"
   },
   {
    "id": "vendor-update-flash",
@@ -351,7 +351,7 @@
     "Still open on MedQA. On 1,089 other medical questions a second plan found a drop: see vendor-update-flash-mmlu",
     "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/vendor-updates-medqa.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/vendor-updates-medqa.md"
   },
   {
    "id": "vendor-update-flips",
@@ -388,7 +388,7 @@
     "Reruns with no update changed none of 6,000 answers (no-update-control), but none of those reruns was a Gemini model",
     "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/vendor-updates-medqa.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/vendor-updates-medqa.md"
   },
   {
    "id": "vendor-update-flash-mmlu",
@@ -427,7 +427,7 @@
     "HELM's leaderboard already showed these models' MMLU scores; the plan was fixed before the per-question answers were downloaded, not before the headline scores were public",
     "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/vendor-updates-medical.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/vendor-updates-medical.md"
   },
   {
    "id": "no-update-control",
@@ -465,7 +465,7 @@
     "Three models (GPT-4o, GPT-4o mini, Llama 3.3 70B), two question sets; every stored Gemini repeat was a copy, so no Gemini model was rerun",
     "No tool comparison on this data: the comparable tools found (NeMo Evaluator run comparison, rift-eval, FlipCheck) rerun the models themselves, so they cannot read these saved answers"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/vendor-updates-medical.md#the-control-no-answers-changed-without-an-update"
   },
   {
    "id": "false-alarms",
@@ -489,7 +489,7 @@
     "The candidate model is simulated",
     "Groups come from five metadata columns derived from the text"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/find-regressed-groups.md"
   },
   {
    "id": "detection",
@@ -512,7 +512,7 @@
    "limits": [
     "Small regressions are often missed: 10.8% found when 20% of correct answers were broken"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/find-regressed-groups.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/find-regressed-groups.md"
   },
   {
    "id": "discover-hidden-group",
@@ -538,7 +538,7 @@
     "Found in 45.0% of runs at 40%",
     "Run with the default number of linear algebra threads; with one thread the same runs give slightly different rates"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/find-groups-without-metadata.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/find-groups-without-metadata.md"
   },
   {
    "id": "group-search-vs-domino",
@@ -563,7 +563,32 @@
     "Ranked without a stopping rule, it is last of three in three of four conditions",
     "Results shift slightly with the number of linear algebra threads"
    ],
-   "details": "https://github.com/Kushrishi/prediction-diff/blob/41898f84a9b21f2c80424fe474782a5c0cb4b7b4/docs/group-search-comparison.md"
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/group-search-comparison.md"
+  },
+  {
+   "id": "update-gate-comparison",
+   "question": "How does the release decision rank against NeMo Evaluator's gate, rift-eval and a point-estimate threshold on the same simulated releases?",
+   "status": "shown",
+   "answer": "Second of four. It let none of 8,000 harmful releases through, but at these group sizes it also let no harmless release through. NeMo Evaluator's gate let at most 0.75% of harmful releases through and 4.5% of harmless ones, so it ranks first. The threshold gate and rift-eval let 27.3% and 96.6% of harmful releases through in their worst condition.",
+   "measure": "share of harmful simulated releases let through, worst of four harm conditions (2,000 releases each)",
+   "unit": "%",
+   "value": {
+    "value": 0.0,
+    "text": "0.0"
+   },
+   "range": null,
+   "noRangeBecause": "the simulation error of 2,000 releases (at most about 1.1 points) is not computed per rate",
+   "evidence": {
+    "level": 1,
+    "data": "simulated releases of 3,700 cases in ten groups of 50 to 1,000 with a 2-point limit; NeMo Evaluator 0.3.0 and rift-eval 1.0.0 run through their own code",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Simulated, disjoint groups; the 2-point limit was too strict for any interval-based gate to pass groups of 50 to 200 cases",
+    "Each tool used as documented for this task; other settings are possible",
+    "The threshold gate was re-implemented from MLflow and TensorFlow Model Analysis documentation"
+   ],
+   "details": "https://github.com/Kushrishi/prediction-diff/blob/03a213bf32aa273b158368bff66dc5a75b51dde6/docs/update-gate-comparison.md"
   }
  ]
 }
