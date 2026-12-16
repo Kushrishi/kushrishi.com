@@ -10,19 +10,10 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
-  { when: "Dec 2026", what: "Prediction Diff: ran its pass-or-fail decision against NeMo Evaluator’s gate, rift-eval and a fixed threshold on 12,000 simulated releases. It never passed an update that broke a group, but ranked second: NeMo’s gate also passed some harmless updates.", href: "/research/prediction-diff" },
-  { when: "Dec 2026", what: "Capsule Review: a second locked test, on examinations 61 to 80 with a new detector. Model picks reached 77.2% of bleeding runs against 67.3% for even spacing, but p = 0.0625 missed the pre-set 0.05.", href: "/research/capsule-review" },
-  { when: "Dec 2026", what: "BreathLens: tested the rebuilt 90% range on 67 adults from an open dataset new to the project. It held 87.6% of the time at under half the earlier width.", href: "/research/breathlens" },
-  { when: "Dec 2026", what: "TrueMargin: repeated the landmark test on abdominal and liver CT with the plan fixed first. Disagreement ranked error again (median 0.67 and 0.46), but an error model trained only on lung beat it on both.", href: "/research/truemargin" },
-  { when: "Dec 2026", what: "BreathLens: a second pre-set test on 441 more held-out patients. The 90% range held 88.7% for ventilated patients but only 73.3% for 292 breathing on their own, which failed its target.", href: "/research/breathlens" },
-  { when: "Dec 2026", what: "Prediction Diff: repeated the melanoma check on 966 melanomas from two other hospitals, with the plan fixed first. The update passed, but both versions found only about 1 in 8 of them.", href: "/research/prediction-diff" },
-  { when: "Dec 2026", what: "Prediction Diff: checked a retrained skin-lesion classifier group by group, with every rule fixed first. Melanoma accuracy held at 48.8%, yet 27 of 123 melanoma answers changed.", href: "/research/prediction-diff" },
-  { when: "Dec 2026", what: "TrueMargin: ran the lung CT landmark study with a pretrained AI registration. Its disagreement ranked error better than the round-trip check, 0.66 against 0.51.", href: "/research/truemargin" },
-  { when: "Dec 2026", what: "BreathLens: every reading now comes with a 90% range, tested once on 93 held-out patients. There is also a version that runs on a phone camera.", href: "/research/breathlens" },
-  { when: "Dec 2026", what: "TrueMargin: repeated the lung CT landmark study with a stronger registration. Error fell from 7.2 to 3.3 mm and disagreement ranked it in all 29 cases.", href: "/research/truemargin" },
-  { when: "Dec 2026", what: "Navigation & Replay: repeated the speed test on 300 skin-lesion images the code had never seen. Outputs were identical in every run and image preparation was 58.2% faster.", href: "/projects/navigation-replay" },
-  { when: "Jun 2026", what: "Joined Xona Space Systems as a GNSS Analyst, and graduated from the University of Calgary with distinction." },
-];
+  { when: "Dec 2026", what: "Prediction Diff: ranked second of four release gates on 12,000 simulated releases, and never passed one that broke a group.", href: "/research/prediction-diff" },
+  { when: "Dec 2026", what: "Capsule Review: in a second locked test, model picks reached 77.2% of bleeding runs against 67.3% for even spacing, short of the pre-set bar.", href: "/research/capsule-review" },
+  { when: "Dec 2026", what: "BreathLens: the rebuilt 90% range held 87.6% of the time for 67 adults in a dataset new to the project.", href: "/research/breathlens" },
+]
 
 const background = [
   { when: "Jun 2026 – present", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
@@ -43,7 +34,7 @@ export default function Home() {
             <p className="eyebrow">Medical imaging · Biomedical signals · Measurement</p>
             <h1 id="name">Kush Rishi</h1>
             <p className="lead">I build open research software for medical images and physiological signals, and test <Link href="/trust">how far each measurement can be trusted</Link>.</p>
-            <p className="sub">These are independent projects, done in my own time and separate from my job. By day I work on satellite navigation as a GNSS Analyst at Xona Space Systems. I studied geomatics engineering at the University of Calgary, where estimation and error analysis are the core of the work. In each project I fix the test before looking at the results and report what it does not show. I use AI coding assistants to help write and fix the code (<Link href="/trust#how-i-work">how I work</Link>).</p>
+            <p className="sub">Independent projects, separate from my job as a GNSS Analyst at Xona Space Systems. I fix each test before seeing results and use AI coding assistants to help write the code (<Link href="/trust#how-i-work">how I work</Link>).</p>
             <div className="links">
               <a href={`mailto:${EMAIL}`}>Email</a>
               <Link href="/cv">CV</Link>
@@ -71,8 +62,7 @@ export default function Home() {
                         <p className="eyebrow"><span className="index">{String(work.indexOf(project) + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
                         <h3><Link href={project.href}>{project.title}</Link></h3>
                         <p className="question">{project.question}</p>
-                        <p className="summary">{project.summary}</p>
-                        <p className="finding">{project.finding}</p>
+                        <p className="finding">{project.headline}</p>
                         <div className="links">
                           <Link href={project.href}>Project page</Link>
                           <a href={project.code}>Code</a>
@@ -118,11 +108,9 @@ export default function Home() {
             <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
-              <p>I’ve been fascinated by the human body for as long as I’ve been building computers. In my free time I read about anatomy and physiology, and that reading shapes the questions my projects ask.</p>
-              <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same question of medical data: how sure can we be about an alignment between two scans, a breathing rate read from a fingertip sensor, or a model’s choice of which images a doctor should see?</p>
-              <p>Each project on this site is open source, runs on public data where it can, and says plainly what it has not shown yet.</p>
+              <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same of medical data: how sure can we be about a scan alignment, a breathing rate or a model’s choice of images?</p>
               <h3 className="off-title">Off the clock</h3>
-              <p>I built my first PC at five, and I still write software for fun to look at signals, images and maps. I swam competitively at the provincial level in high school and still stay active. I love basketball and I’m a big Lakers fan.</p>
+              <p>Provincial-level swimmer in high school, still active, and a big Lakers fan.</p>
             </div>
             <div>
               <ul className="plain-list" aria-label="Experience and education">

@@ -22,8 +22,11 @@ export type Work = {
   question: string;
   /** What it is, one sentence. */
   summary: string;
-  /** The main result, one or two sentences, plain words. */
+  /** The main result, one or two sentences, plain words. Project pages only. */
   finding: string;
+  /** The result in one sentence of at most 25 words, for the home page, CV,
+   *  GitHub profile and LinkedIn. Shared word for word with those. */
+  headline: string;
   code: string;
   demo?: { href: string; label: string };
   figure: { alt: string; caption: string };
@@ -44,6 +47,8 @@ export const work: Work[] = [
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
       "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (median correlation 0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two methods published in 2026, it ranked error far better than one and slightly trailed the other.",
+    headline:
+      "On 29 lung CT pairs, disagreement between alignments ranked landmark error in every case, and again on abdominal, liver and DIR-Lab CT.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32; with a stronger registration it moves right to 0.61, with every case above zero; the round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.",
@@ -65,6 +70,8 @@ export const work: Work[] = [
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
       "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, short of the pre-set 85% target. A range rebuilt around the neural network then held 87.6% for 67 adults at rest in a fresh dataset, at under half the width.",
+    headline:
+      "In a fresh test on 67 resting adults, its 90% range held the true rate 87.6% of the time at under half the earlier width.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
@@ -87,6 +94,8 @@ export const work: Work[] = [
       "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
     finding:
       "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A separate gut-position model, trained only on exams from Germany, placed 97.7% of images correctly at two US hospitals, though 10 of 100 exams had large misses.",
+    headline:
+      "Trained only on exams from Germany, its gut-position model placed 97.7% of images correctly at two US hospitals.",
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
       alt: "Two paired dot charts of six examinations each. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. In the first test two lines rise, two fall and two are flat. In the locked test four rise and two are flat.",
@@ -108,6 +117,8 @@ export const work: Work[] = [
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
       "When Google updated Gemini 1.5 Flash, its accuracy on 1,000 medical exam questions moved by 1.2 points, yet 226 answers changed and 88 right answers became wrong. On 1,089 other medical questions it lost 8.5 points, while six reruns with no update changed none of 6,000 answers.",
+    headline:
+      "When Google updated Gemini 1.5 Flash, accuracy on 1,000 medical exam questions moved 1.2 points, yet 226 answers changed and 88 right ones became wrong.",
     code: "https://github.com/Kushrishi/prediction-diff",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
@@ -130,6 +141,8 @@ export const work: Work[] = [
       "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator.",
     finding:
       "The new code cut image preparation time by 80.1% on a public driving recording and by 58.2% on 300 skin-lesion images, over 40 randomized pairs of runs each, and the model outputs were bit-for-bit identical in every run.",
+    headline:
+      "The new code cut image preparation time by 80.1% on a public driving recording, with model outputs bit-for-bit identical in every run.",
     code: "https://github.com/Kushrishi/navigation-replay",
     demo: { href: "https://kushrishi.github.io/navigation-replay/", label: "Open the simulator" },
     figure: {
