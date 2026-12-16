@@ -110,7 +110,17 @@ coverage = [
     cov(t2["general_middle"], t2["general_middle"]["records"], "Second test", "ventilated"),
     cov(t2["spontaneous_middle"], t2["spontaneous_middle"]["records"], "Second test", "breathing on their own"),
 ]
-files += [first, second]
+# Fresh test on Auricle (67 adults at rest), scored with range v3, the range
+# rebuilt around the neural network; the fixed width is the constant scored on
+# the same windows (auricle_summary.json, range_v2.level_0.9.constant).
+third = "benchmark/results/learned/auricle_summary.json"
+a = json.loads((repos / "breathlens" / third).read_text())
+v3, const = a["range_v3"]["level_0.9"]["v3"], a["range_v2"]["level_0.9"]["constant"]
+coverage.append({"test": "Rebuilt range", "group": "adults at rest, new dataset", "records": a["range_v3"]["records"],
+                 "learned": round(v3["coverage"], 4), "learned_95": [round(v, 4) for v in v3["coverage_ci"]],
+                 "fixed": round(const["coverage"], 4),
+                 "learned_half_width": round(v3["mean_half_width"], 2), "fixed_half_width": round(const["mean_half_width"], 2)})
+files += [first, second, third]
 write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median", "window_s": 64, "unit": "breaths/min", "sets": sets,
       "range": {"level": 0.9, "target": 0.85, "window_s": 60, "tests": coverage}})
 

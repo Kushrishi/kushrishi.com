@@ -17,12 +17,15 @@ function Card({ id, w, h, children }: { id: string; w: number; h: number; childr
 }
 
 function ProjectCard({ p, w, h }: { p: Work; w: number; h: number }) {
-  const figW = Math.round(w * 0.5);
+  // Share cards keep a wide side margin: LinkedIn's mobile app crops link
+  // images to about 1.65:1, cutting roughly 6.5% from each side of a 1.91:1 card.
+  const share = w / h > 1.85;
+  const figW = Math.round(w * (share ? 0.44 : 0.5));
   return (
-    <div className="kit-social" style={{ padding: Math.round(h * 0.1) }}>
+    <div className="kit-social" style={{ padding: share ? `${Math.round(h * 0.1)}px ${Math.round(w * 0.11)}px` : Math.round(h * 0.1) }}>
       <div className="kit-text">
         <p className="kit-name">Kush Rishi · {p.field}</p>
-        <p className="kit-title" style={{ fontSize: Math.round(h * 0.135) }}>{p.title}</p>
+        <p className="kit-title" style={{ fontSize: Math.round(h * (share ? 0.115 : 0.135)) }}>{p.title}</p>
         <p className="kit-question" style={{ fontSize: Math.round(h * 0.042) }}>{p.question}</p>
         <p className="kit-url">kushrishi.com</p>
       </div>
@@ -33,7 +36,7 @@ function ProjectCard({ p, w, h }: { p: Work; w: number; h: number }) {
 
 function HomeCard({ w, h }: { w: number; h: number }) {
   return (
-    <div className="kit-home" style={{ padding: Math.round(h * 0.1) }}>
+    <div className="kit-home" style={{ padding: `${Math.round(h * 0.1)}px ${Math.round(w * (w / h > 1.85 ? 0.11 : 0.06))}px` }}>
       <p className="kit-title" style={{ fontSize: Math.round(h * 0.15) }}>Kush Rishi</p>
       <p className="kit-question" style={{ fontSize: Math.round(h * 0.045), maxWidth: "80%" }}>Open research software for medical images and physiological signals, tested for how far each reading can be trusted.</p>
       <div className="kit-strip">{workIn("medicine").map(p => <div key={p.id}><ProjectFigure id={p.id} label={p.figure.alt} /></div>)}</div>
