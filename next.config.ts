@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Saved copies get a plain name, also when the PDF is opened from a link
+      // elsewhere (LinkedIn, ORCID) and saved from the browser's viewer.
+      { source: "/Kush-Rishi-Academic-CV.pdf", headers: [{ key: "Content-Disposition", value: 'inline; filename="Kush_Rishi_CV.pdf"' }] },
+      { source: "/Kush-Rishi-Engineering-Resume.pdf", headers: [{ key: "Content-Disposition", value: 'inline; filename="Kush_Rishi_Resume.pdf"' }] },
       {
         source: "/:path*",
         headers: [
