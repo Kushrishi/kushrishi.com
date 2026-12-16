@@ -30,7 +30,7 @@ export const researchExperience: Entry[] = [
     org: "University of Calgary, Professor Derek Lichti’s group",
     date: "Dec 2025 – Apr 2026",
     points: [
-      "Processed LiDAR and photogrammetric point clouds in CloudCompare, calculated spatial quality measures and prepared datasets and figures for doctoral research.",
+      "Processed LiDAR and photogrammetric point clouds in CloudCompare, calculated spatial quality measures and prepared datasets and figures for a PhD student’s camera photogrammetry research.",
     ],
   },
   {
