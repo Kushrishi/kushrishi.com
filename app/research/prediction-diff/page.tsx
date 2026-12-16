@@ -34,7 +34,7 @@ export default function Page() {
               <p>It is not limited to classifiers. Anything with a pass or fail per case works the same way: a search query that does or does not find the right document, a chatbot answer a grader accepted or not, a test that passed or failed.</p>
               <p>It writes a single HTML report that opens offline, and it can stop a release in a CI pipeline. It never loads or runs a model.</p>
               <p>Given details about each case, it also searches every group those details define, such as “messages with a number in them”, for ones where the new version got worse. Searching many groups finds some that look worse by chance, so it uses an exact test with a correction that keeps the chance of any false alarm at 5%. In 1,000 simulated updates on real Banking77 messages where nothing truly got worse, a simple “accuracy fell by 5 points” rule flagged about 10 groups every time; this search flagged one in 1.4% of runs.</p>
-              <Shot src="/projects/mrf-case-inspection-detail.png" width={1440} height={725}
+              <Shot src="/projects/prediction-diff-cases.webp" width={2784} height={1280}
                 alt="The Prediction Diff report listing changed cases, with each customer message beside the expected, old and new labels."
                 caption="The report puts each changed message beside the expected answer and both versions’ answers." />
             </>
