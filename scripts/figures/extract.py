@@ -62,7 +62,19 @@ for cid, c in sorted(cmp_["cases"].items(), key=lambda kv: int(kv[0].replace("ca
                   "ice": round(sig["ice"]["rho"], 4), "error_before_mm": round(c["baseline_mean_error_mm"], 2),
                   "error_after_mm": round(c["elastix_mean_error_mm"], 2)})
 acc = cmp_["accuracy_mean_error"]
+# DIR-Lab: expert landmarks from another centre (Castillo et al. 2009), same
+# elastix settings, plan fixed before unsealing; case 7 left out in advance.
+dl_path = "results/dirlab_elastix/primary_9.json"
+paths.append(dl_path)
+dl = json.loads((repos / "truemargin" / dl_path).read_text())["ranking"]["cohorts"]["dirlab"]["primary"]
+dirlab = {"landmarks": dl["summary"]["landmarks"],
+          "cases": [{"id": cid, "spread": round(c["signals"]["spread"]["rho"], 4), "ice": round(c["signals"]["ice"]["rho"], 4),
+                     "error_mm": round(dl["accuracy_context"][cid]["mean_error_mm"], 2)}
+                    for cid, c in sorted(dl["cases"].items(), key=lambda kv: int(kv[0].replace("case", "")))],
+          "median": {"spread": round(dl["summary"]["spread_median_rho"], 4),
+                     "ice": round(dl["summary"]["comparators"]["ice"]["median_rho"], 4)}}
 write("truemargin", "truemargin", paths, {
+    "dirlab": dirlab,
     "cohort": "Lung-DIR-QA", "landmarks": summ["summary"]["landmarks"], "cases": cases,
     "median": {"coarse": round(statistics.median(c["coarse"] for c in cases), 4),
                "spread": round(summ["summary"]["spread_median_rho"], 4),
