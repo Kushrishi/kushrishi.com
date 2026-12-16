@@ -94,7 +94,7 @@ export const bullets: Record<WorkId, string[]> = {
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
-    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+    "Showed that Google’s Gemini 1.5 Flash update moved accuracy on 1,000 medical exam questions by 1.2 points but changed 226 answers (88 right answers became wrong), and lost 8.5 points on 1,089 other medical questions; no-update reruns changed 0 of 6,000.",
   ],
   navigation: [
     "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
@@ -117,7 +117,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
-    "Showed that retraining a skin-lesion classifier on twice the data kept melanoma accuracy at 48.8% but changed 27 of 123 answers; on 966 outside melanomas both versions found about 1 in 8.",
+    "Showed that Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points, then cost 8.5 points on 1,089 other questions (0 of 6,000 changed with no update).",
   ],
   navigation: [
     "Rewrote image preparation in C++, cutting time by 80.1% on a driving recording and 58.2% on 300 skin-lesion images (40 randomized run pairs each) with bit-identical model outputs.",

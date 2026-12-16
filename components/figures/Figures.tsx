@@ -180,43 +180,31 @@ function BreathLensFigure({ label }: { label: string }) {
   );
 }
 
-/* Prediction Diff: one square per test case. */
+/* Prediction Diff: one square per exam question, grouped by what the update did. */
 function PredictionDiffFigure({ label }: { label: string }) {
-  const cols = 16, cell = 41;
+  const cols = 50, cell = 14;
   const codes = predictionDiff.codes;
-  const ox = (FIG_W - cols * cell) / 2, oy = 76;
-  const cls: Record<string, string> = { f: "fig-accent", b: "fig-mark", w: "fig-ink" };
-  const changed: { x: number; y: number; c: string; i: number }[] = [];
-  const detail = Object.fromEntries(predictionDiff.changed.map(c => [c.index, c]));
-  const kind: Record<string, string> = { f: "Became right", b: "Became wrong", w: "Wrong to wrong" };
-  // Unchanged melanomas are two paths of squares, filled where both versions were right.
-  let right = "", wrong = "";
+  const ox = (FIG_W - cols * cell) / 2, oy = 84;
+  const { right: nRight, same, fixed, broke, switched } = predictionDiff.counts;
+  const paths: Record<string, string> = { r: "", s: "", f: "", b: "", w: "" };
   [...codes].forEach((c, i) => {
     const cx = ox + (i % cols) * cell, cy = oy + Math.floor(i / cols) * cell;
-    const square = `M${(cx + 3).toFixed(1)} ${(cy + 3).toFixed(1)}h${cell - 6}v${cell - 6}h-${cell - 6}z`;
-    if (c === "r") right += square;
-    else if (c === "s") wrong += square;
-    else changed.push({ x: cx + cell / 2, y: cy + cell / 2, c, i });
+    paths[c] += `M${(cx + 1.5).toFixed(1)} ${(cy + 1.5).toFixed(1)}h${cell - 3}v${cell - 3}h-${cell - 3}z`;
   });
-  const { right: nRight, same, fixed, broke, switched } = predictionDiff.counts;
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">{codes.length} test melanomas, same accuracy</text>
-      {changed.map((p, i) => (
-        <g key={i} className={cls[p.c]} data-tip={`${kind[p.c]}. Melanoma. Version 1: ${detail[p.i].before}. Version 2: ${detail[p.i].after}.`}>
-          <circle className="fig-hit" cx={p.x} cy={p.y} r="21" />
-          <circle className="fig-ring" cx={p.x} cy={p.y} r="16" />
-          <rect className="fig-dot" x={p.x - 7} y={p.y - 7} width="14" height="14" />
-        </g>
-      ))}
-      <path className="fig-quiet2" d={right} data-tip={`Right in both versions: ${nRight}`} />
-      <path className="fig-cell" d={wrong} data-tip={`Wrong in both versions, same answer: ${same}`} />
+      <text className="fig-text fig-title" x="40" y="52">{predictionDiff.changed} of {predictionDiff.cases.toLocaleString("en-CA")} exam answers changed</text>
+      <path className="fig-quiet2" d={paths.r} data-tip={`Right in both versions: ${nRight}`} />
+      <path className="fig-accent" d={paths.f} data-tip={`Became right: ${fixed}`} />
+      <path className="fig-mark" d={paths.b} data-tip={`Became wrong: ${broke}`} />
+      <path className="fig-ink" d={paths.w} data-tip={`Moved between wrong answers: ${switched}`} />
+      <path className="fig-cell" d={paths.s} data-tip={`Wrong in both versions, same answer: ${same}`} />
       <g className="fig-text fig-small">
-        <rect className="fig-quiet2 fig-dot" x="90" y="420" width="13" height="13" /><text x="112" y="433">{nRight} right in both versions</text>
-        <rect className="fig-cell fig-dot" x="420" y="420" width="13" height="13" /><text x="442" y="433">{same} wrong in both, same answer</text>
-        <rect className="fig-accent fig-dot" x="90" y="448" width="13" height="13" /><text x="112" y="461">{fixed} became right</text>
-        <rect className="fig-mark fig-dot" x="420" y="448" width="13" height="13" /><text x="442" y="461">{broke} became wrong</text>
-        <rect className="fig-ink fig-dot" x="90" y="476" width="13" height="13" /><text x="112" y="489">{switched} moved between wrong answers</text>
+        <rect className="fig-quiet2 fig-dot" x="90" y="400" width="13" height="13" /><text x="112" y="413">{nRight} right in both versions</text>
+        <rect className="fig-cell fig-dot" x="420" y="400" width="13" height="13" /><text x="442" y="413">{same} wrong in both, same answer</text>
+        <rect className="fig-accent fig-dot" x="90" y="428" width="13" height="13" /><text x="112" y="441">{fixed} became right</text>
+        <rect className="fig-mark fig-dot" x="420" y="428" width="13" height="13" /><text x="442" y="441">{broke} became wrong</text>
+        <rect className="fig-ink fig-dot" x="90" y="456" width="13" height="13" /><text x="112" y="469">{switched} moved between wrong answers</text>
       </g>
     </Frame>
   );
