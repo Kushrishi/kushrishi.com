@@ -63,7 +63,7 @@ export function AcademicCV() {
       </section>
 
       <section>
-        <Head n={++n}>Independent medical research</Head>
+        <Head n={++n}>Independent research</Head>
         {cvResearch.map(p => (
           <div className="item project" key={p.id}>
             <div className="line">

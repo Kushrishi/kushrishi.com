@@ -63,7 +63,7 @@ export default function CVPage() {
         </section>
 
         <section aria-labelledby="cv-research">
-          <h2 id="cv-research">Independent medical research</h2>
+          <h2 id="cv-research">Independent research</h2>
           {cvResearch.map(p => (
             <Entry key={p.id} title={p.title} date={projectDates(p)} role={p.field}>
               <ul>
