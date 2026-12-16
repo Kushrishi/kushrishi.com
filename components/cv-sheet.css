@@ -36,9 +36,14 @@
 .sheet p.org { margin: 0; color: var(--muted); }
 .sheet .date { color: var(--muted); font-size: 8.5pt; white-space: nowrap; }
 .sheet p { margin: 1.5pt 0 0; }
-.sheet ul { margin: 2pt 0 0; padding-left: 10pt; }
-.sheet li { padding-left: 1pt; }
-.sheet li::marker { color: var(--muted); }
+/* Bullets are drawn as small discs, not font markers: Chromium's PDF output
+   clipped the left half of the "•" marker glyph in Manrope CV. */
+.sheet ul { margin: 2pt 0 0; padding-left: 10pt; list-style: none; }
+.sheet li { padding-left: 1pt; position: relative; }
+.sheet ul:not(.plain) > li::before {
+  content: ""; position: absolute; left: -7pt; top: calc(.71em - 1.2pt);
+  width: 2.4pt; height: 2.4pt; border-radius: 50%; background: var(--muted);
+}
 .sheet li + li { margin-top: 1.5pt; }
 .sheet ul.plain { list-style: none; padding: 0; margin: 0; }
 .sheet ul.plain li { padding: 0; }
