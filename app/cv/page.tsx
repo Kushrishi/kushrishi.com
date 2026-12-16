@@ -47,8 +47,8 @@ export default function CVPage() {
         </p>
         <p className="contact">Interests: {interests.charAt(0).toLowerCase() + interests.slice(1)}</p>
         <div className="downloads no-print">
-          <a className="button" href="/Kush-Rishi-Academic-CV.pdf" download>Download CV (PDF)</a>
-          <a className="button" href="/Kush-Rishi-Engineering-Resume.pdf" download>Engineering résumé (PDF)</a>
+          <a className="button" href="/Kush-Rishi-Academic-CV.pdf" download="Kush_Rishi_CV.pdf">Download CV (PDF)</a>
+          <a className="button" href="/Kush-Rishi-Engineering-Resume.pdf" download="Kush_Rishi_Resume.pdf">Engineering résumé (PDF)</a>
         </div>
         <p className="contact no-print">Updated {CV_UPDATED}.</p>
 

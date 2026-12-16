@@ -210,10 +210,12 @@ test("CV PDFs were rendered from the current CV data", async ({ page }) => {
 });
 
 test("CV downloads are served as PDFs", async ({ request }) => {
-  for (const path of ["/Kush-Rishi-Academic-CV.pdf", "/Kush-Rishi-Engineering-Resume.pdf"]) {
+  for (const [path, saved] of [["/Kush-Rishi-Academic-CV.pdf", "Kush_Rishi_CV.pdf"], ["/Kush-Rishi-Engineering-Resume.pdf", "Kush_Rishi_Resume.pdf"]]) {
     const res = await request.get(path);
     expect(res.status(), path).toBe(200);
     expect(res.headers()["content-type"]).toContain("application/pdf");
+    // A saved copy should be named for the person, not the site's file path.
+    expect(res.headers()["content-disposition"], path).toBe(`inline; filename="${saved}"`);
   }
 });
 
