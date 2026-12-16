@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "61c29772f90fdb2b36790872866baedcf16b3a9b",
+  "commit": "79145f3071afd5d360d30f93a020bb8ecc17867d",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "BreathLens",
  "nextCheck": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
- "report": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/trust/README.md",
+ "report": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/benchmark.md"
   },
   {
    "id": "device-figures",
@@ -86,7 +86,7 @@
     "35 recordings; more would narrow the interval",
     "A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -121,9 +121,9 @@
    },
    "limits": [
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test",
-    "Ranks last of five on BIDMC against published trained networks (RRWaveNet 1.66 against 2.63, mean per patient, 64-second windows)"
+    "The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -160,7 +160,7 @@
     "35 recordings cannot rule out a difference of up to about 1 breath per minute",
     "Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -199,7 +199,7 @@
     "Does not hold on simulated phone-camera signals (81% and 72%)",
     "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
   },
   {
    "id": "neural-error",
@@ -237,7 +237,7 @@
     "Smaller gain for patients breathing on their own (1.65 against 2.76)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
   },
   {
    "id": "range-spontaneous",
@@ -275,7 +275,7 @@
     "Not refitted on these patients",
     "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
   },
   {
    "id": "range-v3-fresh",
@@ -314,7 +314,7 @@
     "Interim test; the planned main test is MIMIC-III-Ext-PPG",
     "Does not hold in atrial fibrillation (see range-af)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
   },
   {
    "id": "neural-spontaneous",
@@ -351,7 +351,7 @@
     "Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states",
     "Patients in hospital, not awake people at home"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
   },
   {
    "id": "range-af",
@@ -389,7 +389,33 @@
     "Reference counted automatically from impedance breathing",
     "14 and 12 patients; wide intervals"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/61c29772f90fdb2b36790872866baedcf16b3a9b/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/learned.md"
+  },
+  {
+   "id": "bidmc-network-rank",
+   "question": "How does the network rank against published networks on intensive-care patients?",
+   "status": "shown",
+   "answer": "First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.",
+   "measure": "mean, across patients, of each patient's mean absolute error on 60-second windows, network trained on CapnoBase and VitalDB only",
+   "unit": "breaths/min",
+   "value": {
+    "value": 1.23,
+    "text": "1.23"
+   },
+   "range": null,
+   "noRangeBecause": "The published rows give a mean and SD per patient, not an interval; the SD here is 1.58 breaths/min.",
+   "evidence": {
+    "level": 2,
+    "data": "BIDMC, 53 intensive-care recordings, 7,143 windows, all kept; BIDMC never used in training",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Development evidence: a single-seed version of this hold-out was used to fix the network design",
+    "60-second windows against the published 64-second rows",
+    "The published networks kept only windows with a quality index of 0.9 or more; this run kept all",
+    "Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/79145f3071afd5d360d30f93a020bb8ecc17867d/docs/benchmark.md"
   }
  ]
 }
