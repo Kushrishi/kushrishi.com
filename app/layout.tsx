@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
@@ -20,6 +21,7 @@ const instrument = localFont({
   fallback: ["Georgia", "serif"],
 });
 
+const onVercel = process.env.VERCEL === "1";
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
 const siteDescription = SITE_DESCRIPTION;
@@ -47,7 +49,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: page views only, no cookies, no personal data.
+            Its script is served only on Vercel, so other builds leave it out. */}
+        {onVercel && <Analytics />}
+      </body>
     </html>
   );
 }
