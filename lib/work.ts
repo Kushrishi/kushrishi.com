@@ -43,7 +43,7 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case, but a simpler round-trip check did as well (median correlation 0.67 against 0.61). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks, yet a lung-trained error model, the round-trip check or two error bars published in 2026 matched or beat it each time.",
+      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (median correlation 0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two methods published in 2026, it ranked error far better than one and slightly trailed the other.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32; with a stronger registration it moves right to 0.61, with every case above zero; the round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.",

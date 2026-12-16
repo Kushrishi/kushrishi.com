@@ -81,7 +81,7 @@ export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a study of whether agreement among image registrations predicts their error, publishing each protocol before computing any landmark error.",
     "Found that on 29 lung CT pairs, disagreement ranked landmark error in every case but trailed a round-trip check with elastix (median correlation 0.61 against 0.67) and led with uniGradICON (0.66 against 0.51).",
-    "Repeated it under locked protocols on abdominal and liver CT and on 9 DIR-Lab cases (2,700 expert landmarks); a lung-trained error model and two 2026 error bars matched or beat it.",
+    "Repeated it under locked protocols on abdominal and liver CT and on 9 DIR-Lab cases (2,700 expert landmarks); of two 2026 methods it out-ranked one and slightly trailed the other.",
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
@@ -105,7 +105,7 @@ export const bullets: Record<WorkId, string[]> = {
 /** The same, shorter, for the one-page résumé. Same rule: every finding number appears. */
 export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Coded a lung CT registration error study, publishing each protocol first; two 2026 methods beat its error bar.",
+    "Coded a lung CT registration error study, publishing each protocol first; it out-ranked one 2026 method and trailed another.",
     "Found that on 29 lung CT pairs, disagreement ranked error but trailed a round-trip check with elastix (0.61 against 0.67) and led with uniGradICON (0.66 against 0.51); it held on abdomen, liver and 9 DIR-Lab cases (2,700 expert landmarks).",
   ],
   breathlens: [

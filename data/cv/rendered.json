@@ -3,12 +3,12 @@
     "route": "/cv/pdf/academic",
     "pdf": "/Kush-Rishi-Academic-CV.pdf",
     "pages": 2,
-    "sha256": "ed31f03b8f445262b43250830981138c8985d953dc05878bf770caf3923c25c7"
+    "sha256": "f557063938484baed5247fdaac9f7da968281f27d45e7e32cd2d0808ed97c04d"
   },
   "resume": {
     "route": "/cv/pdf/resume",
     "pdf": "/Kush-Rishi-Engineering-Resume.pdf",
     "pages": 1,
-    "sha256": "581e80b59e4f287f576379a5466a795b2b1886425a53900480807db82746bab4"
+    "sha256": "ce741c821daea67e699066893be83571265313e00fbe4a3d49af1ccaba7a4f92"
   }
 }
