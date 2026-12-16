@@ -46,7 +46,7 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (median correlation 0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two methods published in 2026, it ranked error far better than one and slightly trailed the other.",
+      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
     headline:
       "On 29 lung CT pairs, disagreement between alignments ranked landmark error in every case, and again on abdominal, liver and DIR-Lab CT.",
     code: "https://github.com/Kushrishi/truemargin",
