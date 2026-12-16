@@ -20,6 +20,7 @@ const instrument = localFont({
   fallback: ["Georgia", "serif"],
 });
 
+const onVercel = process.env.VERCEL === "1";
 const indexable = process.env.PORTFOLIO_INDEXABLE === "true";
 const siteTitle = "Kush Rishi";
 const siteDescription = SITE_DESCRIPTION;
@@ -47,7 +48,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: page views only, no cookies, no personal data.
+            Vercel serves the script only on its own hosting, so other builds leave
+            it out. A plain async tag adds no JavaScript bundle and never blocks the first paint. */}
+        {onVercel && <script src="/_vercel/insights/script.js" async />}
+      </body>
     </html>
   );
 }
