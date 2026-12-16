@@ -81,7 +81,7 @@ export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed and coded a study of whether agreement among image registrations predicts their error, publishing each protocol before computing any landmark error.",
     "Found that on 29 lung CT pairs, disagreement among elastix runs ranked landmark error in every case but trailed a simpler round-trip check (median correlation 0.61 against 0.67); with uniGradICON, a pretrained deep-learning model, it led (0.66 against 0.51).",
-    "Tested it on abdominal and liver CT with a protocol fixed in advance: it ranked error again (median correlation 0.67 and 0.46), and an error model trained only on lung beat it on both organs; against two error bars published in 2026 it came second.",
+    "Tested it with locked protocols: it ranked error on abdominal and liver CT (0.67, 0.46; a lung-trained error model beat it) and in all 9 DIR-Lab cases (2,700 expert landmarks); two 2026 error bars came first.",
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
@@ -105,8 +105,8 @@ export const bullets: Record<WorkId, string[]> = {
 /** The same, shorter, for the one-page résumé. Same rule: every finding number appears. */
 export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Designed and coded a lung CT registration study, publishing each protocol before computing any error.",
-    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (0.61 against 0.67); with uniGradICON it led (0.66 against 0.51). It held on abdomen and liver (0.67 and 0.46); two 2026 published methods beat it.",
+    "Coded a lung CT registration error study, publishing each protocol first; two 2026 methods beat its error bar.",
+    "Found that on 29 scan pairs, elastix disagreement ranked error but trailed a round-trip check (0.61 against 0.67); with uniGradICON it led (0.66 against 0.51). It held on abdomen, liver (0.67, 0.46) and 9 DIR-Lab cases (2,700 expert landmarks).",
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
