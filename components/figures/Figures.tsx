@@ -127,18 +127,18 @@ function BreathLensFigure({ label }: { label: string }) {
   const { tests, target } = breathlens.range;
   // Each row also states both widths: the learned range trades some coverage
   // for a much narrower range, and coverage alone would make it look worse.
-  const rowsY = [145, 255, 365];
+  const rowsY = [128, 206, 284, 362];
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How often the 90% range held the true rate</text>
       {[0.6, 0.7, 0.8, 0.9, 1].map(v => (
         <g key={v}>
-          <line className="fig-grid" x1={x(v)} x2={x(v)} y1={100} y2={440} />
+          <line className="fig-grid" x1={x(v)} x2={x(v)} y1={92} y2={420} />
           <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{Math.round(v * 100)}%</text>
         </g>
       ))}
-      <line className="fig-axis" x1={x(target)} x2={x(target)} y1={92} y2={440} strokeDasharray="6 6" />
-      <text className="fig-text fig-small fig-muted" x={x(target) - 8} y={108} textAnchor="end">target {Math.round(target * 100)}%</text>
+      <line className="fig-axis" x1={x(target)} x2={x(target)} y1={78} y2={420} strokeDasharray="6 6" />
+      <text className="fig-text fig-small fig-muted" x={x(target) - 8} y={84} textAnchor="end">target {Math.round(target * 100)}%</text>
       {tests.map((t, i) => {
         const cy = rowsY[i];
         const pass = t.learned >= target;
@@ -146,8 +146,8 @@ function BreathLensFigure({ label }: { label: string }) {
         return (
           <g key={t.group}>
             <text className="fig-text fig-label" x="40" y={cy - 4}>{t.test}</text>
-            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{t.records} {t.group}</text>
-            <text className="fig-text fig-small fig-muted" x="40" y={cy + 48}>range ±{fmt(t.learned_half_width)}/min (fixed ±{fmt(t.fixed_half_width)})</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 20}>{t.records} {t.group}</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 42}>range ±{fmt(t.learned_half_width)}/min (fixed ±{fmt(t.fixed_half_width)})</text>
             <g className="fig-quiet" data-tip={`${t.test}, ${t.records} patients (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
               <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
               <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
