@@ -1,32 +1,21 @@
-# BreathLens example
+# BreathLens in the browser
 
-[Open the example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Source code](https://github.com/Kushrishi/breathlens)
+`index.html` runs BreathLens on a PPG file inside the browser with
+[Pyodide](https://pyodide.org). The file is read locally and never uploaded. Python runs in a Web Worker, so the page
+stays responsive while it estimates.
+Build the servable folder with `python web/build.py web/dist`.
 
-This is the standalone generated example shipped with BreathLens 0.1.0rc2. It runs entirely in the browser, uses generated signals only and uploads nothing.
+## Public example
 
-Copied unchanged from `examples/Modulation_Lab.html` at commit [d0fef92](https://github.com/Kushrishi/breathlens/tree/d0fef92d3532fe16bab24d61105b83f60587705e). Distributed under GPL-3.0-or-later; see LICENSE.txt. The complete corresponding source is in that repository.
+`example-bidmc_01.csv` is the time and PLETH columns of record `bidmc_01` from the
+BIDMC PPG and Respiration Dataset 1.0.0 (Pimentel et al., IEEE TBME 2017; PhysioNet,
+[doi:10.13026/C2208R](https://doi.org/10.13026/C2208R)), released under the
+[Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/).
+The source `bidmc_csv/bidmc_01_Signals.csv` matched PhysioNet's `SHA256SUMS.txt`
+(`21495169cc36e82352d8e12cc6430927946d02d240b030715088d02396ea2d5c`); only the two
+columns were kept.
 
-## Run it on your own recording
-
-`index.html` is the browser version of BreathLens from the repository's `web/`
-folder at commit [f15b1ea](https://github.com/Kushrishi/breathlens/tree/f15b1ea6e2053dd2861cf4a8ad5511c76c3c1e2f), with its package wheel and a public example: record 01 of the BIDMC PPG and
-Respiration Dataset 1.0.0 (PhysioNet, doi:10.13026/C2208R, ODC-BY 1.0) and its
-per-minute breath-count reference. The page loads Pyodide from jsDelivr and reads
-your file in the browser; nothing is uploaded. Source and provenance:
-[web/README.md](https://github.com/Kushrishi/breathlens/blob/main/web/README.md).
-
-## Breathing rate from a phone camera
-
-`camera/` is the repository's `web/camera` folder at commit
-[758993d](https://github.com/Kushrishi/breathlens/tree/758993dd264dc4a3f45e2181980133dd0a244e2d/web/camera),
-copied unchanged (without its package.json). Short link: kushrishi.com/breathe. It runs
-on the phone and uploads nothing. Its quality model is fitted to BUT PPG 2.0.0
-(Nemcova et al., PhysioNet, CC BY 4.0) and its stored example is derived from BIDMC
-record 01 (ODC-BY 1.0). How it was tested:
-[docs/camera.md](https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md).
-
-## Changes on this site
-
-`index.html` and `camera/index.html` add two things to the repository files: the
-site's fonts (served from `/fonts/`) and a one-line link back to the site. The
-code that reads and analyses a recording is unchanged.
+`example-reference.json` holds the per-minute reference used in the benchmark: the
+mean of the two annotators' breath counts on impedance pneumography
+(`bidmc_01_Breaths.csv`, SHA-256 `698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037`),
+excluded when they differ by more than 2 breaths/min (`benchmark/metrics.py`).
