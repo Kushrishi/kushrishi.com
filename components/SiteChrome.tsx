@@ -31,7 +31,7 @@ export function Footer() {
           <Link href="/cv">CV</Link>
           <Link href="/trust">How far to trust a number</Link>
         </div>
-        <p className="colophon">Set in Instrument Serif and Manrope. Every figure is drawn from the project’s own result files, and its Source data link names the exact commit. The field at the top is real statistics: its ring is a 95% prediction ellipse, the region expected to hold 95% of the readings.</p>
+        <p className="colophon">Set in Instrument Serif and Manrope. Every figure is drawn from the project’s own result files, and its Source data link names the exact commit. The field at the top is real statistics: its ring is a 95% prediction ellipse, the region expected to hold 95% of the readings. Visits are counted with Vercel Web Analytics, which sets no cookies and keeps no personal data.</p>
         <p className="colophon copy">© 2026 Kush Rishi. All rights reserved.</p>
       </div>
     </footer>
