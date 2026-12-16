@@ -10,6 +10,7 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
+  { when: "Dec 2026", what: "Prediction Diff: ran its pass-or-fail decision against NeMo Evaluator’s gate, rift-eval and a fixed threshold on 12,000 simulated releases. It never passed an update that broke a group, but ranked second: NeMo’s gate also passed some harmless updates.", href: "/research/prediction-diff" },
   { when: "Dec 2026", what: "Capsule Review: a second locked test, on examinations 61 to 80 with a new detector. Model picks reached 77.2% of bleeding runs against 67.3% for even spacing, but p = 0.0625 missed the pre-set 0.05.", href: "/research/capsule-review" },
   { when: "Dec 2026", what: "BreathLens: tested the rebuilt 90% range on 67 adults from an open dataset new to the project. It held 87.6% of the time at under half the earlier width.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: repeated the landmark test on abdominal and liver CT with the plan fixed first. Disagreement ranked error again (median 0.67 and 0.46), but an error model trained only on lung beat it on both.", href: "/research/truemargin" },
