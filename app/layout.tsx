@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
@@ -52,8 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {children}
         {/* Vercel Web Analytics: page views only, no cookies, no personal data.
-            Its script is served only on Vercel, so other builds leave it out. */}
-        {onVercel && <Analytics />}
+            Vercel serves the script only on its own hosting, so other builds leave
+            it out. A plain async tag adds no JavaScript bundle and never blocks the first paint. */}
+        {onVercel && <script src="/_vercel/insights/script.js" async />}
       </body>
     </html>
   );
