@@ -117,6 +117,7 @@ export default function Home() {
             <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
+              <p>I’ve been fascinated by the human body for as long as I’ve been building computers. In my free time I read about anatomy and physiology, and that reading shapes the questions my projects ask.</p>
               <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same question of medical data: how sure can we be about an alignment between two scans, a breathing rate read from a fingertip sensor, or a model’s choice of which images a doctor should see?</p>
               <p>Each project on this site is open source, runs on public data where it can, and says plainly what it has not shown yet.</p>
               <h3 className="off-title">Off the clock</h3>
