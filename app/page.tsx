@@ -25,7 +25,7 @@ const recent = [
 
 const background = [
   { when: "Jun 2026 – present", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
-  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Point-cloud processing and accuracy measures for a PhD study of smartphone 3D scanning, in Professor Derek Lichti’s group." },
+  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Data collection, point-cloud processing and accuracy measures for a PhD study of smartphone 3D scanning, in Professor Derek Lichti’s group." },
   { when: "Jun 2026", what: "BSc Geomatics Engineering, with distinction", detail: "University of Calgary. Coursework in digital imaging, estimation and statistical testing, and data analysis." },
   { when: "May 2024 – Aug 2024", what: "Survey Technician, McElhanney, Edmonton", detail: "GNSS, total station and levelling work for the Valley Line West LRT extension." },
 ];
