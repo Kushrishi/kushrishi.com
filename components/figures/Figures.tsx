@@ -80,38 +80,48 @@ function CapsuleFigure({ label }: { label: string }) {
   );
 }
 
-/* TrueMargin: per-case correlation with real lung CT landmark error. */
+/* TrueMargin: per-case correlation with real lung CT landmark error, on
+   Lung-DIR-QA (registration-assisted landmarks) and on DIR-Lab (expert
+   landmarks from another centre, plan fixed before the landmarks were read). */
 function TrueMarginFigure({ label }: { label: string }) {
   const x0 = 290, x1 = 760, lo = -0.4, hi = 1;
   const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
+  const ldq = truemargin.cases, dl = truemargin.dirlab.cases;
   const rows = [
-    { key: "coarse", name: "Disagreement", sub: "first registration", cls: "fig-quiet", median: truemargin.median.coarse },
-    { key: "spread", name: "Disagreement", sub: "stronger registration", cls: "fig-accent", median: truemargin.median.spread },
-    { key: "ice", name: "Round-trip check", sub: "stronger registration", cls: "fig-ink", median: truemargin.median.ice },
+    { key: "coarse", name: "Disagreement", sub: "first registration", cls: "fig-quiet", median: truemargin.median.coarse, cases: ldq, set: "Lung-DIR-QA" },
+    { key: "spread", name: "Disagreement", sub: "stronger registration", cls: "fig-accent", median: truemargin.median.spread, cases: ldq, set: "Lung-DIR-QA" },
+    { key: "ice", name: "Round-trip check", sub: "stronger registration", cls: "fig-ink", median: truemargin.median.ice, cases: ldq, set: "Lung-DIR-QA" },
+    { key: "spread", name: "Disagreement", sub: "DIR-Lab, 9 cases", cls: "fig-accent", median: truemargin.dirlab.median.spread, cases: dl, set: "DIR-Lab" },
+    { key: "ice", name: "Round-trip check", sub: "DIR-Lab, 9 cases", cls: "fig-ink", median: truemargin.dirlab.median.ice, cases: dl, set: "DIR-Lab" },
   ] as const;
-  const rowsY = [150, 270, 390];
+  const rowsY = [112, 184, 256, 348, 412];
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How well each warning ranks lung CT error</text>
       <text className="fig-text fig-small fig-muted" x="40" y={470}>rank correlation</text>
       {[-0.4, 0, 0.5, 1].map(v => (
         <g key={v}>
-          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={92} y2={440} />
+          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={84} y2={450} />
           <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{fmt(v)}</text>
         </g>
       ))}
+      <line className="fig-grid" x1={40} x2={x1} y1={302} y2={302} />
       {rows.map((row, i) => {
         const cy = rowsY[i];
         return (
-          <g key={row.key}>
+          <g key={`${row.set}-${row.key}-${i}`}>
             <text className="fig-text fig-label" x="40" y={cy - 4}>{row.name}</text>
-            <text className="fig-text fig-small fig-muted" x="40" y={cy + 22}>{row.sub}</text>
-            {truemargin.cases.map((c, j) => (
-              <circle key={c.id} className={`${row.cls} fig-dot fig-soft`} cx={x(c[row.key])} cy={cy + (((j * 37) % 11) - 5) * 4.2} r="7"
-                data-tip={`Lung case ${c.id.replace("case", "")}: ${row.name.toLowerCase()} ${fmt(c[row.key], 2)}. Mean landmark error ${row.key === "coarse" ? c.error_before_mm : c.error_after_mm} mm.`} />
-            ))}
-            <line className="fig-ink fig-mean" x1={x(row.median)} x2={x(row.median)} y1={cy - 36} y2={cy + 36} />
-            <text className="fig-text fig-small" x={x(row.median) + 8} y={cy - 30}>{fmt(row.median, 2)}</text>
+            <text className="fig-text fig-small fig-muted" x="40" y={cy + 20}>{row.sub}</text>
+            {row.cases.map((c, j) => {
+              const v = (c as Record<string, number | string>)[row.key] as number;
+              const err = "error_mm" in c ? c.error_mm : row.key === "coarse" ? c.error_before_mm : c.error_after_mm;
+              return (
+                <circle key={c.id} className={`${row.cls} fig-dot fig-soft`} cx={x(v)} cy={cy + (((j * 37) % 11) - 5) * 3} r="7"
+                  data-tip={`${row.set} case ${c.id.replace("case", "")}: ${row.name.toLowerCase()} ${fmt(v, 2)}. Mean landmark error ${err} mm.`} />
+              );
+            })}
+            <line className="fig-ink fig-mean" x1={x(row.median)} x2={x(row.median)} y1={cy - 26} y2={cy + 26} />
+            <text className="fig-text fig-small" x={x(row.median) + 8} y={cy - 18}>{fmt(row.median, 2)}</text>
           </g>
         );
       })}

@@ -1,11 +1,75 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "d621d1a1860d67cecb13e5fb0f382ee8e6fbed58",
+  "commit": "f3e0ff1e8e43cda12c12a58154c260d04b659937",
   "files": [
    "results/open_lung_elastix/compare.json",
-   "results/open_lung_elastix/summary.json"
+   "results/open_lung_elastix/summary.json",
+   "results/dirlab_elastix/primary_9.json"
   ]
+ },
+ "dirlab": {
+  "landmarks": 2700,
+  "cases": [
+   {
+    "id": "case1",
+    "spread": 0.3742,
+    "ice": 0.3715,
+    "error_mm": 1.23
+   },
+   {
+    "id": "case2",
+    "spread": 0.5878,
+    "ice": 0.4873,
+    "error_mm": 1.4
+   },
+   {
+    "id": "case3",
+    "spread": 0.5205,
+    "ice": 0.4483,
+    "error_mm": 2.07
+   },
+   {
+    "id": "case4",
+    "spread": 0.4073,
+    "ice": 0.4114,
+    "error_mm": 2.01
+   },
+   {
+    "id": "case5",
+    "spread": 0.5744,
+    "ice": 0.571,
+    "error_mm": 2.58
+   },
+   {
+    "id": "case6",
+    "spread": 0.6058,
+    "ice": 0.4142,
+    "error_mm": 3.68
+   },
+   {
+    "id": "case8",
+    "spread": 0.6993,
+    "ice": 0.7117,
+    "error_mm": 6.36
+   },
+   {
+    "id": "case9",
+    "spread": 0.5544,
+    "ice": 0.3189,
+    "error_mm": 2.64
+   },
+   {
+    "id": "case10",
+    "spread": 0.578,
+    "ice": 0.5781,
+    "error_mm": 2.66
+   }
+  ],
+  "median": {
+   "spread": 0.5744,
+   "ice": 0.4483
+  }
  },
  "cohort": "Lung-DIR-QA",
  "landmarks": 36941,
