@@ -70,6 +70,20 @@ test("every project card has the same parts, in the same order", async ({ page }
   }
 });
 
+// Length caps, set from the strongest comparable sites (Barron, Shankar, Olah:
+// 10-30 words per entry, a bio of about 60). Kush, 16 Dec 2026: nothing long.
+test("the home page stays short", async ({ page }) => {
+  await page.goto("/");
+  const words = async (sel: string) => (await page.locator(sel).allInnerTexts()).map(t => t.trim().split(/\s+/).length);
+  for (const n of await words("#work .work-item .finding")) expect(n).toBeLessThanOrEqual(25);
+  for (const n of await words("#work .work-item .question")) expect(n).toBeLessThanOrEqual(15);
+  const news = await words(".news");
+  expect(news.length).toBeLessThanOrEqual(3);
+  for (const n of news) expect(n).toBeLessThanOrEqual(25);
+  for (const n of await words(".sub")) expect(n).toBeLessThanOrEqual(40);
+  expect((await words("#about .prose")).reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(70);
+});
+
 test("the magnifier opens each figure full size and closes from the keyboard", async ({ page }) => {
   await page.goto("/");
   for (const p of projects) {
