@@ -10,9 +10,9 @@ import { EMAIL, profiles } from "@/lib/site";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
-  { when: "Dec 2026", what: "Prediction Diff: ranked second of four release gates on 12,000 simulated releases, and never passed one that broke a group.", href: "/research/prediction-diff" },
-  { when: "Dec 2026", what: "Capsule Review: in a second locked test, model picks reached 77.2% of bleeding runs against 67.3% for even spacing, short of the pre-set bar.", href: "/research/capsule-review" },
-  { when: "Dec 2026", what: "BreathLens: the rebuilt 90% range held 87.6% of the time for 67 adults in a dataset new to the project.", href: "/research/breathlens" },
+  { when: "Dec 2026", what: "Capsule Review: the gut-position model is now public for research use, with a warning that caught 27 of 35 large misses.", href: "/research/capsule-review" },
+  { when: "Dec 2026", what: "BreathLens: in 194 ICU patients the newer 90% range held only 79.8% of the time, failing its pre-set 85% pass mark.", href: "/research/breathlens" },
+  { when: "Dec 2026", what: "TrueMargin: on 10 COPDgene cases with a poor registration, a combined score ranked error better than the round-trip check, not better than disagreement alone.", href: "/research/truemargin" },
 ]
 
 const background = [

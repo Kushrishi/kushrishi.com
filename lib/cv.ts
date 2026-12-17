@@ -85,11 +85,12 @@ export const bullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
-    "Tested the 90% range on 67 resting adults in a fresh dataset: it held the true rate 87.6% of the time at under half the earlier width.",
-    "Reported a failed earlier test: 73.3% for 292 patients breathing on their own, against an 85% target.",
+    "Tested a newer 90% range on 67 resting adults: it held the true rate 87.6% of the time, but only 79.8% for 194 ICU patients.",
+    "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 patients breathing on their own.",
   ],
   capsule: [
     "Built a capsule endoscopy viewer and a gut-position model that, trained only on German exams, placed 97.7% of images correctly at two US hospitals.",
+    "Added a warning that caught 27 of 35 large misses in a second US test, then released the model for research use.",
     "Ran two locked tests of model-picked images: 49.4% and 77.2% of bleeding runs against 50.6% and 67.3% for even spacing, short of the pre-set bar.",
   ],
   mrf: [
@@ -110,10 +111,10 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
-    "Tested its range on 67 resting adults in a fresh dataset: it held the true rate 87.6% of the time at under half the earlier width.",
+    "Tested a newer 90% range: it held the true rate 87.6% of the time for 67 resting adults, 79.8% for 194 ICU patients.",
   ],
   capsule: [
-    "Built a capsule endoscopy viewer whose gut-position model, trained only on German exams, placed 97.7% of images correctly at two US hospitals.",
+    "Built a capsule viewer and a gut-position model: 97.7% of images placed correctly at two US hospitals; its warning caught 27 of 35 large misses.",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",

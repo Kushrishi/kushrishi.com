@@ -46,14 +46,14 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check did as well with elastix (0.67 against 0.61), but not with uniGradICON (0.66 against 0.51). It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
+      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A simpler round-trip check scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
     headline:
       "On 29 lung CT pairs, disagreement between alignments ranked landmark error in every case, and again on abdominal, liver and DIR-Lab CT.",
     code: "https://github.com/Kushrishi/truemargin",
     figure: {
       alt: "Strip chart on a scale from −0.4 to 1, one dot per lung CT case. Three rows of 29 dots for Lung-DIR-QA: disagreement with the first registration has a median of 0.32; with a stronger registration it moves right to 0.61, with every case above zero; the round-trip check with the stronger registration sits at 0.67. Two rows of 9 dots for DIR-Lab expert landmarks: disagreement at 0.57 and the round-trip check at 0.45, every case above zero.",
       caption:
-        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 landmarks from a registration-assisted pipeline. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check did as well (0.67). The lower two rows repeat the test on 2,700 expert landmarks in 9 DIR-Lab cases (Castillo et al., 2009), with the plan fixed before the landmarks were read: 0.57 against 0.45, a difference that was not established.",
+        "How well each sign ranked the measured landmark error within one lung CT case (Spearman correlation, 1 is a perfect ranking). 29 Lung-DIR-QA cases, 36,941 landmarks from a registration-assisted pipeline. A stronger, published registration cut the median error from 7.2 to 3.3 mm and lifted disagreement from 0.32 to 0.61. The round-trip check scored 0.67, a difference that was not established. The lower two rows repeat the test on 2,700 expert landmarks in 9 DIR-Lab cases (Castillo et al., 2009), with the plan fixed before the landmarks were read: 0.57 against 0.45, a difference that was not established.",
     },
   },
   {
@@ -69,9 +69,9 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but only 73.3% for 292 patients breathing on their own, short of the pre-set 85% target. A range rebuilt around the neural network then held 87.6% for 67 adults at rest in a fresh dataset, at under half the width.",
+      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer range, not yet in the package, held 87.6% for 67 resting adults but 79.8% for 194 ICU patients.",
     headline:
-      "In a fresh test on 67 resting adults, its 90% range held the true rate 87.6% of the time at under half the earlier width.",
+      "Its newer 90% range held the true rate 87.6% of the time for 67 resting adults, but only 79.8% for 194 ICU patients.",
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
@@ -93,9 +93,9 @@ export const work: Work[] = [
     summary:
       "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
     finding:
-      "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A separate gut-position model, trained only on exams from Germany, placed 97.7% of images correctly at two US hospitals, though 10 of 100 exams had large misses.",
+      "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A gut-position model, trained only on German exams, placed 97.7% and 97.3% of images correctly in two tests on 421 US exams; a warning caught 27 of 35 large misses.",
     headline:
-      "Trained only on exams from Germany, its gut-position model placed 97.7% of images correctly at two US hospitals.",
+      "Trained only on German exams, its gut-position model placed 97.7% of images correctly at two US hospitals; its warning caught 27 of 35 large misses.",
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
       alt: "Two paired dot charts of six examinations each. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. In the first test two lines rise, two fall and two are flat. In the locked test four rise and two are flat.",
