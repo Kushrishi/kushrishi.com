@@ -59,7 +59,7 @@ export default function Page() {
             <ul>
               <li>Six examinations with bleeding per test are too few to tell the two methods apart. In the first test the 95% interval for the difference runs from −11.5 to +9.0 percentage points; in the second the gain of 9.9 points did not reach the pre-set bar. Neither is evidence that they perform the same.</li>
               <li>A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion.</li>
-              <li>The position model failed badly in three of the twenty Galar examinations (41%, 61% and 69% of images placed correctly). In the US test its warning missed 8 of 35 large misses, and the two hospitals were also part of its development data, so some patients may overlap.</li>
+              <li>The position model failed badly in three of the twenty Galar examinations (41%, 61% and 69% of images placed correctly). In the US test its warning missed 8 of 35 large misses (95% interval for the share caught 61% to 88%, reaching below the pre-set two-thirds bar), and on German development data it caught only 8 of 15. The two hospitals were also part of its development data, so some patients may overlap.</li>
               <li>Nothing here measures whether a doctor would read faster or miss less. I have not tested the viewer with new users.</li>
               <li>This is research software, not a medical device.</li>
             </ul>
