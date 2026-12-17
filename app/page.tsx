@@ -108,9 +108,9 @@ export default function Home() {
             <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
-              <p>My training is in surveying and satellite positioning, where every coordinate comes with an error estimate. I ask the same of medical data: how sure can we be about a scan alignment, a breathing rate or a model’s choice of images?</p>
+              <p>I trained in geomatics engineering, where every coordinate comes with an error estimate. My projects ask the same of medical data: how far to trust an alignment between two scans, a breathing rate from a fingertip sensor, or a model’s choice of which images a reviewer sees first.</p>
               <h3 className="off-title">Off the clock</h3>
-              <p>Provincial-level swimmer in high school, still active, and a big Lakers fan.</p>
+              <p>I swam at the provincial level in high school, still stay active and am a big Lakers fan.</p>
             </div>
             <div>
               <ul className="plain-list" aria-label="Experience and education">
