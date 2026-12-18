@@ -78,9 +78,9 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the true rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer range, not yet in the package, held 87.6% for 67 resting adults but 79.8% for 194 ICU patients.",
+      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer range, not yet in the package, held 87.6% for 67 resting adults but 79.8% for 194 ICU patients.",
     headline:
-      "Its newer 90% range held the true rate 87.6% of the time for 67 resting adults, but only 79.8% for 194 ICU patients.",
+      "Its newer 90% range held the reference rate 87.6% of the time for 67 resting adults, but only 79.8% for 194 ICU patients.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform and Auricle.",
     compared: {
       text: "On BIDMC, its network had the lowest mean error of six published methods, as development evidence only; its hand-built estimator ranks last of five.",
@@ -89,7 +89,7 @@ export const work: Work[] = [
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
-      alt: "Dot chart of four held-out tests. The learned 90% range held the true rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 patients breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.",
+      alt: "Dot chart of four held-out tests. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 patients breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.",
       caption:
         "Share of one-minute readings whose 90% range contained the reference breathing rate, for people no model had seen: three tests on VitalDB patients, then 67 adults at rest from Auricle, a dataset new to the project, scored with the range rebuilt around the neural network. Lines are 95% intervals over people. Open circles are a fixed-width range of the same nominal level. The learned ranges were narrower (±3.2 to ±6.1 against ±5.8 to ±8.5 breaths/min on average), so they trade some coverage for precision. Every test and its targets were set before its data were opened.",
     },
@@ -109,7 +109,7 @@ export const work: Work[] = [
     finding:
       "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A gut-position model, trained only on German exams, placed 97.7% and 97.3% of images correctly in two tests on 421 US exams; a warning caught 27 of 35 large misses.",
     headline:
-      "Trained only on German exams, its gut-position model placed 97.7% of images correctly at two US hospitals; its warning caught 27 of 35 large misses.",
+      "Trained only on German exams, its gut-position model placed 97.3% of images correctly in 321 US exams; its warning caught 27 of 35 large misses.",
     data: "Public capsule videos from Galar (Germany), Rhode Island (US) and SEE-AI still images (Japan).",
     compared: {
       text: "On the same Galar test exams, its gut-position model scored above the dataset authors’ ResNet-50 on all five measures, but they split the gut into five sections and it uses three, so this is not a strict ranking. Its bleeding detector found fewer bleeding images than SEE-AI’s own detector at the same 99% specificity (58% against 88%), on a hospital it had never seen.",
@@ -161,7 +161,7 @@ export const work: Work[] = [
     finding:
       "The new code cut image preparation time by 80.1% on a public driving recording and by 58.2% on 300 skin-lesion images, over 40 randomized pairs of runs each, and the model outputs were bit-for-bit identical in every run.",
     headline:
-      "The new code cut image preparation time by 80.1% on a public driving recording, with model outputs bit-for-bit identical in every run.",
+      "The new code cut image preparation time by 80.1%, and whole-run time by 13.0%, on a public driving recording, with bit-for-bit identical model outputs.",
     code: "https://github.com/Kushrishi/navigation-replay",
     demo: { href: "https://kushrishi.github.io/navigation-replay/", label: "Open the simulator" },
     figure: {

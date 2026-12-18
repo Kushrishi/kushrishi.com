@@ -118,7 +118,7 @@ export function AcademicCV() {
 
       <section>
         <Head n={++n}>Leadership and service</Head>
-        {service.map(e => <Item key={e.title} e={e} />)}
+        {service.map(e => <Item key={e.title} e={e} inline />)}
       </section>
 
       <section>

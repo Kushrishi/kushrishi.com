@@ -37,7 +37,7 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
   const next = work[(index + 1) % work.length];
   // Every project closes its findings with the same trust section, placed
   // after "What it does not show" so the limits and the checks sit together.
-  const trust: Section = { id: "trust", title: "How far to trust this", body: <TrustSection report={trustById[id]} /> };
+  const trust: Section = { id: "trust", title: "Each result and its evidence", body: <TrustSection report={trustById[id]} /> };
   const at = sections.findIndex(s => s.id === "limits");
   const all = at < 0 ? [...sections, trust] : [...sections.slice(0, at + 1), trust, ...sections.slice(at + 1)];
   return (

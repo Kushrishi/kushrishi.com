@@ -105,7 +105,7 @@ test("project pages share one layout and link to each other", async ({ page }) =
   for (const [i, p] of projects.entries()) {
     await page.goto(p.path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
-    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "How far to trust this", "Cite"]) {
+    for (const section of ["The problem", "What I built", "What I found", "What it does not show", "Each result and its evidence", "Cite"]) {
       await expect(page.getByRole("heading", { level: 2, name: section, exact: true }), `${p.path}: ${section}`).toBeVisible();
     }
     await expect(page.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
