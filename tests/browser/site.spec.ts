@@ -276,6 +276,7 @@ test("every project reports its results in the shared trust format", async ({ pa
     expect(await cards.count(), p.path).toBeGreaterThan(0);
     for (const card of await cards.all()) {
       await expect(card.locator("h3")).not.toBeEmpty();
+      await card.locator("summary").click();
       for (const row of ["Number", "Uncertainty", "Checked on", "Does not show"]) await expect(card.getByText(row, { exact: true })).toBeVisible();
       await expect(card.getByRole("img", { name: /^Evidence level [1-5] of 5$/ })).toBeVisible();
     }
