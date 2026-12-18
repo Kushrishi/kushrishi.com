@@ -55,7 +55,7 @@ export const work: Work[] = [
       "On 29 lung CT pairs, disagreement between alignments ranked landmark error in every case, and again on abdominal, liver and DIR-Lab CT.",
     data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, and DIR-Lab lung CT.",
     compared: {
-      text: "On the same cases, it ranked landmark error far better than Ruggieri et al.’s 2026 error bars and slightly worse than Tian et al.’s 2026 small-shift ensembles.",
+      text: "On the same lung cases, it ranked landmark error better than Ruggieri et al.’s 2026 error bars (0.62 against 0.21), though theirs were better calibrated on abdomen and liver. Tian et al.’s 2026 small-shift ensembles ranked it slightly better (0.70 against 0.66).",
       href: "https://github.com/Kushrishi/truemargin/blob/main/docs/open_lung_equivariance_result.md",
     },
     code: "https://github.com/Kushrishi/truemargin",
@@ -112,7 +112,7 @@ export const work: Work[] = [
       "Trained only on German exams, its gut-position model placed 97.7% of images correctly at two US hospitals; its warning caught 27 of 35 large misses.",
     data: "Public capsule videos from Galar (Germany), Rhode Island (US) and SEE-AI still images (Japan).",
     compared: {
-      text: "On the same Galar test exams, its gut-position model scored above the dataset authors’ ResNet-50 on all five measures. Its bleeding detector found fewer bleeding images than SEE-AI’s own detector at the same 99% specificity (58% against 88%), on a hospital it had never seen.",
+      text: "On the same Galar test exams, its gut-position model scored above the dataset authors’ ResNet-50 on all five measures, but they split the gut into five sections and it uses three, so this is not a strict ranking. Its bleeding detector found fewer bleeding images than SEE-AI’s own detector at the same 99% specificity (58% against 88%), on a hospital it had never seen.",
       href: "https://github.com/Kushrishi/capsule-review-public/blob/main/docs/RESULTS.md#how-this-compares-with-published-work",
     },
     code: "https://github.com/Kushrishi/capsule-review-public",
