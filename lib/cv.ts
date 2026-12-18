@@ -30,8 +30,8 @@ export const researchExperience: Entry[] = [
     org: "University of Calgary, Professor Derek Lichti’s group",
     date: "Dec 2025 – Apr 2026",
     points: [
-      "Collected smartphone, LiDAR and photogrammetric scans for PhD student Abdelrahman Abdelghany’s 3D-scanning study.",
-      "Aligned the point clouds in CloudCompare, calculated accuracy measures and documented each processing step.",
+      "Collected scan data for PhD student Abdelrahman Abdelghany’s smartphone 3D-scanning study.",
+      "Aligned and processed the point clouds in CloudCompare and documented each step.",
     ],
   },
   {
