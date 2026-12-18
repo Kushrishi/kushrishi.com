@@ -132,7 +132,7 @@ export const manuscripts: { title: string; status: string; project: WorkId }[] =
     project: "truemargin",
   },
   {
-    title: "How far to trust a pulse-oximeter breathing rate: learned 90% ranges in five pre-set tests",
+    title: "How far to trust a pulse-oximeter breathing rate: testing learned 90% ranges in five pre-set tests",
     status: "Draft for CMBEC49 (2027), not submitted",
     project: "breathlens",
   },
