@@ -81,7 +81,7 @@ export const languages = "English (native), Punjabi (professional working), Fren
 export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed a study of whether agreement among image registrations predicts their error, with each protocol fixed in advance.",
-    "Showed disagreement ranked landmark error in all 29 lung CT pairs, trailing a round-trip check with elastix (0.61 vs 0.67) but leading with uniGradICON (0.66 vs 0.51).",
+    "Disagreement ranked landmark error in all 29 lung CT pairs; no difference shown vs a round-trip check (0.61 vs 0.67, elastix).",
     "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), out-ranking one 2026 method and trailing another.",
   ],
   breathlens: [
@@ -92,7 +92,7 @@ export const bullets: Record<WorkId, string[]> = {
   capsule: [
     "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right in 321 US exams.",
     "Added a warning that caught 27 of 35 large misses in a second US test, then released the model for research use.",
-    "Ran two locked tests: model-picked images reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%.",
+    "Two locked tests: model picks reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%; no gain shown.",
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",

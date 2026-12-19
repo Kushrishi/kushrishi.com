@@ -56,7 +56,8 @@ export default function Page() {
           title: "What it does not show",
           body: (
             <ul>
-              <li>One machine, one compiler, one recording. Timing on Apple silicon is untested.</li>
+              <li>Real driving frames were timed on one machine, with one compiler and one recording. On Apple silicon and other processors only the open workload was rerun.</li>
+              <li>A retest of the timing rule on a second, steadier host failed: it called identical builds different 5 times in 40, against 2 allowed, and so did every other method tried there (<a href={`${repo}/blob/main/native/SPEED_CLAIM_RETEST.md`}>retest</a>).</li>
               <li>The whole-run gain depends on how much of the run is image preparation, so it will differ between machines.</li>
               <li>The 8-bit check compares two models with each other, not with ground truth, and uses an image classifier rather than a driving model.</li>
               <li>The simulator is for learning, not evidence of real-vehicle performance.</li>

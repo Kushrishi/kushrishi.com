@@ -151,7 +151,7 @@ export function MeasurementField() {
           </svg>
           <div className="field-readout" aria-live="off">
             <span>{e.n} alignments{own ? `, ${own} yours` : ""}</span>
-            <span>Typical miss {miss.toFixed(1)} mm</span>
+            <span>Typical spread {miss.toFixed(1)} mm</span>
             <span>95% land inside the ring</span>
           </div>
         </div>
