@@ -58,6 +58,8 @@ export function ClaimCard({ claim }: { claim: Claim }) {
         <p className={styles.value}>{valueText(claim)}</p>
         <Strip claim={claim} />
       </div>
+      <details className={styles.more}>
+        <summary>Number, uncertainty and what it was checked on</summary>
       <dl className={styles.rows}>
         <div><dt>Number</dt><dd>{claim.measure}</dd></div>
         <div><dt>Uncertainty</dt><dd>{r
@@ -66,6 +68,7 @@ export function ClaimCard({ claim }: { claim: Claim }) {
         <div><dt>Checked on</dt><dd><Ladder level={claim.evidence.level} /> Level {level.n}, {level.name.toLowerCase()}: {claim.evidence.data}. {claim.evidence.planFixedFirst ? "Plan fixed before the result was seen." : "Plan not fixed in advance."}</dd></div>
         <div><dt>Does not show</dt><dd>{claim.limits.map(l => (l.endsWith(".") ? l : `${l}.`)).join(" ")}</dd></div>
       </dl>
+      </details>
       <p className={styles.source}><a href={claim.details}>Details</a></p>
     </article>
   );

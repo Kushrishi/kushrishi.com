@@ -30,7 +30,8 @@ export const researchExperience: Entry[] = [
     org: "University of Calgary, Professor Derek Lichti’s group",
     date: "Dec 2025 – Apr 2026",
     points: [
-      "Collected scan data, processed LiDAR and photogrammetric point clouds in CloudCompare and calculated accuracy measures for a PhD study of smartphone 3D scanning for heritage documentation.",
+      "Collected scan data for PhD student Abdelrahman Abdelghany’s smartphone 3D-scanning study.",
+      "Aligned and processed the point clouds in CloudCompare and documented each step.",
     ],
   },
   {
@@ -79,27 +80,27 @@ export const languages = "English (native), Punjabi (professional working), Fren
  */
 export const bullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Designed a study of whether agreement among image registrations predicts their error, fixing each protocol before computing landmark error.",
+    "Designed a study of whether agreement among image registrations predicts their error, with each protocol fixed in advance.",
     "Showed disagreement ranked landmark error in all 29 lung CT pairs, trailing a round-trip check with elastix (0.61 vs 0.67) but leading with uniGradICON (0.66 vs 0.51).",
     "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), out-ranking one 2026 method and trailing another.",
   ],
   breathlens: [
-    "Built a breathing-rate estimator for fingertip pulse recordings with a neural network, a learned 90% range and an offline viewer.",
-    "Tested a newer 90% range on 67 resting adults: it held the true rate 87.6% of the time, but only 79.8% for 194 ICU patients.",
+    "Built a breathing-rate estimator for fingertip pulse recordings with a neural network and a learned 90% range.",
+    "A newer 90% range held the reference rate 87.6% of the time for 67 resting adults, but 79.8% for 194 ICU patients.",
     "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 patients breathing on their own.",
   ],
   capsule: [
-    "Built a capsule endoscopy viewer and a gut-position model that, trained only on German exams, placed 97.7% of images correctly at two US hospitals.",
+    "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right in 321 US exams.",
     "Added a warning that caught 27 of 35 large misses in a second US test, then released the model for research use.",
-    "Ran two locked tests of model-picked images: 49.4% and 77.2% of bleeding runs against 50.6% and 67.3% for even spacing, short of the pre-set bar.",
+    "Ran two locked tests: model-picked images reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%.",
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
-    "Showed that Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points.",
+    "Showed Gemini 1.5 Flash’s update changed 226 of 1,000 medical exam answers (88 newly wrong) as accuracy moved 1.2 points.",
   ],
   navigation: [
     "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
-    "Cut preparation time by 80.1% on a public driving recording and 58.2% on 300 skin-lesion images (40 run pairs each).",
+    "Cut preparation time by 80.1% (whole runs by 13.0%) on a driving recording, and by 58.2% on 300 skin-lesion images.",
   ],
 };
 
@@ -111,30 +112,35 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
-    "Tested a newer 90% range: it held the true rate 87.6% of the time for 67 resting adults, 79.8% for 194 ICU patients.",
+    "Tested a newer 90% range: it held the reference rate 87.6% of the time for 67 resting adults, 79.8% for 194 ICU patients.",
   ],
   capsule: [
-    "Built a capsule viewer and a gut-position model: 97.7% of images placed correctly at two US hospitals; its warning caught 27 of 35 large misses.",
+    "Built a capsule viewer and a gut-position model: 97.3% of images placed correctly in 321 US exams; its warning caught 27 of 35 large misses.",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
     "Showed Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points.",
   ],
   navigation: [
-    "Rewrote image preparation in C++, cutting time by 80.1% on a driving recording with bit-identical model outputs.",
+    "Rewrote image preparation in C++, cutting its time by 80.1% (whole runs by 13.0%) with bit-identical model outputs.",
   ],
 };
 
 export const manuscripts: { title: string; status: string; project: WorkId }[] = [
   {
-    title: "How far to trust a lung CT registration: ensemble spread against real landmark error on open data",
-    status: "In preparation",
+    title: "Where is a registration wrong? Pre-registered tests of ensemble disagreement against real landmark error",
+    status: "Draft for MIUA 2027, not submitted",
     project: "truemargin",
   },
   {
-    title: "How far to trust a pulse-oximeter breathing rate: learned 90% ranges tested on unseen surgical patients",
-    status: "In preparation",
+    title: "How far to trust a pulse-oximeter breathing rate: testing learned 90% ranges on five held-out sets",
+    status: "Draft for CMBEC49 (2027), not submitted",
     project: "breathlens",
+  },
+  {
+    title: "Knowing when a capsule endoscopy position model is wrong: a pre-registered test of an examination-level warning",
+    status: "Draft for MIDL 2027, not submitted",
+    project: "capsule",
   },
 ];
 

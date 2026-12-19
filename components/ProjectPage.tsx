@@ -37,7 +37,7 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
   const next = work[(index + 1) % work.length];
   // Every project closes its findings with the same trust section, placed
   // after "What it does not show" so the limits and the checks sit together.
-  const trust: Section = { id: "trust", title: "How far to trust this", body: <TrustSection report={trustById[id]} /> };
+  const trust: Section = { id: "trust", title: "Each result and its evidence", body: <TrustSection report={trustById[id]} /> };
   const at = sections.findIndex(s => s.id === "limits");
   const all = at < 0 ? [...sections, trust] : [...sections.slice(0, at + 1), trust, ...sections.slice(at + 1)];
   return (
@@ -54,6 +54,9 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
             <div><dt>Status</dt><dd>{p.status}</dd></div>
             <div><dt>Started</dt><dd>{p.started}</dd></div>
             <div><dt>Built with</dt><dd>{languages.join(", ")}</dd></div>
+            {p.data && <div><dt>Data</dt><dd>{p.data}</dd></div>}
+            {p.compared && <div><dt>Compared with</dt><dd>{p.compared.text} <a href={p.compared.href}>Comparison</a></dd></div>}
+            {p.group === "medicine" && <div><dt>Use</dt><dd>Research only, not for clinical use.</dd></div>}
             <div><dt>Links</dt><dd className="links">
               <a href={p.code}>Code</a>
               {p.demo && <a href={p.demo.href}>{p.demo.label}</a>}

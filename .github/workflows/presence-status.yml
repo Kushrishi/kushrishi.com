@@ -1,0 +1,69 @@
+name: Presence status
+# Daily read-only status of the seven public repositories, written to
+# status.json and status.md on the `status` branch. Threads read that file
+# instead of sweeping by hand. It covers open PRs and their checks, CI on
+# main, PR merges per Montreal day (rule: one per repo), trust/check.py in
+# each project, scripts/presence/check_public.py (wording, lengths, live
+# pages, CV PDFs), stale images, CV page counts and fonts, the weekly link
+# check and the CMBEC49 call. Mac jobs add their own results as mac/*.json
+# on the same branch. Nothing here merges, approves, labels or comments.
+on:
+  schedule:
+    - cron: "37 10 * * *" # 5:37 AM Montreal (winter), before the 7:13 AM run
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  checks: read
+  pull-requests: read
+concurrency:
+  group: presence-status
+  cancel-in-progress: false
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: repos/kushrishi.com
+      - name: Other public repositories (full history for the image check)
+        run: |
+          for r in Kushrishi truemargin breathlens capsule-review-public prediction-diff navigation-replay; do
+            for i in 1 2 3; do
+              git clone --quiet --filter=blob:none "https://github.com/Kushrishi/$r" "repos/$r" && break
+              rm -rf "repos/$r"; sleep $((i * 10))
+            done
+          done
+          git -C repos/kushrishi.com fetch --quiet --unshallow || true
+      - name: Tools
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Previous status (keeps the Mac results)
+        run: git clone --quiet --depth 1 --branch status "https://github.com/${{ github.repository }}" prev || mkdir prev
+      - name: Status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 repos/kushrishi.com/scripts/presence/status.py repos out prev
+      - name: Publish to the status branch
+        run: |
+          cd prev
+          if [ ! -d .git ]; then git init --quiet -b status; git remote add origin "https://github.com/${{ github.repository }}"; fi
+          cp ../out/status.json ../out/status.md .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json status.md
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Status $(date -u +%FT%RZ)"
+          for i in 1 2 3; do
+            git -c http.extraheader="AUTHORIZATION: bearer ${{ github.token }}" push --quiet origin HEAD:status && exit 0
+            git -c http.extraheader="AUTHORIZATION: bearer ${{ github.token }}" pull --quiet --rebase origin status || true
+            sleep $((i * 10))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: presence-status
+          path: out/
+          retention-days: 7

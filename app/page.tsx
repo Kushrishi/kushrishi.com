@@ -7,6 +7,7 @@ import { MeasurementField } from "@/components/MeasurementField";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
 import { work, groups, workIn } from "@/lib/work";
 import { EMAIL, profiles } from "@/lib/site";
+import { manuscripts } from "@/lib/cv";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
@@ -17,7 +18,7 @@ const recent = [
 
 const background = [
   { when: "Jun 2026 – present", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
-  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Data collection, point-cloud processing and accuracy measures for a PhD study of smartphone 3D scanning, in Professor Derek Lichti’s group." },
+  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Data collection, point-cloud alignment and processing, and documentation for a PhD study of smartphone 3D scanning, in Professor Derek Lichti’s group. TrueMargin asks the same question of CT scans: how far off is an alignment?" },
   { when: "Jun 2026", what: "BSc Geomatics Engineering, with distinction", detail: "University of Calgary. Coursework in digital imaging, estimation and statistical testing, and data analysis." },
   { when: "May 2024 – Aug 2024", what: "Survey Technician, McElhanney, Edmonton", detail: "GNSS, total station and levelling work for the Valley Line West LRT extension." },
 ];
@@ -88,6 +89,18 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <div className="section-head sub-head"><h3 className="sub-title">Papers in progress</h3><Link href="/cv">CV</Link></div>
+            <ul className="plain-list">
+              {manuscripts.map(m => (
+                <li key={m.title}>
+                  <span className="when">Draft</span>
+                  <div>
+                    <h4><Link href={work.find(w => w.id === m.project)!.href}>{m.title}</Link></h4>
+                    <p>{m.status}. Not peer reviewed.</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
             <div className="section-head sub-head"><h3 className="sub-title">Notes</h3><Link href="/notes">All notes</Link></div>
             <ul className="plain-list">
               {notesByDate.slice(0, 3).map(note => (
@@ -108,7 +121,7 @@ export default function Home() {
             <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
-              <p>I trained in geomatics engineering, where every coordinate comes with an error estimate. My projects ask the same of medical data: how far to trust an alignment between two scans, a breathing rate from a fingertip sensor, or a model’s choice of which images a reviewer sees first.</p>
+              <p>I trained in geomatics engineering, where measurements are reported with an error estimate. My projects ask the same of medical data: how much to rely on an alignment between two scans, a breathing rate from a fingertip sensor, or a model’s choice of which images a reviewer sees first.</p>
               <h3 className="off-title">Off the clock</h3>
               <p>I swam at the provincial level in high school, still stay active and am a big Lakers fan.</p>
             </div>

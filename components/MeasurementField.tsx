@@ -10,8 +10,8 @@ import ct from "@/data/figures/hero-ct.json";
 // an enlarged view of a point where a lung vessel branches, marked in the
 // dataset. Each dot is where one alignment of two scans of these lungs puts
 // that branch. The ring is the region expected to hold 95% of the dots (a
-// prediction ellipse, lib/error-ellipse.ts), so it is the answer to "how far
-// can one alignment be off here?". Alignments are simulated: they scatter more
+// prediction ellipse, lib/error-ellipse.ts): how much simulated alignments
+// vary here, not a calibrated bound on the true error. Alignments are simulated: they scatter more
 // along the vessel than across it, because a tube looks the same as you slide
 // along it. Tap to add one and watch the ring respond. Images come from
 // scripts/figures/hero_ct.py.
@@ -158,7 +158,7 @@ export function MeasurementField() {
       </div>
       <figcaption id="field-caption" className="field-caption">
         <div>
-          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them: how far one alignment can be off. Tap to add your own.</p>
+          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them. It shows how much simulated alignments vary, not a calibrated bound on the true error; whether that spread tracks real error is what TrueMargin tests. Tap to add your own.</p>
           <p className="field-credit">Alignments are simulated. Scan: <a href="https://doi.org/10.5281/zenodo.8200423">Lung-DIR-QA</a> case 20 (Criscuolo et al., 2024, CC BY 4.0), originally from <a href="https://doi.org/10.7937/K9/TCIA.2016.JGNIHEP5">TCGA-LUAD</a> (The Cancer Imaging Archive, CC BY 3.0), shown in a lung window. The enlarged view is the brightest voxel through a {ct.zoom.slabMm} mm slab, smoothly resampled.</p>
         </div>
         {!reduced && (
