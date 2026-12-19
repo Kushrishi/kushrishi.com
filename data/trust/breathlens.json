@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "b9b4839358773c2c0511cd52c583e8c61cb5ed07",
+  "commit": "ae9f13587e5204332d33938a134808eb68eb3624",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "BreathLens",
  "nextCheck": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
- "report": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/trust/README.md",
+ "report": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/benchmark.md"
   },
   {
    "id": "device-figures",
@@ -86,7 +86,7 @@
     "35 recordings; more would narrow the interval",
     "A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -123,7 +123,7 @@
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test",
     "The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -160,7 +160,7 @@
     "35 recordings cannot rule out a difference of up to about 1 breath per minute",
     "Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -199,7 +199,7 @@
     "Does not hold on simulated phone-camera signals (81% and 72%)",
     "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "neural-error",
@@ -237,7 +237,7 @@
     "Smaller gain for patients breathing on their own (1.65 against 2.76)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "range-spontaneous",
@@ -275,7 +275,7 @@
     "Not refitted on these patients",
     "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "range-v3-fresh",
@@ -314,7 +314,7 @@
     "Interim test; the planned main test is MIMIC-III-Ext-PPG",
     "Does not hold in atrial fibrillation (see range-af)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "neural-spontaneous",
@@ -351,7 +351,7 @@
     "Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states",
     "Patients in hospital, not awake people at home"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "range-af",
@@ -389,7 +389,7 @@
     "Reference counted automatically from impedance breathing",
     "14 and 12 patients; wide intervals"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "bidmc-network-rank",
@@ -415,7 +415,7 @@
     "The published networks kept only windows with a quality index of 0.9 or more; this run kept all",
     "Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/benchmark.md"
   },
   {
    "id": "range-icu",
@@ -453,7 +453,7 @@
     "Ventilation not recorded; spontaneous-breathing range used",
     "10 minutes per person"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   },
   {
    "id": "network-icu",
@@ -491,7 +491,161 @@
     "Reference counted automatically from impedance breathing",
     "No published result on these sets to rank against"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/b9b4839358773c2c0511cd52c583e8c61cb5ed07/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
+  },
+  {
+   "id": "network-wesad-rank",
+   "question": "How does the network rank on wrist PPG against published networks?",
+   "status": "shown",
+   "answer": "5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).",
+   "measure": "mean over people of per-person mean absolute error, network",
+   "unit": "breaths/min",
+   "value": {
+    "value": 2.88,
+    "text": "2.88"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "percentile bootstrap over people, 4,000 draws",
+    "low": {
+     "value": 2.52,
+     "text": "2.52"
+    },
+    "high": {
+     "value": 3.35,
+     "text": "3.35"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Every comparator was trained on WESAD; BreathLens never saw wrist PPG",
+    "Same data and metric, not the same windows or reference",
+    "15 young adults in one lab, mostly seated"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
+  },
+  {
+   "id": "range-wrist",
+   "question": "Does the range hold on wrist PPG from a wearable?",
+   "status": "shown",
+   "answer": "Yes, but wide. Range v3 contained the reference 91.8% of the time for 15 WESAD people, above the pre-set 85%, at a mean half-width of 9.9 breaths/min.",
+   "measure": "share of one-minute windows whose range v3 90% range contained the belt-counted rate",
+   "unit": "%",
+   "value": {
+    "value": 91.8,
+    "text": "91.8"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "percentile bootstrap over people, 4,000 draws",
+    "low": {
+     "value": 86.5,
+     "text": "86.5"
+    },
+    "high": {
+     "value": 95.9,
+     "text": "95.9"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Mean half-width 9.9 breaths/min, too wide to act on",
+    "Reference counted automatically from a chest belt",
+    "15 young adults in one lab",
+    "Parked as a limit: both open wrist sets are spent; no further wrist range version"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
+  },
+  {
+   "id": "range-wrist-dalia",
+   "question": "Does a narrower wrist range, built on WESAD, hold on new wrist data?",
+   "status": "not shown",
+   "answer": "No. On 15 PPG-DaLiA people in daily life it contained the reference 59.9% of the time, far below the pre-set 85%. Range v3 held (85.9%) but at ±12.7 breaths/min.",
+   "measure": "share of one-minute windows whose 90% wrist range contained the belt-counted rate, all windows",
+   "unit": "%",
+   "value": {
+    "value": 59.9,
+    "text": "59.9"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "percentile bootstrap over people, 4,000 draws",
+    "low": {
+     "value": 54.0,
+     "text": "54.0"
+    },
+    "high": {
+     "value": 65.2,
+     "text": "65.2"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "PPG-DaLiA (CC BY 4.0): 15 adults, about 2.5 hours of daily life each, wrist PPG (Empatica E4), chest respiration belt",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Built on 15 mostly seated WESAD people only",
+    "Seated minutes alone reached 80.7%, still under target",
+    "Reference counted automatically from a chest belt",
+    "Parked as a limit: both open wrist sets are spent; no further wrist range version"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
+  },
+  {
+   "id": "network-dalia-rank",
+   "question": "How does the network rank on daily-life wrist PPG against published networks?",
+   "status": "shown",
+   "answer": "7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).",
+   "measure": "mean over people of per-person mean absolute error, network, all windows",
+   "unit": "breaths/min",
+   "value": {
+    "value": 5.78,
+    "text": "5.78"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "percentile bootstrap over people, 4,000 draws",
+    "low": {
+     "value": 4.83,
+     "text": "4.83"
+    },
+    "high": {
+     "value": 7.01,
+     "text": "7.01"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 4,
+    "data": "PPG-DaLiA (CC BY 4.0): 15 adults, wrist PPG (Empatica E4), chest respiration belt",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Every comparator was trained on PPG-DaLiA; BreathLens never saw it",
+    "Same data and metric, not the same windows (60 s against 32 s) or reference",
+    "Seated minutes alone: 3.16, not a published task"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/ae9f13587e5204332d33938a134808eb68eb3624/docs/learned.md"
   }
  ]
 }
