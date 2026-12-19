@@ -57,7 +57,7 @@ export const experience: Entry[] = [
     org: "McElhanney, Edmonton",
     date: "May 2024 – Aug 2024",
     points: [
-      "Collected control, layout and as-built measurements for the Valley Line West LRT extension with GNSS receivers, total stations and digital levels.",
+      "Collected control, layout and as-built measurements on the Valley Line West LRT with GNSS, total stations and digital levels.",
     ],
   },
 ];
@@ -96,7 +96,7 @@ export const bullets: Record<WorkId, string[]> = {
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
-    "Showed Gemini 1.5 Flash’s update changed 226 of 1,000 medical exam answers (88 newly wrong) as accuracy moved 1.2 points.",
+    "Two saved Gemini 1.5 Flash snapshots: 226 of 1,000 exam answers changed, 88 newly wrong, accuracy 1.2 points lower.",
   ],
   navigation: [
     "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
@@ -119,7 +119,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
-    "Showed Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points.",
+    "Two saved Gemini 1.5 Flash snapshots: 226 of 1,000 exam answers changed, 88 newly wrong, accuracy 1.2 points lower.",
   ],
   navigation: [
     "Rewrote image preparation in C++, cutting its time by 80.1% (whole runs by 13.0%) with bit-identical model outputs.",
