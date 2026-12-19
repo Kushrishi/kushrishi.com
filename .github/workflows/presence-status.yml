@@ -38,7 +38,10 @@ jobs:
           done
           git -C repos/kushrishi.com fetch --quiet --unshallow || true
       - name: Tools
-        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          # prediction-diff's trust report reruns one of its own commands
+          pip install --quiet ./repos/prediction-diff
       - name: Previous status (keeps the Mac results)
         run: git clone --quiet --depth 1 --branch status "https://github.com/${{ github.repository }}" prev || mkdir prev
       - name: Status
@@ -46,9 +49,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 repos/kushrishi.com/scripts/presence/status.py repos out prev
       - name: Publish to the status branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd prev
-          if [ ! -d .git ]; then git init --quiet -b status; git remote add origin "https://github.com/${{ github.repository }}"; fi
+          if [ ! -d .git ]; then git init --quiet -b status; git remote add origin x; fi
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           cp ../out/status.json ../out/status.md .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -56,8 +62,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit --quiet -m "Status $(date -u +%FT%RZ)"
           for i in 1 2 3; do
-            git -c http.extraheader="AUTHORIZATION: bearer ${{ github.token }}" push --quiet origin HEAD:status && exit 0
-            git -c http.extraheader="AUTHORIZATION: bearer ${{ github.token }}" pull --quiet --rebase origin status || true
+            git push --quiet origin HEAD:status && exit 0
+            git pull --quiet --rebase origin status || true
             sleep $((i * 10))
           done
           exit 1

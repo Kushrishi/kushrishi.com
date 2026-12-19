@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/capsule-review-public",
-  "commit": "07b14142c63f95f7c66b2f9198aa050f556dc1e4",
+  "commit": "917e9362bac379596c37024a6b82729516230977",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Capsule Review",
  "nextCheck": "A reader study with clinicians, and a test of the review method on complete examinations from another hospital.",
- "report": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/trust/README.md",
+ "report": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/trust/README.md",
  "claims": [
   {
    "id": "stronger-detector",
@@ -48,7 +48,7 @@
     "Examination IDs are not verified as distinct patients",
     "Only six examinations had blood labels, and with two ties 0.0625 is the smallest p the test could give"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
   },
   {
    "id": "outside-detector",
@@ -86,7 +86,7 @@
     "It does not test the review method",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
   },
   {
    "id": "outside-position",
@@ -125,7 +125,7 @@
     "No lesions are labelled, so it says nothing about finding disease or bleeding",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
   },
   {
    "id": "position-warning",
@@ -164,7 +164,7 @@
     "An examination without a warning was still badly wrong 3.6% of the time",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
   },
   {
    "id": "gut-position",
@@ -202,7 +202,7 @@
     "The worst examination reached only 41% agreement",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/GUT_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GUT_POSITION_RESULTS.md"
   },
   {
    "id": "primary-comparison",
@@ -241,7 +241,7 @@
     "Examination IDs are not verified as distinct patients",
     "Examinations 11 to 20 have now been inspected and are no longer an untouched test set"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   },
   {
    "id": "top-scores",
@@ -264,7 +264,7 @@
    "limits": [
     "Counts runs pooled across examinations, so long examinations weigh more"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/07b14142c63f95f7c66b2f9198aa050f556dc1e4/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   }
  ]
 }
