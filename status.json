@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-19T12:19:41+00:00",
+ "generated": "2026-12-20T12:14:57+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "728e7a1",
-    "date": "2026-12-19T12:14:11Z",
-    "message": "Project pages: data, comparison and use rows; trust cards open on demand; daily status workflow (#175)",
+    "sha": "ee9e192",
+    "date": "2026-12-20T12:14:17Z",
+    "message": "Status workflow fix, Prediction Diff gate ranks, trust data sync (#176)",
     "checks": {
-     "state": "failure",
-     "failed": [
-      "status"
-     ],
+     "state": "pending",
+     "failed": [],
      "pending": [
+      "lighthouse",
+      "status",
       "validate"
      ],
      "count": 3
@@ -19,11 +19,11 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-20": [
+     176
+    ],
     "2026-12-19": [
      175
-    ],
-    "2026-12-18": [
-     174
     ]
    }
   },
@@ -40,22 +40,18 @@
     }
    },
    "open_prs": [],
-   "merged_by_montreal_day": {
-    "2026-12-18": [
-     54
-    ]
-   }
+   "merged_by_montreal_day": {}
   },
   "truemargin": {
    "main": {
-    "sha": "ce7b9b5",
-    "date": "2026-12-18T06:25:07Z",
-    "message": "Round-trip check: describe it exactly (#185)",
+    "sha": "31b5799",
+    "date": "2026-12-19T12:36:43Z",
+    "message": "Size-matched test against Tian, Lung250M-4B loader and spacing fixes, review budget (#186)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 2
+     "count": 4
     }
    },
    "open_prs": [
@@ -66,7 +62,7 @@
      "draft": false,
      "branch": "claude/project-thread-9qetli",
      "author": "Kushrishi",
-     "updated": "2026-12-19T07:08:18Z",
+     "updated": "2026-12-20T03:11:48Z",
      "checks": {
       "state": "success",
       "failed": [],
@@ -90,23 +86,6 @@
      }
     },
     {
-     "number": 186,
-     "title": "Report the size-matched result, fix the Lung250M-4B loader check scope, record the duplicate tuning",
-     "url": "https://github.com/Kushrishi/truemargin/pull/186",
-     "draft": false,
-     "branch": "breathhold-tuning",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T17:22:51Z",
-     "checks": {
-      "state": "failure",
-      "failed": [
-       "integration (macos-15)"
-      ],
-      "pending": [],
-      "count": 5
-     }
-    },
-    {
      "number": 181,
      "title": "Bump the weekly group with 3 updates",
      "url": "https://github.com/Kushrishi/truemargin/pull/181",
@@ -123,48 +102,32 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-18": [
-     185,
-     184
+    "2026-12-19": [
+     186
     ]
    }
   },
   "breathlens": {
    "main": {
-    "sha": "c7cfc13",
-    "date": "2026-12-18T06:33:36Z",
-    "message": "Shorter README opening (#63)",
+    "sha": "ae9f135",
+    "date": "2026-12-19T12:37:17Z",
+    "message": "Range v5 dropped; freeze range v6 and its MIMIC-IV fresh test; wrist-PPG tests (WESAD, PPG-DaLiA) (#66)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 9
+     "count": 10
     }
    },
    "open_prs": [
     {
      "number": 65,
-     "title": "Wrist range: PPG-DaLiA result, movement-aware range and wrist net (gates not met)",
+     "title": "MIMIC-IV v6 result on the full cohort, Ext-PPG overlap amendment, wrist range gates (not met)",
      "url": "https://github.com/Kushrishi/breathlens/pull/65",
      "draft": false,
      "branch": "claude/project-thread-vgi0r5",
      "author": "Kushrishi",
-     "updated": "2026-12-19T08:38:06Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 17
-     }
-    },
-    {
-     "number": 64,
-     "title": "Range v5: built, checked on seen data, dropped",
-     "url": "https://github.com/Kushrishi/breathlens/pull/64",
-     "draft": false,
-     "branch": "range-v5",
-     "author": "Kushrishi",
-     "updated": "2026-12-17T11:49:59Z",
+     "updated": "2026-12-20T04:10:54Z",
      "checks": {
       "state": "success",
       "failed": [],
@@ -189,24 +152,48 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-18": [
-     63
+    "2026-12-19": [
+     66
     ]
    }
   },
   "capsule-review-public": {
    "main": {
-    "sha": "917e936",
-    "date": "2026-12-18T06:46:04Z",
-    "message": "Shorter README opening (#178)",
+    "sha": "b17183f",
+    "date": "2026-12-19T16:58:31Z",
+    "message": "Report the baseline comparison and the rank against published Rhode Island models (#181)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 10
+     "count": 18
     }
    },
    "open_prs": [
+    {
+     "number": 182,
+     "title": "Trust report: plainer status labels and evidence levels; research-only line",
+     "url": "https://github.com/Kushrishi/capsule-review-public/pull/182",
+     "draft": false,
+     "branch": "claude/trust-format",
+     "author": "Kushrishi",
+     "updated": "2026-12-20T12:14:36Z",
+     "checks": {
+      "state": "pending",
+      "failed": [],
+      "pending": [
+       "analyze (javascript-typescript)",
+       "analyze (python)",
+       "core (3.11)",
+       "core (3.12)",
+       "core (3.13)",
+       "lint",
+       "local-model",
+       "project-transfers-windows"
+      ],
+      "count": 18
+     }
+    },
     {
      "number": 177,
      "title": "Bump the \"weekly\" group with 1 update across multiple ecosystems",
@@ -226,24 +213,39 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-18": [
-     178
+    "2026-12-19": [
+     181
     ]
    }
   },
   "prediction-diff": {
    "main": {
-    "sha": "69b2aea",
-    "date": "2026-12-18T06:46:07Z",
-    "message": "How I work: drop the claim that commits show where AI helped (#168)",
+    "sha": "1c502b0",
+    "date": "2026-12-19T12:50:22Z",
+    "message": "Release gates on real HELM updates; test each limit at its stated level (#171)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 6
+     "count": 7
     }
    },
    "open_prs": [
+    {
+     "number": 172,
+     "title": "Trust report format and one required CI check",
+     "url": "https://github.com/Kushrishi/prediction-diff/pull/172",
+     "draft": false,
+     "branch": "claude/trust-format",
+     "author": "Kushrishi",
+     "updated": "2026-12-20T03:15:38Z",
+     "checks": {
+      "state": "success",
+      "failed": [],
+      "pending": [],
+      "count": 8
+     }
+    },
     {
      "number": 170,
      "title": "Add prediction-diff demo, a tested user guide and a release check on pull requests",
@@ -291,25 +293,43 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-18": [
-     168,
-     167
+    "2026-12-19": [
+     171
     ]
    }
   },
   "navigation-replay": {
    "main": {
-    "sha": "977a5d1",
-    "date": "2026-12-18T06:33:39Z",
-    "message": "How I work: drop the claim that commits show where AI helped (#106)",
+    "sha": "cc4cdcd",
+    "date": "2026-12-19T12:45:39Z",
+    "message": "Retest speed claims with a signed-rank interval (fix fails) (#107)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 4
+     "count": 8
     }
    },
    "open_prs": [
+    {
+     "number": 109,
+     "title": "Trust report: plainer status labels and evidence levels",
+     "url": "https://github.com/Kushrishi/navigation-replay/pull/109",
+     "draft": false,
+     "branch": "claude/trust-format",
+     "author": "Kushrishi",
+     "updated": "2026-12-20T12:14:38Z",
+     "checks": {
+      "state": "pending",
+      "failed": [],
+      "pending": [
+       "Analyze (javascript-typescript)",
+       "Analyze (python)",
+       "Test and build"
+      ],
+      "count": 4
+     }
+    },
     {
      "number": 108,
      "title": "Native: one-command first run and a tested worked example",
@@ -318,21 +338,6 @@
      "branch": "claude/project-thread-he9diy",
      "author": "Kushrishi",
      "updated": "2026-12-18T22:31:12Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 11
-     }
-    },
-    {
-     "number": 107,
-     "title": "Retest speed claims with a signed-rank interval (fix fails)",
-     "url": "https://github.com/Kushrishi/navigation-replay/pull/107",
-     "draft": false,
-     "branch": "speed-claim-retest",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T13:44:14Z",
      "checks": {
       "state": "success",
       "failed": [],
@@ -357,8 +362,8 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-18": [
-     106
+    "2026-12-19": [
+     107
     ]
    }
   }
@@ -367,19 +372,19 @@
   "truemargin": {
    "ok": true,
    "output": [
-    "trust report: 15 results checked against their sources"
+    "trust report: 16 results checked against their sources"
    ]
   },
   "breathlens": {
    "ok": true,
    "output": [
-    "trust report: 13 results checked against their sources"
+    "trust report: 17 results checked against their sources"
    ]
   },
   "capsule-review-public": {
    "ok": true,
    "output": [
-    "trust report: 7 results checked against their sources"
+    "trust report: 8 results checked against their sources"
    ]
   },
   "prediction-diff": {
@@ -391,7 +396,7 @@
   "navigation-replay": {
    "ok": true,
    "output": [
-    "trust report: 11 results checked against their sources"
+    "trust report: 12 results checked against their sources"
    ]
   }
  },
@@ -428,37 +433,36 @@
  "links": {
   "workflow": "Outside links (weekly)",
   "conclusion": "failure",
-  "date": "2026-12-15T06:55:07Z",
-  "url": "https://github.com/Kushrishi/kushrishi.com/actions/runs/49483334170"
+  "date": "2026-12-19T12:28:46Z",
+  "url": "https://github.com/Kushrishi/kushrishi.com/actions/runs/50487417559"
  },
  "cmbec49": {
-  "cmbec49_links": [],
+  "cmbec49_links": [
+   "/news-events/cmbec-conference/cmbec49"
+  ],
   "call_posted": false,
   "call_links": []
  },
  "mac": {},
  "attention": [
-  "kushrishi.com main CI failing: status",
   "truemargin#188 success: Freeze the BraTS-Reg equal-cost test against Tian et al.",
   "truemargin#187 success: Make a plain install usable: user guide, public API, Python 3.12 to 3.14",
-  "truemargin#186 failure: Report the size-matched result, fix the Lung250M-4B loader check scope, record the duplicate tuning",
   "truemargin#181 success: Bump the weekly group with 3 updates",
-  "truemargin: 2 PRs merged on 2026-12-18 ([185, 184]; rule: 1 per day)",
-  "breathlens#65 success: Wrist range: PPG-DaLiA result, movement-aware range and wrist net (gates not met)",
-  "breathlens#64 success: Range v5: built, checked on seen data, dropped",
+  "breathlens#65 success: MIMIC-IV v6 result on the full cohort, Ext-PPG overlap amendment, wrist range gates (not met)",
   "breathlens#62 success: Bump the weekly group with 4 updates",
+  "capsule-review-public#182 pending: Trust report: plainer status labels and evidence levels; research-only line",
   "capsule-review-public#177 failure: Bump the \"weekly\" group with 1 update across multiple ecosystems",
+  "prediction-diff#172 success: Trust report format and one required CI check",
   "prediction-diff#170 success: Add prediction-diff demo, a tested user guide and a release check on pull requests",
   "prediction-diff#169 success: Audit updates of open medical models on medical MMLU",
   "prediction-diff#163 success: README: merge the version 3 and 4 skin-lesion bullets",
-  "prediction-diff: 2 PRs merged on 2026-12-18 ([168, 167]; rule: 1 per day)",
+  "navigation-replay#109 pending: Trust report: plainer status labels and evidence levels",
   "navigation-replay#108 success: Native: one-command first run and a tested worked example",
-  "navigation-replay#107 success: Retest speed claims with a signed-rank interval (fix fails)",
   "navigation-replay#103 success: Bump the weekly group with 4 updates",
   "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
   "stale image capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-  "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/49483334170"
+  "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/50487417559"
  ]
 }
