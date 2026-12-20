@@ -56,9 +56,11 @@ jobs:
           if [ ! -d .git ]; then git init --quiet -b status; git remote add origin x; fi
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           cp ../out/status.json ../out/status.md .
+          # Vercel must not build this data-only branch.
+          printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > vercel.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json status.md
+          git add status.json status.md vercel.json
           git diff --cached --quiet && exit 0
           git commit --quiet -m "Status $(date -u +%FT%RZ)"
           for i in 1 2 3; do

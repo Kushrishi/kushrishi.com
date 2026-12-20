@@ -39,7 +39,7 @@ export function Overview() {
         })}
       </svg>
       <figcaption>
-        One dot per result. <span className={styles.keyShown}>Filled</span>: shown. <span className={styles.keyUnclear}>Ringed</span>: unclear. <span className={styles.keyNot}>Hollow</span>: not shown. {" "}
+        One dot per result. <span className={styles.keyShown}>Filled</span>: criterion met. <span className={styles.keyUnclear}>Ringed</span>: inconclusive. <span className={styles.keyNot}>Hollow</span>: criterion not met. {" "}
         Each project page lists its results in full, for example <Link href="/research/truemargin#trust">TrueMargin</Link>.
       </figcaption>
     </figure>

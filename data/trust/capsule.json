@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/capsule-review-public",
-  "commit": "917e9362bac379596c37024a6b82729516230977",
+  "commit": "bbd4aad9479568b8dfa46fa74e196718a7f81a24",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Capsule Review",
  "nextCheck": "A reader study with clinicians, and a test of the review method on complete examinations from another hospital.",
- "report": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/trust/README.md",
+ "report": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/trust/README.md",
  "claims": [
   {
    "id": "stronger-detector",
@@ -48,7 +48,7 @@
     "Examination IDs are not verified as distinct patients",
     "Only six examinations had blood labels, and with two ties 0.0625 is the smallest p the test could give"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
   },
   {
    "id": "outside-detector",
@@ -86,7 +86,7 @@
     "It does not test the review method",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
   },
   {
    "id": "outside-position",
@@ -125,7 +125,7 @@
     "No lesions are labelled, so it says nothing about finding disease or bleeding",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
   },
   {
    "id": "position-warning",
@@ -164,7 +164,46 @@
     "An examination without a warning was still badly wrong 3.6% of the time",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
+  },
+  {
+   "id": "position-warning-baselines",
+   "question": "Is the position warning better than standard uncertainty methods?",
+   "status": "not shown",
+   "answer": "Only against one of three. It beat the spread over four flipped and rotated views, but no difference was shown from softmax entropy near the decoded crossings or from a seven-model ensemble.",
+   "measure": "AUROC for a large miss, warning minus entropy near a crossing",
+   "unit": "",
+   "value": {
+    "value": 0.009,
+    "text": "0.009"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "stratified bootstrap over 321 examinations",
+    "low": {
+     "value": -0.038,
+     "text": "−0.038"
+    },
+    "high": {
+     "value": 0.06,
+     "text": "0.060"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 3,
+    "data": "The 321 Rhode Island examinations of the warning test, scored once more with four views and seven models; signals hashed before labels were compared",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Planned after the warning's result was known; the labels were already public",
+    "Same two hospitals and capsule model as the warning test",
+    "With 35 large misses only large differences can be shown",
+    "Ties in two baselines make their review-budget numbers depend on examination order"
+   ],
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/POSITION_WARNING_BASELINES_RESULTS.md"
   },
   {
    "id": "gut-position",
@@ -202,7 +241,7 @@
     "The worst examination reached only 41% agreement",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GUT_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/GUT_POSITION_RESULTS.md"
   },
   {
    "id": "primary-comparison",
@@ -241,7 +280,7 @@
     "Examination IDs are not verified as distinct patients",
     "Examinations 11 to 20 have now been inspected and are no longer an untouched test set"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   },
   {
    "id": "top-scores",
@@ -264,7 +303,7 @@
    "limits": [
     "Counts runs pooled across examinations, so long examinations weigh more"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/917e9362bac379596c37024a6b82729516230977/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/bbd4aad9479568b8dfa46fa74e196718a7f81a24/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   }
  ]
 }

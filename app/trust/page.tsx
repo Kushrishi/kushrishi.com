@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const parts = [
-  ["The answer", "The question in plain words, and one of three answers: shown, not shown or unclear. Unclear is a real answer: it means the data cannot tell."],
+  ["The answer", "The question in plain words, and one of three answers: criterion met, criterion not met or inconclusive. Inconclusive is a real answer: it means the data cannot tell."],
   ["The number", "What exactly was measured, with its unit."],
   ["The uncertainty", "A 95% interval for a study result, or a 90% range for a single reading. When only the spread across cases is known, it is labelled as spread and drawn dashed, because it is not an uncertainty. When there is no range, the report says why."],
   ["What it was checked on", "One of five evidence levels, the data by name and size, and whether the plan was fixed before the result was seen."],
@@ -62,7 +62,7 @@ export default function TrustPage() {
           </ol>
 
           <h2>Evidence levels</h2>
-          <p>The same five levels in every project. They describe the data a result was checked on, not how good the result is: an &ldquo;unclear&rdquo; at level 4 says more than a &ldquo;shown&rdquo; at level 1.</p>
+          <p>The same five levels in every project. They describe the data a result was checked on, not how good the result is: an &ldquo;inconclusive&rdquo; at level 4 says more than a &ldquo;criterion met&rdquo; at level 1.</p>
           <ol className={styles.levels}>
             {LEVELS.map(l => <li key={l.n}><Ladder level={l.n} /><strong>{l.name}.</strong> {l.text}</li>)}
           </ol>
