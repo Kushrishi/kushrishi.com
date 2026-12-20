@@ -79,7 +79,7 @@ export function AcademicCV() {
         ))}
       </section>
 
-      <section>
+      <section style={{ breakInside: "avoid" }}>
         <Head n={++n}>Manuscripts</Head>
         <ul className="plain">
           {manuscripts.map(m => <li key={m.title}>Rishi K. {m.title}. <em>{m.status}.</em></li>)}

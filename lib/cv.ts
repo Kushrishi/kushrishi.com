@@ -57,7 +57,7 @@ export const experience: Entry[] = [
     org: "McElhanney, Edmonton",
     date: "May 2024 – Aug 2024",
     points: [
-      "Collected control, layout and as-built measurements for the Valley Line West LRT extension with GNSS receivers, total stations and digital levels.",
+      "Collected control, layout and as-built measurements on the Valley Line West LRT with GNSS, total stations and digital levels.",
     ],
   },
 ];
@@ -81,7 +81,7 @@ export const languages = "English (native), Punjabi (professional working), Fren
 export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed a study of whether agreement among image registrations predicts their error, with each protocol fixed in advance.",
-    "Showed disagreement ranked landmark error in all 29 lung CT pairs, trailing a round-trip check with elastix (0.61 vs 0.67) but leading with uniGradICON (0.66 vs 0.51).",
+    "Disagreement ranked landmark error in all 29 lung CT pairs; no difference shown vs a round-trip check (0.61 vs 0.67, elastix).",
     "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), out-ranking one 2026 method and trailing another.",
   ],
   breathlens: [
@@ -92,11 +92,11 @@ export const bullets: Record<WorkId, string[]> = {
   capsule: [
     "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right in 321 US exams.",
     "Added a warning that caught 27 of 35 large misses in a second US test, then released the model for research use.",
-    "Ran two locked tests: model-picked images reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%.",
+    "Two locked tests: model picks reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%; no gain shown.",
   ],
   mrf: [
     "Built a command-line tool, CI check and offline report that compare two model versions answer by answer.",
-    "Showed Gemini 1.5 Flash’s update changed 226 of 1,000 medical exam answers (88 newly wrong) as accuracy moved 1.2 points.",
+    "Two saved Gemini 1.5 Flash snapshots: 226 of 1,000 exam answers changed, 88 newly wrong, accuracy 1.2 points lower.",
   ],
   navigation: [
     "Rewrote image preparation in C++ to compute only the pixels the crop keeps, with bit-identical model outputs.",
@@ -119,7 +119,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",
-    "Showed Google’s Gemini 1.5 Flash update changed 226 of 1,000 medical exam answers (88 newly wrong) while accuracy moved 1.2 points.",
+    "Two saved Gemini 1.5 Flash snapshots: 226 of 1,000 exam answers changed, 88 newly wrong, accuracy 1.2 points lower.",
   ],
   navigation: [
     "Rewrote image preparation in C++, cutting its time by 80.1% (whole runs by 13.0%) with bit-identical model outputs.",

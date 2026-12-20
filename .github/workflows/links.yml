@@ -35,7 +35,10 @@ jobs:
           # dated capsule records link the private predecessor repository;
           # one Zenodo record and one Drive notebook are documented in their
           # records as gone or private; datasets.simula.no sends an
-          # incomplete certificate chain that browsers repair.
+          # incomplete certificate chain that browsers repair. Added 19 Dec
+          # 2026: Thieme answers bots with 404 on its DOI landing pages (both
+          # DOIs resolve in Crossref); stefan-grafberger.com dropped its
+          # publications pages, linked only from a dated prediction-diff record.
           args: >-
             --no-progress --max-concurrency 4 --retry-wait-time 10 --max-retries 3
             --accept 200..=299,403,429,999
@@ -46,6 +49,8 @@ jobs:
             --exclude '^https://zenodo\.org/records/21422606'
             --exclude '^https://drive\.google\.com/file/d/1dxBJIbf9Mo6rhTwJtfgPvufwAFrAilQF'
             --exclude '^https://datasets\.simula\.no/'
+            --exclude '^https://doi\.org/10\.1055/'
+            --exclude '^https://stefan-grafberger\.com/publications/'
             --files-from pages.txt
             README.md docs/ 'repos/**/*.md' 'repos/**/*.cff'
           fail: true
