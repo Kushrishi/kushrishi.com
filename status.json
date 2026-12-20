@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T12:14:57+00:00",
+ "generated": "2026-12-20T15:48:45+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
@@ -10,11 +10,9 @@
      "state": "pending",
      "failed": [],
      "pending": [
-      "lighthouse",
-      "status",
-      "validate"
+      "status"
      ],
-     "count": 3
+     "count": 4
     }
    },
    "open_prs": [],
@@ -44,14 +42,14 @@
   },
   "truemargin": {
    "main": {
-    "sha": "31b5799",
-    "date": "2026-12-19T12:36:43Z",
-    "message": "Size-matched test against Tian, Lung250M-4B loader and spacing fixes, review budget (#186)",
+    "sha": "3d7f363",
+    "date": "2026-12-20T14:05:26Z",
+    "message": "MIUA draft revision, trust format and the Lung250M-4B result (#189)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 4
+     "count": 2
     }
    },
    "open_prs": [
@@ -102,6 +100,9 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-20": [
+     189
+    ],
     "2026-12-19": [
      186
     ]
@@ -159,41 +160,17 @@
   },
   "capsule-review-public": {
    "main": {
-    "sha": "b17183f",
-    "date": "2026-12-19T16:58:31Z",
-    "message": "Report the baseline comparison and the rank against published Rhode Island models (#181)",
+    "sha": "bbd4aad",
+    "date": "2026-12-20T12:25:39Z",
+    "message": "Trust report: criterion labels and level wording; research-only line (#182)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 18
+     "count": 10
     }
    },
    "open_prs": [
-    {
-     "number": 182,
-     "title": "Trust report: plainer status labels and evidence levels; research-only line",
-     "url": "https://github.com/Kushrishi/capsule-review-public/pull/182",
-     "draft": false,
-     "branch": "claude/trust-format",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T12:14:36Z",
-     "checks": {
-      "state": "pending",
-      "failed": [],
-      "pending": [
-       "analyze (javascript-typescript)",
-       "analyze (python)",
-       "core (3.11)",
-       "core (3.12)",
-       "core (3.13)",
-       "lint",
-       "local-model",
-       "project-transfers-windows"
-      ],
-      "count": 18
-     }
-    },
     {
      "number": 177,
      "title": "Bump the \"weekly\" group with 1 update across multiple ecosystems",
@@ -213,6 +190,9 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-20": [
+     182
+    ],
     "2026-12-19": [
      181
     ]
@@ -231,6 +211,21 @@
     }
    },
    "open_prs": [
+    {
+     "number": 173,
+     "title": "Release gates on HELM Lite updates: first of four, narrowly",
+     "url": "https://github.com/Kushrishi/prediction-diff/pull/173",
+     "draft": false,
+     "branch": "helm-lite-gate-test",
+     "author": "Kushrishi",
+     "updated": "2026-12-20T12:41:02Z",
+     "checks": {
+      "state": "success",
+      "failed": [],
+      "pending": [],
+      "count": 8
+     }
+    },
     {
      "number": 172,
      "title": "Trust report format and one required CI check",
@@ -300,36 +295,17 @@
   },
   "navigation-replay": {
    "main": {
-    "sha": "cc4cdcd",
-    "date": "2026-12-19T12:45:39Z",
-    "message": "Retest speed claims with a signed-rank interval (fix fails) (#107)",
+    "sha": "2a18d2c",
+    "date": "2026-12-20T12:25:42Z",
+    "message": "Trust report: criterion labels and level wording (#109)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 8
+     "count": 4
     }
    },
    "open_prs": [
-    {
-     "number": 109,
-     "title": "Trust report: plainer status labels and evidence levels",
-     "url": "https://github.com/Kushrishi/navigation-replay/pull/109",
-     "draft": false,
-     "branch": "claude/trust-format",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T12:14:38Z",
-     "checks": {
-      "state": "pending",
-      "failed": [],
-      "pending": [
-       "Analyze (javascript-typescript)",
-       "Analyze (python)",
-       "Test and build"
-      ],
-      "count": 4
-     }
-    },
     {
      "number": 108,
      "title": "Native: one-command first run and a tested worked example",
@@ -362,6 +338,9 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-20": [
+     109
+    ],
     "2026-12-19": [
      107
     ]
@@ -372,7 +351,7 @@
   "truemargin": {
    "ok": true,
    "output": [
-    "trust report: 16 results checked against their sources"
+    "trust report: 18 results checked against their sources"
    ]
   },
   "breathlens": {
@@ -450,13 +429,12 @@
   "truemargin#181 success: Bump the weekly group with 3 updates",
   "breathlens#65 success: MIMIC-IV v6 result on the full cohort, Ext-PPG overlap amendment, wrist range gates (not met)",
   "breathlens#62 success: Bump the weekly group with 4 updates",
-  "capsule-review-public#182 pending: Trust report: plainer status labels and evidence levels; research-only line",
   "capsule-review-public#177 failure: Bump the \"weekly\" group with 1 update across multiple ecosystems",
+  "prediction-diff#173 success: Release gates on HELM Lite updates: first of four, narrowly",
   "prediction-diff#172 success: Trust report format and one required CI check",
   "prediction-diff#170 success: Add prediction-diff demo, a tested user guide and a release check on pull requests",
   "prediction-diff#169 success: Audit updates of open medical models on medical MMLU",
   "prediction-diff#163 success: README: merge the version 3 and 4 skin-lesion bullets",
-  "navigation-replay#109 pending: Trust report: plainer status labels and evidence levels",
   "navigation-replay#108 success: Native: one-command first run and a tested worked example",
   "navigation-replay#103 success: Bump the weekly group with 4 updates",
   "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
