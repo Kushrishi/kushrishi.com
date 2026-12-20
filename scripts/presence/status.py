@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 RD, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 PREV = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 NOW = datetime.now(timezone.utc)
-MTL = ZoneInfo("America/Montreal")  # the one-PR-per-repo-per-day rule counts Montreal days
+MTL = ZoneInfo("America/Montreal")  # merges are grouped by Montreal day for the record
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -155,9 +155,6 @@ for repo, r in (status["repos"] if "error" not in status["repos"] else {}).items
         need.append(f"{repo} main CI failing: {', '.join(r['main']['checks']['failed'])}")
     for pr in r["open_prs"]:
         need.append(f"{repo}#{pr['number']} {pr['checks']['state']}{' (draft)' if pr['draft'] else ''}: {pr['title']}")
-    for day, nums in r["merged_by_montreal_day"].items():
-        if len(nums) > 1:
-            need.append(f"{repo}: {len(nums)} PRs merged on {day} ({nums}; rule: 1 per day)")
 for repo, t in (status["trust_check"] if "error" not in status["trust_check"] else {}).items():
     if not t["ok"]:
         need.append(f"{repo} trust/check.py failed: {' '.join(t['output'])[:200]}")

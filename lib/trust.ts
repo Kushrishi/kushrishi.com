@@ -45,12 +45,12 @@ export const trustById = { capsule, truemargin, breathlens, mrf, navigation } as
 export const LEVELS = [
   { n: 1, name: "Simulated", text: "The right answer was made by a program." },
   { n: 2, name: "Development data", text: "Real data used while building or tuning the method." },
-  { n: 3, name: "Held-out data", text: "Real data from the same source, kept aside until the method was fixed." },
-  { n: 4, name: "Independent data", text: "Real data from a different source, kept aside until the method was fixed." },
+  { n: 3, name: "Held-out or reused data", text: "Real data kept aside until the method was fixed, or data an earlier test had already examined." },
+  { n: 4, name: "Independent data", text: "Real data from a different source that no earlier test had examined, kept aside until the method was fixed." },
   { n: 5, name: "Outside use", text: "Someone else ran it on their own data." },
 ] as const;
 
-export const STATUS = { shown: "Shown", "not shown": "Not shown", unclear: "Unclear" } as const;
+export const STATUS = { shown: "Criterion met", "not shown": "Criterion not met", unclear: "Inconclusive" } as const;
 
 export function rangeLabel(c: Claim): string {
   const r = c.range;
