@@ -78,7 +78,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer range, not yet in the package, held 87.6% for 67 resting adults but 79.8% for 194 ICU patients.",
+      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer research range failed in ICU patients (79.8%); a wider revision held 89.9% on 171 new ICU recordings, at ±15 breaths/min.",
     headline:
       "Its newer 90% range held the reference rate 87.6% of the time for 67 resting adults, but only 79.8% for 194 ICU patients.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform and Auricle.",
