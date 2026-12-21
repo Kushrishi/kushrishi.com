@@ -1,35 +1,36 @@
 {
- "generated": "2026-12-20T15:48:45+00:00",
+ "generated": "2026-12-21T12:14:37+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "ee9e192",
-    "date": "2026-12-20T12:14:17Z",
-    "message": "Status workflow fix, Prediction Diff gate ranks, trust data sync (#176)",
+    "sha": "5e5d3ad",
+    "date": "2026-12-21T04:47:44Z",
+    "message": "TrueMargin 29-pair wording, scoped pre-specified claims, BreathLens v6 trust sync (#181)",
     "checks": {
      "state": "pending",
      "failed": [],
      "pending": [
       "status"
      ],
-     "count": 4
+     "count": 3
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-20": [
+     181,
+     180,
+     178,
+     177,
      176
-    ],
-    "2026-12-19": [
-     175
     ]
    }
   },
   "Kushrishi": {
    "main": {
-    "sha": "c112f43",
-    "date": "2026-12-18T12:14:56Z",
-    "message": "Leaner profile: question cards and links, results on each project (#54)",
+    "sha": "3e817b7",
+    "date": "2026-12-21T03:09:02Z",
+    "message": "Capsule question: gut position and large errors (#55)",
     "checks": {
      "state": "none",
      "failed": [],
@@ -38,18 +39,22 @@
     }
    },
    "open_prs": [],
-   "merged_by_montreal_day": {}
+   "merged_by_montreal_day": {
+    "2026-12-20": [
+     55
+    ]
+   }
   },
   "truemargin": {
    "main": {
-    "sha": "3d7f363",
-    "date": "2026-12-20T14:05:26Z",
-    "message": "MIUA draft revision, trust format and the Lung250M-4B result (#189)",
+    "sha": "73723a5",
+    "date": "2026-12-21T06:03:10Z",
+    "message": "Say pre-specified, not pre-registered (#192)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 2
+     "count": 10
     }
    },
    "open_prs": [
@@ -69,73 +74,46 @@
      }
     },
     {
-     "number": 187,
-     "title": "Make a plain install usable: user guide, public API, Python 3.12 to 3.14",
-     "url": "https://github.com/Kushrishi/truemargin/pull/187",
-     "draft": false,
-     "branch": "claude/project-thread-he9diy",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T22:51:39Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 13
-     }
-    },
-    {
      "number": 181,
-     "title": "Bump the weekly group with 3 updates",
+     "title": "Bump the weekly group across 1 directory with 3 updates",
      "url": "https://github.com/Kushrishi/truemargin/pull/181",
      "draft": false,
      "branch": "dependabot/github_actions/weekly-d51a082eac",
      "author": "dependabot[bot]",
-     "updated": "2026-12-16T14:08:54Z",
+     "updated": "2026-12-21T00:30:18Z",
      "checks": {
       "state": "success",
       "failed": [],
       "pending": [],
-      "count": 3
+      "count": 11
      }
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-20": [
-     189
+    "2026-12-21": [
+     192
     ],
-    "2026-12-19": [
-     186
+    "2026-12-20": [
+     191,
+     187,
+     190,
+     189
     ]
    }
   },
   "breathlens": {
    "main": {
-    "sha": "ae9f135",
-    "date": "2026-12-19T12:37:17Z",
-    "message": "Range v5 dropped; freeze range v6 and its MIMIC-IV fresh test; wrist-PPG tests (WESAD, PPG-DaLiA) (#66)",
+    "sha": "ab7eb45",
+    "date": "2026-12-21T04:22:47Z",
+    "message": "Trust report: experimental range v6 on MIMIC-IV (171 people), shipped v1 and research v3 marked (#68)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 10
+     "count": 9
     }
    },
    "open_prs": [
-    {
-     "number": 65,
-     "title": "MIMIC-IV v6 result on the full cohort, Ext-PPG overlap amendment, wrist range gates (not met)",
-     "url": "https://github.com/Kushrishi/breathlens/pull/65",
-     "draft": false,
-     "branch": "claude/project-thread-vgi0r5",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T04:10:54Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 17
-     }
-    },
     {
      "number": 62,
      "title": "Bump the weekly group with 4 updates",
@@ -153,21 +131,23 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-19": [
-     66
+    "2026-12-20": [
+     68,
+     65,
+     67
     ]
    }
   },
   "capsule-review-public": {
    "main": {
-    "sha": "bbd4aad",
-    "date": "2026-12-20T12:25:39Z",
-    "message": "Trust report: criterion labels and level wording; research-only line (#182)",
+    "sha": "0048278",
+    "date": "2026-12-21T05:08:07Z",
+    "message": "Scope the test claim to the main test; pre-specified wording (#186)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 10
+     "count": 18
     }
    },
    "open_prs": [
@@ -178,7 +158,7 @@
      "draft": false,
      "branch": "dependabot/weekly-5edf570b2a",
      "author": "dependabot[bot]",
-     "updated": "2026-12-16T14:23:33Z",
+     "updated": "2026-12-21T00:55:41Z",
      "checks": {
       "state": "failure",
       "failed": [
@@ -190,87 +170,29 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-20": [
-     182
+    "2026-12-21": [
+     186
     ],
-    "2026-12-19": [
-     181
+    "2026-12-20": [
+     185,
+     184,
+     182
     ]
    }
   },
   "prediction-diff": {
    "main": {
-    "sha": "1c502b0",
-    "date": "2026-12-19T12:50:22Z",
-    "message": "Release gates on real HELM updates; test each limit at its stated level (#171)",
+    "sha": "343afb2",
+    "date": "2026-12-21T02:38:34Z",
+    "message": "Audit updates of open medical models on medical MMLU (#169)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 7
+     "count": 14
     }
    },
    "open_prs": [
-    {
-     "number": 173,
-     "title": "Release gates on HELM Lite updates: first of four, narrowly",
-     "url": "https://github.com/Kushrishi/prediction-diff/pull/173",
-     "draft": false,
-     "branch": "helm-lite-gate-test",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T12:41:02Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 8
-     }
-    },
-    {
-     "number": 172,
-     "title": "Trust report format and one required CI check",
-     "url": "https://github.com/Kushrishi/prediction-diff/pull/172",
-     "draft": false,
-     "branch": "claude/trust-format",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T03:15:38Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 8
-     }
-    },
-    {
-     "number": 170,
-     "title": "Add prediction-diff demo, a tested user guide and a release check on pull requests",
-     "url": "https://github.com/Kushrishi/prediction-diff/pull/170",
-     "draft": false,
-     "branch": "claude/project-thread-he9diy",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T22:47:05Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 17
-     }
-    },
-    {
-     "number": 169,
-     "title": "Audit updates of open medical models on medical MMLU",
-     "url": "https://github.com/Kushrishi/prediction-diff/pull/169",
-     "draft": false,
-     "branch": "claude/open-medical-model-audit",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T22:16:21Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 7
-     }
-    },
     {
      "number": 163,
      "title": "README: merge the version 3 and 4 skin-lesion bullets",
@@ -288,47 +210,36 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-19": [
-     171
+    "2026-12-20": [
+     169,
+     170,
+     174,
+     173,
+     172
     ]
    }
   },
   "navigation-replay": {
    "main": {
-    "sha": "2a18d2c",
-    "date": "2026-12-20T12:25:42Z",
-    "message": "Trust report: criterion labels and level wording (#109)",
+    "sha": "ab62bc6",
+    "date": "2026-12-21T00:29:24Z",
+    "message": "One-command first run and a checked worked example (#108)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 4
+     "count": 10
     }
    },
    "open_prs": [
     {
-     "number": 108,
-     "title": "Native: one-command first run and a tested worked example",
-     "url": "https://github.com/Kushrishi/navigation-replay/pull/108",
-     "draft": false,
-     "branch": "claude/project-thread-he9diy",
-     "author": "Kushrishi",
-     "updated": "2026-12-18T22:31:12Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 11
-     }
-    },
-    {
      "number": 103,
-     "title": "Bump the weekly group with 4 updates",
+     "title": "Bump the weekly group across 1 directory with 4 updates",
      "url": "https://github.com/Kushrishi/navigation-replay/pull/103",
      "draft": false,
      "branch": "dependabot/github_actions/weekly-401337b59f",
      "author": "dependabot[bot]",
-     "updated": "2026-12-16T14:06:52Z",
+     "updated": "2026-12-21T11:57:10Z",
      "checks": {
       "state": "success",
       "failed": [],
@@ -339,10 +250,8 @@
    ],
    "merged_by_montreal_day": {
     "2026-12-20": [
+     108,
      109
-    ],
-    "2026-12-19": [
-     107
     ]
    }
   }
@@ -357,7 +266,7 @@
   "breathlens": {
    "ok": true,
    "output": [
-    "trust report: 17 results checked against their sources"
+    "trust report: 18 results checked against their sources"
    ]
   },
   "capsule-review-public": {
@@ -369,7 +278,7 @@
   "prediction-diff": {
    "ok": true,
    "output": [
-    "trust report: 19 results checked against their sources"
+    "trust report: 21 results checked against their sources"
    ]
   },
   "navigation-replay": {
@@ -425,18 +334,11 @@
  "mac": {},
  "attention": [
   "truemargin#188 success: Freeze the BraTS-Reg equal-cost test against Tian et al.",
-  "truemargin#187 success: Make a plain install usable: user guide, public API, Python 3.12 to 3.14",
-  "truemargin#181 success: Bump the weekly group with 3 updates",
-  "breathlens#65 success: MIMIC-IV v6 result on the full cohort, Ext-PPG overlap amendment, wrist range gates (not met)",
+  "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
   "breathlens#62 success: Bump the weekly group with 4 updates",
   "capsule-review-public#177 failure: Bump the \"weekly\" group with 1 update across multiple ecosystems",
-  "prediction-diff#173 success: Release gates on HELM Lite updates: first of four, narrowly",
-  "prediction-diff#172 success: Trust report format and one required CI check",
-  "prediction-diff#170 success: Add prediction-diff demo, a tested user guide and a release check on pull requests",
-  "prediction-diff#169 success: Audit updates of open medical models on medical MMLU",
   "prediction-diff#163 success: README: merge the version 3 and 4 skin-lesion bullets",
-  "navigation-replay#108 success: Native: one-command first run and a tested worked example",
-  "navigation-replay#103 success: Bump the weekly group with 4 updates",
+  "navigation-replay#103 success: Bump the weekly group across 1 directory with 4 updates",
   "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
