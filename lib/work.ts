@@ -50,9 +50,9 @@ export const work: Work[] = [
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "On 29 lung CT pairs, disagreement between registrations ranked landmark error in every case. A round-trip check from the same registrations scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
+      "Disagreement was positively correlated with landmark error in all 29 lung CT pairs. A round-trip check from the same registrations scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
     headline:
-      "On 29 lung CT pairs, disagreement between alignments ranked landmark error in every case, and again on abdominal, liver and DIR-Lab CT.",
+      "Disagreement was positively correlated with landmark error in all 29 lung CT pairs, and it ranked error again on abdominal, liver and DIR-Lab CT.",
     data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, and DIR-Lab lung CT.",
     compared: {
       text: "On the same lung cases, it ranked landmark error better than Ruggieri et al.’s 2026 error bars (0.62 against 0.21), though theirs were better calibrated on abdomen and liver. Tian et al.’s 2026 small-shift ensembles ranked it slightly better (0.70 against 0.66).",
