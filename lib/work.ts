@@ -103,7 +103,7 @@ export const work: Work[] = [
     year: "2026",
     started: "November 2026",
     status: "Active",
-    question: "Can a model locate a capsule camera in the gut and flag large errors?",
+    question: "Can a model locate a capsule in the gut and warn when it is badly wrong?",
     summary:
       "An offline viewer for capsule endoscopy videos with a model that marks where the capsule leaves the stomach and enters the colon, and warns when an exam's estimate may be badly off.",
     finding:
