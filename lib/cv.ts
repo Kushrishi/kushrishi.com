@@ -80,8 +80,8 @@ export const languages = "English (native), Punjabi (professional working), Fren
  */
 export const bullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Designed a study of whether agreement among image registrations predicts their error, with each protocol fixed in advance.",
-    "Disagreement ranked landmark error in all 29 lung CT pairs; no difference shown vs a round-trip check (0.61 vs 0.67, elastix).",
+    "Designed a study of whether agreement among image registrations predicts their error, fixing each main test in advance.",
+    "Disagreement was positively correlated with landmark error in all 29 lung CT pairs; no difference shown vs a round-trip check (0.61 vs 0.67, elastix).",
     "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), out-ranking one 2026 method and trailing another.",
   ],
   breathlens: [
@@ -107,8 +107,8 @@ export const bullets: Record<WorkId, string[]> = {
 /** The same, shorter, for the one-page résumé. Every number of the work.ts headline appears. */
 export const resumeBullets: Record<WorkId, string[]> = {
   truemargin: [
-    "Coded a lung CT registration error study, fixing each protocol first.",
-    "Showed disagreement ranked landmark error in all 29 lung CT pairs and again on abdominal, liver and 9 DIR-Lab cases (2,700 expert landmarks).",
+    "Coded a lung CT registration error study, fixing each main test first.",
+    "Disagreement was positively correlated with landmark error in all 29 lung CT pairs; it ranked error again on abdominal, liver and 9 DIR-Lab cases (2,700 expert landmarks).",
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
@@ -128,7 +128,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
 
 export const manuscripts: { title: string; status: string; project: WorkId }[] = [
   {
-    title: "Where is a registration wrong? Pre-registered tests of ensemble disagreement against real landmark error",
+    title: "Where is a registration wrong? Pre-specified tests of ensemble disagreement against real landmark error",
     status: "Draft for MIUA 2027, not submitted",
     project: "truemargin",
   },
@@ -138,7 +138,7 @@ export const manuscripts: { title: string; status: string; project: WorkId }[] =
     project: "breathlens",
   },
   {
-    title: "Knowing when a capsule endoscopy position model is wrong: a pre-registered test of an examination-level warning",
+    title: "Knowing when a capsule endoscopy position model is wrong: a test of an examination-level warning fixed in advance",
     status: "Draft for MIDL 2027, not submitted",
     project: "capsule",
   },

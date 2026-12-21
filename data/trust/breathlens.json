@@ -1,15 +1,15 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/breathlens",
-  "commit": "20aebb743b00d52868cc83332a2b238067135c0a",
+  "commit": "ab7eb4558db4f37213f110cd449eabb5a65c6d28",
   "files": [
    "trust/report.json"
   ]
  },
  "format": "trust-report/1",
  "project": "BreathLens",
- "nextCheck": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
- "report": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/trust/README.md",
+ "nextCheck": "Range v3, experimental range v6 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
+ "report": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/trust/README.md",
  "claims": [
   {
    "id": "held-out-error",
@@ -47,7 +47,7 @@
     "A typical error, not a range for any single reading",
     "A research benchmark, not a clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/benchmark.md"
   },
   {
    "id": "device-figures",
@@ -86,7 +86,7 @@
     "35 recordings; more would narrow the interval",
     "A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/benchmark.md"
   },
   {
    "id": "bidmc-error",
@@ -123,7 +123,7 @@
     "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test",
     "The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/benchmark.md"
   },
   {
    "id": "hybrid-vs-default",
@@ -160,7 +160,7 @@
     "35 recordings cannot rule out a difference of up to about 1 breath per minute",
     "Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/benchmark.md"
   },
   {
    "id": "reading-range-coverage",
@@ -194,12 +194,13 @@
     "planFixedFirst": true
    },
    "limits": [
+    "This is range v1, the range the package ships",
     "Average over windows; some patients' ranges miss more often",
     "Only 73% for patients breathing on their own (second test)",
     "Does not hold on simulated phone-camera signals (81% and 72%)",
     "Anaesthetized adults in hospital"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "neural-error",
@@ -237,7 +238,7 @@
     "Smaller gain for patients breathing on their own (1.65 against 2.76)",
     "No range is calibrated for the network's estimate yet"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "range-spontaneous",
@@ -275,7 +276,7 @@
     "Not refitted on these patients",
     "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "range-v3-fresh",
@@ -312,9 +313,10 @@
     "Reference counted automatically from a breathing belt, not annotated by people",
     "Adults sitting at rest in a lab; not moving, children or phone cameras",
     "Interim test; the planned main test is MIMIC-III-Ext-PPG",
-    "Does not hold in atrial fibrillation (see range-af)"
+    "Does not hold in atrial fibrillation (see range-af)",
+    "Range v3 is a research range, not in the package (which ships v1)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "neural-spontaneous",
@@ -351,7 +353,7 @@
     "Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states",
     "Patients in hospital, not awake people at home"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "range-af",
@@ -389,7 +391,7 @@
     "Reference counted automatically from impedance breathing",
     "14 and 12 patients; wide intervals"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "bidmc-network-rank",
@@ -415,7 +417,7 @@
     "The published networks kept only windows with a quality index of 0.9 or more; this run kept all",
     "Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/benchmark.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/benchmark.md"
   },
   {
    "id": "range-icu",
@@ -451,9 +453,50 @@
    "limits": [
     "Reference counted automatically from impedance breathing, noisy in the ICU",
     "Ventilation not recorded; spontaneous-breathing range used",
-    "10 minutes per person"
+    "10 minutes per person",
+    "Range v3 is a research range, not in the package (which ships v1)"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
+  },
+  {
+   "id": "range-v6-icu",
+   "question": "Does an experimental wider range (v6) hold in ICU adults breathing on their own?",
+   "status": "shown",
+   "answer": "Yes, but only by being wide. Experimental range v6 contained the reference rate 89.9% of the time for 171 ICU adults, passing the pre-set 85%, at about ±15 breaths/min. The earlier range v3 reached 83.4% on the same windows. v6 is a research range; the package still ships range v1.",
+   "measure": "share of one-minute windows whose range v6 90% range (spontaneous-breathing model) contained the impedance-counted rate",
+   "unit": "%",
+   "value": {
+    "value": 89.9,
+    "text": "89.9"
+   },
+   "range": {
+    "kind": "confidence interval",
+    "level": 0.95,
+    "label": null,
+    "method": "percentile bootstrap over people, 4,000 draws",
+    "low": {
+     "value": 86.8,
+     "text": "86.8"
+    },
+    "high": {
+     "value": 92.5,
+     "text": "92.5"
+    }
+   },
+   "noRangeBecause": null,
+   "evidence": {
+    "level": 3,
+    "data": "MIMIC-IV Waveform Database v0.1.0 (open): 171 ICU adults scored of 198 selected by the frozen rule, bedside-monitor PPG and impedance breathing. The first run lost 51 patients to a file-reader bug; the same frozen selection was rescored with the reader fixed, under a dated note, with nothing else changed",
+    "planFixedFirst": true
+   },
+   "limits": [
+    "Experimental: range v6 is not in the package, which ships range v1",
+    "About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on",
+    "Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded",
+    "Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients",
+    "The 123-patient first run (89.0%) is a partial result, not this test"
+   ],
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/benchmark/learned/PROTOCOL_RANGE_V6.md"
   },
   {
    "id": "network-icu",
@@ -491,7 +534,7 @@
     "Reference counted automatically from impedance breathing",
     "No published result on these sets to rank against"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "network-wesad-rank",
@@ -529,7 +572,7 @@
     "Same data and metric, not the same windows or reference",
     "15 young adults in one lab, mostly seated"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "range-wrist",
@@ -568,7 +611,7 @@
     "15 young adults in one lab",
     "Parked as a limit: both open wrist sets are spent; no further wrist range version"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "range-wrist-dalia",
@@ -607,7 +650,7 @@
     "Reference counted automatically from a chest belt",
     "Parked as a limit: both open wrist sets are spent; no further wrist range version"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   },
   {
    "id": "network-dalia-rank",
@@ -645,7 +688,7 @@
     "Same data and metric, not the same windows (60 s against 32 s) or reference",
     "Seated minutes alone: 3.16, not a published task"
    ],
-   "details": "https://github.com/Kushrishi/breathlens/blob/20aebb743b00d52868cc83332a2b238067135c0a/docs/learned.md"
+   "details": "https://github.com/Kushrishi/breathlens/blob/ab7eb4558db4f37213f110cd449eabb5a65c6d28/docs/learned.md"
   }
  ]
 }
