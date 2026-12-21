@@ -86,11 +86,11 @@ export const bullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network and a learned 90% range.",
-    "A newer 90% range held the reference rate 87.6% of the time for 67 resting adults, but 79.8% for 194 ICU patients.",
+    "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU patients, but is ±15 breaths/min wide.",
     "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 patients breathing on their own.",
   ],
   capsule: [
-    "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right in 321 US exams.",
+    "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right on average across 321 US exams.",
     "Added a warning that caught 27 of 35 large misses in a second US test, then released the model for research use.",
     "Two locked tests: model picks reached 49.4% and 77.2% of bleeding runs, even spacing 50.6% and 67.3%; no gain shown.",
   ],
@@ -112,10 +112,10 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
-    "Tested a newer 90% range: it held the reference rate 87.6% of the time for 67 resting adults, 79.8% for 194 ICU patients.",
+    "Tested an experimental 90% range: it held the reference rate in 89.9% of readings for 171 new ICU patients, at ±15 breaths/min.",
   ],
   capsule: [
-    "Built a capsule viewer and a gut-position model: 97.3% of images placed correctly in 321 US exams; its warning caught 27 of 35 large misses.",
+    "Built a capsule viewer and a gut-position model: 97.3% of images placed correctly on average across 321 US exams; its warning caught 27 of 35 large misses.",
   ],
   mrf: [
     "Built a CLI, CI check and report that compare two model versions answer by answer.",

@@ -12,7 +12,7 @@ import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 const recent = [
   { when: "Dec 2026", what: "Capsule Review: the gut-position model is now public for research use, with a warning that caught 27 of 35 large misses.", href: "/research/capsule-review" },
-  { when: "Dec 2026", what: "BreathLens: in 194 ICU patients the newer 90% range held only 79.8% of the time, failing its pre-set 85% pass mark.", href: "/research/breathlens" },
+  { when: "Dec 2026", what: "BreathLens: a revised 90% range held 89.9% of the time on 171 new ICU recordings, passing its pre-set mark, but it is ±15 breaths/min wide.", href: "/research/breathlens" },
   { when: "Dec 2026", what: "TrueMargin: on 15 fresh Lung250M-4B lung pairs, adding the round-trip check to disagreement was not shown to rank error better than disagreement alone.", href: "/research/truemargin" },
 ]
 

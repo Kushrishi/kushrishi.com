@@ -78,9 +78,9 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer range, not yet in the package, held 87.6% for 67 resting adults but 79.8% for 194 ICU patients.",
+      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two held-out tests on ventilated patients, but 73.3% for 292 patients breathing on their own, short of the pre-set 85% pass mark. A newer research range failed in ICU patients (79.8%); a wider revision held 89.9% on 171 new ICU recordings, at ±15 breaths/min.",
     headline:
-      "Its newer 90% range held the reference rate 87.6% of the time for 67 resting adults, but only 79.8% for 194 ICU patients.",
+      "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU patients, but it is ±15 breaths/min wide.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform and Auricle.",
     compared: {
       text: "On BIDMC (53 ICU recordings, 60-second windows), its network, trained without BIDMC, had a lower mean error per patient than the published networks trained on it, including RRWaveNet (1.23 against 1.66 breaths/min). This is development evidence, not a fresh test. Its hand-built estimator had the highest error (2.63).",
@@ -103,13 +103,13 @@ export const work: Work[] = [
     year: "2026",
     started: "November 2026",
     status: "Active",
-    question: "Can a model pick which capsule-camera images a reviewer should see first?",
+    question: "Can a model locate a capsule in the gut and warn when it's badly wrong?",
     summary:
-      "An offline viewer for capsule endoscopy videos, plus a study of whether a model can choose a shorter set of images without missing bleeding.",
+      "An offline viewer for capsule endoscopy videos with a model that marks where the capsule leaves the stomach and enters the colon, and warns when an exam's estimate may be badly off.",
     finding:
-      "In two locked tests with room for 10% of the images, model picks were not shown to reach more bleeding runs than even spacing (49.4% against 50.6%, then 77.2% against 67.3% with p = 0.0625). A gut-position model, trained only on German exams, placed 97.7% and 97.3% of images correctly in two tests on 421 US exams; a warning caught 27 of 35 large misses.",
+      "Trained only on German exams, the gut-position model placed 97.3% of images correctly (mean over 321 US exams, 95% interval 96.3 to 98.2). A warning set in advance caught 27 of 35 large misses (61 to 88%), but 8 badly wrong exams had no warning. Model-chosen images were not shown to reach more bleeding than evenly spaced ones.",
     headline:
-      "Trained only on German exams, its gut-position model placed 97.3% of images correctly in 321 US exams; its warning caught 27 of 35 large misses.",
+      "German-trained, its gut-position model placed 97.3% of images correctly on average across 321 US exams; a warning caught 27 of 35 large misses.",
     data: "Public capsule videos from Galar (Germany), Rhode Island (US) and SEE-AI still images (Japan).",
     compared: {
       text: "On the same Galar test exams, its gut-position model scored above the dataset authors’ ResNet-50 on all five measures, but they split the gut into five sections and it uses three, so this is not a strict ranking. Its bleeding detector found fewer bleeding images than SEE-AI’s own detector at the same 99% specificity (58% against 88%), on a hospital it had never seen.",
