@@ -42,7 +42,11 @@ for b in re.split(r"\n  \{\n", src)[1:]:
 REPO = {"truemargin": "truemargin", "breathlens": "breathlens", "capsule": "capsule-review-public",
         "mrf": "prediction-diff", "navigation": "navigation-replay"}
 BANNED = ["—", "expert landmarks", "expert-placed", "bleeding episode", "Modulation Lab", "Model Regression Forensics",
-          "Autonomy Simulation Lab", "honest", "delve", "leverage", "seamless", "cutting-edge", "robust", "About 80%", "image preprocessing"]
+          "Autonomy Simulation Lab", "honest", "delve", "leverage", "seamless", "cutting-edge", "robust", "About 80%", "image preprocessing",
+          # Qualifiers that were wrong once (outside audit, 22 Dec 2026): the learned and fixed
+          # BreathLens ranges were never compared at matched coverage (checked below); the 171 MIMIC-IV ICU
+          # people are new recordings, not certainly new patients; nothing is registered.
+          "new ICU patients", "pre-registered", "preregistered", "MIDL"]
 EXPERT = ("expert landmarks", "expert-placed")
 def banned_in(text):
     # DIR-Lab landmarks really were placed by experts (Castillo et al. 2009); the
@@ -103,12 +107,41 @@ for k, repo in REPO.items():
     cff = ghfile(repo, "CITATION.cff") or ""
     t = (re.search(r'^title:\s*"?([^"\n]+)', cff, re.M) or [None, ""])[1]
     ok(t.strip() == w["title"], f"{repo} CITATION title '{t.strip()}' == '{w['title']}'")
+    # Versions: the citation names the version the package declares.
+    cv_ = (re.search(r'^version:\s*"?([^"\s]+)', cff, re.M) or [None, ""])[1]
+    pp = ghfile(repo, "pyproject.toml") or ""
+    pv = (re.search(r'^version\s*=\s*"([^"]+)"', pp, re.M) or [None, ""])[1]
+    ok(not pv or cv_ == pv, f"{repo} CITATION version {cv_} == pyproject version {pv or '(none)'}")
+    ok(not banned_in(cff), f"{repo} CITATION banned terms {banned_in(cff)}")
     for rel in gh(f"repos/Kushrishi/{repo}/releases?per_page=20"):
         name = (rel["name"] or "").replace("as Autonomy Simulation Lab", "")  # historical first release, named honestly
         ok(not banned_in(name), f"{repo} release name clean: {rel['name']}")
 for repo in ["Kushrishi", "kushrishi.com"]:
     d = gh(f"repos/Kushrishi/{repo}")["description"] or ""
     ok(d and not banned_in(d), f"{repo} About description clean: {d[:70]}")
+
+# 2b. Manuscripts listed on the CV: titles match the paper source where it is public,
+# and no venue is named while a paper is unsubmitted (double-blind review).
+cvsrc = open(f"{SITE}/lib/cv.ts").read()
+pubs = re.findall(r'title:\s*"([^"]+)",\s*\n\s*status:\s*"([^"]+)",\s*\n\s*project:\s*"(\w+)"', cvsrc)
+ok(len(pubs) >= 3, f"CV lists {len(pubs)} manuscripts")
+tex = ghfile("truemargin", "paper/miua2027/main.tex") or ""
+tm_title = norm((re.search(r"\\title\{([^}]+)\}", tex) or [None, ""])[1])
+for title, status_, proj in pubs:
+    if proj == "truemargin":
+        ok(title.lower() == tm_title.lower(), f"CV TrueMargin manuscript title matches paper/miua2027/main.tex")
+    ok("not submitted" in status_ and not re.search(r"MIUA|MIDL|MICCAI", status_), f"CV manuscript status '{status_}' says not submitted and names no blind-review venue")
+# BreathLens range versions: v6 is experimental, v1 is what ships.
+bl_page = open(f"{SITE}/app/research/breathlens/page.tsx").read()
+hl = work["breathlens"]["headline"]
+ok("171" not in hl or "experimental" in hl.lower(), "BreathLens headline calls the 171-recording range experimental")
+ok("shipped" in bl_page and re.search(r"v6[^.]{0,300}(?:experimental|research|not in the package)|(?:experimental|research)[^.]{0,300}v6", bl_page) is not None,
+   "BreathLens page names the shipped range and says v6 is not what ships")
+# The learned and fixed BreathLens ranges were never compared at matched coverage
+# (TrueMargin's radius comparisons really were, so this is BreathLens only).
+bl_readme = ghfile("breathlens", "README.md") or ""
+for name, text in [("BreathLens page", bl_page), ("BreathLens README", bl_readme), ("BreathLens work.ts entry", json.dumps(work["breathlens"]))]:
+    ok("matched coverage" not in text.lower(), f"{name} does not claim a matched-coverage comparison")
 
 # 3. Live site
 status, sm = get("https://kushrishi.com/sitemap.xml")

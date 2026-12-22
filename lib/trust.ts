@@ -13,7 +13,7 @@ export type Num = { value: number; text: string };
 export type Claim = {
   id: string;
   question: string;
-  status: "shown" | "not shown" | "unclear";
+  status: "shown" | "not shown" | "unclear" | "reported";
   answer: string;
   measure: string;
   unit: string;
@@ -50,7 +50,7 @@ export const LEVELS = [
   { n: 5, name: "Outside use", text: "Someone else ran it on their own data." },
 ] as const;
 
-export const STATUS = { shown: "Criterion met", "not shown": "Criterion not met", unclear: "Inconclusive" } as const;
+export const STATUS = { shown: "Criterion met", "not shown": "Criterion not met", unclear: "Inconclusive", reported: "Reported, no pass mark" } as const;
 
 export function rangeLabel(c: Claim): string {
   const r = c.range;

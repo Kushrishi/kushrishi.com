@@ -20,6 +20,7 @@
 .shown{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-strong)}
 .unclear{background:color-mix(in srgb,var(--mark) 18%,transparent);color:var(--ink)}
 .notShown{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.reported{background:var(--panel);color:var(--ink);border:1px dashed var(--rule)}
 .ladder{display:inline-flex;gap:2px;vertical-align:-.05rem;margin-right:.4rem}
 .ladder span{width:.55rem;height:.8rem;border-radius:1px}
 .on{background:var(--accent)}
@@ -39,6 +40,7 @@
 .ptShown{fill:var(--accent)}
 .ptUnclear{fill:var(--paper);stroke:var(--mark);stroke-width:4}
 .ptNot{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.ptReported{fill:var(--ink)}
 .keyShown,.keyUnclear,.keyNot{font-weight:600;color:var(--ink)}
 .levels{list-style:none;padding:0}
 .levels li{margin:.4rem 0}

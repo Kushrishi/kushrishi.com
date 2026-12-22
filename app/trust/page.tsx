@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const parts = [
-  ["The answer", "The question in plain words, and one of three answers: criterion met, criterion not met or inconclusive. Inconclusive is a real answer: it means the data cannot tell."],
+  ["The answer", "The question in plain words, and one of four answers: criterion met, criterion not met, inconclusive, or reported with no pass mark. Inconclusive is a real answer: it means the data cannot tell. Reported is for a rank or a measured amount that had no pass mark, so it is neither met nor missed."],
   ["The number", "What exactly was measured, with its unit."],
   ["The uncertainty", "A 95% interval for a study result, or a 90% range for a single reading. When only the spread across cases is known, it is labelled as spread and drawn dashed, because it is not an uncertainty. When there is no range, the report says why."],
   ["What it was checked on", "One of five evidence levels, the data by name and size, and whether the plan was fixed before the result was seen."],
