@@ -87,7 +87,7 @@ export const bullets: Record<WorkId, string[]> = {
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network and a learned 90% range.",
     "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU patients, but is ±15 breaths/min wide.",
-    "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 patients breathing on their own.",
+    "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 cases breathing on their own.",
   ],
   capsule: [
     "Built a capsule viewer and a gut-position model; trained on German exams, it placed 97.3% of images right on average across 321 US exams.",

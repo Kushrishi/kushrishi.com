@@ -164,11 +164,11 @@ function BreathLensFigure({ label }: { label: string }) {
             <text className="fig-text fig-label" x="40" y={cy - 4}>{t.test}</text>
             <text className="fig-text fig-small fig-muted" x="40" y={cy + 20}>{t.records} {t.group}</text>
             <text className="fig-text fig-small fig-muted" x="40" y={cy + 42}>range ±{fmt(t.learned_half_width)}/min (fixed ±{fmt(t.fixed_half_width)})</text>
-            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} patients (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
+            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} recordings (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
               <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
               <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
             </g>
-            <g className={cls} data-tip={`${t.test}, ${t.records} patients (${t.group}): the learned range, ±${fmt(t.learned_half_width)} breaths/min on average, held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
+            <g className={cls} data-tip={`${t.test}, ${t.records} recordings (${t.group}): the learned range, ±${fmt(t.learned_half_width)} breaths/min on average, held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
               <line className="fig-hit" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <line className="fig-line" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <circle className="fig-dot" cx={x(t.learned)} cy={cy} r="11" />
