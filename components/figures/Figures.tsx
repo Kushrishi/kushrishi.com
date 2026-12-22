@@ -57,8 +57,8 @@ function CapsuleFigure({ label }: { label: string }) {
   const x = (v: number) => x0 + (v / hi) * (x1 - x0);
   const misses = pos.exams.filter(e => e.large_miss), others = pos.exams.filter(e => !e.large_miss);
   const rows = [
-    { name: "Large miss", sub: `${pos.caught} of ${pos.large_misses} warned`, cls: "fig-mark", dots: swarm(misses, x, 196, 7, 40), r: 7, y: 192 },
-    { name: "Other exams", sub: `${pos.false_warnings} of ${pos.others} warned`, cls: "fig-quiet", dots: swarm(others, x, 330, 4.5, 72), r: 4.5, y: 326 },
+    { name: "Large miss", sub: `${pos.caught} of ${pos.large_misses} warned`, cls: "fig-mark", dots: swarm(misses, x, 196, 7, 40), r: 7, y: 192, tips: true },
+    { name: "Other exams", sub: `${pos.false_warnings} of ${pos.others} warned`, cls: "fig-quiet", dots: swarm(others, x, 330, 4.5, 72), r: 4.5, y: 326, tips: false },
   ];
   return (
     <Frame label={label}>
@@ -71,10 +71,14 @@ function CapsuleFigure({ label }: { label: string }) {
         <g key={row.name}>
           <text className="fig-text fig-label" x="40" y={row.y}>{row.name}</text>
           <text className="fig-text fig-small fig-muted" x="40" y={row.y + 28}>{row.sub}</text>
-          {row.dots.map(d => (
+          {row.tips ? row.dots.map(d => (
             <circle key={d.e.exam} className={`${row.cls} fig-dot`} cx={d.cx} cy={d.cy} r={row.r}
-              data-tip={`Exam ${d.e.exam}: certainty ${fmt(d.e.certainty, 2)}, ${d.e.warned ? "warned" : "no warning"}${d.e.large_miss ? ", large miss" : ""}.`} />
-          ))}
+              data-tip={`Exam ${d.e.exam}: certainty ${fmt(d.e.certainty, 2)}, ${d.e.warned ? "warned" : "no warning"}, large miss.`} />
+          )) : (
+            // 286 dots drawn as one path keeps the page light; the group carries one tooltip.
+            <path className={`${row.cls} fig-dot`} data-tip={`${pos.others} other exams: ${pos.false_warnings} warned, ${pos.others - pos.false_warnings} not.`}
+              d={row.dots.map(d => `M${(d.cx - row.r).toFixed(1)} ${d.cy.toFixed(1)}a${row.r} ${row.r} 0 1 0 ${row.r * 2} 0a${row.r} ${row.r} 0 1 0 ${-row.r * 2} 0`).join("")} />
+          )}
         </g>
       ))}
       <line className="fig-axis" x1={x0} x2={x1} y1={420} y2={420} />
