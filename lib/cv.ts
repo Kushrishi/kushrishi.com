@@ -86,7 +86,7 @@ export const bullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network and a learned 90% range.",
-    "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU patients, but is ±15 breaths/min wide.",
+    "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU recordings, but is ±15 breaths/min wide.",
     "Reported failed tests against the pre-set 85% pass mark, including 73.3% for 292 cases breathing on their own.",
   ],
   capsule: [
@@ -112,7 +112,7 @@ export const resumeBullets: Record<WorkId, string[]> = {
   ],
   breathlens: [
     "Built a breathing-rate estimator for pulse recordings with a neural network and a learned 90% range.",
-    "Tested an experimental 90% range: it held the reference rate in 89.9% of readings for 171 new ICU patients, at ±15 breaths/min.",
+    "Tested an experimental 90% range: it held the reference rate in 89.9% of readings for 171 new ICU recordings, at ±15 breaths/min.",
   ],
   capsule: [
     "Built a capsule viewer and a gut-position model: 97.3% of images placed correctly on average across 321 US exams; its warning caught 27 of 35 large misses.",
@@ -129,17 +129,17 @@ export const resumeBullets: Record<WorkId, string[]> = {
 export const manuscripts: { title: string; status: string; project: WorkId }[] = [
   {
     title: "Where is a registration wrong? Pre-specified tests of ensemble disagreement against real landmark error",
-    status: "Draft for MIUA 2027, not submitted",
+    status: "Manuscript in preparation, not submitted",
     project: "truemargin",
   },
   {
-    title: "How far to trust a pulse-oximeter breathing rate: testing learned 90% ranges on five held-out sets",
+    title: "How far to trust a pulse-oximeter breathing rate: testing learned 90% ranges on six held-out sets",
     status: "Draft for CMBEC49 (2027), not submitted",
     project: "breathlens",
   },
   {
-    title: "Knowing when a capsule endoscopy position model is wrong: a test of an examination-level warning fixed in advance",
-    status: "Draft for MIDL 2027, not submitted",
+    title: "Warning when a capsule endoscopy position model may be badly wrong: a locked, pre-specified test of an examination-level signal",
+    status: "Manuscript in preparation, not submitted",
     project: "capsule",
   },
 ];

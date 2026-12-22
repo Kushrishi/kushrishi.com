@@ -40,7 +40,7 @@ export function Ladder({ level }: { level: number }) {
 }
 
 export function StatusTag({ status }: { status: Claim["status"] }) {
-  const cls = status === "shown" ? styles.shown : status === "unclear" ? styles.unclear : styles.notShown;
+  const cls = status === "shown" ? styles.shown : status === "unclear" ? styles.unclear : status === "reported" ? styles.reported : styles.notShown;
   return <span className={`${styles.status} ${cls}`}>{STATUS[status]}</span>;
 }
 
