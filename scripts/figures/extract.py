@@ -47,8 +47,22 @@ for exam, r in agg2["examinations"].items():
     locked.append({"exam": int(exam), "runs": r["positive_annotation_runs"],
                    "uniform": round(pol["uniform"]["annotation_run_recall"], 4),
                    "model": round(pol["score_bin"]["annotation_run_recall"], 4)})
-write("capsule", "capsule-review-public", [path, path2],
-      {"budget_percent": 10, "exams": rows, "locked": {"p": agg2["primary"]["one_sided_sign_flip_p"], "exams": locked}})
+# Gut position and its large-miss warning on 321 unused Rhode Island exams
+# (the lead figure). A large miss is a section boundary more than 5% of the
+# recording from the labels; the warning fires when certainty is below the cutoff.
+path3 = "research/experiments/gut-position-warning-2/result.json"
+pw = json.loads((repos / "capsule-review-public" / path3).read_text())
+warn_exams = [{"exam": e["exam"], "certainty": round(e["certainty"], 3), "large_miss": max(e["error_pct"]) > 5,
+               "warned": e["warned"]} for e in pw["by_examination"]]
+assert sum(e["large_miss"] for e in warn_exams) == pw["warning"]["large_misses"]
+assert sum(e["large_miss"] and e["warned"] for e in warn_exams) == pw["warning"]["caught"]
+write("capsule", "capsule-review-public", [path, path2, path3],
+      {"budget_percent": 10, "exams": rows, "locked": {"p": agg2["primary"]["one_sided_sign_flip_p"], "exams": locked},
+       "position": {"mean_agreement": round(pw["position"]["mean_agreement"], 4),
+                    "interval_95": [round(v, 4) for v in pw["position"]["interval_95"]],
+                    "cutoff": pw["cutoff"], "large_misses": pw["warning"]["large_misses"], "caught": pw["warning"]["caught"],
+                    "others": pw["warning"]["other_examinations"], "false_warnings": pw["warning"]["false_warnings"],
+                    "exams": warn_exams}})
 
 # TrueMargin: per-case Spearman correlation with real lung CT landmark error
 # (Lung-DIR-QA), first registration against the elastix backbone.

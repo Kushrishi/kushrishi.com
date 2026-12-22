@@ -27,55 +27,61 @@ function Frame({ children, label }: { children: ReactNode; label: string }) {
   );
 }
 
-/* Capsule Review: paired dots per examination, one panel per test. */
-type CapsuleExam = { exam: number; runs: number; uniform: number; model: number };
+/* Capsule Review: gut-position certainty for each of 321 unseen US exams,
+   split by whether the model badly misplaced a section boundary. Exams left
+   of the cutoff were warned. */
+type WarnExam = { exam: string; certainty: number; large_miss: boolean; warned: boolean };
 
-function CapsulePanel({ exams, left, right, title, y }: { exams: CapsuleExam[]; left: number; right: number; title: string; y: (v: number) => number }) {
-  const mean = (k: "uniform" | "model") => exams.reduce((s, e) => s + e[k], 0) / exams.length;
-  return (
-    <g>
-      <text className="fig-text fig-small" x={(left + right) / 2} y={140} textAnchor="middle">{title}</text>
-      {exams.map(e => {
-        const cls = e.model > e.uniform + 1e-9 ? "fig-accent" : e.model < e.uniform - 1e-9 ? "fig-mark" : "fig-quiet";
-        return (
-          <g key={e.exam} className={cls} data-tip={`Examination ${e.exam}: ${e.runs} bleeding runs. Evenly spaced reached ${pct(e.uniform)}, by model score ${pct(e.model)}.`}>
-            <line className="fig-hit" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
-            <line className="fig-line" x1={left} x2={right} y1={y(e.uniform)} y2={y(e.model)} />
-            <circle className="fig-dot" cx={left} cy={y(e.uniform)} r="9" />
-            <circle className="fig-dot" cx={right} cy={y(e.model)} r="9" />
-          </g>
-        );
-      })}
-      <g className="fig-ink">
-        <line className="fig-mean" x1={left - 30} x2={left + 30} y1={y(mean("uniform"))} y2={y(mean("uniform"))} />
-        <line className="fig-mean" x1={right - 30} x2={right + 30} y1={y(mean("model"))} y2={y(mean("model"))} />
-      </g>
-      <text className="fig-text fig-small fig-muted" x={right + 40} y={y(mean("model")) + 7}>mean</text>
-      <text className="fig-text fig-small" x={left} y={466} textAnchor="middle">Evenly spaced</text>
-      <text className="fig-text fig-small" x={right} y={466} textAnchor="middle">By model</text>
-    </g>
-  );
+function swarm(exams: WarnExam[], x: (v: number) => number, cy: number, r: number, half: number) {
+  // Each dot takes the free vertical slot nearest the row's centre; if the row is
+  // full at that certainty, the slot with the most room.
+  const placed: { cx: number; cy: number; e: WarnExam }[] = [];
+  const steps = Math.floor(half / (r * 2));
+  for (const e of [...exams].sort((a, b) => a.certainty - b.certainty)) {
+    const cx = x(e.certainty);
+    let best = cy, room = -1;
+    for (let k = 0; k <= steps * 2; k++) {
+      const y = cy + Math.ceil(k / 2) * r * 2 * (k % 2 ? 1 : -1);
+      const gap = Math.min(Infinity, ...placed.map(p => Math.hypot(p.cx - cx, p.cy - y)));
+      if (gap >= r * 2) { best = y; room = gap; break; }
+      if (gap > room) { best = y; room = gap; }
+    }
+    placed.push({ cx, cy: best, e });
+  }
+  return placed;
 }
 
 function CapsuleFigure({ label }: { label: string }) {
-  const top = 168, bottom = 420;
-  const y = (v: number) => bottom - v * (bottom - top);
+  const pos = capsule.position;
+  const x0 = 250, x1 = 760, hi = 4;
+  const x = (v: number) => x0 + (v / hi) * (x1 - x0);
+  const misses = pos.exams.filter(e => e.large_miss), others = pos.exams.filter(e => !e.large_miss);
+  const rows = [
+    { name: "Large miss", sub: `${pos.caught} of ${pos.large_misses} warned`, cls: "fig-mark", dots: swarm(misses, x, 196, 7, 40), r: 7, y: 192 },
+    { name: "Other exams", sub: `${pos.false_warnings} of ${pos.others} warned`, cls: "fig-quiet", dots: swarm(others, x, 330, 4.5, 72), r: 4.5, y: 326 },
+  ];
   return (
     <Frame label={label}>
-      <text className="fig-text fig-title" x="40" y="52">Bleeding runs reached with 10% of images</text>
-      <g className="fig-text fig-small">
-        <circle className="fig-accent fig-dot" cx="48" cy="90" r="8" /><text x="64" y="97">model higher</text>
-        <circle className="fig-mark fig-dot" cx="238" cy="90" r="8" /><text x="254" y="97">model lower</text>
-        <circle className="fig-quiet fig-dot" cx="418" cy="90" r="8" /><text x="434" y="97">tied</text>
-      </g>
-      {[0, 0.25, 0.5, 0.75, 1].map(v => (
-        <g key={v}>
-          <line className="fig-grid" x1={110} x2={760} y1={y(v)} y2={y(v)} />
-          <text className="fig-text fig-small fig-muted" x={98} y={y(v) + 7} textAnchor="end">{v * 100}%</text>
+      <text className="fig-text fig-title" x="40" y="52">Which exams the gut-position warning flagged</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="88">{pos.exams.length} unseen US exams · {fmt(pos.mean_agreement * 100)}% of images in the right section on average</text>
+      <rect className="fig-cell" x={x0} y={118} width={x(pos.cutoff) - x0} height={290} opacity={0.45} />
+      <text className="fig-text fig-small fig-muted" x={x0 + 10} y={142}>warned</text>
+      <line className="fig-axis" x1={x(pos.cutoff)} x2={x(pos.cutoff)} y1={118} y2={408} />
+      {rows.map(row => (
+        <g key={row.name}>
+          <text className="fig-text fig-label" x="40" y={row.y}>{row.name}</text>
+          <text className="fig-text fig-small fig-muted" x="40" y={row.y + 28}>{row.sub}</text>
+          {row.dots.map(d => (
+            <circle key={d.e.exam} className={`${row.cls} fig-dot`} cx={d.cx} cy={d.cy} r={row.r}
+              data-tip={`Exam ${d.e.exam}: certainty ${fmt(d.e.certainty, 2)}, ${d.e.warned ? "warned" : "no warning"}${d.e.large_miss ? ", large miss" : ""}.`} />
+          ))}
         </g>
       ))}
-      <CapsulePanel exams={capsule.exams} left={165} right={325} title="First test, exams 11–20" y={y} />
-      <CapsulePanel exams={capsule.locked.exams} left={500} right={660} title="Locked test, exams 61–80" y={y} />
+      <line className="fig-axis" x1={x0} x2={x1} y1={420} y2={420} />
+      {[0, 1, 2, 3, 4].map(v => (
+        <text key={v} className="fig-text fig-small fig-muted" x={x(v)} y={448} textAnchor="middle">{v}</text>
+      ))}
+      <text className="fig-text fig-small fig-muted" x={x0} y={482}>model certainty (lower means less sure)</text>
     </Frame>
   );
 }

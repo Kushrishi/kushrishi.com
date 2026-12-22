@@ -1,1 +1,1 @@
-Capsule Review: Can a model pick which capsule-camera images a reviewer should see first? Kush Rishi.
+Capsule Review: Can a model locate a capsule in the gut and warn when it's badly wrong? Kush Rishi.
