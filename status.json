@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-22T12:14:18+00:00",
+ "generated": "2026-12-22T17:40:16+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "f15ebf5",
-    "date": "2026-12-22T09:23:18Z",
-    "message": "Capsule figure and share image: gut position and its warning (#185)",
+    "sha": "43f5a10",
+    "date": "2026-12-22T16:54:15Z",
+    "message": "Trust reported answer; BreathLens and Capsule wording from the outside audit (#188)",
     "checks": {
      "state": "failure",
      "failed": [
@@ -20,6 +20,8 @@
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-22": [
+     188,
+     187,
      185,
      186,
      184,
@@ -48,9 +50,9 @@
   },
   "truemargin": {
    "main": {
-    "sha": "c53c570",
-    "date": "2026-12-22T09:00:58Z",
-    "message": "AFIDs: exploratory check of the LHSCPD registration failure (#202)",
+    "sha": "8675356",
+    "date": "2026-12-22T16:55:19Z",
+    "message": "Paper: evaluation-study framing and Contrastive Discrepancy data overlap (#207)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -59,6 +61,25 @@
     }
    },
    "open_prs": [
+    {
+     "number": 208,
+     "title": "AFIDs: affine repeatability result",
+     "url": "https://github.com/Kushrishi/truemargin/pull/208",
+     "draft": false,
+     "branch": "afids-affine-repeat-result",
+     "author": "Kushrishi",
+     "updated": "2026-12-22T17:38:34Z",
+     "checks": {
+      "state": "pending",
+      "failed": [],
+      "pending": [
+       "newer-python (3.13)",
+       "newer-python (3.14)",
+       "quality (ubuntu-latest)"
+      ],
+      "count": 11
+     }
+    },
     {
      "number": 181,
      "title": "Bump the weekly group across 1 directory with 3 updates",
@@ -77,6 +98,11 @@
    ],
    "merged_by_montreal_day": {
     "2026-12-22": [
+     207,
+     206,
+     204,
+     205,
+     203,
      202,
      201,
      200,
@@ -96,9 +122,9 @@
   },
   "breathlens": {
    "main": {
-    "sha": "890f186",
-    "date": "2026-12-22T08:45:11Z",
-    "message": "Count test 2 cases and patients; state the share of windows scored (#70)",
+    "sha": "3616c27",
+    "date": "2026-12-22T17:09:29Z",
+    "message": "Range width: why v6 is wide; no narrow design passes the development gate (#73)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -127,6 +153,9 @@
    ],
    "merged_by_montreal_day": {
     "2026-12-22": [
+     73,
+     72,
+     71,
      70,
      69
     ]
@@ -134,9 +163,9 @@
   },
   "capsule-review-public": {
    "main": {
-    "sha": "6f8d003",
-    "date": "2026-12-22T09:02:47Z",
-    "message": "Check a clean install runs the README test sequence (#187)",
+    "sha": "3fd9289",
+    "date": "2026-12-22T16:58:54Z",
+    "message": "Mark tie-dependent numbers provisional; gated final60 rerun for the tie recount (#188)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -147,6 +176,8 @@
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-22": [
+     188,
+     189,
      187
     ],
     "2026-12-21": [
@@ -157,29 +188,20 @@
   },
   "prediction-diff": {
    "main": {
-    "sha": "dac8491",
-    "date": "2026-12-22T12:14:09Z",
-    "message": "Bump actions/download-artifact from 7 to 8 in the weekly group (#175)",
+    "sha": "4fdadde",
+    "date": "2026-12-22T16:11:08Z",
+    "message": "Trust: mark ranks as reported; the open-model result is inconclusive (#177)",
     "checks": {
-     "state": "pending",
+     "state": "success",
      "failed": [],
-     "pending": [
-      "action",
-      "analyze (javascript-typescript)",
-      "analyze (python)",
-      "build",
-      "docs",
-      "quality (ubuntu-latest, 3.12)",
-      "quality (ubuntu-latest, 3.13)",
-      "quality (ubuntu-latest, 3.14)",
-      "slow-tests"
-     ],
-     "count": 9
+     "pending": [],
+     "count": 14
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-22": [
+     177,
      175,
      176
     ],
@@ -190,21 +212,22 @@
   },
   "navigation-replay": {
    "main": {
-    "sha": "10ef11f",
-    "date": "2026-12-21T12:18:38Z",
-    "message": "Bump the weekly group across 1 directory with 4 updates (#103)",
+    "sha": "22bba98",
+    "date": "2026-12-22T16:06:58Z",
+    "message": "Trust: mark speed amounts and ranks as reported (#111)",
     "checks": {
-     "state": "failure",
-     "failed": [
-      "Build / osx-arm64",
-      "Native / macos-15"
-     ],
+     "state": "success",
+     "failed": [],
      "pending": [],
-     "count": 16
+     "count": 4
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-22": [
+     111,
+     110
+    ],
     "2026-12-21": [
      103
     ]
@@ -245,7 +268,7 @@
  },
  "check_public": {
   "ok": true,
-  "pass": 127,
+  "pass": 147,
   "fail": [],
   "crash": []
  },
@@ -280,18 +303,16 @@
   "url": "https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
  },
  "cmbec49": {
-  "cmbec49_links": [
-   "/news-events/cmbec-conference/cmbec49"
-  ],
+  "cmbec49_links": [],
   "call_posted": false,
   "call_links": []
  },
  "mac": {},
  "attention": [
   "kushrishi.com main CI failing: lighthouse",
+  "truemargin#208 pending: AFIDs: affine repeatability result",
   "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
   "breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates",
-  "navigation-replay main CI failing: Build / osx-arm64, Native / macos-15",
   "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
