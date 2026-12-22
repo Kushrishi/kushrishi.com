@@ -1,38 +1,37 @@
 {
- "generated": "2026-12-21T19:56:06+00:00",
+ "generated": "2026-12-22T12:14:18+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "5e5d3ad",
-    "date": "2026-12-21T04:47:44Z",
-    "message": "TrueMargin 29-pair wording, scoped pre-specified claims, BreathLens v6 trust sync (#181)",
+    "sha": "f15ebf5",
+    "date": "2026-12-22T09:23:18Z",
+    "message": "Capsule figure and share image: gut position and its warning (#185)",
     "checks": {
      "state": "failure",
      "failed": [
-      "links"
+      "lighthouse"
      ],
      "pending": [
       "status"
      ],
-     "count": 6
+     "count": 3
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
-    "2026-12-20": [
-     181,
-     180,
-     178,
-     177,
-     176
+    "2026-12-22": [
+     185,
+     186,
+     184,
+     183
     ]
    }
   },
   "Kushrishi": {
    "main": {
-    "sha": "3e817b7",
-    "date": "2026-12-21T03:09:02Z",
-    "message": "Capsule question: gut position and large errors (#55)",
+    "sha": "737f343",
+    "date": "2026-12-22T08:44:16Z",
+    "message": "Capsule card: gut position and its warning (#56)",
     "checks": {
      "state": "none",
      "failed": [],
@@ -42,39 +41,24 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
-    "2026-12-20": [
-     55
+    "2026-12-22": [
+     56
     ]
    }
   },
   "truemargin": {
    "main": {
-    "sha": "73723a5",
-    "date": "2026-12-21T06:03:10Z",
-    "message": "Say pre-specified, not pre-registered (#192)",
+    "sha": "c53c570",
+    "date": "2026-12-22T09:00:58Z",
+    "message": "AFIDs: exploratory check of the LHSCPD registration failure (#202)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 21
+     "count": 10
     }
    },
    "open_prs": [
-    {
-     "number": 188,
-     "title": "Freeze the BraTS-Reg equal-cost test against Tian et al.",
-     "url": "https://github.com/Kushrishi/truemargin/pull/188",
-     "draft": false,
-     "branch": "claude/project-thread-9qetli",
-     "author": "Kushrishi",
-     "updated": "2026-12-20T03:11:48Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 5
-     }
-    },
     {
      "number": 181,
      "title": "Bump the weekly group across 1 directory with 3 updates",
@@ -92,22 +76,29 @@
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-21": [
-     192
+    "2026-12-22": [
+     202,
+     201,
+     200,
+     198,
+     199,
+     197
     ],
-    "2026-12-20": [
-     191,
-     187,
-     190,
-     189
+    "2026-12-21": [
+     196,
+     195,
+     194,
+     193,
+     188,
+     192
     ]
    }
   },
   "breathlens": {
    "main": {
-    "sha": "ab7eb45",
-    "date": "2026-12-21T04:22:47Z",
-    "message": "Trust report: experimental range v6 on MIMIC-IV (171 people), shipped v1 and research v3 marked (#68)",
+    "sha": "890f186",
+    "date": "2026-12-22T08:45:11Z",
+    "message": "Count test 2 cases and patients; state the share of windows scored (#70)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -123,73 +114,77 @@
      "draft": false,
      "branch": "dependabot/github_actions/weekly-2b4a914fdf",
      "author": "dependabot[bot]",
-     "updated": "2026-12-21T15:47:17Z",
+     "updated": "2026-12-22T08:44:50Z",
      "checks": {
-      "state": "success",
-      "failed": [],
+      "state": "failure",
+      "failed": [
+       "package (ubuntu-latest, 3.12)"
+      ],
       "pending": [],
-      "count": 17
+      "count": 25
      }
     }
    ],
    "merged_by_montreal_day": {
-    "2026-12-20": [
-     68,
-     65,
-     67
+    "2026-12-22": [
+     70,
+     69
     ]
    }
   },
   "capsule-review-public": {
    "main": {
-    "sha": "d279b13",
-    "date": "2026-12-21T12:19:06Z",
-    "message": "Update filelock requirement (#177)",
+    "sha": "6f8d003",
+    "date": "2026-12-22T09:02:47Z",
+    "message": "Check a clean install runs the README test sequence (#187)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 13
+     "count": 14
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-22": [
+     187
+    ],
     "2026-12-21": [
      177,
      186
-    ],
-    "2026-12-20": [
-     185,
-     184,
-     182
     ]
    }
   },
   "prediction-diff": {
    "main": {
-    "sha": "32b969a",
-    "date": "2026-12-21T12:24:26Z",
-    "message": "README: one bullet for the two failed skin-lesion versions (#163)",
+    "sha": "dac8491",
+    "date": "2026-12-22T12:14:09Z",
+    "message": "Bump actions/download-artifact from 7 to 8 in the weekly group (#175)",
     "checks": {
-     "state": "failure",
-     "failed": [
-      "install (macos-latest, 3.12)"
+     "state": "pending",
+     "failed": [],
+     "pending": [
+      "action",
+      "analyze (javascript-typescript)",
+      "analyze (python)",
+      "build",
+      "docs",
+      "quality (ubuntu-latest, 3.12)",
+      "quality (ubuntu-latest, 3.13)",
+      "quality (ubuntu-latest, 3.14)",
+      "slow-tests"
      ],
-     "pending": [],
-     "count": 23
+     "count": 9
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-22": [
+     175,
+     176
+    ],
     "2026-12-21": [
      163
-    ],
-    "2026-12-20": [
-     169,
-     170,
-     174,
-     173,
-     172
     ]
    }
   },
@@ -212,10 +207,6 @@
    "merged_by_montreal_day": {
     "2026-12-21": [
      103
-    ],
-    "2026-12-20": [
-     108,
-     109
     ]
    }
   }
@@ -224,7 +215,7 @@
   "truemargin": {
    "ok": true,
    "output": [
-    "trust report: 18 results checked against their sources"
+    "trust report: 21 results checked against their sources"
    ]
   },
   "breathlens": {
@@ -289,17 +280,17 @@
   "url": "https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
  },
  "cmbec49": {
-  "cmbec49_links": [],
+  "cmbec49_links": [
+   "/news-events/cmbec-conference/cmbec49"
+  ],
   "call_posted": false,
   "call_links": []
  },
  "mac": {},
  "attention": [
-  "kushrishi.com main CI failing: links",
-  "truemargin#188 success: Freeze the BraTS-Reg equal-cost test against Tian et al.",
+  "kushrishi.com main CI failing: lighthouse",
   "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
-  "breathlens#62 success: Bump the weekly group across 1 directory with 4 updates",
-  "prediction-diff main CI failing: install (macos-latest, 3.12)",
+  "breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates",
   "navigation-replay main CI failing: Build / osx-arm64, Native / macos-15",
   "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
