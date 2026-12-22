@@ -52,11 +52,12 @@ def banned_in(text):
     def hit(w):
         w = w.lower()
         if w not in EXPERT: return w in low
-        # allowed only next to a DIR-Lab mention (within 400 characters either side,
-        # or the DIR-Lab trust claim "independent expert landmarks")
+        # allowed only next to a DIR-Lab or BraTS-Reg mention (both sets were placed by
+        # experts; within 400 characters either side), or the DIR-Lab trust claim
+        # "independent expert landmarks"
         for m in _re.finditer(_re.escape(w), low):
             near = low[max(0, m.start() - 400): m.end() + 400]
-            if "dir-lab" not in near and "dirlab" not in near and "independent expert landmarks" not in near: return True
+            if not any(k in near for k in ("dir-lab", "dirlab", "brats-reg")) and "independent expert landmarks" not in near: return True
         return False
     return [w for w in BANNED if hit(w)]
 

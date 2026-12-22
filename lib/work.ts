@@ -117,9 +117,9 @@ export const work: Work[] = [
     },
     code: "https://github.com/Kushrishi/capsule-review-public",
     figure: {
-      alt: "Two paired dot charts of six examinations each. Each line joins the share of bleeding runs reached by evenly spaced images and by model-chosen images. In the first test two lines rise, two fall and two are flat. In the locked test four rise and two are flat.",
+      alt: "Dot chart of 321 US capsule examinations by model certainty, in two rows: 35 large misses and 286 other examinations. A shaded band marks certainty below the warning cutoff of 2.2. It holds 27 of the 35 large misses and 74 of the 286 others.",
       caption:
-        "Share of bleeding runs that at least one chosen image landed in, for each Galar examination that had any: six of exams 11–20 in the first test and six of exams 61–80 in the locked test of a new detector. A run is a stretch of consecutive images labelled as blood in the dataset, not a confirmed lesion. Both methods saw 10% of the images. Means: 50.6% evenly spaced and 49.4% by model in the first test; 67.3% and 77.2% in the locked test, where p = 0.0625 missed the pre-set p < 0.05.",
+        "Gut-position certainty for each of 321 Rhode Island examinations the model had never seen, trained only on German (Galar) examinations. A large miss is a section boundary placed more than 5% of the recording away from the labels. The warning, fixed in advance, fires below a certainty of 2.2: it caught 27 of 35 large misses (95% interval 61 to 88%) and flagged 26% of the other examinations. Eight large misses had no warning.",
     },
   },
   {

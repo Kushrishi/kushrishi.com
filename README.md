@@ -6,7 +6,7 @@ I build open research software for medical images and physiological signals, and
 
 | Project | Question | Code |
 | --- | --- | --- |
-| [Capsule Review](https://kushrishi.com/research/capsule-review) | Can a model pick which capsule-camera images a reviewer should see first? | [capsule-review-public](https://github.com/Kushrishi/capsule-review-public) |
+| [Capsule Review](https://kushrishi.com/research/capsule-review) | Can a model locate a capsule in the gut and warn when it's badly wrong? | [capsule-review-public](https://github.com/Kushrishi/capsule-review-public) |
 | [TrueMargin](https://kushrishi.com/research/truemargin) | When several ways of aligning two scans agree, is the alignment right? | [truemargin](https://github.com/Kushrishi/truemargin) |
 | [BreathLens](https://kushrishi.com/research/breathlens) | Can a fingertip pulse sensor measure breathing rate and show its work? | [breathlens](https://github.com/Kushrishi/breathlens) |
 | [Prediction Diff](https://kushrishi.com/research/prediction-diff) | When a model update leaves accuracy unchanged, which answers changed anyway? | [prediction-diff](https://github.com/Kushrishi/prediction-diff) |
