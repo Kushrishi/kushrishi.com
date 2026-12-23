@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T13:42:45+00:00",
+ "generated": "2026-12-23T17:31:55+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
@@ -12,7 +12,7 @@
      "pending": [
       "status"
      ],
-     "count": 3
+     "count": 4
     }
    },
    "open_prs": [],
@@ -192,7 +192,7 @@
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 14
+     "count": 16
     }
    },
    "open_prs": [],
@@ -294,11 +294,7 @@
   "url": "https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
  },
  "cmbec49": {
-  "cmbec49_links": [
-   "/news-events/cmbec-conference/cmbec49"
-  ],
-  "call_posted": false,
-  "call_links": []
+  "error": "TimeoutError: The read operation timed out"
  },
  "mac": {},
  "attention": [
@@ -309,6 +305,7 @@
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
   "stale image capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-  "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
+  "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386",
+  "cmbec49: TimeoutError: The read operation timed out"
  ]
 }
