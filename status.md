@@ -1,9 +1,8 @@
-# Presence status 2026-12-22T17:40:16+00:00
+# Presence status 2026-12-23T13:42:45+00:00
 
-9 items need attention.
+8 items need attention.
 
-- kushrishi.com main CI failing: lighthouse
-- truemargin#208 pending: AFIDs: affine repeatability result
+- truemargin#210 failure (draft): Abdomen: plan and runner for one more registration method
 - truemargin#181 success: Bump the weekly group across 1 directory with 3 updates
 - breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates
 - stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src
