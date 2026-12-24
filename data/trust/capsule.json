@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/capsule-review-public",
-  "commit": "6f8d003d6afdd33d1c3b3ede643b4ebc8654da78",
+  "commit": "4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "Capsule Review",
  "nextCheck": "The position model and warning on complete examinations from a third site and capsule maker; a reader study only with a clinician.",
- "report": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/trust/README.md",
+ "report": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/trust/README.md",
  "claims": [
   {
    "id": "position-warning",
@@ -48,7 +48,7 @@
     "An examination without a warning was still badly wrong 3.6% of the time",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/GUT_POSITION_WARNING_2_RESULTS.md"
   },
   {
    "id": "position-warning-baselines",
@@ -87,7 +87,7 @@
     "With 35 large misses only large differences can be shown",
     "Ties in two baselines make their review-budget numbers depend on examination order"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/POSITION_WARNING_BASELINES_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/POSITION_WARNING_BASELINES_RESULTS.md"
   },
   {
    "id": "gut-position",
@@ -125,7 +125,7 @@
     "The worst examination reached only 41% agreement",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/GUT_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/GUT_POSITION_RESULTS.md"
   },
   {
    "id": "outside-position",
@@ -164,7 +164,7 @@
     "No lesions are labelled, so it says nothing about finding disease or bleeding",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/RHODE_ISLAND_POSITION_RESULTS.md"
   },
   {
    "id": "stronger-detector",
@@ -203,7 +203,7 @@
     "Examination IDs are not verified as distinct patients",
     "Only six examinations had blood labels, and with two ties 0.0625 is the smallest p the test could give"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/GALAR_61_80_SHORT_EVENT_RESULTS.md"
   },
   {
    "id": "outside-detector",
@@ -241,7 +241,7 @@
     "It does not test the review method",
     "Not clinical validation"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/OUTSIDE_DETECTOR_CHECK_RESULTS.md"
   },
   {
    "id": "primary-comparison",
@@ -280,7 +280,7 @@
     "Examination IDs are not verified as distinct patients",
     "Examinations 11 to 20 have now been inspected and are no longer an untouched test set"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   },
   {
    "id": "top-scores",
@@ -303,7 +303,7 @@
    "limits": [
     "Counts runs pooled across examinations, so long examinations weigh more"
    ],
-   "details": "https://github.com/Kushrishi/capsule-review-public/blob/6f8d003d6afdd33d1c3b3ede643b4ebc8654da78/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
+   "details": "https://github.com/Kushrishi/capsule-review-public/blob/4966fb97cf7344014aa4d96c1e3e0b18ad7d84a6/research/docs/GALAR_UNSEEN_11_20_RESULTS.md"
   }
  ]
 }

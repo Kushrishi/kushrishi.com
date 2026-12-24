@@ -191,7 +191,7 @@
    },
    {
     "test": "Second test",
-    "group": "ventilated",
+    "group": "general anaesthesia",
     "records": 149,
     "learned": 0.8873,
     "learned_95": [

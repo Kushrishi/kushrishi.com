@@ -78,7 +78,7 @@ export const work: Work[] = [
     summary:
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
-      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two tests on ventilated patients but 73.3% for 292 cases (279 patients) breathing on their own, under the pre-set 85%. A newer research range failed in ICU patients (79.8%); a wider one held 89.9% on 171 new ICU recordings, at ±15 breaths/min, on the 47% of readings with a consistent reference.",
+      "Its 90% range held the reference rate 87.2% and 88.7% of the time in two tests, mostly under general anaesthesia, but 73.3% for 292 cases (279 patients) breathing on their own, below the pre-set 85%. A research range failed in ICU patients (79.8%); a wider one held 89.9% on 171 new ICU recordings, at ±15 breaths/min, on the 47% of readings with a consistent reference.",
     headline:
       "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU recordings, but it is ±15 breaths/min wide.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform and Auricle.",
@@ -89,7 +89,7 @@ export const work: Work[] = [
     code: "https://github.com/Kushrishi/breathlens",
     demo: { href: "/breathe", label: "Try it with your phone camera" },
     figure: {
-      alt: "Dot chart of four held-out tests. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.",
+      alt: "Dot chart of four held-out tests. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 patients under general anaesthesia, both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.",
       caption:
         "Share of one-minute readings whose 90% range contained the reference breathing rate, on held-out data: three tests on VitalDB (93 new patients, then 441 cases from 427 patients, 2 of whom also had a training case, under 0.5% of readings), then 67 adults at rest from Auricle, a dataset new to the project, scored with the range rebuilt around the neural network. Lines are 95% intervals over people (over cases in the second test). Open circles are a fixed-width range of the same nominal level. The learned ranges were narrower (±3.2 to ±6.1 against ±5.8 to ±8.5 breaths/min on average), so they trade some coverage for precision. Targets were fixed before the data were opened; the first test’s plan was published with its result.",
     },
