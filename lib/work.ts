@@ -135,7 +135,7 @@ export const work: Work[] = [
     summary:
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
-      "When Google updated Gemini 1.5 Flash, its accuracy on 1,000 medical exam questions moved by 1.2 points, yet 226 answers changed and 88 right answers became wrong. On 1,089 other medical questions it lost 8.5 points, while six reruns with no update changed none of 6,000 answers.",
+      "When Google updated Gemini 1.5 Flash, its accuracy on 1,000 medical exam questions moved by 1.2 points, yet 226 answers changed and 88 right answers became wrong. On 1,011 other medical questions it lost 9.7 points, while six reruns with no update changed none of 6,000 answers.",
     headline:
       "When Google updated Gemini 1.5 Flash, accuracy on 1,000 medical exam questions moved 1.2 points, yet 226 answers changed and 88 right ones became wrong.",
     code: "https://github.com/Kushrishi/prediction-diff",
