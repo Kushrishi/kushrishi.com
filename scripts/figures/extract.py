@@ -133,7 +133,7 @@ def cov(part, records, test, group):
             "fixed_half_width": round(lv["constant"]["mean_half_width"], 2)}
 coverage = [
     cov(t1["result"], t1["result"]["records"], "First test", "mostly ventilated"),
-    cov(t2["general_middle"], t2["general_middle"]["records"], "Second test", "ventilated"),
+    cov(t2["general_middle"], t2["general_middle"]["records"], "Second test", "general anaesthesia"),
     cov(t2["spontaneous_middle"], t2["spontaneous_middle"]["records"], "Second test", "breathing on their own"),
 ]
 # Fresh test on Auricle (67 adults at rest), scored with range v3, the range

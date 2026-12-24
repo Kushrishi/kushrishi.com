@@ -1,7 +1,7 @@
 {
  "source": {
   "repository": "github.com/Kushrishi/truemargin",
-  "commit": "fdc3f0d2c8cb035c3689ab330a96311d45736e96",
+  "commit": "124106ba3d555411ee7038f0a891fbcdb26ae4a4",
   "files": [
    "trust/report.json"
   ]
@@ -9,7 +9,7 @@
  "format": "trust-report/1",
  "project": "TrueMargin",
  "nextCheck": "Test whether the error signal helps in a real task, such as deciding which contours to recheck in radiotherapy planning, with a clinical partner.",
- "report": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/trust/README.md",
+ "report": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/trust/README.md",
  "claims": [
   {
    "id": "lung-landmarks",
@@ -48,7 +48,7 @@
     "The same cases were analyzed earlier with a coarser registration",
     "Landmark error is not a clinical outcome"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-vs-simple-check",
@@ -85,7 +85,7 @@
     "The interval rules out a large advantage either way, not a small one",
     "The same held on abdomen and liver (differences −0.01 to +0.01)"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_elastix_result.md"
   },
   {
    "id": "lung-single-pair",
@@ -124,7 +124,7 @@
     "Against the ensemble's error, the round trip of the averaged fields ranked better than the pair (-0.038, -0.073 to -0.033)",
     "Development data, elastix only; nothing is claimed for uniGradICON"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/round_trip_pair_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/round_trip_pair_result.md"
   },
   {
    "id": "lung-ai-registration",
@@ -162,7 +162,7 @@
     "Run without the network's optional per-case fine-tuning, which did not fit the available memory",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_learned_result.md"
   },
   {
    "id": "lung-trained-combination",
@@ -201,7 +201,7 @@
     "Trained and tested on one dataset",
     "On abdomen and liver, in a test fixed in advance, a newer trained model did beat disagreement alone: see abdomen-trained-combination"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_learned_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_learned_result.md"
   },
   {
    "id": "abdomen-landmarks",
@@ -240,7 +240,7 @@
     "The round-trip check, built from the same nine registrations in each direction, showed no established difference in ranking on either organ",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "abdomen-trained-combination",
@@ -278,7 +278,7 @@
     "Its millimetre estimates were less accurate than the earlier version's on both organs",
     "Not better than the earlier version (v1) at ranking"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "sharper-than-constant",
@@ -304,7 +304,7 @@
     "Coverage in the worst fifth of landmarks was no better than a fixed radius",
     "Narrower on average, not in the widest cases: the 90th-percentile radius was 1.18 times the fixed radius (interval 0.80 to 1.41), no established difference"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/learned_vs_constant_protocol.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/learned_vs_constant_protocol.md"
   },
   {
    "id": "radius-transfer",
@@ -342,7 +342,7 @@
     "The worst abdominal case was covered 18% of the time",
     "Radii are wide (median about 18 mm) because the lung settings register abdomen poorly"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/abdomen_liver_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/abdomen_liver_elastix_result.md"
   },
   {
    "id": "lung-error-bar",
@@ -367,7 +367,7 @@
     "Run on the same cases against their error bar in vs-ruggieri",
     "Lung CT only"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_calibration_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_calibration_result.md"
   },
   {
    "id": "known-answer-ranking",
@@ -403,7 +403,7 @@
    "limits": [
     "Synthetic warps are smoother and simpler than real anatomy changes"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/hyperparameter_known_gt_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/hyperparameter_known_gt_result.md"
   },
   {
    "id": "error-radius",
@@ -441,7 +441,7 @@
     "Not tested on real landmarks",
     "Superseded by tests on real landmarks: see radius-transfer and sharper-than-constant"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/m6_phase_b_evaluation_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/m6_phase_b_evaluation_result.md"
   },
   {
    "id": "vs-equivariance",
@@ -479,7 +479,7 @@
     "One network only",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/open_lung_equivariance_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/open_lung_equivariance_result.md"
   },
   {
    "id": "vs-equivariance-size-matched",
@@ -518,7 +518,7 @@
     "One network only",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/size_matched_equivariance_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/size_matched_equivariance_result.md"
   },
   {
    "id": "vs-ruggieri",
@@ -556,7 +556,7 @@
     "Our registrations, not theirs",
     "The calibration error used here rewards error bars that hardly vary"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/ruggieri_head_to_head_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/ruggieri_head_to_head_result.md"
   },
   {
    "id": "dirlab-expert-landmarks",
@@ -595,7 +595,7 @@
     "Learned parts showed no gain here",
     "Ten cases from one centre"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/dirlab_elastix_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/dirlab_elastix_result.md"
   },
   {
    "id": "radius-width-matched-coverage",
@@ -634,7 +634,7 @@
     "On 5 well-registered POPI cases the order differed (disagreement 3.7 mm against constant 3.4)",
     "Abdomen and liver not tested yet: held back until the abdomen registration study reports"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/radius_width_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/radius_width_result.md"
   },
   {
    "id": "copdgene-combined-ranker",
@@ -674,7 +674,7 @@
     "Ten cases from one centre",
     "Did not repeat on a second fresh set: on 15 Lung250M-4B pairs the gain over the round-trip check was +0.031 (-0.008 to 0.051), not shown"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/combined_ranker_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/combined_ranker_result.md"
   },
   {
    "id": "lung250-combined-ranker",
@@ -712,7 +712,7 @@
     "Two scan groups (5 inhale-exhale, 10 follow-up); per-group results are descriptive",
     "No published uncertainty method has been run on Lung250M-4B, so there is no same-data comparator; Learn2Reg and the dataset paper rank registration accuracy only"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/lung250_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/lung250_result.md"
   },
   {
    "id": "bratsreg-equal-cost",
@@ -752,7 +752,7 @@
     "One network (uniGradICON without instance optimisation), one MRI sequence (contrast-enhanced T1)",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/bratsreg_equal_cost_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/bratsreg_equal_cost_result.md"
   },
   {
    "id": "afids-round-trip",
@@ -792,7 +792,7 @@
     "One network (uniGradICON without instance optimisation)",
     "Ranking is not accuracy"
    ],
-   "details": "https://github.com/Kushrishi/truemargin/blob/fdc3f0d2c8cb035c3689ab330a96311d45736e96/docs/afids_round_trip_result.md"
+   "details": "https://github.com/Kushrishi/truemargin/blob/124106ba3d555411ee7038f0a891fbcdb26ae4a4/docs/afids_round_trip_result.md"
   }
  ]
 }
