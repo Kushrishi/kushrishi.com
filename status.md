@@ -1,7 +1,8 @@
-# Presence status 2026-12-24T12:14:25+00:00
+# Presence status 2026-12-24T17:26:13+00:00
 
-7 items need attention.
+8 items need attention.
 
+- truemargin#233 success: Freeze pancreatic CT/CBCT contour-miss protocol
 - truemargin#181 success: Bump the weekly group across 1 directory with 3 updates
 - breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates
 - stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src
