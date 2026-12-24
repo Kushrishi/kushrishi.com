@@ -45,7 +45,7 @@ export const work: Work[] = [
     field: "Medical imaging",
     year: "2026",
     started: "July 2026",
-    status: "Held-out liver test being analysed",
+    status: "Lung, abdomen and liver tests complete",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
