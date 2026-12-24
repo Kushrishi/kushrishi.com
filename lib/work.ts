@@ -55,7 +55,7 @@ export const work: Work[] = [
       "Disagreement was positively correlated with landmark error in all 29 lung CT pairs, and it ranked error again on abdominal, liver and DIR-Lab CT.",
     data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, POPI and DIR-Lab lung CT (including COPDgene), Lung250M-4B lung CT and BraTS-Reg brain MRI.",
     compared: {
-      text: "On the same lung cases, it ranked landmark error better than Ruggieri et al.’s 2026 error bars (0.62 against 0.21, descriptive; no test was set for ranking), though theirs were better calibrated on abdomen and liver. Tian et al.’s 2026 small-shift ensembles ranked it slightly better (0.70 against 0.66); with nine registrations each on 140 brain MRI pairs, no difference was shown.",
+      text: "On the same lung cases, it ranked landmarks within each case better than Ruggieri et al.’s 2026 error bars, which their paper does not claim to do (0.62 against 0.21, descriptive), though theirs were better calibrated on abdomen and liver. Tian et al.’s small-shift ensembles ranked it slightly better (0.70 against 0.66); with nine registrations each on 140 brain MRI pairs, no difference was shown.",
       href: "https://github.com/Kushrishi/truemargin/blob/main/docs/open_lung_equivariance_result.md",
     },
     code: "https://github.com/Kushrishi/truemargin",
