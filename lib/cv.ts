@@ -82,7 +82,7 @@ export const bullets: Record<WorkId, string[]> = {
   truemargin: [
     "Designed a study of whether agreement among image registrations predicts their error, fixing each main test in advance.",
     "Disagreement was positively correlated with landmark error in all 29 lung CT pairs; no difference shown vs a round-trip check (0.61 vs 0.67, elastix).",
-    "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), out-ranking one 2026 method and trailing another.",
+    "Repeated it under locked protocols on abdominal, liver and 9 DIR-Lab CT cases (2,700 expert landmarks), ranking error better than one 2026 method (descriptive) and slightly behind another.",
   ],
   breathlens: [
     "Built a breathing-rate estimator for fingertip pulse recordings with a neural network and a learned 90% range.",
@@ -134,7 +134,7 @@ export const manuscripts: { title: string; status: string; project: WorkId }[] =
   },
   {
     title: "How far to trust a pulse-oximeter breathing rate: testing learned 90% ranges on six held-out sets",
-    status: "Draft for CMBEC49 (2027), not submitted",
+    status: "Manuscript in preparation, not submitted",
     project: "breathlens",
   },
   {

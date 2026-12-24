@@ -45,17 +45,17 @@ export const work: Work[] = [
     field: "Medical imaging",
     year: "2026",
     started: "July 2026",
-    status: "Lung, abdomen and liver studies complete",
+    status: "Held-out liver test being analysed",
     question: "When several ways of aligning two scans agree, is the alignment right?",
     summary:
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
-      "Disagreement was positively correlated with landmark error in all 29 lung CT pairs. A round-trip check from the same registrations scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error far better than one and slightly trailed the other.",
+      "Disagreement was positively correlated with landmark error in all 29 lung CT pairs. A round-trip check from the same registrations scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error better than one (descriptive) and slightly trailed the other.",
     headline:
       "Disagreement was positively correlated with landmark error in all 29 lung CT pairs, and it ranked error again on abdominal, liver and DIR-Lab CT.",
-    data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, and DIR-Lab lung CT.",
+    data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, POPI and DIR-Lab lung CT (including COPDgene), Lung250M-4B lung CT and BraTS-Reg brain MRI.",
     compared: {
-      text: "On the same lung cases, it ranked landmark error better than Ruggieri et al.’s 2026 error bars (0.62 against 0.21), though theirs were better calibrated on abdomen and liver. Tian et al.’s 2026 small-shift ensembles ranked it slightly better (0.70 against 0.66); with nine registrations each on 140 brain MRI pairs, no difference was shown.",
+      text: "On the same lung cases, it ranked landmark error better than Ruggieri et al.’s 2026 error bars (0.62 against 0.21, descriptive; no test was set for ranking), though theirs were better calibrated on abdomen and liver. Tian et al.’s 2026 small-shift ensembles ranked it slightly better (0.70 against 0.66); with nine registrations each on 140 brain MRI pairs, no difference was shown.",
       href: "https://github.com/Kushrishi/truemargin/blob/main/docs/open_lung_equivariance_result.md",
     },
     code: "https://github.com/Kushrishi/truemargin",
@@ -81,7 +81,7 @@ export const work: Work[] = [
       "Its 90% range held the reference rate 87.2% and 88.7% of the time in two tests, mostly under general anaesthesia, but 73.3% for 292 cases (279 patients) breathing on their own, below the pre-set 85%. A research range failed in ICU patients (79.8%); a wider one held 89.9% on 171 new ICU recordings, at ±15 breaths/min, on the 47% of readings with a consistent reference.",
     headline:
       "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU recordings, but it is ±15 breaths/min wide.",
-    data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform and Auricle.",
+    data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform, Auricle and MIMIC-IV Waveform, plus PPG-DaLiA and WESAD for wrist checks.",
     compared: {
       text: "On BIDMC (53 ICU recordings, 60-second windows), its network, trained without BIDMC, had a lower mean error per patient than the published networks trained on it, including RRWaveNet (1.23 against 1.66 breaths/min). This is development evidence, not a fresh test. Its hand-built estimator had the highest error (2.63).",
       href: "https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md",
