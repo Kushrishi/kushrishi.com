@@ -57,8 +57,8 @@ export default function Home() {
                 <p className="section-intro">{group.intro}</p>
                 <ul className="work-list">
                   {workIn(group.id).map(project => (
-                    <li key={project.id} id={project.id} className="work-item reveal">
-                      <WorkFigure project={project} />
+                    <li key={project.id} id={project.id} className={group.id === "medicine" ? "work-item reveal" : "work-item compact reveal"}>
+                      {group.id === "medicine" && <WorkFigure project={project} />}
                       <div>
                         <p className="eyebrow"><span className="index">{String(work.indexOf(project) + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
                         <h3><Link href={project.href}>{project.title}</Link></h3>

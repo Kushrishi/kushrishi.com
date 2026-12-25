@@ -59,8 +59,14 @@ test("every project card has the same parts, in the same order", async ({ page }
   for (const [i, p] of projects.entries()) {
     const card = cards.nth(i);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(p.title);
-    await expect(card.locator(".thumb > .tips > a svg.fig")).toHaveCount(1);
-    await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
+    // The three medical studies carry a chart; the two engineering tools get a
+    // compact row without one (fresh-eyes review, 25 Dec 2026, item 10).
+    if (i < 3) {
+      await expect(card.locator(".thumb > .tips > a svg.fig")).toHaveCount(1);
+      await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
+    } else {
+      await expect(card.locator("svg.fig")).toHaveCount(0);
+    }
     await expect(card.locator(".question")).not.toBeEmpty();
     // The result reads as a plain sentence: no bold run-in label.
     await expect(card.locator(".finding")).not.toBeEmpty();
@@ -86,7 +92,7 @@ test("the home page stays short", async ({ page }) => {
 
 test("the magnifier opens each figure full size and closes from the keyboard", async ({ page }) => {
   await page.goto("/");
-  for (const p of projects) {
+  for (const p of projects.slice(0, 3)) {
     const button = page.getByRole("button", { name: `Enlarge the ${p.title} figure` });
     await button.focus();
     await page.keyboard.press("Enter");
@@ -119,7 +125,7 @@ test("content and navigation work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
-  await expect(page.locator("#work .thumb > .tips > a svg.fig")).toHaveCount(projects.length);
+  await expect(page.locator("#work .thumb > .tips > a svg.fig")).toHaveCount(3);
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "CV" }).click();
   await expect(page).toHaveURL(/\/cv$/);
   await context.close();
@@ -235,14 +241,13 @@ test("CV downloads are served as PDFs", async ({ request }) => {
 
 test("figure marks explain themselves on hover", async ({ page }) => {
   await page.goto("/");
-  const mark = page.locator("#mrf .thumb [data-tip]").first();
+  const mark = page.locator("#truemargin .thumb [data-tip]").first();
   await mark.scrollIntoViewIfNeeded();
   // Smooth scrolling can still be moving the figure when the pointer arrives,
   // so the first hover may land beside the mark. A person just moves again.
   await expect(async () => {
-    // Aim inside a mark's first square: a grid of small squares has gaps between them.
-    await mark.hover({ force: true, position: { x: 4, y: 4 } });
-    await expect(page.locator("#mrf .tip")).toContainText(/in both versions|became|answers/, { timeout: 1000 });
+    await mark.hover({ force: true });
+    await expect(page.locator("#truemargin .tip")).not.toBeEmpty({ timeout: 1000 });
   }).toPass({ timeout: 10_000 });
 });
 

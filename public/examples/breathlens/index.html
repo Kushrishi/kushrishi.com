@@ -6,6 +6,9 @@
 <title>BreathLens: breathing rate from your PPG recording</title>
 <meta name="description" content="Estimate breathing rate from a fingertip pulse recording, minute by minute, in your browser. Your file is not uploaded.">
 <style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/manrope.woff2") format("woff2")}
+.back{margin:0 0 20px;font-size:.92rem}.back a{color:var(--accent)}
 :root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--mark-text:#9a5517;--line:#d6d8d0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -56,6 +59,7 @@ a{color:var(--accent)}
 </head>
 <body>
 <main>
+<p class="back"><a href="/research/breathlens">BreathLens project page</a></p>
 <h1>BreathLens</h1>
 <p class="lede">Estimate breathing rate, minute by minute, from a fingertip pulse recording (PPG), and see why each estimate was given or withheld. It runs in this browser; your file is not uploaded. Research software, not a medical device.</p>
 

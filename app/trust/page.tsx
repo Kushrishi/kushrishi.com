@@ -68,17 +68,21 @@ export default function TrustPage() {
           </ol>
 
           <h2>All results</h2>
+          <p>Each project&rsquo;s results are folded under its name. The project page gives each one with its limits and evidence.</p>
           {work.map(p => (
             <section key={p.id} aria-labelledby={`all-${p.id}`}>
               <h3 id={`all-${p.id}`} className={styles.projectHead}><Link href={`${p.href}#trust`}>{p.title}</Link></h3>
-              <ul className={styles.compact}>
+              <details className={styles.fold}>
+                <summary>Show its {trustById[p.id].claims.length} results</summary>
+                <ul className={styles.compact}>
                 {trustById[p.id].claims.map(c => (
                   <li key={c.id}>
                     <StatusTag status={c.status} />
                     <span>{c.question} <span className={styles.num}>{valueText(c)}{c.range ? `, ${rangeLabel(c).toLowerCase()} ${rangeText(c)}` : ""}.</span> Level {c.evidence.level}.</span>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </details>
             </section>
           ))}
 
