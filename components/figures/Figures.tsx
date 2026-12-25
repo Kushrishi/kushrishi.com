@@ -63,7 +63,7 @@ function CapsuleFigure({ label }: { label: string }) {
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">Which exams the gut-position warning flagged</text>
-      <text className="fig-text fig-small fig-muted" x="40" y="88">{pos.exams.length} unseen US exams · {fmt(pos.mean_agreement * 100)}% of images in the right section on average</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="88">{pos.exams.length} unseen US exams · mean {fmt(pos.mean_agreement * 100)}% of images in the right section</text>
       <rect className="fig-cell" x={x0} y={118} width={x(pos.cutoff) - x0} height={290} opacity={0.45} />
       <text className="fig-text fig-small fig-muted" x={x0 + 10} y={142}>warned</text>
       <line className="fig-axis" x1={x(pos.cutoff)} x2={x(pos.cutoff)} y1={118} y2={408} />
@@ -104,7 +104,8 @@ function TrueMarginFigure({ label }: { label: string }) {
     { key: "spread", name: "Disagreement", sub: "DIR-Lab, 9 cases", cls: "fig-accent", median: truemargin.dirlab.median.spread, cases: dl, set: "DIR-Lab" },
     { key: "ice", name: "Round-trip check", sub: "DIR-Lab, 9 cases", cls: "fig-ink", median: truemargin.dirlab.median.ice, cases: dl, set: "DIR-Lab" },
   ] as const;
-  const rowsY = [112, 184, 256, 348, 412];
+  // The first row starts low enough that its dots stay clear of the magnifier.
+  const rowsY = [146, 205, 264, 350, 412];
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How well each warning ranks lung CT error</text>
@@ -142,12 +143,13 @@ function TrueMarginFigure({ label }: { label: string }) {
 /* BreathLens: how often the learned 90% range held the true rate, on every
    pre-set held-out test, against a fixed-width range of the same nominal level. */
 function BreathLensFigure({ label }: { label: string }) {
-  const x0 = 360, x1 = 760, lo = 0.6, hi = 1;
+  // x1 stops short of the right edge so the top value labels stay clear of the magnifier.
+  const x0 = 360, x1 = 720, lo = 0.6, hi = 1;
   const x = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   const { tests, target } = breathlens.range;
-  // Each row also states both widths: the learned range trades some coverage
-  // for a much narrower range, and coverage alone would make it look worse.
-  const rowsY = [128, 206, 284, 362];
+  // Each value also states the learned range's mean half-width (the fixed one is in
+  // its tooltip and the caption): coverage alone would hide how narrow the range is.
+  const rowsY = [150, 204, 258, 312, 366];
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How often the 90% range held the true rate</text>
@@ -157,8 +159,8 @@ function BreathLensFigure({ label }: { label: string }) {
           <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{Math.round(v * 100)}%</text>
         </g>
       ))}
-      <line className="fig-axis" x1={x(target)} x2={x(target)} y1={78} y2={420} strokeDasharray="6 6" />
-      <text className="fig-text fig-small fig-muted" x={x(target) - 8} y={84} textAnchor="end">target {Math.round(target * 100)}%</text>
+      <line className="fig-axis" x1={x(target)} x2={x(target)} y1={64} y2={420} strokeDasharray="6 6" />
+      <text className="fig-text fig-small fig-muted" x={x(target) - 8} y={76} textAnchor="end">target {Math.round(target * 100)}%</text>
       {tests.map((t, i) => {
         const cy = rowsY[i];
         const pass = t.learned >= target;
@@ -167,17 +169,18 @@ function BreathLensFigure({ label }: { label: string }) {
           <g key={t.group}>
             <text className="fig-text fig-label" x="40" y={cy - 4}>{t.test}</text>
             <text className="fig-text fig-small fig-muted" x="40" y={cy + 20}>{t.records} {t.group}</text>
-            <text className="fig-text fig-small fig-muted" x="40" y={cy + 42}>range ±{fmt(t.learned_half_width)}/min (fixed ±{fmt(t.fixed_half_width)})</text>
-            <g className="fig-quiet" data-tip={`${t.test}, ${t.records} recordings (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
-              <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
-              <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
-            </g>
+            {t.fixed != null && t.fixed_half_width != null && (
+              <g className="fig-quiet" data-tip={`${t.test}, ${t.records} recordings (${t.group}): a fixed-width range of ±${fmt(t.fixed_half_width)} breaths/min held ${pct(t.fixed)}.`}>
+                <circle className="fig-hit" cx={x(t.fixed)} cy={cy} r="18" />
+                <circle className="fig-ring" cx={x(t.fixed)} cy={cy} r="9" />
+              </g>
+            )}
             <g className={cls} data-tip={`${t.test}, ${t.records} recordings (${t.group}): the learned range, ±${fmt(t.learned_half_width)} breaths/min on average, held ${fmt(t.learned * 100)}% (95% interval ${fmt(t.learned_95[0] * 100)} to ${fmt(t.learned_95[1] * 100)}). ${pass ? "Met" : "Missed"} the pre-set ${Math.round(target * 100)}% target.`}>
               <line className="fig-hit" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <line className="fig-line" x1={x(t.learned_95[0])} x2={x(t.learned_95[1])} y1={cy} y2={cy} />
               <circle className="fig-dot" cx={x(t.learned)} cy={cy} r="11" />
             </g>
-            <text className="fig-text fig-small" x={x(t.learned)} y={cy - 22} textAnchor="middle">{fmt(t.learned * 100)}%</text>
+            <text className="fig-text fig-small" x={x(t.learned)} y={cy - 22} textAnchor="middle">{fmt(t.learned * 100)}% · ±{fmt(t.learned_half_width)}</text>
           </g>
         );
       })}

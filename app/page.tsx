@@ -35,7 +35,7 @@ export default function Home() {
             <p className="eyebrow">Medical imaging · Biomedical signals · Measurement</p>
             <h1 id="name">Kush Rishi</h1>
             <p className="lead">I build open research software for medical images and physiological signals, and test <Link href="/trust">how far each measurement can be trusted</Link>.</p>
-            <p className="sub">Independent projects, separate from my GNSS Analyst job at Xona Space Systems. I fix each main test in advance (<Link href="/trust#how-i-work">how I work</Link>). AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement.</p>
+            <p className="sub">BSc in geomatics engineering, University of Calgary, 2026. These are independent projects, separate from my GNSS Analyst job at Xona Space Systems. I fix each main test in advance (<Link href="/trust#how-i-work">how I work</Link>).</p>
             <div className="links">
               <a href={`mailto:${EMAIL}`}>Email</a>
               <Link href="/cv">CV</Link>
@@ -135,6 +135,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="links" style={{ marginTop: "1rem" }}><Link href="/cv">Full CV</Link></p>
+              <p className="ai-note">AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement.</p>
             </div>
             </div>
           </div>
