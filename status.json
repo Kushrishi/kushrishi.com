@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-24T17:26:13+00:00",
+ "generated": "2026-12-25T12:14:38+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "a95304e",
-    "date": "2026-12-24T16:22:51Z",
-    "message": "TrueMargin: held-out liver and abdomen results and limits; status complete (#194)",
+    "sha": "02daded",
+    "date": "2026-12-25T08:45:24Z",
+    "message": "Public check: a CITATION title may add a subtitle after the name (#204)",
     "checks": {
      "state": "pending",
      "failed": [],
@@ -17,22 +17,30 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     204,
+     203,
+     202,
+     201,
+     200,
+     199,
+     198,
+     197
+    ],
     "2026-12-24": [
+     196,
+     195,
      194,
      193,
      192
-    ],
-    "2026-12-23": [
-     191,
-     190
     ]
    }
   },
   "Kushrishi": {
    "main": {
-    "sha": "737f343",
-    "date": "2026-12-22T08:44:16Z",
-    "message": "Capsule card: gut position and its warning (#56)",
+    "sha": "e28f11d",
+    "date": "2026-12-25T07:50:04Z",
+    "message": "FrameParity (formerly Navigation & Replay); refresh BreathLens, TrueMargin and Capsule cards",
     "checks": {
      "state": "none",
      "failed": [],
@@ -45,9 +53,9 @@
   },
   "truemargin": {
    "main": {
-    "sha": "70bba5f",
-    "date": "2026-12-24T16:44:53Z",
-    "message": "MIUA abstract: resampling control was on abdomen (#232)",
+    "sha": "673f664",
+    "date": "2026-12-25T08:54:27Z",
+    "message": "Ruggieri run notes: restricted fields and failed desktop retry test (#250)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -57,18 +65,18 @@
    },
    "open_prs": [
     {
-     "number": 233,
-     "title": "Freeze pancreatic CT/CBCT contour-miss protocol",
-     "url": "https://github.com/Kushrishi/truemargin/pull/233",
-     "draft": false,
-     "branch": "claude/pancreas-contour-protocol-1798132578",
+     "number": 251,
+     "title": "DRAFT Ruggieri code check Amendment 2: Lung-DIR-QA 1-17 from private storage",
+     "url": "https://github.com/Kushrishi/truemargin/pull/251",
+     "draft": true,
+     "branch": "ruggieri-amendment-2-container",
      "author": "Kushrishi",
-     "updated": "2026-12-24T17:20:45Z",
+     "updated": "2026-12-25T08:50:23Z",
      "checks": {
       "state": "success",
       "failed": [],
       "pending": [],
-      "count": 11
+      "count": 15
      }
     },
     {
@@ -88,7 +96,26 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     250,
+     248,
+     247,
+     246
+    ],
     "2026-12-24": [
+     245,
+     244,
+     243,
+     242,
+     241,
+     240,
+     239,
+     238,
+     237,
+     236,
+     235,
+     234,
+     233,
      232,
      230,
      231,
@@ -100,28 +127,14 @@
      223,
      224,
      222
-    ],
-    "2026-12-23": [
-     221,
-     220,
-     219,
-     218,
-     217,
-     216,
-     214,
-     215,
-     213,
-     210,
-     212,
-     211
     ]
    }
   },
   "breathlens": {
    "main": {
-    "sha": "224cf11",
-    "date": "2026-12-24T17:06:01Z",
-    "message": "CI: run on pushes to main and on pull requests, not twice per PR branch (#87)",
+    "sha": "b245ebd",
+    "date": "2026-12-25T07:23:39Z",
+    "message": "README: try it first, command line before the results (#90)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -149,29 +162,25 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     90,
+     89
+    ],
     "2026-12-24": [
+     88,
      87,
      86,
      84,
      85,
      83
-    ],
-    "2026-12-23": [
-     82,
-     81,
-     80,
-     79,
-     78,
-     77,
-     76
     ]
    }
   },
   "capsule-review-public": {
    "main": {
-    "sha": "0819fff",
-    "date": "2026-12-24T17:05:59Z",
-    "message": "CI: run on pushes to main and on pull requests, not twice per PR branch (#194)",
+    "sha": "429fb19",
+    "date": "2026-12-25T07:39:40Z",
+    "message": "README: keep the opening at 80 words after the model link (#200)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -181,30 +190,40 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     200,
+     199,
+     198
+    ],
     "2026-12-24": [
+     197,
+     196,
+     195,
      194,
      193
-    ],
-    "2026-12-23": [
-     192,
-     191
     ]
    }
   },
   "prediction-diff": {
    "main": {
-    "sha": "8e9c6ce",
-    "date": "2026-12-24T16:43:05Z",
-    "message": "Report: say that correlated or duplicated cases make the intervals too narrow (#181)",
+    "sha": "c1bbb6a",
+    "date": "2026-12-25T07:23:31Z",
+    "message": "Retire the old roadmap; README leads with the install (#185)",
     "checks": {
      "state": "success",
      "failed": [],
      "pending": [],
-     "count": 15
+     "count": 14
     }
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     185,
+     184,
+     183,
+     182
+    ],
     "2026-12-24": [
      181,
      180,
@@ -213,11 +232,11 @@
     ]
    }
   },
-  "navigation-replay": {
+  "frameparity": {
    "main": {
-    "sha": "94fd575",
-    "date": "2026-12-24T16:59:12Z",
-    "message": "CI: run on pushes to main and on pull requests, not twice per PR branch (#113)",
+    "sha": "cc645fd",
+    "date": "2026-12-25T08:30:04Z",
+    "message": "README: Try it before Result; route planner gets its own section (#115)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -227,6 +246,10 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-25": [
+     115,
+     114
+    ],
     "2026-12-24": [
      113,
      112
@@ -259,7 +282,7 @@
     "trust report: 21 results checked against their sources"
    ]
   },
-  "navigation-replay": {
+  "frameparity": {
    "ok": true,
    "output": [
     "trust report: 12 results checked against their sources"
@@ -268,16 +291,18 @@
  },
  "check_public": {
   "ok": true,
-  "pass": 147,
+  "pass": 149,
   "fail": [],
   "crash": []
  },
  "media": {
   "stale": [
-   "kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
+   "kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src, frameparity/index.html",
    "kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-   "navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
-   "capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static"
+   "frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src, frameparity/index.html",
+   "capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
+   "kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
+   "kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json"
   ],
   "unmapped": [],
   "ok": true
@@ -311,13 +336,15 @@
  },
  "mac": {},
  "attention": [
-  "truemargin#233 success: Freeze pancreatic CT/CBCT contour-miss protocol",
+  "truemargin#251 success (draft): DRAFT Ruggieri code check Amendment 2: Lung-DIR-QA 1-17 from private storage",
   "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
   "breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates",
-  "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source navigation-replay/src",
+  "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src, frameparity/index.html",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-  "stale image navigation-replay/docs/assets/simulator-cockpit.png: newer source navigation-replay/src",
+  "stale image frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src, frameparity/index.html",
   "stale image capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
+  "stale image kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
+  "stale image kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json",
   "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
  ]
 }
