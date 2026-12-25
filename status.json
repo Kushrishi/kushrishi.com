@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-25T12:14:38+00:00",
+ "generated": "2026-12-25T17:21:59+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "02daded",
-    "date": "2026-12-25T08:45:24Z",
-    "message": "Public check: a CITATION title may add a subtitle after the name (#204)",
+    "sha": "3ec25e9",
+    "date": "2026-12-25T12:31:46Z",
+    "message": "FrameParity page: recapture the route planner, which now shows its new name (#205)",
     "checks": {
      "state": "pending",
      "failed": [],
@@ -18,6 +18,7 @@
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-25": [
+     205,
      204,
      203,
      202,
@@ -53,32 +54,20 @@
   },
   "truemargin": {
    "main": {
-    "sha": "673f664",
-    "date": "2026-12-25T08:54:27Z",
-    "message": "Ruggieri run notes: restricted fields and failed desktop retry test (#250)",
+    "sha": "2af54dc",
+    "date": "2026-12-25T17:18:46Z",
+    "message": "Ruggieri code check Amendment 2 (2b): delete 22 Lung-DIR-QA fields now, finish the check privately (#251)",
     "checks": {
-     "state": "success",
+     "state": "pending",
      "failed": [],
-     "pending": [],
+     "pending": [
+      "newer-python (3.13)",
+      "quality (ubuntu-latest)"
+     ],
      "count": 10
     }
    },
    "open_prs": [
-    {
-     "number": 251,
-     "title": "DRAFT Ruggieri code check Amendment 2: Lung-DIR-QA 1-17 from private storage",
-     "url": "https://github.com/Kushrishi/truemargin/pull/251",
-     "draft": true,
-     "branch": "ruggieri-amendment-2-container",
-     "author": "Kushrishi",
-     "updated": "2026-12-25T08:50:23Z",
-     "checks": {
-      "state": "success",
-      "failed": [],
-      "pending": [],
-      "count": 15
-     }
-    },
     {
      "number": 181,
      "title": "Bump the weekly group across 1 directory with 3 updates",
@@ -97,6 +86,7 @@
    ],
    "merged_by_montreal_day": {
     "2026-12-25": [
+     251,
      250,
      248,
      247,
@@ -178,9 +168,9 @@
   },
   "capsule-review-public": {
    "main": {
-    "sha": "429fb19",
-    "date": "2026-12-25T07:39:40Z",
-    "message": "README: keep the opening at 80 words after the model link (#200)",
+    "sha": "5af5081",
+    "date": "2026-12-25T16:45:32Z",
+    "message": "VCEBench rerun: Amendment 4, Galar download times (before training) (#201)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -191,6 +181,7 @@
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-25": [
+     201,
      200,
      199,
      198
@@ -234,9 +225,9 @@
   },
   "frameparity": {
    "main": {
-    "sha": "cc645fd",
-    "date": "2026-12-25T08:30:04Z",
-    "message": "README: Try it before Result; route planner gets its own section (#115)",
+    "sha": "5159bbe",
+    "date": "2026-12-25T12:24:06Z",
+    "message": "Recapture the route planner screenshot with its new name (#116)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -247,6 +238,7 @@
    "open_prs": [],
    "merged_by_montreal_day": {
     "2026-12-25": [
+     116,
      115,
      114
     ],
@@ -297,9 +289,7 @@
  },
  "media": {
   "stale": [
-   "kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src, frameparity/index.html",
    "kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-   "frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src, frameparity/index.html",
    "capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
    "kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
    "kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json"
@@ -336,12 +326,9 @@
  },
  "mac": {},
  "attention": [
-  "truemargin#251 success (draft): DRAFT Ruggieri code check Amendment 2: Lung-DIR-QA 1-17 from private storage",
   "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
   "breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates",
-  "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src, frameparity/index.html",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-  "stale image frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src, frameparity/index.html",
   "stale image capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
   "stale image kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json",
