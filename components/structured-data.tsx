@@ -13,6 +13,7 @@ export const profiles = {
   orcid: `https://orcid.org/${ORCID}`,
   github: "https://github.com/Kushrishi",
   linkedin: "https://www.linkedin.com/in/kushrishi/",
+  huggingface: "https://huggingface.co/Kushrishi",
 } as const;
 
 export const person = {
@@ -49,7 +50,7 @@ export const person = {
     "Image registration",
   ],
   identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: ORCID, url: profiles.orcid },
-  sameAs: [profiles.orcid, profiles.github, profiles.linkedin],
+  sameAs: [profiles.orcid, profiles.github, profiles.linkedin, profiles.huggingface],
 };
 
 const website = {

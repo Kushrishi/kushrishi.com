@@ -192,6 +192,7 @@ test("every route publishes one linked identity in structured data", async ({ re
     const person = nodes.find(n => n["@type"] === "Person");
     expect(person?.["@id"], route).toBe("https://kushrishi.com/#person");
     expect(person?.sameAs, route).toContain("https://orcid.org/0009-0005-5799-1268");
+    expect(person?.sameAs, route).toContain("https://huggingface.co/Kushrishi");
     if (projects.some(p => p.path === route)) {
       const software = nodes.find(n => n["@type"] === "SoftwareSourceCode");
       expect(software?.codeRepository, route).toMatch(/^https:\/\/github\.com\/Kushrishi\//);
