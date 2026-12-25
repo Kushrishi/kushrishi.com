@@ -126,6 +126,8 @@ code { font: .9em var(--mono); }
 .work-item .summary { max-width: var(--measure); }
 .work-item .finding { max-width: var(--measure); margin-top: .6rem; }
 .work-item .links { margin-top: .85rem; }
+.work-item.compact { grid-template-columns: minmax(0, 1fr); padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+.work-item.compact h3 { font-size: clamp(1.4rem, 2.4vw, 1.7rem); }
 @media (max-width: 760px) { .work-item { grid-template-columns: minmax(0, 1fr); } }
 
 /* Figure thumbnail + magnifier, identical for every project */
@@ -221,7 +223,9 @@ code { font: .9em var(--mono); }
 .facts dt { color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
 .facts dd { margin: 0; }
 .facts dd a { color: var(--accent); }
+.callout-wrap { margin-top: 1.25rem; max-width: var(--measure); }
 .lead-figure { margin: 0; max-width: 60rem; }
+.project-meta { max-width: 50rem; }
 .lead-figure .thumb .fig { aspect-ratio: 8 / 5; }
 .lead-figure figcaption, .shot figcaption { color: var(--muted); font-size: .95rem; margin-top: .75rem; max-width: var(--measure); }
 .project-body { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2.5rem, 6vw, 4rem); }
@@ -239,7 +243,7 @@ code { font: .9em var(--mono); }
 .prose ul, .prose ol { padding-left: 1.2rem; margin: 0; }
 .prose li + li { margin-top: .4rem; }
 .prose a { color: var(--accent); }
-.prose .callout { border-left: 3px solid var(--accent); padding: .25rem 0 .25rem 1rem; font-size: 1.1rem; }
+.callout { border-left: 3px solid var(--accent); padding: .25rem 0 .25rem 1rem; font-size: 1.1rem; }
 .prose pre { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1rem; overflow-x: auto; font: .88rem/1.55 var(--mono); }
 .table-wrap { overflow-x: auto; margin-top: 1rem; }
 /* On a phone a wide table scrolls sideways; a soft shadow at the cut edge

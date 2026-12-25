@@ -50,6 +50,16 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
         <header className="project-head">
           <h1>{p.title}</h1>
           <p className="question">{p.question}</p>
+          <section aria-labelledby="in-short" className="callout-wrap">
+            <h2 id="in-short" className="visually-hidden">In short</h2>
+            <p className="callout">{p.finding}</p>
+          </section>
+        </header>
+        <figure className="lead-figure">
+          <WorkFigure project={p} link={false} />
+          <figcaption>{p.figure.caption}</figcaption>
+        </figure>
+        <div className="project-meta">
           <dl className="facts">
             <div><dt>Status</dt><dd>{p.status}</dd></div>
             <div><dt>Started</dt><dd>{p.started}</dd></div>
@@ -64,21 +74,13 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
             </dd></div>
           </dl>
           <p className="next-step"><span className="eyebrow">Next</span> {trustById[id].nextCheck}</p>
-        </header>
-        <figure className="lead-figure">
-          <WorkFigure project={p} link={false} />
-          <figcaption>{p.figure.caption}</figcaption>
-        </figure>
+        </div>
         <div className="project-body">
           <nav className="toc" aria-label="On this page">
             <p className="eyebrow">On this page</p>
             <ol>{[...all, { id: "cite", title: "Cite" }].map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
           </nav>
           <div className="prose">
-            <section aria-labelledby="in-short" className="callout-wrap">
-              <h2 id="in-short" className="visually-hidden">In short</h2>
-              <p className="callout">{p.finding}</p>
-            </section>
             {all.map(s => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
                 <h2 id={`${s.id}-h`}>{s.title}</h2>

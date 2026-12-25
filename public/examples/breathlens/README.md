@@ -21,3 +21,7 @@ mean of the two annotators' breath counts on impedance pneumography
 excluded when they differ by more than 2 breaths/min (`benchmark/metrics.py`).
 
 This folder (wheel, page and `camera/`) was built from breathlens commit 7e61e87 with `python web/build.py`.
+
+## Changes on this site
+
+`index.html` and `camera/index.html` add the site's fonts (served from `/fonts/`), and `index.html` adds a one-line link back to the project page. The estimation code is unchanged.
