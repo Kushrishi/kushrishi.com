@@ -12,9 +12,12 @@ const nextConfig: NextConfig = {
       // Exact paths first: the :path* rules below add a trailing slash for the
       // bare path, which costs search crawlers a second redirect.
       { source: "/research/model-regression-forensics", destination: "/research/prediction-diff", permanent: true },
-      { source: "/projects/autonomy-simulation-lab", destination: "/projects/navigation-replay", permanent: true },
+      { source: "/projects/autonomy-simulation-lab", destination: "/projects/frameparity", permanent: true },
+      { source: "/projects/navigation-replay", destination: "/projects/frameparity", permanent: true },
+      { source: "/media/figures/navigation-replay.png", destination: "/media/figures/frameparity.png", permanent: true },
       { source: "/research/model-regression-forensics/:path*", destination: "/research/prediction-diff/:path*", permanent: true },
-      { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/navigation-replay/:path*", permanent: true },
+      { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/frameparity/:path*", permanent: true },
+      { source: "/projects/navigation-replay/:path*", destination: "/projects/frameparity/:path*", permanent: true },
       // The old CV file had out-of-date results; keep its links working.
       { source: "/Kush-Rishi-CV.pdf", destination: "/Kush-Rishi-Academic-CV.pdf", permanent: true },
       // The phone-camera page loads its scripts relative to its own file.

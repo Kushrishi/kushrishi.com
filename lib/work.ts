@@ -152,21 +152,21 @@ export const work: Work[] = [
   {
     id: "navigation",
     group: "engineering",
-    title: "Navigation & Replay",
-    href: "/projects/navigation-replay",
+    title: "FrameParity",
+    href: "/projects/frameparity",
     field: "Navigation and vision",
     year: "2026",
     started: "June 2026",
     status: "Maintained",
     question: "Can image preparation for a vision model run faster without changing a single output?",
     summary:
-      "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a browser route-planning simulator.",
+      "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a separate browser route-planning demo.",
     finding:
       "The new code cut image preparation time by 80.1% on a public driving recording and by 58.2% on 300 skin-lesion images, over 40 randomized pairs of runs each, and the model outputs were bit-for-bit identical in every run.",
     headline:
       "The new code cut image preparation time by 80.1%, and whole-run time by 13.0%, on a public driving recording, with bit-for-bit identical model outputs.",
-    code: "https://github.com/Kushrishi/navigation-replay",
-    demo: { href: "https://kushrishi.github.io/navigation-replay/", label: "Open the simulator" },
+    code: "https://github.com/Kushrishi/frameparity",
+    demo: { href: "https://kushrishi.github.io/frameparity/", label: "Route planner demo" },
     figure: {
       alt: "Two horizontal bars split into three stages: decode, prepare and model. The prepare stage shrinks from 8.2 to 1.6 milliseconds per frame. The other stages stay about the same.",
       caption:

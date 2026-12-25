@@ -16,7 +16,7 @@ const routes = {
   truemargin: ["research/truemargin", "truemargin"],
   breathlens: ["research/breathlens", "breathlens"],
   mrf: ["research/prediction-diff", "prediction-diff"],
-  navigation: ["projects/navigation-replay", "navigation-replay"],
+  navigation: ["projects/frameparity", "frameparity"],
 };
 
 const browser = await chromium.launch();
