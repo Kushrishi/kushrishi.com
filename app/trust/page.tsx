@@ -54,7 +54,7 @@ export default function TrustPage() {
           <Overview />
 
           <h2 id="how-i-work">How I work</h2>
-          <p>I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement. I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.</p>
+          <p>I direct each project and am responsible for its methods and results. For most results, test plans and held-out data are set in the repository before the main experiments, and results are reported even when a method falls short. AI tools helped with software implementation, including writing and debugging code, and changes are tested before they are merged. My background is in geomatics, so measurements come with their uncertainty.</p>
 
           <h2>The five parts</h2>
           <ol>
