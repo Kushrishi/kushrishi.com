@@ -34,8 +34,8 @@ export default function Page() {
               <p>Until December 2026 the project was called Navigation &amp; Replay; old links still work.</p>
               <p>The same repository holds a separate demo, a browser simulator for route planning and position estimation, built as a teaching tool. You can edit terrain, add obstacles and watch the planner reroute.</p>
               <Shot src="/projects/navigation-simulator.webp" width={2000} height={1626}
-                alt="The browser simulator showing a weighted grid map with rough and slow zones, a planned A* route and the planner controls."
-                caption="The browser simulator: a weighted A* route across terrain with different movement costs." />
+                alt="The route planner after a run: a warehouse grid with rough and slow zones, the route the robot took after replanning around an obstacle that appeared on it, and the planner controls."
+                caption="The route planner after a run in which an obstacle appeared on the route and the robot replanned." />
             </>
           ),
         },
