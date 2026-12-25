@@ -17,7 +17,7 @@ REPOS = {
     "truemargin": "truemargin",
     "breathlens": "breathlens",
     "mrf": "prediction-diff",
-    "navigation": "navigation-replay",
+    "navigation": "frameparity",
 }
 
 repos = Path(sys.argv[1])

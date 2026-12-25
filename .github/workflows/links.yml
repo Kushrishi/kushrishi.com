@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Docs of the other public repositories
         run: |
-          for r in truemargin breathlens capsule-review-public prediction-diff navigation-replay Kushrishi; do
+          for r in truemargin breathlens capsule-review-public prediction-diff frameparity Kushrishi; do
             git clone --depth 1 --quiet "https://github.com/Kushrishi/$r" "repos/$r"
           done
       - name: Pages on the live site

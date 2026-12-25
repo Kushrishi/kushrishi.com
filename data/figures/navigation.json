@@ -1,7 +1,7 @@
 {
  "source": {
-  "repository": "github.com/Kushrishi/navigation-replay",
-  "commit": "16b4f0344229c282b575fefdafbce1d76a1b3187",
+  "repository": "github.com/Kushrishi/frameparity",
+  "commit": "3a814b248e742ea9995e192aa06cb74d12345016",
   "files": [
    "docs/assets/paired-benchmark/kitti-v0v2.json"
   ]

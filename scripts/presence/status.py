@@ -15,7 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 REPOS = ["kushrishi.com", "Kushrishi", "truemargin", "breathlens", "capsule-review-public",
-         "prediction-diff", "navigation-replay"]
+         "prediction-diff", "frameparity"]
 PROJECTS = REPOS[2:]
 HERE = Path(__file__).resolve().parent
 RD, OUT = Path(sys.argv[1]), Path(sys.argv[2])
