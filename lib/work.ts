@@ -32,6 +32,8 @@ export type Work = {
   /** Medical projects: the same-data rank against published methods, stated plainly. */
   compared?: { text: string; href: string };
   code: string;
+  /** Concept DOI of the archived release (all versions), once one exists. */
+  doi?: string;
   demo?: { href: string; label: string };
   figure: { alt: string; caption: string };
 };
@@ -139,6 +141,7 @@ export const work: Work[] = [
     headline:
       "When Google updated Gemini 1.5 Flash, accuracy on 1,000 medical exam questions moved 1.2 points, yet 226 answers changed and 88 right ones became wrong.",
     code: "https://github.com/Kushrishi/prediction-diff",
+    doi: "10.5281/zenodo.25621899",
     demo: { href: "/examples/prediction-diff", label: "Try it in your browser" },
     figure: {
       alt: "A grid of 1,000 small squares, one per medical exam question, grouped by what the update did: 568 right in both versions, 76 became right, 88 became wrong, 62 moved between wrong answers and 206 wrong in both with the same answer.",

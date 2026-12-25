@@ -130,6 +130,7 @@ export function projectGraph(id: WorkId, languages: string[]) {
         description: project.summary,
         url: page,
         codeRepository: project.code,
+        ...(project.doi ? { identifier: `https://doi.org/${project.doi}`, sameAs: `https://doi.org/${project.doi}` } : {}),
         programmingLanguage: languages,
         keywords: [project.field],
         creativeWorkStatus: project.status,
