@@ -160,9 +160,10 @@ export const service: Entry[] = [
 ];
 
 export const certificates: { year: string; text: string }[] = [
+  { year: "2026", text: "TCPS 2: CORE 2022 (Course on Research Ethics), Panel on Research Ethics, Government of Canada" },
   { year: "2025", text: "Certificate in Engineering Leadership, University of Calgary" },
   { year: "2024", text: "Certificate in Engineering Entrepreneurship, University of Calgary" },
-  { year: "2024", text: "CPR, AED & First Aid Certification, Canadian Red Cross (expires May 2027)" },
+  { year: "2024", text: "Standard First Aid & CPR/AED Level C, Canadian Red Cross (expires May 2027)" },
 ];
 
 /** Tools named on the one-page résumé, per project. */
