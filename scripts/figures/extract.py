@@ -176,14 +176,14 @@ write("prediction-diff", "prediction-diff", [path],
 
 # Navigation & Replay: per-frame stage time, original vs current code, on KITTI.
 path = "docs/assets/paired-benchmark/kitti-v0v2.json"
-nav = json.loads((repos / "navigation-replay" / path).read_text())
+nav = json.loads((repos / "frameparity" / path).read_text())
 def stage(arm, name):
     runs = [r for r in nav["runs"] if r["arm"] == arm and not r["label"].startswith("warmup")]
     return round(statistics.median(r["stage_totals_ms"][name] for r in runs) / r["frames"], 3)
 r = nav["runs"][0]
 stages = {arm: {s: stage(arm, s) for s in ("decode", "preprocess", "inference")} for arm in ("baseline", "candidate")}
 pre = nav["stage_totals"]["preprocess"]
-write("navigation", "navigation-replay", [path], {
+write("navigation", "frameparity", [path], {
     "pairs": nav["pairs"], "frames": r["frames"], "ms_per_frame": stages,
     "preprocess_reduction": {k: round(pre[k], 1) for k in ("median_reduction_percent",)} | {"ci": [round(pre["median_ci"]["low_percent"], 1), round(pre["median_ci"]["high_percent"], 1)]},
     "exact_parity": nav["all_measured_runs_exact_parity"],

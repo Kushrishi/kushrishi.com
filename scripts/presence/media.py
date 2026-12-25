@@ -30,7 +30,7 @@ ROWS = [
     ("kushrishi.com", "public/projects/prediction-diff-cases.webp",
      [("kushrishi.com", "public/examples/mrf/report.html")]),
     ("kushrishi.com", "public/projects/navigation-simulator.webp",
-     [("navigation-replay", "src", "index.html")]),
+     [("frameparity", "src", "index.html")]),
     ("kushrishi.com", "public/images/capsule-review/viewer-desktop.png",
      [("capsule-review-public", "src/capsule_review/static")]),
     ("kushrishi.com", "public/examples/breathlens/modulation-lab.html",
@@ -40,7 +40,7 @@ ROWS = [
     ("breathlens", "docs/modulation-lab.png", [("breathlens", "src/breathlens_modulation/assets")]),
     ("breathlens", "examples/Modulation_Lab.html", [("breathlens", "src/breathlens_modulation/assets")]),
     ("prediction-diff", "docs/assets/report-banking77.png", [("kushrishi.com", "public/examples/mrf/report.html")]),
-    ("navigation-replay", "docs/assets/simulator-cockpit.png", [("navigation-replay", "src", "index.html")]),
+    ("frameparity", "docs/assets/simulator-cockpit.png", [("frameparity", "src", "index.html")]),
     ("capsule-review-public", "docs/images/viewer-desktop.png", [("capsule-review-public", "src/capsule_review/static")]),
 ]
 for slug, data in [("truemargin", "truemargin"), ("breathlens", "breathlens"), ("capsule-review", "capsule"),
@@ -53,9 +53,9 @@ for slug, data in [("truemargin", "truemargin"), ("breathlens", "breathlens"), (
 
 # Fixed records (dated results or attested captures): never re-made, only checked to exist.
 FIXED = {("prediction-diff", "docs/assets/release-investigation-real.png"),  # attested Oct capture, hash in deployment-comparison.md
-         ("navigation-replay", "docs/assets/native_asl_matched_wall_time.png"),  # result figure of the controlled replay study
+         ("frameparity", "docs/assets/native_asl_matched_wall_time.png"),  # result figure of the controlled replay study
          ("capsule-review-public", "docs/images/synthetic-policy-comparison.png"),  # synthetic-study figure
-         ("navigation-replay", "docs/assets/localization-dashboard.png")}  # June, linked nowhere (orphan)
+         ("frameparity", "docs/assets/localization-dashboard.png")}  # June, linked nowhere (orphan)
 stale = 0
 for repo, img, sources in ROWS:
     t = last(repo, img)
@@ -67,7 +67,7 @@ for repo, img, sources in ROWS:
 covered = {(r, i) for r, i, _ in ROWS}
 for repo, globs in [("kushrishi.com", ["public/projects/*", "public/images/**/*.png", "public/media/figures/*.png"]),
                     ("breathlens", ["docs/*.png", "docs/assets/*.png"]), ("prediction-diff", ["docs/assets/*.png"]),
-                    ("navigation-replay", ["docs/assets/*.png"]), ("capsule-review-public", ["docs/images/*.png"]),
+                    ("frameparity", ["docs/assets/*.png"]), ("capsule-review-public", ["docs/images/*.png"]),
                     ("truemargin", ["docs/assets/*.png"])]:
     for g in globs:
         for f in (H / repo).glob(g):

@@ -30,7 +30,7 @@ jobs:
           path: repos/kushrishi.com
       - name: Other public repositories (full history for the image check)
         run: |
-          for r in Kushrishi truemargin breathlens capsule-review-public prediction-diff navigation-replay; do
+          for r in Kushrishi truemargin breathlens capsule-review-public prediction-diff frameparity; do
             for i in 1 2 3; do
               git clone --quiet --filter=blob:none "https://github.com/Kushrishi/$r" "repos/$r" && break
               rm -rf "repos/$r"; sleep $((i * 10))

@@ -40,7 +40,7 @@ for b in re.split(r"\n  \{\n", src)[1:]:
     f = lambda k: (re.search(k + r':\s*\n?\s*"((?:[^"\\]|\\.)*)"', b) or [None, None])[1]
     if f("id") and f("question"): work[f("id")] = {k: f(k) for k in ["title", "question", "summary", "finding", "headline", "code", "href"]}
 REPO = {"truemargin": "truemargin", "breathlens": "breathlens", "capsule": "capsule-review-public",
-        "mrf": "prediction-diff", "navigation": "navigation-replay"}
+        "mrf": "prediction-diff", "navigation": "frameparity"}
 BANNED = ["—", "expert landmarks", "expert-placed", "bleeding episode", "Modulation Lab", "Model Regression Forensics",
           "Autonomy Simulation Lab", "honest", "delve", "leverage", "seamless", "cutting-edge", "robust", "About 80%", "image preprocessing",
           # Qualifiers that were wrong once (outside audit, 22 Dec 2026): the learned and fixed
@@ -100,10 +100,10 @@ for k, repo in REPO.items():
     d = meta["description"] or ""
     ok(d and not banned_in(d) and d.endswith("."), f"{repo} About description present and clean: {d[:70]}")
     hp = meta["homepage"] or ""
-    want = "https://kushrishi.github.io/frameparity/" if repo == "navigation-replay" else "https://kushrishi.com" + w["href"]
+    want = "https://kushrishi.com" + w["href"]  # FrameParity too: the route planner is a separate demo
     ok(hp.rstrip("/") == want.rstrip("/"), f"{repo} website = {want}")
     ok(len(meta["topics"]) >= 5, f"{repo} has topics ({len(meta['topics'])})")
-    ok(not meta["has_wiki"] and not meta["has_projects"] or repo == "navigation-replay", f"{repo} empty Wiki/Projects tabs off")
+    ok(not meta["has_wiki"] and not meta["has_projects"] or repo == "frameparity", f"{repo} empty Wiki/Projects tabs off")
     cff = ghfile(repo, "CITATION.cff") or ""
     t = (re.search(r'^title:\s*"?([^"\n]+)', cff, re.M) or [None, ""])[1]
     ok(t.strip() == w["title"], f"{repo} CITATION title '{t.strip()}' == '{w['title']}'")
@@ -158,7 +158,7 @@ for u in urls + ["https://kushrishi.com/llms.txt"]:
 for w in work.values():
     s, body = get("https://kushrishi.com" + w["href"]); t = norm(body.decode("utf-8", "ignore"))
     ok(w["question"] in t and w["finding"] in t, f"live {w['href']} shows work.ts question and finding")
-for old, new in [("/research/model-regression-forensics", "/research/prediction-diff"), ("/projects/autonomy-simulation-lab", "/projects/navigation-replay"), ("/Kush-Rishi-CV.pdf", "/Kush-Rishi-Academic-CV.pdf")]:
+for old, new in [("/research/model-regression-forensics", "/research/prediction-diff"), ("/projects/autonomy-simulation-lab", "/projects/frameparity"), ("/projects/navigation-replay", "/projects/frameparity"), ("/Kush-Rishi-CV.pdf", "/Kush-Rishi-Academic-CV.pdf")]:
     r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code} %{redirect_url}", "https://kushrishi.com" + old], capture_output=True, text=True).stdout
     ok(r.startswith("30") and new in r, f"old link {old} redirects to {new}")
 # 3b. No page still promises a test as "next" or "planned" after it has run.

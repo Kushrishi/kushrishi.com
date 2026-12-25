@@ -1,7 +1,7 @@
 // Re-capture the product screenshots shown on project pages from the tools as they are served now.
 // Usage: node scripts/media/capture-tools.mjs SITE_BASE NAV_SIM_BASE OUT_DIR
 //   SITE_BASE    a server for this repo's public/ folder (e.g. python3 -m http.server -d public 8790)
-//   NAV_SIM_BASE a server for navigation-replay's built simulator (npm run build; serve dist/)
+//   NAV_SIM_BASE a server for frameparity's built simulator (npm run build; serve dist/)
 // Run it whenever a tool changes; the media check in the 3-hour loop compares tool commit
 // dates with these files. Capsule Review's viewer needs its Python server: see README there.
 import { chromium } from "playwright";
