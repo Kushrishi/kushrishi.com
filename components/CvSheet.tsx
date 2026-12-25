@@ -74,6 +74,7 @@ export function AcademicCV() {
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
               <a href={p.code}>{short(p.code)}</a>
+              {p.doi && <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>}
             </p>
           </div>
         ))}
@@ -98,6 +99,7 @@ export function AcademicCV() {
             <p className="links">
               <a href={`${SITE}${p.href}`}>{short(SITE)}{p.href}</a>
               <a href={p.code}>{short(p.code)}</a>
+              {p.doi && <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>}
             </p>
           </div>
         ))}
