@@ -146,7 +146,14 @@ coverage.append({"test": "Rebuilt range", "group": "adults at rest, new dataset"
                  "learned": round(v3["coverage"], 4), "learned_95": [round(v, 4) for v in v3["coverage_ci"]],
                  "fixed": round(const["coverage"], 4),
                  "learned_half_width": round(v3["mean_half_width"], 2), "fixed_half_width": round(const["mean_half_width"], 2)})
-files += [first, second, third]
+# Experimental range v6 on 171 new ICU recordings (MIMIC-IV Waveform, breathing on
+# their own). No fixed-width range was scored on these windows, so that marker is left out.
+fourth = "benchmark/results/learned/mimic4_summary.json"
+m = json.loads((repos / "breathlens" / fourth).read_text())["modes"]["spontaneous"]
+coverage.append({"test": "Experimental range", "group": "new ICU recordings", "records": m["people"],
+                 "learned": round(m["v6_coverage"], 4), "learned_95": [round(v, 4) for v in m["v6_coverage_ci"]],
+                 "fixed": None, "learned_half_width": round(m["v6_mean_half_width"], 2), "fixed_half_width": None})
+files += [first, second, third, fourth]
 write("breathlens", "breathlens", files, {"estimator": "hybrid six-rate median", "window_s": 64, "unit": "breaths/min", "sets": sets,
       "range": {"level": 0.9, "target": 0.85, "window_s": 60, "tests": coverage}})
 
