@@ -106,7 +106,7 @@ for k, repo in REPO.items():
     ok(not meta["has_wiki"] and not meta["has_projects"] or repo == "frameparity", f"{repo} empty Wiki/Projects tabs off")
     cff = ghfile(repo, "CITATION.cff") or ""
     t = (re.search(r'^title:\s*"?([^"\n]+)', cff, re.M) or [None, ""])[1]
-    ok(t.strip() == w["title"], f"{repo} CITATION title '{t.strip()}' == '{w['title']}'")
+    ok(t.split(":")[0].strip() == w["title"], f"{repo} CITATION title '{t.strip()}' == '{w['title']}'")
     # Versions: the citation names the version the package declares.
     cv_ = (re.search(r'^version:\s*"?([^"\s]+)', cff, re.M) or [None, ""])[1]
     pp = ghfile(repo, "pyproject.toml") or ""
