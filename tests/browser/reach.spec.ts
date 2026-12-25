@@ -7,7 +7,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 const routes = [
   "/", "/cv", "/trust", "/notes",
-  "/research/truemargin", "/research/breathlens", "/research/capsule-review", "/research/prediction-diff", "/projects/navigation-replay",
+  "/research/truemargin", "/research/breathlens", "/research/capsule-review", "/research/prediction-diff", "/projects/frameparity",
   "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings",
 ];
 

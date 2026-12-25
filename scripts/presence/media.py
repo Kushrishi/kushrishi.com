@@ -44,11 +44,11 @@ ROWS = [
     ("capsule-review-public", "docs/images/viewer-desktop.png", [("capsule-review-public", "src/capsule_review/static")]),
 ]
 for slug, data in [("truemargin", "truemargin"), ("breathlens", "breathlens"), ("capsule-review", "capsule"),
-                   ("prediction-diff", "prediction-diff"), ("navigation-replay", "navigation")]:
+                   ("prediction-diff", "prediction-diff"), ("frameparity", "navigation")]:
     # components/figures is checked by pixels in figcheck.py (one figure's code change would flag all five here)
     figs = [("kushrishi.com", f"data/figures/{data}.json")]
     ROWS.append(("kushrishi.com", f"public/media/figures/{slug}.png", figs))
-    base = "app/projects" if slug == "navigation-replay" else "app/research"
+    base = "app/projects" if slug == "frameparity" else "app/research"
     ROWS.append(("kushrishi.com", f"{base}/{slug}/opengraph-image.png", figs))
 
 # Fixed records (dated results or attested captures): never re-made, only checked to exist.

@@ -10,7 +10,7 @@ I build open research software for medical images and physiological signals, and
 | [TrueMargin](https://kushrishi.com/research/truemargin) | When several ways of aligning two scans agree, is the alignment right? | [truemargin](https://github.com/Kushrishi/truemargin) |
 | [BreathLens](https://kushrishi.com/research/breathlens) | Can a fingertip pulse sensor measure breathing rate and show its work? | [breathlens](https://github.com/Kushrishi/breathlens) |
 | [Prediction Diff](https://kushrishi.com/research/prediction-diff) | When a model update leaves accuracy unchanged, which answers changed anyway? | [prediction-diff](https://github.com/Kushrishi/prediction-diff) |
-| [Navigation & Replay](https://kushrishi.com/projects/navigation-replay) | Can image preparation for a vision model run faster without changing a single output? | [navigation-replay](https://github.com/Kushrishi/navigation-replay) |
+| [FrameParity](https://kushrishi.com/projects/frameparity) | Can image preparation for a vision model run faster without changing a single output? | [frameparity](https://github.com/Kushrishi/frameparity) |
 
 Two tools run in the browser with nothing to install: [Prediction Diff](https://kushrishi.com/examples/prediction-diff/) and [BreathLens](https://kushrishi.com/examples/breathlens/), which also has a [phone-camera version](https://kushrishi.com/breathe).
 

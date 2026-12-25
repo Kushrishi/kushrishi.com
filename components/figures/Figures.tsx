@@ -223,7 +223,7 @@ function PredictionDiffFigure({ label }: { label: string }) {
   );
 }
 
-/* Navigation & Replay: stage time per frame, original against new code. */
+/* FrameParity (formerly Navigation & Replay): stage time per frame, original against new code. */
 function NavigationFigure({ label }: { label: string }) {
   const x0 = 220, x1 = 680;
   const base = navigation.ms_per_frame.baseline, cand = navigation.ms_per_frame.candidate;

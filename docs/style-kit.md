@@ -72,7 +72,7 @@ and the LinkedIn kit copy it word for word.
 - One term per idea. Capsule Review: *bleeding run* (a stretch of images
   labelled as blood, not a confirmed lesion). TrueMargin: *registration* for the
   method, *aligning two scans* the first time it is explained, *round-trip check*
-  for inverse consistency. Navigation & Replay: *image preparation*, *original
+  for inverse consistency. FrameParity: *image preparation*, *original
   code* and *new code*. BreathLens: *pulse oximeter* or *fingertip pulse sensor*,
   *90% range* for a single reading, *95% interval* for a study result.
 - Canadian spelling. colour, centre, labelled, favour, licence (noun), and

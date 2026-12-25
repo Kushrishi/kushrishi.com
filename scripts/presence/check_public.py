@@ -100,7 +100,7 @@ for k, repo in REPO.items():
     d = meta["description"] or ""
     ok(d and not banned_in(d) and d.endswith("."), f"{repo} About description present and clean: {d[:70]}")
     hp = meta["homepage"] or ""
-    want = "https://kushrishi.github.io/navigation-replay/" if repo == "navigation-replay" else "https://kushrishi.com" + w["href"]
+    want = "https://kushrishi.github.io/frameparity/" if repo == "navigation-replay" else "https://kushrishi.com" + w["href"]
     ok(hp.rstrip("/") == want.rstrip("/"), f"{repo} website = {want}")
     ok(len(meta["topics"]) >= 5, f"{repo} has topics ({len(meta['topics'])})")
     ok(not meta["has_wiki"] and not meta["has_projects"] or repo == "navigation-replay", f"{repo} empty Wiki/Projects tabs off")

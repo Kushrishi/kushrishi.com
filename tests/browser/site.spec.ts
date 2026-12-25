@@ -9,7 +9,7 @@ const projects = [
   { title: "BreathLens", path: "/research/breathlens" },
   { title: "Capsule Review", path: "/research/capsule-review" },
   { title: "Prediction Diff", path: "/research/prediction-diff" },
-  { title: "Navigation & Replay", path: "/projects/navigation-replay" },
+  { title: "FrameParity", path: "/projects/frameparity" },
 ];
 const routes = ["/", "/cv", ...projects.map(p => p.path), "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 

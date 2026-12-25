@@ -4,7 +4,7 @@ import { test, expect, type Page } from "@playwright/test";
 // in playwright.config.ts. Each test uses touch where the profile has touch,
 // and the mouse and keyboard where it does not.
 
-const routes = ["/", "/cv", "/research/truemargin", "/research/breathlens", "/research/capsule-review", "/research/prediction-diff", "/projects/navigation-replay", "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
+const routes = ["/", "/cv", "/research/truemargin", "/research/breathlens", "/research/capsule-review", "/research/prediction-diff", "/projects/frameparity", "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 
 async function press(page: Page, x: number, y: number, touch: boolean) {
   if (touch) await page.touchscreen.tap(x, y);
