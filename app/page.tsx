@@ -60,7 +60,7 @@ export default function Home() {
 
         <div className="wrap">
           <figure className="home-lead">
-            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed /></Link>
+            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed priority /></Link>
             <figcaption>
               <p className="eyebrow">TrueMargin</p>
               <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
