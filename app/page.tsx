@@ -56,7 +56,7 @@ export default function Home() {
               <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
               <p className="home-lead-text">One real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
               <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
-              <p className="home-lead-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Chosen before the study as the middle of 29 cases.</p>
+              <p className="home-lead-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Picked by a set rule: the case with the middle result of the 29.</p>
               <Link href="/research/truemargin">See what was found</Link>
             </figcaption>
           </figure>

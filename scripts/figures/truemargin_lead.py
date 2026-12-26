@@ -7,9 +7,10 @@ Reads, from a truemargin checkout:
   results/round_trip_pair/figure_case24.npz   the frozen figure case
   results/open_lung_elastix/cases/ldq_case24.json   the case's full record
 
-Case 24 was chosen before the run as the Lung-DIR-QA case with the median
-elastix disagreement rho of the 29 (docs/round_trip_pair_protocol.md), so it is
-neither the best nor the worst case. Lung-DIR-QA (Criscuolo et al., Med Phys
+Case 24 was picked by a rule written into docs/round_trip_pair_protocol.md
+before this figure was made: the Lung-DIR-QA case whose elastix disagreement
+rho is the median of the 29 (rho values from the earlier elastix study), so it
+is neither the best nor the worst case. Lung-DIR-QA (Criscuolo et al., Med Phys
 2024, doi:10.1002/mp.17026, CC BY 4.0) case 24 is a TCGA-LUSC scan from The
 Cancer Imaging Archive (doi:10.7937/K9/TCIA.2016.TYGKKFMQ, CC BY 3.0).
 

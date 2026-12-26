@@ -25,6 +25,14 @@ const TAGS = {
   missed: { x: missed.x - 0.12, y: 0.85 },
 };
 
+// The three callouts. On a narrow image the labels show only their number and
+// the text moves under the image (see the key).
+const CALLOUTS = [
+  <>Largest error, {largest.error.toFixed(1)} mm<span className="layer-warn">: warning high</span></>,
+  "Highest warning, no landmark to check",
+  `${blinds.length} missed (${blinds.map(m => m.error.toFixed(1)).join(" and ")} mm), warning low`,
+];
+
 function colour(error: number) {
   const t = Math.min(error / lead.errorCap, 1);
   const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
@@ -72,11 +80,14 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
             <line className="layer-warn peak" x1={lead.warningPeak.x * W} y1={lead.warningPeak.y * H} x2={TAGS.peak.x * W} y2={TAGS.peak.y * H} />
             <line className="layer-miss" x1={missed.x * W} y1={missed.y * H} x2={TAGS.missed.x * W} y2={TAGS.missed.y * H} />
           </svg>
-          <p className="ct-label end-up" style={place(TAGS.largest)} aria-hidden="true">Largest error, {largest.error.toFixed(1)} mm<span className="layer-warn">: warning high</span></p>
-          <p className="ct-label end-up layer-warn peak" style={place(TAGS.peak)} aria-hidden="true">Highest warning, no landmark to check</p>
-          <p className="ct-label start-down layer-miss" style={place(TAGS.missed)} aria-hidden="true">{blinds.length} missed ({blinds.map(m => m.error.toFixed(1)).join(" and ")} mm), warning low</p>
+          <p className="ct-label end-up" style={place(TAGS.largest)} aria-hidden="true"><b>1</b><span className="t">{CALLOUTS[0]}</span></p>
+          <p className="ct-label end-up layer-warn peak" style={place(TAGS.peak)} aria-hidden="true"><b>2</b><span className="t">{CALLOUTS[1]}</span></p>
+          <p className="ct-label start-down layer-miss" style={place(TAGS.missed)} aria-hidden="true"><b>3</b><span className="t">{CALLOUTS[2]}</span></p>
         </>}
       </div>
+      {labels && <ol className="ct-callouts" aria-hidden="true">
+        {CALLOUTS.map((c, i) => <li key={i} className={["", "layer-warn peak", "layer-miss"][i]}><b>{i + 1}</b><span>{c}</span></li>)}
+      </ol>}
     </LeadSteps>
   );
 }
@@ -88,7 +99,7 @@ const keys = [
 ];
 
 export const truemarginLeadSource =
-  "One slice of one case, chosen before the study as the middle of the 29 (Lung-DIR-QA case 24, a TCGA-LUSC scan, CC BY 3.0).";
+  "One slice of one case, picked by a set rule: the case with the middle result of the 29 (Lung-DIR-QA case 24, a TCGA-LUSC scan, CC BY 3.0).";
 
 export const truemarginLeadMore =
-  `Dots are the ${lead.landmarks} landmarks within 4 mm of this coronal slice (median error ${lead.medianError} mm). Blue covers the ${Math.round(lead.highShare * 100)}% of the lungs where the nine line-ups disagree by at least ${lead.warningHigh.toFixed(2)} mm, the top quarter of this case's landmarks. Squares follow the study's own rule: error in the case's top quarter while disagreement is in its bottom quarter. The strongest warning, at the lower right, has no landmark within ${Math.floor(NEAREST)} mm, so this slice can't show whether it was right. The case was the one whose disagreement tracked error by the median amount (rank correlation ${lead.caseRho.toFixed(2)}), so it is neither the best nor the worst.`;
+  `Dots are the ${lead.landmarks} landmarks within 4 mm of this coronal slice (median error ${lead.medianError} mm). Blue covers the ${Math.round(lead.highShare * 100)}% of the lungs where the nine line-ups disagree by at least ${lead.warningHigh.toFixed(2)} mm, the top quarter of this case's landmarks. Squares follow the study's own rule: error in the case's top quarter while disagreement is in its bottom quarter. The strongest warning, at the lower right, has no landmark within ${Math.floor(NEAREST)} mm, so this slice can't show whether it was right. The rule, written into the study plan before this figure was made, takes the case whose disagreement tracked error by the median amount of the 29 (rank correlation ${lead.caseRho.toFixed(2)}), so it is neither the best nor the worst.`;
