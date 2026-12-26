@@ -13,6 +13,7 @@ import "./truemargin-lead.css";
 const W = lead.width, H = lead.height;
 const largest = lead.marks.reduce((a, b) => (b.error > a.error ? b : a));
 const NEAREST = Math.min(...lead.marks.map(m => Math.hypot((m.x - lead.warningPeak.x) * lead.width, (m.y - lead.warningPeak.y) * lead.height))) * 2 / 8;
+const blinds = lead.marks.filter(m => m.blind).sort((a, b) => a.error - b.error);
 const missed = lead.marks.filter(m => m.blind).reduce((a, b) => (b.error > a.error ? b : a));
 
 // Where each label's leader line ends, as a fraction of the image. Labels sit
@@ -21,7 +22,7 @@ const missed = lead.marks.filter(m => m.blind).reduce((a, b) => (b.error > a.err
 const TAGS = {
   largest: { x: Math.min(largest.x, 0.97), y: largest.y - 0.12 },
   peak: { x: 0.97, y: lead.warningPeak.y - 0.16 },
-  missed: { x: missed.x - 0.12, y: 0.9 },
+  missed: { x: missed.x - 0.12, y: 0.85 },
 };
 
 function colour(error: number) {
@@ -52,8 +53,8 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
           </g>
           {/* 50 mm scale bar: 8 output pixels per 2 mm voxel. */}
           <g className="ct-scale">
-            <line x1={40} x2={40 + 50 * 4} y1={H - 44} y2={H - 44} />
-            <text x={40 + 25 * 4} y={H - 62} textAnchor="middle">50 mm</text>
+            <line x1={40} x2={40 + 50 * 4} y1={70} y2={70} />
+            <text x={40 + 25 * 4} y={52} textAnchor="middle">50 mm</text>
           </g>
           <g className="layer-miss">
             {lead.marks.filter(m => m.blind).map((m, i) => (
@@ -67,12 +68,12 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
         {labels && <>
           <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" className="ct-leaders">
             <line className="layer-err" x1={largest.x * W} y1={largest.y * H} x2={TAGS.largest.x * W} y2={TAGS.largest.y * H} />
-            <line className="layer-warn" x1={lead.warningPeak.x * W} y1={lead.warningPeak.y * H} x2={TAGS.peak.x * W} y2={TAGS.peak.y * H} />
+            <line className="layer-warn peak" x1={lead.warningPeak.x * W} y1={lead.warningPeak.y * H} x2={TAGS.peak.x * W} y2={TAGS.peak.y * H} />
             <line className="layer-miss" x1={missed.x * W} y1={missed.y * H} x2={TAGS.missed.x * W} y2={TAGS.missed.y * H} />
           </svg>
           <p className="ct-label end-up" style={place(TAGS.largest)} aria-hidden="true">Largest error, {largest.error.toFixed(1)} mm<span className="layer-warn">: warning high</span></p>
-          <p className="ct-label end-up layer-warn" style={place(TAGS.peak)} aria-hidden="true">Strongest warning: no landmark here to check it</p>
-          <p className="ct-label start-down layer-miss" style={place(TAGS.missed)} aria-hidden="true">Missed: {missed.error.toFixed(1)} mm, warning low</p>
+          <p className="ct-label end-up layer-warn peak" style={place(TAGS.peak)} aria-hidden="true">Highest warning, no landmark to check</p>
+          <p className="ct-label start-down layer-miss" style={place(TAGS.missed)} aria-hidden="true">{blinds.length} missed ({blinds.map(m => m.error.toFixed(1)).join(" and ")} mm), warning low</p>
         </>}
       </div>
     </LeadSteps>

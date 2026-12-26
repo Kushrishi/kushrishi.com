@@ -13,3 +13,5 @@
 .home-lead-title { font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--display); letter-spacing: -.015em; margin: .4rem 0 0; color: #ecede8; }
 .home-lead-credit { font-size: .8rem; line-height: 1.5; color: #a7b1ac; margin: .9rem 0; }
 .home-lead .ct-key { margin: 0; }
+/* The small copy keeps two callouts; the third is on the project page. */
+.home-lead .peak { display: none; }
