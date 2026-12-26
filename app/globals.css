@@ -331,7 +331,6 @@ code { font: .9em var(--mono); }
 .field-readout span:first-child { color: #ecede8; letter-spacing: .06em; text-transform: uppercase; }
 .field-caption { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.25rem; padding: .9rem 1.25rem 1rem; font-size: .92rem; color: #c4ccc8; }
 .field-caption p { max-width: 46em; }
-.field-caption p:first-child a { color: inherit; }
 .field-credit { margin-top: .4rem; font-size: .78rem; color: #8d9994; }
 .field-credit a { color: inherit; text-decoration-color: #5f726b; }
 .field-toggle { flex: none; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid #5f726b; background: transparent; color: #ecede8; font: 500 .9rem var(--sans); cursor: pointer; }
