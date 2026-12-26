@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, homeGraph } from "@/components/structured-data";
 import { WorkFigure } from "@/components/WorkFigure";
-import { MeasurementField } from "@/components/MeasurementField";
+import { TrueMarginLead } from "@/components/TrueMarginLead";
+import "./home-tiles.css";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
 import { work, groups, workIn } from "@/lib/work";
 import { EMAIL, profiles } from "@/lib/site";
@@ -47,7 +48,16 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="wrap"><MeasurementField /></div>
+        <div className="wrap">
+          <figure className="home-lead">
+            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead labels={false} fixed /></Link>
+            <figcaption>
+              <p className="eyebrow">TrueMargin · one real lung CT</p>
+              <p className="home-lead-text">Software lines up two scans so they can be compared. Dots show how far off that line-up really was at each landmark, blue shows where several line-ups disagreed most, and squares show large errors the warning missed.</p>
+              <Link href="/research/truemargin">See what was found</Link>
+            </figcaption>
+          </figure>
+        </div>
 
         <div id="work">
           {groups.map((group, g) => (
@@ -55,7 +65,7 @@ export default function Home() {
               <div className="wrap">
                 <div className="section-head"><h2 id={`${group.id}-title`}><span className="num" aria-hidden="true">{String(g + 1).padStart(2, "0")}</span>{group.title}</h2></div>
                 <p className="section-intro">{group.intro}</p>
-                <ul className="work-list">
+                <ul className={group.id === "medicine" ? "work-list tiles" : "work-list"}>
                   {workIn(group.id).map(project => (
                     <li key={project.id} id={project.id} className={group.id === "medicine" ? "work-item reveal" : "work-item compact reveal"}>
                       {group.id === "medicine" && <WorkFigure project={project} />}

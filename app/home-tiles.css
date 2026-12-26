@@ -1,0 +1,14 @@
+/* Home: one real image under the introduction, then the three medical projects as equal tiles. */
+.home-lead { margin: 0 0 clamp(1rem, 3vw, 2rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: end; padding: clamp(.75rem, 2vw, 1.25rem); background: #0b0f0f; border-radius: 10px; color: #ecede8; }
+.home-lead-img { display: block; aspect-ratio: 8 / 5; overflow: hidden; border-radius: 6px; position: relative; }
+.home-lead-img .ct-lead { position: absolute; top: 50%; transform: translateY(-46%); border-radius: 0; }
+.home-lead figcaption { padding: 0 clamp(0rem, 1vw, .75rem) clamp(.25rem, 1vw, .75rem) 0; }
+.home-lead .eyebrow { color: #7cc3ae; }
+.home-lead-text { font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.55; margin: .5rem 0 .9rem; color: #ecede8; }
+.home-lead figcaption a { color: #7cc3ae; font-weight: 600; }
+.work-list.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.work-list.tiles .work-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+.work-list.tiles .question { display: none; }
+.work-list.tiles .finding { font-size: .98rem; }
+@media (max-width: 960px) { .work-list.tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .home-lead { grid-template-columns: minmax(0, 1fr); align-items: start; } }

@@ -39,3 +39,38 @@
 .project-facts dd.links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-content: start; }
 /* Long facts get a full row so they read as sentences, not a narrow column. */
 .project-facts .fact-wide { grid-column: 1 / -1; max-width: var(--measure); }
+/* First screen: one large real image beside the title, the question and one
+   plain sentence. On phones the text comes first, then the image and its key. */
+.project .project-head { padding-bottom: 0; }
+.project .project-head h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: .5rem; }
+.project .project-head .question { font-size: clamp(1.25rem, 2.1vw, 1.6rem); max-width: 30rem; margin: 0; }
+.lead-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3.25rem); align-items: start; margin-top: .75rem; }
+.lead-grid .lead-figure { margin: 0; }
+.tint-truemargin .lead-grid .lead-figure { max-width: calc((100vh - 17rem) * 1.024); }
+.lead-side .plain { font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.5; font-weight: 500; margin: 1.25rem 0 0; max-width: 32rem; }
+.lead-side .lead-source { font-size: .85rem; line-height: 1.55; color: var(--muted); margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); max-width: 32rem; }
+.lead-more { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--tint); }
+.lead-more::after { content: " ↓"; }
+.project .result { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(1.5rem, 3vw, 2rem); border-top: 1px solid var(--rule); max-width: var(--measure); }
+.project .result-figure { margin: 1.75rem 0 0; }
+@media (max-width: 760px) {
+  .lead-grid { display: flex; flex-direction: column; gap: 0; }
+  .lead-side { display: contents; }
+  .lead-side .crumbs { order: -1; }
+  .lead-side .project-head { order: 0; }
+  .lead-side .plain { order: 1; margin: .9rem 0 1.1rem; }
+  .lead-grid .lead-figure { order: 2; width: 100%; }
+  .lead-side .lead-source { order: 4; }
+  .lead-side .lead-more { order: 5; }
+}
+/* Wide screens: image and text side by side inside the page grid. The image
+   is sized so it, its key and its button fit in the first screen. */
+@media (min-width: 1120px) {
+  .lead-grid { display: flex; align-items: flex-start; }
+  .lead-grid .lead-figure { flex: 0 1 58%; }
+  .tint-truemargin .lead-grid .lead-figure { flex-basis: min(60%, calc((100vh - 17rem) * 1.024)); max-width: none; }
+  .lead-grid .lead-side { flex: 1 1 20rem; }
+}
+.lead-side .lead-source p { margin: 0; }
+.lead-side .crumbs { padding-top: 0; margin: 0 0 .75rem; }
+.project > .lead-grid { margin-top: clamp(1.5rem, 4vw, 3rem); }

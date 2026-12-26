@@ -31,7 +31,7 @@ export function Footer() {
           <Link href="/cv">CV</Link>
           <Link href="/trust">How far to trust a number</Link>
         </div>
-        <p className="colophon">Set in Instrument Serif and Manrope. Every chart is drawn from the project’s own result files, and its Source data link names the exact commit. The scan on the home page is a real chest CT; the alignments drawn on it are simulated to show what a 95% ring means. Visits are counted with Vercel Web Analytics, which sets no cookies and keeps no personal data.</p>
+        <p className="colophon">Set in Instrument Serif and Manrope. Every chart is drawn from the project’s own result files, and its Source data link names the exact commit. The TrueMargin CT shows real data from one case chosen in advance: the measured errors, the warning and what it missed. Visits are counted with Vercel Web Analytics, which sets no cookies and keeps no personal data.</p>
         <p className="colophon copy">© 2026 Kush Rishi. All rights reserved.</p>
       </div>
     </footer>

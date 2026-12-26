@@ -8,6 +8,7 @@ import { work, workById, type WorkId } from "@/lib/work";
 import { trustById } from "@/lib/trust";
 import { TrustSection } from "./trust/Trust";
 import { OpenOnHash } from "./OpenOnHash";
+import { TrueMarginLead, truemarginLeadSource, truemarginLeadMore } from "./TrueMarginLead";
 import "./project-page.css";
 
 export type Section = { id: string; title: string; body: ReactNode };
@@ -55,19 +56,39 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
       <Header current="work" />
       <OpenOnHash />
       <main id="main" className={`wrap project ${tint[id]}`}>
-        <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
-        <header className="project-head">
-          <h1>{p.title}</h1>
-          <p className="question">{p.question}</p>
-          <section aria-labelledby="in-short" className="callout-wrap">
-            <h2 id="in-short" className="visually-hidden">In short</h2>
-            <p className="callout">{p.finding}</p>
-          </section>
-        </header>
-        <figure className="lead-figure">
-          <WorkFigure project={p} link={false} />
-          <Caption text={p.figure.caption} />
-        </figure>
+        {/* The first screen: one large real image and one plain sentence.
+            The full result, with its losses and limits, is one tap below. */}
+        <div className="lead-grid">
+          <figure className="lead-figure">
+            {id === "truemargin" ? <TrueMarginLead priority /> : <WorkFigure project={p} link={false} />}
+            {id !== "truemargin" && <Caption text={p.figure.caption} />}
+          </figure>
+          <div className="lead-side">
+            <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
+            <header className="project-head">
+              <h1>{p.title}</h1>
+              <p className="question">{p.question}</p>
+            </header>
+            <p className="plain">{p.plain}</p>
+            {id === "truemargin" && (
+              <div className="lead-source">
+                <p>{truemarginLeadSource}</p>
+                <details className="caption-more"><summary>About this image</summary><p>{truemarginLeadMore}</p></details>
+              </div>
+            )}
+            <a className="lead-more" href="#result">Full result, losses and limits</a>
+          </div>
+        </div>
+        <section id="result" aria-labelledby="result-h" className="result">
+          <h2 id="result-h">The result</h2>
+          <p className="callout">{p.finding}</p>
+          {id === "truemargin" && (
+            <figure className="result-figure">
+              <WorkFigure project={p} link={false} />
+              <Caption text={p.figure.caption} />
+            </figure>
+          )}
+        </section>
         <dl className="facts project-facts">
           <div><dt>Status</dt><dd>{p.status}</dd></div>
           <div><dt>Started</dt><dd>{p.started}</dd></div>

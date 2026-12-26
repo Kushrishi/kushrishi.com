@@ -164,16 +164,13 @@ test.describe("reduced motion and dark mode", () => {
 
   test("nothing moves on its own when motion is reduced", async ({ page }) => {
     await page.goto("/");
-    const field = page.locator("figure.field");
-    await field.scrollIntoViewIfNeeded();
-    const before = await field.locator(".field-readout").innerText();
-    await page.waitForTimeout(1500);
-    expect(await field.locator(".field-readout").innerText()).toBe(before);
     const running = await page.evaluate(() => document.getAnimations().filter(a => a.playState === "running" && (a.effect?.getTiming().iterations ?? 1) === Infinity).length);
     expect(running).toBe(0);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
-    // The pause button only appears when there is motion to pause.
-    await expect(field.getByRole("button", { name: "Pause the animation" })).toHaveCount(0);
+    // The TrueMargin lead image shows every layer at once instead of stepping.
+    await page.goto("/research/truemargin");
+    await expect(page.locator(".lead-figure .ct-steps")).toHaveAttribute("data-step", "3");
+    await expect(page.locator(".lead-figure img.layer-warn")).toHaveCSS("opacity", "1");
   });
 
   test("dark mode turns the page dark and keeps the field readable", async ({ page }) => {
