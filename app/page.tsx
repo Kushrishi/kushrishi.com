@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, homeGraph } from "@/components/structured-data";
 import { WorkFigure } from "@/components/WorkFigure";
-import { TrueMarginLead } from "@/components/TrueMarginLead";
+import { TrueMarginLead, truemarginLeadKeys, truemarginLeadFacts as tm } from "@/components/TrueMarginLead";
 import "./home-tiles.css";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
 import { work, groups, workIn } from "@/lib/work";
@@ -50,11 +50,13 @@ export default function Home() {
 
         <div className="wrap">
           <figure className="home-lead">
-            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead labels={false} fixed /></Link>
+            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed /></Link>
             <figcaption>
               <p className="eyebrow">TrueMargin</p>
               <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
-              <p className="home-lead-text">One real lung CT. Dots are the measured error, blue is the warning, and the square is a large error it missed.</p>
+              <p className="home-lead-text">One real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
+              <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
+              <p className="home-lead-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Chosen before the study as the middle of 29 cases.</p>
               <Link href="/research/truemargin">See what was found</Link>
             </figcaption>
           </figure>

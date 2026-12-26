@@ -33,6 +33,9 @@ function colour(error: number) {
 export const truemarginLeadAlt =
   `A coronal CT slice of both lungs. ${lead.landmarks} dots mark the measured error at landmarks near the slice, larger and more orange where the error is larger; blue shading marks where several alignments disagree; ${lead.blindSpots} squares mark where the error was large but the warning was low.`;
 
+export const truemarginLeadKeys = () => keys;
+export const truemarginLeadFacts = { landmarks: lead.landmarks, median: lead.medianError, blind: lead.blindSpots, largest: largest.error };
+
 export function TrueMarginLead({ priority = false, labels = true, fixed = false }: { priority?: boolean; labels?: boolean; fixed?: boolean }) {
   const place = (m: { x: number; y: number }) => ({ left: `${m.x * 100}%`, top: `${m.y * 100}%` });
   return (
@@ -46,6 +49,11 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
             {lead.marks.map((m, i) => (
               <circle key={i} cx={m.x * W} cy={m.y * H} r={10 + 12 * Math.min(m.error / lead.errorCap, 1)} fill={colour(m.error)} stroke="rgb(255 255 255 / .9)" strokeWidth={3} />
             ))}
+          </g>
+          {/* 50 mm scale bar: 8 output pixels per 2 mm voxel. */}
+          <g className="ct-scale">
+            <line x1={40} x2={40 + 50 * 4} y1={H - 44} y2={H - 44} />
+            <text x={40 + 25 * 4} y={H - 62} textAnchor="middle">50 mm</text>
           </g>
           <g className="layer-miss">
             {lead.marks.filter(m => m.blind).map((m, i) => (

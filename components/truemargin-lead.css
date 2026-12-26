@@ -25,3 +25,6 @@
 .ct-lead svg.ct-leaders line { stroke: #fff; stroke-width: 3; }
 .ct-label.end-up { transform: translate(-100%, -100%); text-align: right; }
 .ct-label.start-down { transform: translate(-12%, 0); }
+.ct-scale line { stroke: #fff; stroke-width: 6; }
+.ct-scale text { fill: #fff; font: 600 30px var(--sans); paint-order: stroke; stroke: rgb(0 0 0 / .6); stroke-width: 6; }
+.ct-key.on-dark { color: #ecede8; }
