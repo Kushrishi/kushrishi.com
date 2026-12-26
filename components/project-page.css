@@ -37,3 +37,5 @@
 .fold > summary h2 { font: inherit; margin: 0; }
 .project-facts > div { align-content: start; }
 .project-facts dd.links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-content: start; }
+/* Long facts get a full row so they read as sentences, not a narrow column. */
+.project-facts .fact-wide { grid-column: 1 / -1; max-width: var(--measure); }
