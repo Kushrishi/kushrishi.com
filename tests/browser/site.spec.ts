@@ -170,6 +170,17 @@ test("share images exist for every page type", async ({ page, request }) => {
   }
 });
 
+test("each project's share image is the render its other copies came from", () => {
+  // scripts/presence/media_copies.py write records every copy (README hero,
+  // profile card, share image) of one render; re-rendering one without the
+  // others fails here, and the daily status run checks the copies on GitHub.
+  const record = JSON.parse(readFileSync(join(process.cwd(), "data/figures/media-copies.json"), "utf8"));
+  for (const [slug, row] of Object.entries(record.projects) as [string, { site_share: { path: string; sha256: string } }][]) {
+    const got = createHash("sha256").update(readFileSync(join(process.cwd(), row.site_share.path))).digest("hex");
+    expect(got, `${slug}: re-run media_copies.py write after render-media.mjs`).toBe(row.site_share.sha256);
+  }
+});
+
 test("unknown routes return a noindex 404", async ({ page }) => {
   const response = await page.goto("/this-page-does-not-exist");
   expect(response?.status()).toBe(404);
