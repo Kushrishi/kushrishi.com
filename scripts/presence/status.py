@@ -102,6 +102,13 @@ def media():
             "unmapped": [l[9:] for l in lines if l.startswith("UNMAPPED ")], "ok": rc == 0}
 
 
+def media_copies():
+    # Each project's README hero and profile card must be the bytes rendered
+    # from its one shared picture (media_copies.py write records them).
+    rc, text = run([sys.executable, str(HERE / "media_copies.py"), "check"])
+    return {"ok": rc == 0, "drift": [l[6:] for l in text.splitlines() if l.startswith("DRIFT ")]}
+
+
 def pdfs():
     out = {}
     for name, limit in [("Kush-Rishi-Academic-CV.pdf", 2), ("Kush-Rishi-Engineering-Resume.pdf", 1)]:
@@ -145,6 +152,7 @@ def mac():
 status = {"generated": NOW.isoformat(timespec="seconds"),
           "repos": section("repos", repos), "trust_check": section("trust", trust),
           "check_public": section("check_public", check_public), "media": section("media", media),
+          "media_copies": section("media_copies", media_copies),
           "pdfs": section("pdfs", pdfs), "links": section("links", links),
           "cmbec49": section("cmbec49", cmbec49), "mac": section("mac", mac)}
 
@@ -161,6 +169,7 @@ for repo, t in (status["trust_check"] if "error" not in status["trust_check"] el
 cp = status["check_public"]
 need += [f"check_public: {f}" for f in cp.get("fail", [])] + [f"check_public crashed: {l}" for l in cp.get("crash", [])]
 need += [f"stale image {s}" for s in status["media"].get("stale", [])]
+need += [f"image copy drifted: {d}" for d in status["media_copies"].get("drift", [])]
 need += [f"{n}: {v}" for n, v in status["pdfs"].items() if isinstance(v, dict) and not v.get("ok")]
 if status["links"].get("conclusion") == "failure":
     need.append(f"outside links failing: {status['links']['url']}")

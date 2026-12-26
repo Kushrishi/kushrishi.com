@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProjectFigure } from "@/components/figures/Figures";
-import { TrueMarginLead } from "@/components/TrueMarginLead";
+import { ProjectPicture } from "@/components/ProjectPicture";
 import { work, workIn, type Work } from "@/lib/work";
 
 // The style kit: palette, type and every rendered asset in one place.
@@ -30,10 +30,8 @@ function ProjectCard({ p, w, h }: { p: Work; w: number; h: number }) {
         <p className="kit-question" style={{ fontSize: Math.round(h * 0.042) }}>{p.question}</p>
         <p className="kit-url">kushrishi.com</p>
       </div>
-      {/* TrueMargin's cards use its real lead CT, like its page; the others their chart. */}
-      {p.id === "truemargin"
-        ? <div className="kit-fig kit-ct" style={{ width: Math.min(figW, Math.round(h * 0.8 * 1.024)) }}><TrueMarginLead labels={false} fixed /></div>
-        : <div className="kit-fig" style={{ width: figW }}><ProjectFigure id={p.id} label={p.figure.alt} /></div>}
+      {/* Every card uses the project's one shared picture (components/ProjectPicture). */}
+      <div className="kit-fig" style={{ width: figW }}><ProjectPicture id={p.id} /></div>
     </div>
   );
 }
@@ -43,7 +41,7 @@ function HomeCard({ w, h }: { w: number; h: number }) {
     <div className="kit-home" style={{ padding: `${Math.round(h * 0.1)}px ${Math.round(w * (w / h > 1.85 ? 0.11 : 0.06))}px` }}>
       <p className="kit-title" style={{ fontSize: Math.round(h * 0.15) }}>Kush Rishi</p>
       <p className="kit-question" style={{ fontSize: Math.round(h * 0.045), maxWidth: "80%" }}>Open research software for medical images and physiological signals, tested for how far each reading can be trusted.</p>
-      <div className="kit-strip">{workIn("medicine").map(p => <div key={p.id} className={p.id === "truemargin" ? "kit-strip-ct" : undefined}>{p.id === "truemargin" ? <TrueMarginLead labels={false} fixed /> : <ProjectFigure id={p.id} label={p.figure.alt} />}</div>)}</div>
+      <div className="kit-strip">{workIn("medicine").map(p => <ProjectPicture key={p.id} id={p.id} />)}</div>
       <p className="kit-url">kushrishi.com</p>
     </div>
   );
@@ -65,13 +63,10 @@ export default function Kit() {
         .kit-title{font-family:var(--display);line-height:1;letter-spacing:-.02em;color:#16201d}
         .kit-question{font-family:var(--sans);line-height:1.35;color:#16201d;text-wrap:balance}
         .kit-url{font:600 15px/1 var(--sans);color:#1f5c4f;margin-top:auto}
-        .kit-fig{border-radius:8px;overflow:hidden;border:1px solid #dfddd4;flex:none}
+        .kit-fig{flex:none}
         .kit-home{display:flex;flex-direction:column;gap:18px;height:100%;box-sizing:border-box}
         .kit-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto}
-        .kit-strip > div{border-radius:6px;overflow:hidden;border:1px solid #dfddd4}
-        .kit-strip-ct{position:relative;aspect-ratio:8/5;background:#0b0f0f}
-        .kit-strip-ct .ct-lead{position:absolute;top:50%;transform:translateY(-46%);border-radius:0}
-        .kit-ct{border:0}
+        .kit-card > .pp{height:100%;border-radius:0}
       `}</style>
       <h1 style={{ fontFamily: "var(--display)", fontSize: 48 }}>Style kit</h1>
       <div className="kit-swatches">{swatches.map(([n, c]) => <div key={n}><span style={{ background: c }} />{n}<br />{c}</div>)}</div>
@@ -82,6 +77,8 @@ export default function Kit() {
       {work.map(p => <Card key={p.id} id={`social-${p.id}`} w={1200} h={630}><ProjectCard p={p} w={1200} h={630} /></Card>)}
       <Card id="github-home" w={1280} h={640}><HomeCard w={1280} h={640} /></Card>
       {work.map(p => <Card key={p.id} id={`github-${p.id}`} w={1280} h={640}><ProjectCard p={p} w={1280} h={640} /></Card>)}
+      {/* README heroes: the same picture alone, with its one-line label. */}
+      {work.map(p => <Card key={p.id} id={`hero-${p.id}`} w={800} h={500}><ProjectPicture id={p.id} tag /></Card>)}
     </main>
   );
 }

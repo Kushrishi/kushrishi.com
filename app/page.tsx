@@ -2,27 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, homeGraph } from "@/components/structured-data";
-import { WorkFigure } from "@/components/WorkFigure";
+import { capsuleWaffleFacts as cw } from "@/components/CapsuleWaffle";
+import { ProjectPicture } from "@/components/ProjectPicture";
 import { TrueMarginLead, truemarginLeadKeys, truemarginLeadFacts as tm } from "@/components/TrueMarginLead";
 import "./home-tiles.css";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
 import { work, groups, workIn } from "@/lib/work";
 import { EMAIL, profiles } from "@/lib/site";
-import { manuscripts } from "@/lib/cv";
 import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
-const recent = [
-  { when: "Dec 2026", what: "Capsule Review: the gut-position model is now public for research use, with a warning that caught 27 of 35 large misses.", href: "/research/capsule-review" },
-  { when: "Dec 2026", what: "BreathLens: a revised 90% range held 89.9% of the time on 171 new ICU recordings, passing its pre-set mark, but it is ±15 breaths/min wide.", href: "/research/breathlens" },
-  { when: "Dec 2026", what: "TrueMargin: on 15 fresh Lung250M-4B lung pairs, adding the round-trip check to disagreement was not shown to rank error better than disagreement alone.", href: "/research/truemargin" },
-]
-
-const background = [
-  { when: "Jun 2026 – present", what: "GNSS Analyst, Xona Space Systems", detail: "Python tools on Linux to collect, monitor and check satellite navigation measurements." },
-  { when: "Dec 2025 – Apr 2026", what: "Research Assistant, University of Calgary", detail: "Data collection, point-cloud alignment and processing, and documentation for a PhD study of smartphone 3D scanning, in Professor Derek Lichti’s group. TrueMargin asks the same question of CT scans: how far off is an alignment?" },
-  { when: "Jun 2026", what: "BSc Geomatics Engineering, with distinction", detail: "University of Calgary. Coursework in digital imaging, estimation and statistical testing, and data analysis." },
-  { when: "May 2024 – Aug 2024", what: "Survey Technician, McElhanney, Edmonton", detail: "GNSS, total station and levelling work for the Valley Line West LRT extension." },
-];
+/* One real picture per medical project, each labelled as one example. */
+function TilePicture({ id, href }: { id: string; href: string }) {
+  if (id === "breathlens") return (
+    <div className="tile-pic bl">
+      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><ProjectPicture id="breathlens" /></Link>
+      <p className="tile-note">One recording, 8 minutes: the range held the reference in 7 and missed minute 2.</p>
+    </div>
+  );
+  if (id === "capsule") return (
+    <div className="tile-pic cap">
+      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><ProjectPicture id="capsule" /></Link>
+      <p className="tile-note">All {cw.exams} held-out US exams, one square each. Of {cw.large} large errors, <i className="k-caught" />{cw.caught} were flagged and <i className="k-silent" />{cw.silent} were not; <i className="k-alarm" />{cw.alarms} flags had no large error.</p>
+    </div>
+  );
+  return null;
+}
 
 export default function Home() {
   return (
@@ -44,34 +48,38 @@ export default function Home() {
             </div>
           </div>
           <div className="portrait">
-            <Image src={portrait} alt="Portrait of Kush Rishi." sizes="(max-width: 760px) 15rem, 17rem" priority placeholder="blur" />
+            <Image src={portrait} alt="Portrait of Kush Rishi." sizes="(max-width: 760px) 6rem, 17rem" loading="eager" placeholder="blur" />
           </div>
         </section>
-
-        <div className="wrap">
-          <figure className="home-lead">
-            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed /></Link>
-            <figcaption>
-              <p className="eyebrow">TrueMargin</p>
-              <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
-              <p className="home-lead-text">One real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
-              <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
-              <p className="home-lead-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Picked by a set rule: the case with the middle result of the 29.</p>
-              <Link href="/research/truemargin">See what was found</Link>
-            </figcaption>
-          </figure>
-        </div>
 
         <div id="work">
           {groups.map((group, g) => (
             <section key={group.id} id={group.id} className="section" aria-labelledby={`${group.id}-title`}>
               <div className="wrap">
                 <div className="section-head"><h2 id={`${group.id}-title`}><span className="num" aria-hidden="true">{String(g + 1).padStart(2, "0")}</span>{group.title}</h2></div>
-                <p className="section-intro">{group.intro}</p>
                 <ul className={group.id === "medicine" ? "work-list tiles" : "work-list"}>
                   {workIn(group.id).map(project => (
+                    project.id === "truemargin" ? (
+                    // TrueMargin leads: its real CT, labelled, full width.
+                    <li key={project.id} id={project.id} className="work-item feature">
+                      <Link href={project.href} className="feature-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed priority /></Link>
+                      <div>
+                        <p className="eyebrow"><span className="index">01</span>{project.field} · {project.year}</p>
+                        <h3><Link href={project.href}>{project.title}</Link></h3>
+                        <p className="question">{project.question}</p>
+                        <p className="finding">{project.headline}</p>
+                        <p className="feature-text">The scan: one real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
+                        <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
+                        <p className="feature-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Picked by a set rule: the case with the middle result of the 29.</p>
+                        <div className="links">
+                          <Link href={project.href}>Project page</Link>
+                          <a href={project.code}>Code</a>
+                        </div>
+                      </div>
+                    </li>
+                    ) : (
                     <li key={project.id} id={project.id} className={group.id === "medicine" ? "work-item reveal" : "work-item compact reveal"}>
-                      {group.id === "medicine" && <WorkFigure project={project} />}
+                      {group.id === "medicine" && <TilePicture id={project.id} href={project.href} />}
                       <div>
                         <p className="eyebrow"><span className="index">{String(work.indexOf(project) + 1).padStart(2, "0")}</span>{project.field} · {project.year}</p>
                         <h3><Link href={project.href}>{project.title}</Link></h3>
@@ -84,6 +92,7 @@ export default function Home() {
                         </div>
                       </div>
                     </li>
+                    )
                   ))}
                 </ul>
               </div>
@@ -93,37 +102,10 @@ export default function Home() {
 
         <section className="section" aria-labelledby="notes-title">
           <div className="wrap">
-            <div className="section-head"><h2 id="notes-title"><span className="num" aria-hidden="true">03</span>Recent</h2></div>
-            <ul className="plain-list">
-              {recent.map(item => (
-                <li key={item.what}>
-                  <span className="when">{item.when}</span>
-                  <p className="news">{item.href ? <Link href={item.href}>{item.what}</Link> : item.what}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="section-head sub-head"><h3 className="sub-title">Papers in progress</h3><Link href="/cv">CV</Link></div>
-            <ul className="plain-list">
-              {manuscripts.map(m => (
-                <li key={m.title}>
-                  <span className="when">Draft</span>
-                  <div>
-                    <h4><Link href={work.find(w => w.id === m.project)!.href}>{m.title}</Link></h4>
-                    <p>{m.status}. Not peer reviewed.</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="section-head sub-head"><h3 className="sub-title">Notes</h3><Link href="/notes">All notes</Link></div>
-            <ul className="plain-list">
+            <div className="section-head"><h2 id="notes-title"><span className="num" aria-hidden="true">03</span>Notes</h2><Link href="/notes">All notes</Link></div>
+            <ul className="note-titles">
               {notesByDate.slice(0, 3).map(note => (
-                <li key={note.slug}>
-                  <span className="when"><time dateTime={note.published}>{formatNoteDate(note.published)}</time></span>
-                  <div>
-                    <h4><Link href={`/notes/${note.slug}`}>{note.title}</Link></h4>
-                    <p>{note.description}</p>
-                  </div>
-                </li>
+                <li key={note.slug}><Link href={`/notes/${note.slug}`}>{note.title}</Link><time dateTime={note.published}>{formatNoteDate(note.published)}</time></li>
               ))}
             </ul>
           </div>
@@ -139,15 +121,7 @@ export default function Home() {
               <p>I swam at the provincial level in high school, still stay active and am a big Lakers fan.</p>
             </div>
             <div>
-              <ul className="plain-list" aria-label="Experience and education">
-                {background.map(item => (
-                  <li key={item.what}>
-                    <span className="when">{item.when}</span>
-                    <div><h3>{item.what}</h3><p>{item.detail}</p></div>
-                  </li>
-                ))}
-              </ul>
-              <p className="links" style={{ marginTop: "1rem" }}><Link href="/cv">Full CV</Link></p>
+              <p className="links"><Link href="/cv">Experience and education (CV)</Link></p>
               <p className="ai-note">AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement.</p>
             </div>
             </div>

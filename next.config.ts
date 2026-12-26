@@ -7,6 +7,9 @@ const indexable = process.env.VERCEL_ENV === "production" ||
 
 const nextConfig: NextConfig = {
   env: { PORTFOLIO_INDEXABLE: String(indexable) },
+  // 50 is used only for the grey lead CT, where it looks the same as 75
+  // and keeps the first paint inside the 3 s budget.
+  images: { qualities: [50, 75] },
   async redirects() {
     return [
       // Exact paths first: the :path* rules below add a trailing slash for the

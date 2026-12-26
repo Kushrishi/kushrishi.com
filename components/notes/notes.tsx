@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { WorkId } from "@/lib/work";
-import { Explainer, facts } from "@/components/explainer/Explainer";
+import { facts } from "@/components/explainer/facts";
 
 // Short technical notes. Every number here is already published on the
 // project page it links to; a note explains a result, it never adds one.
@@ -11,7 +11,9 @@ export type Note = {
   published: string; // ISO date
   description: string;
   project: WorkId;
-  body: ReactNode;
+  /** Left out for an interactive essay: its note page renders it, so that
+   * pages that only list notes do not load its figures' scripts. */
+  body?: ReactNode;
   /** Interactive essays get room for wide figures. */
   interactive?: boolean;
 };
@@ -24,7 +26,6 @@ export const notes: Note[] = [
     description: `Software that lines up two scans always returns an answer. An interactive look, on ${facts.landmarks.toLocaleString("en-US")} marked points in ${facts.pairs} pairs of lung CT scans, at where it goes wrong and whether disagreement between nine runs shows where.`,
     project: "truemargin",
     interactive: true,
-    body: <Explainer />,
   },
   {
     slug: "agreement-is-not-accuracy",

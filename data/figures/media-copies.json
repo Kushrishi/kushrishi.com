@@ -1,0 +1,110 @@
+{
+  "note": "Written by scripts/presence/media_copies.py write; check with media_copies.py check.",
+  "projects": {
+    "truemargin": {
+      "source": "components/ProjectPicture.tsx via /kit",
+      "readme_hero": {
+        "repo": "truemargin",
+        "path": "docs/assets/overview.png",
+        "sha256": "c5446e126e2efb34b638dfbe699740f5ab245b1583c14992fff986e5ab9e50fa"
+      },
+      "profile_card": {
+        "repo": "Kushrishi",
+        "path": "assets/card-truemargin.jpg",
+        "sha256": "da6b0815b795a9872acc3c4b2b621287732d006111ab20db7c9916448da6952e"
+      },
+      "site_share": {
+        "path": "app/research/truemargin/opengraph-image.png",
+        "sha256": "3be4d9bbd1151e49027ede377849c6548e78193c39d1e34517e7a822fd669f7f"
+      },
+      "upload_by_hand": [
+        "GitHub social preview of truemargin = profile card",
+        "LinkedIn project and Featured media = site share image"
+      ]
+    },
+    "breathlens": {
+      "source": "components/ProjectPicture.tsx via /kit",
+      "readme_hero": {
+        "repo": "breathlens",
+        "path": "docs/assets/overview.png",
+        "sha256": "c8a1bede2da7385d6dfd0435649e297cb606c4a3c9bcbf87b383a239d426697e"
+      },
+      "profile_card": {
+        "repo": "Kushrishi",
+        "path": "assets/card-breathlens.jpg",
+        "sha256": "3fc038d4fa0bd4ac8bff786cf779ea1b09ebadc385aeb4cc1e9a0564d9a5ade6"
+      },
+      "site_share": {
+        "path": "app/research/breathlens/opengraph-image.png",
+        "sha256": "a6971f38257c2db10c5ad52a2cd01d047083aa9c34d350acbe758317127acf6b"
+      },
+      "upload_by_hand": [
+        "GitHub social preview of breathlens = profile card",
+        "LinkedIn project and Featured media = site share image"
+      ]
+    },
+    "capsule-review": {
+      "source": "components/ProjectPicture.tsx via /kit",
+      "readme_hero": {
+        "repo": "capsule-review-public",
+        "path": "docs/assets/overview.png",
+        "sha256": "08c0bf5fc530d805d232219136ed879577a0c221b7c29a2a850bc25fff9b2b04"
+      },
+      "profile_card": {
+        "repo": "Kushrishi",
+        "path": "assets/card-capsule-review-public.jpg",
+        "sha256": "c859b85ba25f3bf2f4ff39d6f73c7030271d52d17726755d46183d7e58e9c5a9"
+      },
+      "site_share": {
+        "path": "app/research/capsule-review/opengraph-image.png",
+        "sha256": "93b4aab52ace0f962bf92596f15cb7a7a5e09c4a81858fd5279275b64e118363"
+      },
+      "upload_by_hand": [
+        "GitHub social preview of capsule-review-public = profile card",
+        "LinkedIn project and Featured media = site share image"
+      ]
+    },
+    "prediction-diff": {
+      "source": "components/ProjectPicture.tsx via /kit",
+      "readme_hero": {
+        "repo": "prediction-diff",
+        "path": "docs/assets/overview.png",
+        "sha256": "594dc60ffe8cab20265478bad67a4234bb7f30859dfb486f45944e3312d59855"
+      },
+      "profile_card": {
+        "repo": "Kushrishi",
+        "path": "assets/card-prediction-diff.jpg",
+        "sha256": "a75a2116052b0186b6ca4c8314ebf1e3b096e155168a8f562ac05520608ad5a0"
+      },
+      "site_share": {
+        "path": "app/research/prediction-diff/opengraph-image.png",
+        "sha256": "1df8d90c66ca89aa6bb264fcfd36c17ca5b23883b73242753d98af4b89f6ed5f"
+      },
+      "upload_by_hand": [
+        "GitHub social preview of prediction-diff = profile card",
+        "LinkedIn project and Featured media = site share image"
+      ]
+    },
+    "frameparity": {
+      "source": "components/ProjectPicture.tsx via /kit",
+      "readme_hero": {
+        "repo": "frameparity",
+        "path": "docs/assets/overview.png",
+        "sha256": "3f9fe6a1624d736b1e1671f346f842605b404b991839b4fa33f7690f33168368"
+      },
+      "profile_card": {
+        "repo": "Kushrishi",
+        "path": "assets/card-frameparity.jpg",
+        "sha256": "b2bd4a923337cc44039b204c500b609b55eb51e8ebfd0c9c403e81990cfedb6b"
+      },
+      "site_share": {
+        "path": "app/projects/frameparity/opengraph-image.png",
+        "sha256": "e0ef79d1be739deb194a376e6ecddde137a2c37e541ed361831ca058ac07c352"
+      },
+      "upload_by_hand": [
+        "GitHub social preview of frameparity = profile card",
+        "LinkedIn project and Featured media = site share image"
+      ]
+    }
+  }
+}
