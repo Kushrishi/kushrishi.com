@@ -20,7 +20,7 @@ mean of the two annotators' breath counts on impedance pneumography
 (`bidmc_01_Breaths.csv`, SHA-256 `698846517e27e7789d855875bae9774db3c189900efae8e486c300ed5ce58037`),
 excluded when they differ by more than 2 breaths/min (`benchmark/metrics.py`).
 
-This folder (wheel, page and `camera/`) was built from breathlens commit fe4f652 with `python web/build.py`.
+This folder (wheel, page and `camera/`) was built from breathlens commit a90be6e with `python web/build.py`.
 
 ## Changes on this site
 
