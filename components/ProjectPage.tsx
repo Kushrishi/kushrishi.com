@@ -7,6 +7,7 @@ import { WorkFigure } from "./WorkFigure";
 import { work, workById, type WorkId } from "@/lib/work";
 import { trustById } from "@/lib/trust";
 import { TrustSection } from "./trust/Trust";
+import { OpenOnHash } from "./OpenOnHash";
 
 export type Section = { id: string; title: string; body: ReactNode };
 
@@ -22,8 +23,14 @@ export function projectMetadata(id: WorkId): Metadata {
   };
 }
 
-// Every project page has the same shape: the question, key facts, the figure,
-// then the same sequence of sections, so a reader knows where to look.
+// Every project page has the same shape: the question, one result, one large
+// real figure, then what was found and its limits. Everything else (how it was
+// built, every test, each result's evidence) is one tap away, folded below.
+// Only the project's tint changes from page to page.
+const tint: Record<WorkId, string> = {
+  truemargin: "tint-truemargin", breathlens: "tint-breathlens", capsule: "tint-capsule", mrf: "tint-mrf", navigation: "tint-navigation",
+};
+const shown = new Set(["found", "limits", "try"]);
 export function ProjectPage({ id, languages, links, sections, cite }: {
   id: WorkId;
   languages: string[];
@@ -45,7 +52,8 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
       <a className="skip-link" href="#main">Skip to content</a>
       <JsonLd data={projectGraph(id, languages)} />
       <Header current="work" />
-      <main id="main" className="wrap">
+      <OpenOnHash />
+      <main id="main" className={`wrap project ${tint[id]}`}>
         <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
         <header className="project-head">
           <h1>{p.title}</h1>
@@ -57,40 +65,40 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
         </header>
         <figure className="lead-figure">
           <WorkFigure project={p} link={false} />
-          <figcaption>{p.figure.caption}</figcaption>
+          <Caption text={p.figure.caption} />
         </figure>
-        <div className="project-meta">
-          <dl className="facts">
-            <div><dt>Status</dt><dd>{p.status}</dd></div>
-            <div><dt>Started</dt><dd>{p.started}</dd></div>
-            <div><dt>Built with</dt><dd>{languages.join(", ")}</dd></div>
-            {p.data && <div><dt>Data</dt><dd>{p.data}</dd></div>}
-            {p.compared && <div><dt>Compared with</dt><dd>{p.compared.text} <a href={p.compared.href}>Comparison</a></dd></div>}
-            {p.group === "medicine" && <div><dt>Use</dt><dd>Research only, not for clinical use.</dd></div>}
-            <div><dt>Links</dt><dd className="links">
-              <a href={p.code}>Code</a>
-              {p.demo && <a href={p.demo.href}>{p.demo.label}</a>}
-              {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
-            </dd></div>
-          </dl>
-          <p className="next-step"><span className="eyebrow">Next</span> {trustById[id].nextCheck}</p>
-        </div>
-        <div className="project-body">
-          <nav className="toc" aria-label="On this page">
-            <p className="eyebrow">On this page</p>
-            <ol>{[...all, { id: "cite", title: "Cite" }].map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
-          </nav>
-          <div className="prose">
-            {all.map(s => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
-                <h2 id={`${s.id}-h`}>{s.title}</h2>
-                {s.body}
-              </section>
-            ))}
-            <section id="cite" aria-labelledby="cite-h">
-              <h2 id="cite-h">Cite</h2>
-              <p className="cite">{cite}</p>
+        <dl className="facts project-facts">
+          <div><dt>Status</dt><dd>{p.status}</dd></div>
+          <div><dt>Started</dt><dd>{p.started}</dd></div>
+          <div><dt>Built with</dt><dd>{languages.join(", ")}</dd></div>
+          {p.data && <div><dt>Data</dt><dd>{p.data}</dd></div>}
+          {p.compared && <div><dt>Compared with</dt><dd>{p.compared.text} <a href={p.compared.href}>Comparison</a></dd></div>}
+          {p.group === "medicine" && <div><dt>Use</dt><dd>Research only, not for clinical use.</dd></div>}
+          <div><dt>Links</dt><dd className="links">
+            <a href={p.code}>Code</a>
+            {p.demo && <a href={p.demo.href}>{p.demo.label}</a>}
+            {links.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </dd></div>
+        </dl>
+        <div className="prose project-prose">
+          {all.filter(s => shown.has(s.id)).map(s => (
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h2 id={`${s.id}-h`}>{s.title}</h2>
+              {s.body}
             </section>
+          ))}
+          <p className="next-step"><span className="eyebrow">Next</span> {trustById[id].nextCheck}</p>
+          <div className="folds">
+            {all.filter(s => !shown.has(s.id)).map(s => (
+              <details key={s.id} id={s.id} className="fold">
+                <summary><h2 id={`${s.id}-h`}>{s.title}</h2></summary>
+                <div className="fold-body">{s.body}</div>
+              </details>
+            ))}
+            <details id="cite" className="fold">
+              <summary><h2 id="cite-h">Cite</h2></summary>
+              <div className="fold-body"><p className="cite">{cite}</p></div>
+            </details>
           </div>
         </div>
         <nav className="pager" aria-label="More work">
@@ -110,5 +118,20 @@ export function Shot({ src, alt, caption, width, height }: { src: string; alt: s
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       <figcaption>{caption}</figcaption>
     </figure>
+  );
+}
+
+// The figure says what it shows in one sentence; how to read the rest is a tap away.
+function Caption({ text }: { text: string }) {
+  let cut = text.search(/\.\s/);
+  if (cut < 0 || cut > 220) cut = text.search(/:\s/);
+  if (cut < 0 || cut > 220) return <figcaption>{text}</figcaption>;
+  const first = text.slice(0, cut) + ".", rest = text.slice(cut + 2);
+  const more = rest.charAt(0).toUpperCase() + rest.slice(1);
+  return (
+    <figcaption>
+      {first}{" "}
+      <details className="caption-more"><summary>How to read this chart</summary><p>{more}</p></details>
+    </figcaption>
   );
 }

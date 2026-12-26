@@ -42,7 +42,9 @@ test.describe("screen readers", () => {
     test(`${route} has a clean outline for screen readers`, async ({ page }) => {
       await page.goto(route);
       const facts = await page.evaluate(() => {
-        const visible = (el: Element) => !!(el as HTMLElement).offsetParent || getComputedStyle(el).position === "fixed";
+        // Content folded inside a closed <details> is not shown or read until opened.
+        const folded = (el: Element) => { const d = el.closest("details:not([open])"); return !!d && !el.closest("summary"); };
+        const visible = (el: Element) => !folded(el) && (!!(el as HTMLElement).offsetParent || getComputedStyle(el).position === "fixed");
         const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(h => visible(h) && !h.closest("[aria-hidden='true']"));
         const levels = headings.map(h => Number(h.tagName[1]));
         const skips: string[] = [];

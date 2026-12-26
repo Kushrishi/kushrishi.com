@@ -278,6 +278,8 @@ test("every project reports its results in the shared trust format", async ({ pa
   for (const p of projects) {
     await page.goto(p.path);
     const section = page.locator("#trust");
+    // The evidence is folded on the project page, one tap away.
+    await section.locator("> summary").click();
     const cards = section.locator("article");
     expect(await cards.count(), p.path).toBeGreaterThan(0);
     for (const card of await cards.all()) {
