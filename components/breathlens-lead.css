@@ -1,0 +1,14 @@
+.bl-lead { position: relative; width: 100%; aspect-ratio: 1000 / 640; background: #0f1a22; border-radius: 6px; line-height: 1.2; container-type: inline-size; }
+.bl-lead svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-ppg { fill: #8fd3c2; }
+.bl-grid { stroke: rgb(255 255 255 / .12); stroke-width: 1.5; }
+.bl-tick { stroke: rgb(255 255 255 / .14); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.bl-min rect { fill: rgb(143 184 224 / .38); stroke: #8fb8e0; stroke-width: 2; }
+.bl-min circle { fill: #fff; stroke: #0f1a22; stroke-width: 3; }
+.bl-min.missed rect { fill: rgb(232 96 20 / .25); stroke: #f08a4b; stroke-width: 3; }
+.bl-ref { stroke: #f2b35c; stroke-width: 6; stroke-linecap: round; }
+.bl-label { position: absolute; margin: 0; font: 600 clamp(.72rem, 2.3cqi, .95rem)/1.25 var(--sans); color: #e9eef0; width: max-content; max-width: 62cqi; }
+.bl-label.miss { background: rgb(8 12 16 / .85); padding: .3em .55em; border-radius: 5px; border: 1px solid #f08a4b; transform: translateY(-50%); max-width: 34cqi; }
+.bl-axis { position: absolute; margin: 0; transform: translateY(-120%); font: 500 clamp(.65rem, 1.8cqi, .8rem)/1 var(--sans); color: rgb(233 238 240 / .75); }
+.bl-key .k-range { background: rgb(143 184 224 / .6); border: 2px solid #2b5a86; border-radius: 3px; height: 1rem; width: .7rem; }
+.bl-key .k-ref { background: #d08a2a; height: .25rem; width: 1.2rem; border-radius: 2px; margin-top: .5em; }

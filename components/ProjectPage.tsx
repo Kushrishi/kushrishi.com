@@ -9,6 +9,7 @@ import { trustById } from "@/lib/trust";
 import { TrustSection } from "./trust/Trust";
 import { OpenOnHash } from "./OpenOnHash";
 import { TrueMarginLead, truemarginLeadSource, truemarginLeadMore } from "./TrueMarginLead";
+import { BreathLensLead, BreathLensKey, breathlensLeadSource } from "./BreathLensLead";
 import "./project-page.css";
 
 export type Section = { id: string; title: string; body: ReactNode };
@@ -60,8 +61,8 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
             The full result, with its losses and limits, is one tap below. */}
         <div className="lead-grid">
           <figure className="lead-figure">
-            {id === "truemargin" ? <TrueMarginLead priority /> : <WorkFigure project={p} link={false} />}
-            {id !== "truemargin" && <Caption text={p.figure.caption} />}
+            {id === "truemargin" ? <TrueMarginLead priority /> : id === "breathlens" ? <><BreathLensLead /><BreathLensKey /></> : <WorkFigure project={p} link={false} />}
+            {id !== "truemargin" && id !== "breathlens" && <Caption text={p.figure.caption} />}
           </figure>
           <div className="lead-side">
             <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
@@ -76,13 +77,14 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
                 <details className="caption-more"><summary>About this image</summary><p>{truemarginLeadMore}</p></details>
               </div>
             )}
+            {id === "breathlens" && <div className="lead-source"><p>{breathlensLeadSource}</p></div>}
             <a className="lead-more" href="#result">Full result, losses and limits</a>
           </div>
         </div>
         <section id="result" aria-labelledby="result-h" className="result">
           <h2 id="result-h">The result</h2>
           <p className="callout">{p.finding}</p>
-          {id === "truemargin" && (
+          {(id === "truemargin" || id === "breathlens") && (
             <figure className="result-figure">
               <WorkFigure project={p} link={false} />
               <Caption text={p.figure.caption} />
