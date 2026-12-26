@@ -9,13 +9,14 @@ const W = 1000, H = 640;
 const PPG = { top: 24, bottom: 184 };
 const RATE = { top: 250, bottom: 600, max: 30 };
 const n = lead.minutes.length;
-const x = (s: number) => (s / lead.seconds) * W;
+const LEFT = 56;
+const x = (s: number) => LEFT + (s / lead.seconds) * (W - LEFT);
 const y = (r: number) => RATE.bottom - (Math.min(r, RATE.max) / RATE.max) * (RATE.bottom - RATE.top);
 const lo = Math.min(...lead.band.map(b => b[0])), hi = Math.max(...lead.band.map(b => b[1]));
 const py = (v: number) => PPG.bottom - ((v - lo) / (hi - lo)) * (PPG.bottom - PPG.top);
-const step = W / lead.band.length;
-const band = `M${lead.band.map((b, i) => `${(i * step).toFixed(1)},${py(b[1]).toFixed(1)}`).join("L")}` +
-  `L${lead.band.map((b, i) => [i, b] as const).reverse().map(([i, b]) => `${(i * step).toFixed(1)},${py(b[0]).toFixed(1)}`).join("L")}Z`;
+const step = (W - LEFT) / lead.band.length;
+const band = `M${lead.band.map((b, i) => `${(LEFT + i * step).toFixed(1)},${py(b[1]).toFixed(1)}`).join("L")}` +
+  `L${lead.band.map((b, i) => [i, b] as const).reverse().map(([i, b]) => `${(LEFT + i * step).toFixed(1)},${py(b[0]).toFixed(1)}`).join("L")}Z`;
 const miss = lead.minutes.findIndex(m => m.held === false);
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -43,7 +44,7 @@ export function BreathLensLead() {
       </svg>
       <p className="bl-label" style={{ left: "1%", top: pct(PPG.top - 22, H) }} aria-hidden="true">Fingertip pulse, 8 minutes</p>
       <p className="bl-label" style={{ left: "1%", top: pct(RATE.top - 52, H) }} aria-hidden="true">Breaths per minute, each minute</p>
-      {[10, 20, 30].map(r => <p key={r} className="bl-axis" style={{ right: "1%", top: pct(y(r), H) }} aria-hidden="true">{r}</p>)}
+      {[10, 20].map(r => <p key={r} className="bl-axis" style={{ left: "1.2%", top: pct(y(r), H) }} aria-hidden="true">{r}</p>)}
       {m && <p className="bl-label miss" style={{ left: pct(x(m.end) + 8, W), top: pct(y(m.low) - 10, H) }} aria-hidden="true">
         Minute {miss + 1}: reference {m.reference?.toFixed(0)}, range {m.low.toFixed(0)} to {m.high.toFixed(0)}. Missed.</p>}
     </div>

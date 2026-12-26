@@ -15,6 +15,15 @@ const largest = lead.marks.reduce((a, b) => (b.error > a.error ? b : a));
 const NEAREST = Math.min(...lead.marks.map(m => Math.hypot((m.x - lead.warningPeak.x) * lead.width, (m.y - lead.warningPeak.y) * lead.height))) * 2 / 8;
 const missed = lead.marks.filter(m => m.blind).reduce((a, b) => (b.error > a.error ? b : a));
 
+// Where each label's leader line ends, as a fraction of the image. Labels sit
+// in clear space (above the lungs' lower edge, below the diaphragm) and a line
+// runs from the label to the mark it names.
+const TAGS = {
+  largest: { x: Math.min(largest.x, 0.97), y: largest.y - 0.12 },
+  peak: { x: 0.97, y: lead.warningPeak.y - 0.16 },
+  missed: { x: missed.x - 0.12, y: 0.9 },
+};
+
 function colour(error: number) {
   const t = Math.min(error / lead.errorCap, 1);
   const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
@@ -48,9 +57,14 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
           </g>
         </svg>
         {labels && <>
-          <p className="ct-label right" style={place(largest)} aria-hidden="true">Largest error, {largest.error.toFixed(1)} mm<span className="layer-warn">: warning high</span></p>
-          <p className="ct-label below layer-miss" style={place(missed)} aria-hidden="true">Missed: {missed.error.toFixed(1)} mm, warning low</p>
-          <p className="ct-label above-left layer-warn" style={place(lead.warningPeak)} aria-hidden="true">Strongest warning: no landmark here to check it</p>
+          <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" className="ct-leaders">
+            <line className="layer-err" x1={largest.x * W} y1={largest.y * H} x2={TAGS.largest.x * W} y2={TAGS.largest.y * H} />
+            <line className="layer-warn" x1={lead.warningPeak.x * W} y1={lead.warningPeak.y * H} x2={TAGS.peak.x * W} y2={TAGS.peak.y * H} />
+            <line className="layer-miss" x1={missed.x * W} y1={missed.y * H} x2={TAGS.missed.x * W} y2={TAGS.missed.y * H} />
+          </svg>
+          <p className="ct-label end-up" style={place(TAGS.largest)} aria-hidden="true">Largest error, {largest.error.toFixed(1)} mm<span className="layer-warn">: warning high</span></p>
+          <p className="ct-label end-up layer-warn" style={place(TAGS.peak)} aria-hidden="true">Strongest warning: no landmark here to check it</p>
+          <p className="ct-label start-down layer-miss" style={place(TAGS.missed)} aria-hidden="true">Missed: {missed.error.toFixed(1)} mm, warning low</p>
         </>}
       </div>
     </LeadSteps>

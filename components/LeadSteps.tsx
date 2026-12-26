@@ -41,7 +41,7 @@ function Steps({ children, keys }: { children: ReactNode; keys?: ReactNode[] }) 
       {step !== null && (
         <div className="ct-step-bar">
           <button type="button" onClick={() => setStep(step === 3 ? 1 : step + 1)}>{steps[step - 1].button}</button>
-          <span className="ct-step-count" aria-hidden="true">{step} of 3</span>
+          <span className="ct-step-count" aria-hidden="true">Step {step} of 3</span>
           <span className="visually-hidden" role="status">{steps[step - 1].status}</span>
         </div>
       )}

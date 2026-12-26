@@ -52,8 +52,9 @@ export default function Home() {
           <figure className="home-lead">
             <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead labels={false} fixed /></Link>
             <figcaption>
-              <p className="eyebrow">TrueMargin · one real lung CT</p>
-              <p className="home-lead-text">Software lines up two scans so they can be compared. Dots show how far off that line-up really was at each landmark, blue shows where several line-ups disagreed most, and squares show large errors the warning missed.</p>
+              <p className="eyebrow">TrueMargin</p>
+              <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
+              <p className="home-lead-text">One real lung CT. Dots are the measured error, blue is the warning, and the square is a large error it missed.</p>
               <Link href="/research/truemargin">See what was found</Link>
             </figcaption>
           </figure>
