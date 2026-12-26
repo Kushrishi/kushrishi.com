@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-25T17:21:59+00:00",
+ "generated": "2026-12-26T12:14:16+00:00",
  "repos": {
   "kushrishi.com": {
    "main": {
-    "sha": "3ec25e9",
-    "date": "2026-12-25T12:31:46Z",
-    "message": "FrameParity page: recapture the route planner, which now shows its new name (#205)",
+    "sha": "ce6eb8c",
+    "date": "2026-12-26T11:38:55Z",
+    "message": "Home pictures, shorter home, weakest TrueMargin case marked (#211)",
     "checks": {
      "state": "pending",
      "failed": [],
@@ -15,33 +15,36 @@
      "count": 3
     }
    },
-   "open_prs": [],
+   "open_prs": [
+    {
+     "number": 212,
+     "title": "Fixes from the final review before the design freeze",
+     "url": "https://github.com/Kushrishi/kushrishi.com/pull/212",
+     "draft": false,
+     "branch": "claude/freeze-fixes",
+     "author": "Kushrishi",
+     "updated": "2026-12-26T12:09:29Z",
+     "checks": {
+      "state": "pending",
+      "failed": [],
+      "pending": [
+       "validate"
+      ],
+      "count": 2
+     }
+    }
+   ],
    "merged_by_montreal_day": {
-    "2026-12-25": [
-     205,
-     204,
-     203,
-     202,
-     201,
-     200,
-     199,
-     198,
-     197
-    ],
-    "2026-12-24": [
-     196,
-     195,
-     194,
-     193,
-     192
+    "2026-12-26": [
+     211
     ]
    }
   },
   "Kushrishi": {
    "main": {
-    "sha": "e28f11d",
-    "date": "2026-12-25T07:50:04Z",
-    "message": "FrameParity (formerly Navigation & Replay); refresh BreathLens, TrueMargin and Capsule cards",
+    "sha": "bbd2297",
+    "date": "2026-12-26T11:18:49Z",
+    "message": "Project cards: each project's one shared picture, the same as its page and README (#58)",
     "checks": {
      "state": "none",
      "failed": [],
@@ -49,25 +52,58 @@
      "count": 0
     }
    },
-   "open_prs": [],
-   "merged_by_montreal_day": {}
+   "open_prs": [
+    {
+     "number": 59,
+     "title": "Profile cards: the picture's one-line key under each image",
+     "url": "https://github.com/Kushrishi/Kushrishi/pull/59",
+     "draft": false,
+     "branch": "claude/freeze-fixes",
+     "author": "Kushrishi",
+     "updated": "2026-12-26T12:00:58Z",
+     "checks": {
+      "state": "none",
+      "failed": [],
+      "pending": [],
+      "count": 0
+     }
+    }
+   ],
+   "merged_by_montreal_day": {
+    "2026-12-26": [
+     58,
+     57
+    ]
+   }
   },
   "truemargin": {
    "main": {
-    "sha": "2af54dc",
-    "date": "2026-12-25T17:18:46Z",
-    "message": "Ruggieri code check Amendment 2 (2b): delete 22 Lung-DIR-QA fields now, finish the check privately (#251)",
+    "sha": "01eb512",
+    "date": "2026-12-26T11:18:35Z",
+    "message": "README: the project's one picture, the same as its page and cards; the result chart moves into Results (#257)",
     "checks": {
-     "state": "pending",
+     "state": "success",
      "failed": [],
-     "pending": [
-      "newer-python (3.13)",
-      "quality (ubuntu-latest)"
-     ],
+     "pending": [],
      "count": 10
     }
    },
    "open_prs": [
+    {
+     "number": 258,
+     "title": "README picture: shorter alt text and caption (README opening back under 80 words)",
+     "url": "https://github.com/Kushrishi/truemargin/pull/258",
+     "draft": false,
+     "branch": "claude/freeze-fixes",
+     "author": "Kushrishi",
+     "updated": "2026-12-26T11:59:58Z",
+     "checks": {
+      "state": "success",
+      "failed": [],
+      "pending": [],
+      "count": 11
+     }
+    },
     {
      "number": 181,
      "title": "Bump the weekly group across 1 directory with 3 updates",
@@ -85,46 +121,28 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-26": [
+     257,
+     256,
+     255,
+     254,
+     253
+    ],
     "2026-12-25": [
+     252,
      251,
      250,
      248,
      247,
      246
-    ],
-    "2026-12-24": [
-     245,
-     244,
-     243,
-     242,
-     241,
-     240,
-     239,
-     238,
-     237,
-     236,
-     235,
-     234,
-     233,
-     232,
-     230,
-     231,
-     229,
-     228,
-     227,
-     226,
-     225,
-     223,
-     224,
-     222
     ]
    }
   },
   "breathlens": {
    "main": {
-    "sha": "b245ebd",
-    "date": "2026-12-25T07:23:39Z",
-    "message": "README: try it first, command line before the results (#90)",
+    "sha": "f2411a6",
+    "date": "2026-12-26T11:18:38Z",
+    "message": "README: the project's one picture, the same as its page and cards; the result chart moves into Results (#95)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -133,6 +151,21 @@
     }
    },
    "open_prs": [
+    {
+     "number": 96,
+     "title": "README picture: miss label kept inside the chart; shorter caption (opening under 80 words)",
+     "url": "https://github.com/Kushrishi/breathlens/pull/96",
+     "draft": false,
+     "branch": "claude/freeze-fixes",
+     "author": "Kushrishi",
+     "updated": "2026-12-26T12:00:02Z",
+     "checks": {
+      "state": "success",
+      "failed": [],
+      "pending": [],
+      "count": 14
+     }
+    },
     {
      "number": 62,
      "title": "Bump the weekly group across 1 directory with 4 updates",
@@ -152,25 +185,24 @@
     }
    ],
    "merged_by_montreal_day": {
+    "2026-12-26": [
+     95,
+     94,
+     93,
+     92,
+     91
+    ],
     "2026-12-25": [
      90,
      89
-    ],
-    "2026-12-24": [
-     88,
-     87,
-     86,
-     84,
-     85,
-     83
     ]
    }
   },
   "capsule-review-public": {
    "main": {
-    "sha": "5af5081",
-    "date": "2026-12-25T16:45:32Z",
-    "message": "VCEBench rerun: Amendment 4, Galar download times (before training) (#201)",
+    "sha": "f3ecc43",
+    "date": "2026-12-26T11:18:41Z",
+    "message": "README: one picture shared with the site and cards (#204)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -178,28 +210,42 @@
      "count": 14
     }
    },
-   "open_prs": [],
+   "open_prs": [
+    {
+     "number": 205,
+     "title": "README picture: credit and key in the alt text so the opening stays at 80 words",
+     "url": "https://github.com/Kushrishi/capsule-review-public/pull/205",
+     "draft": false,
+     "branch": "claude/freeze-fixes",
+     "author": "Kushrishi",
+     "updated": "2026-12-26T12:00:05Z",
+     "checks": {
+      "state": "success",
+      "failed": [],
+      "pending": [],
+      "count": 16
+     }
+    }
+   ],
    "merged_by_montreal_day": {
+    "2026-12-26": [
+     204,
+     203
+    ],
     "2026-12-25": [
+     202,
      201,
      200,
      199,
      198
-    ],
-    "2026-12-24": [
-     197,
-     196,
-     195,
-     194,
-     193
     ]
    }
   },
   "prediction-diff": {
    "main": {
-    "sha": "c1bbb6a",
-    "date": "2026-12-25T07:23:31Z",
-    "message": "Retire the old roadmap; README leads with the install (#185)",
+    "sha": "f221019",
+    "date": "2026-12-26T11:18:43Z",
+    "message": "README: the project's one picture, the same as its page and cards; the result chart moves into Results (#188)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -209,25 +255,24 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-26": [
+     188,
+     187,
+     186
+    ],
     "2026-12-25": [
      185,
      184,
      183,
      182
-    ],
-    "2026-12-24": [
-     181,
-     180,
-     179,
-     178
     ]
    }
   },
   "frameparity": {
    "main": {
-    "sha": "5159bbe",
-    "date": "2026-12-25T12:24:06Z",
-    "message": "Recapture the route planner screenshot with its new name (#116)",
+    "sha": "07125df",
+    "date": "2026-12-26T11:18:46Z",
+    "message": "README: the project's one picture, the same as its page and cards; the result chart moves into Results (#119)",
     "checks": {
      "state": "success",
      "failed": [],
@@ -237,14 +282,15 @@
    },
    "open_prs": [],
    "merged_by_montreal_day": {
+    "2026-12-26": [
+     119,
+     118,
+     117
+    ],
     "2026-12-25": [
      116,
      115,
      114
-    ],
-    "2026-12-24": [
-     113,
-     112
     ]
    }
   }
@@ -282,20 +328,32 @@
   }
  },
  "check_public": {
-  "ok": true,
-  "pass": 149,
-  "fail": [],
+  "ok": false,
+  "pass": 146,
+  "fail": [
+   "length: truemargin README opening 112 <= 80 words",
+   "length: breathlens README opening 111 <= 80 words",
+   "length: capsule-review-public README opening 89 <= 80 words"
+  ],
   "crash": []
  },
  "media": {
   "stale": [
+   "kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src",
    "kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
+   "frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src",
    "capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
-   "kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
-   "kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json"
+   "kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json"
   ],
-  "unmapped": [],
+  "unmapped": [
+   "breathlens/docs/assets/result-chart.png (add a row with its source, or confirm it is a fixed record)",
+   "truemargin/docs/assets/result-chart.png (add a row with its source, or confirm it is a fixed record)"
+  ],
   "ok": true
+ },
+ "media_copies": {
+  "ok": true,
+  "drift": []
  },
  "pdfs": {
   "Kush-Rishi-Academic-CV.pdf": {
@@ -326,12 +384,21 @@
  },
  "mac": {},
  "attention": [
+  "kushrishi.com#212 pending: Fixes from the final review before the design freeze",
+  "Kushrishi#59 none: Profile cards: the picture's one-line key under each image",
+  "truemargin#258 success: README picture: shorter alt text and caption (README opening back under 80 words)",
   "truemargin#181 success: Bump the weekly group across 1 directory with 3 updates",
+  "breathlens#96 success: README picture: miss label kept inside the chart; shorter caption (opening under 80 words)",
   "breathlens#62 failure: Bump the weekly group across 1 directory with 4 updates",
+  "capsule-review-public#205 success: README picture: credit and key in the alt text so the opening stays at 80 words",
+  "check_public: length: truemargin README opening 112 <= 80 words",
+  "check_public: length: breathlens README opening 111 <= 80 words",
+  "check_public: length: capsule-review-public README opening 89 <= 80 words",
+  "stale image kushrishi.com/public/projects/navigation-simulator.webp: newer source frameparity/src",
   "stale image kushrishi.com/public/images/capsule-review/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
+  "stale image frameparity/docs/assets/simulator-cockpit.png: newer source frameparity/src",
   "stale image capsule-review-public/docs/images/viewer-desktop.png: newer source capsule-review-public/src/capsule_review/static",
   "stale image kushrishi.com/public/media/figures/frameparity.png: newer source kushrishi.com/data/figures/navigation.json",
-  "stale image kushrishi.com/app/projects/frameparity/opengraph-image.png: newer source kushrishi.com/data/figures/navigation.json",
   "outside links failing: https://github.com/Kushrishi/kushrishi.com/actions/runs/50852218386"
  ]
 }
