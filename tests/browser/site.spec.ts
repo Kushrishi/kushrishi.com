@@ -126,6 +126,12 @@ test("content and navigation work without JavaScript", async ({ browser }) => {
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
   await expect(page.locator("#work .thumb > .tips > a svg.fig")).toHaveCount(3);
+  // Without script the TrueMargin lead image shows every layer at once.
+  await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin");
+  await expect(page.locator(".lead-figure .ct-steps")).not.toHaveAttribute("data-step", /./);
+  await expect(page.locator(".lead-figure img.layer-warn")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".lead-figure g.layer-miss")).toHaveCSS("opacity", "1");
+  await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "CV" }).click();
   await expect(page).toHaveURL(/\/cv$/);
   await context.close();
@@ -252,17 +258,6 @@ test("figure marks explain themselves on hover", async ({ page }) => {
   }).toPass({ timeout: 10_000 });
 });
 
-test("the signature field can be paused and takes a reading on click", async ({ page }) => {
-  await page.goto("/");
-  const field = page.locator("figure.field");
-  await expect(field).toBeVisible();
-  const pause = page.getByRole("button", { name: "Pause the animation" });
-  await pause.click();
-  await expect(pause).toHaveAttribute("aria-pressed", "true");
-  await field.getByTestId("field").click({ position: { x: 120, y: 120 } });
-  await expect(field.locator(".field-readout")).toContainText("1 yours");
-});
-
 test.describe("on a touch phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   test("tapping a figure mark shows its value", async ({ page }) => {
@@ -278,6 +273,8 @@ test("every project reports its results in the shared trust format", async ({ pa
   for (const p of projects) {
     await page.goto(p.path);
     const section = page.locator("#trust");
+    // The evidence is folded on the project page, one tap away.
+    await section.locator("> summary").click();
     const cards = section.locator("article");
     expect(await cards.count(), p.path).toBeGreaterThan(0);
     for (const card of await cards.all()) {

@@ -6,11 +6,6 @@ import { test, expect, type Page } from "@playwright/test";
 
 const routes = ["/", "/cv", "/research/truemargin", "/research/breathlens", "/research/capsule-review", "/research/prediction-diff", "/projects/frameparity", "/notes", "/notes/how-far-to-trust-an-alignment", "/notes/agreement-is-not-accuracy", "/notes/frames-are-not-findings", "/trust"];
 
-async function press(page: Page, x: number, y: number, touch: boolean) {
-  if (touch) await page.touchscreen.tap(x, y);
-  else await page.mouse.click(x, y);
-}
-
 // Smooth scrolling keeps moving the page for a moment after a scroll starts.
 async function settle(page: Page) {
   let last = -1;
@@ -22,72 +17,27 @@ async function settle(page: Page) {
   }
 }
 
-async function fieldBox(page: Page) {
-  // Wait for the page script to start, as a person would see the dots moving.
-  await page.locator("figure.field[data-ready]").waitFor();
-  const svg = page.getByTestId("field");
-  await svg.scrollIntoViewIfNeeded();
-  const pause = page.getByRole("button", { name: "Pause the animation" });
-  if (await pause.isVisible()) await pause.click();
-  await svg.scrollIntoViewIfNeeded();
+// The TrueMargin lead image adds its layers one tap at a time: first the
+// measured error, then the warning, then what the warning missed.
+test("the lead image adds its layers one tap or click at a time", async ({ page, hasTouch }) => {
+  await page.goto("/research/truemargin");
+  const steps = page.locator(".lead-figure .ct-steps");
+  await expect(steps).toHaveAttribute("data-step", "1");
+  const warn = steps.locator("img.layer-warn");
+  const miss = steps.locator("g.layer-miss");
+  await expect(warn).toHaveCSS("opacity", "0");
+  const button = page.getByRole("button", { name: "Show the warning" });
+  await button.scrollIntoViewIfNeeded();
   await settle(page);
-  const box = await svg.boundingBox();
-  if (!box) throw new Error("field has no box");
-  return { svg, box };
-}
-
-test("a reading lands exactly where you tap or click on the field", async ({ page, hasTouch }) => {
-  await page.goto("/");
-  const { box } = await fieldBox(page);
-  const own = page.locator("figure.field circle.field-own");
-  const spots = [[0.08, 0.15], [0.5, 0.5], [0.92, 0.85], [0.25, 0.8], [0.75, 0.2]];
-  for (const [i, [fx, fy]] of spots.entries()) {
-    const x = box.x + box.width * fx, y = box.y + box.height * fy;
-    await press(page, x, y, hasTouch);
-    await expect(own).toHaveCount(i + 1);
-    const dot = await own.nth(i).boundingBox();
-    expect(dot, `spot ${fx},${fy}`).not.toBeNull();
-    const cx = dot!.x + dot!.width / 2, cy = dot!.y + dot!.height / 2;
-    expect(Math.abs(cx - x), `x at ${fx},${fy}`).toBeLessThan(2);
-    expect(Math.abs(cy - y), `y at ${fx},${fy}`).toBeLessThan(2);
-  }
-  await expect(page.locator("figure.field .field-readout")).toContainText(`${spots.length} yours`);
-});
-
-test("a reading still lands under the pointer after the page scrolls", async ({ page, hasTouch }) => {
-  await page.goto("/");
-  await fieldBox(page);
-  await page.evaluate(() => window.scrollBy({ top: 40, behavior: "instant" }));
-  await settle(page);
-  const box = (await page.getByTestId("field").boundingBox())!;
-  const x = box.x + box.width * 0.6, y = box.y + box.height * 0.4;
-  await press(page, x, y, hasTouch);
-  const dot = (await page.locator("figure.field circle.field-own").first().boundingBox())!;
-  expect(Math.abs(dot.x + dot.width / 2 - x)).toBeLessThan(2);
-  expect(Math.abs(dot.y + dot.height / 2 - y)).toBeLessThan(2);
-});
-
-test("quick taps or clicks each add a reading", async ({ page, hasTouch }) => {
-  await page.goto("/");
-  const { box } = await fieldBox(page);
-  for (let i = 0; i < 6; i++) await press(page, box.x + box.width * (0.15 + i * 0.13), box.y + box.height * 0.5, hasTouch);
-  await expect(page.locator("figure.field circle.field-own")).toHaveCount(6);
-});
-
-test("your readings survive when the field starts over", async ({ page, hasTouch }) => {
-  test.skip(!!process.env.BASE_URL, "uses a fake clock");
-  await page.clock.install();
-  await page.goto("/");
-  await page.locator("figure.field[data-ready]").waitFor();
-  const svg = page.getByTestId("field");
-  await svg.scrollIntoViewIfNeeded();
-  await settle(page);
-  const box = (await svg.boundingBox())!;
-  await press(page, box.x + box.width * 0.7, box.y + box.height * 0.3, hasTouch);
-  await press(page, box.x + box.width * 0.8, box.y + box.height * 0.7, hasTouch);
-  // The field holds 40 readings, starts with 10 and adds one every 600 ms, so 30 s covers a restart.
-  await page.clock.runFor(30_000);
-  await expect(page.locator("figure.field circle.field-own")).toHaveCount(2);
+  if (hasTouch) await button.tap(); else await button.click();
+  await expect(steps).toHaveAttribute("data-step", "2");
+  await expect(warn).toHaveCSS("opacity", "1");
+  await expect(miss).toHaveCSS("opacity", "0");
+  const next = page.getByRole("button", { name: "Show what it missed" });
+  if (hasTouch) await next.tap(); else await next.click();
+  await expect(steps).toHaveAttribute("data-step", "3");
+  await expect(miss).toHaveCSS("opacity", "1");
+  await expect(page.getByRole("status").filter({ hasText: "what it missed" })).toHaveCount(1);
 });
 
 test("links to another page open at the top of that page", async ({ page }) => {

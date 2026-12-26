@@ -27,6 +27,10 @@ export type Work = {
   /** The result in one sentence of at most 25 words, for the home page, CV,
    *  GitHub profile and LinkedIn. Shared word for word with those. */
   headline: string;
+  /** The first thing a visitor reads on the project page: one or two plain
+   *  sentences a non-scientist follows, at most one number, never claiming
+   *  more than the finding below it. */
+  plain: string;
   /** Medical projects: the public datasets the results come from. */
   data?: string;
   /** Medical projects: the same-data rank against published methods, stated plainly. */
@@ -53,6 +57,8 @@ export const work: Work[] = [
       "A study of whether disagreement between several registrations (ways of aligning two scans) shows where the alignment is wrong, tested first where the true error is known and then on real lung, abdomen and liver CT landmarks.",
     finding:
       "Disagreement was positively correlated with landmark error in all 29 lung CT pairs. A round-trip check from the same registrations scored 0.67 against its 0.61 with elastix, but 0.51 against 0.66 with uniGradICON. It also ranked error on abdominal and liver CT and on 2,700 expert-placed DIR-Lab landmarks; of two 2026 methods, it ranked error better than one (descriptive) and slightly trailed the other.",
+    plain:
+      "Software lines up two scans so they can be compared. Where several line-ups disagreed, errors tended to be larger in all 29 lung pairs, but the link is moderate and some large errors got no warning.",
     headline:
       "Disagreement was positively correlated with landmark error in all 29 lung CT pairs, and it ranked error again on abdominal, liver and DIR-Lab CT.",
     data: "Public scans: Lung-, Abdominal- and Liver-DIR-QA CT and prostate MRI from TCIA, POPI and DIR-Lab lung CT (including COPDgene), Lung250M-4B lung CT and BraTS-Reg brain MRI.",
@@ -81,6 +87,8 @@ export const work: Work[] = [
       "Open software that estimates breathing rate from a pulse oximeter signal, shows which signal features each reading came from, and gives each reading a 90% range.",
     finding:
       "Its 90% range held the reference rate 87.2% and 88.7% of the time in two tests, mostly under general anaesthesia, but 73.3% for 292 cases (279 patients) breathing on their own, below the pre-set 85%. A research range failed in ICU patients (79.8%); a wider one held 89.9% on 171 new ICU recordings, at ±15 breaths/min, on the 47% of readings with a consistent reference.",
+    plain:
+      "On new ICU recordings, an experimental range from a fingertip pulse sensor usually contained the reference breathing rate, but it is wide: ±15 breaths a minute.",
     headline:
       "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU recordings, but it is ±15 breaths/min wide.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform, Auricle and MIMIC-IV Waveform, plus PPG-DaLiA and WESAD for wrist checks.",
@@ -110,6 +118,8 @@ export const work: Work[] = [
       "An offline viewer for capsule endoscopy videos with a model that marks where the capsule leaves the stomach and enters the colon, and warns when an exam's estimate may be badly off.",
     finding:
       "Trained only on German exams, the gut-position model placed 97.3% of images correctly (mean over 321 US exams, 95% interval 96.3 to 98.2). A warning set in advance caught 27 of 35 large misses (61 to 88%), but 8 badly wrong exams had no warning. Model-chosen images were not shown to reach more bleeding than evenly spaced ones.",
+    plain:
+      "Trained on German exams, a model placed most capsule images in the right part of the gut on US exams. Its warning flagged most of its large mistakes, but not all.",
     headline:
       "German-trained, its gut-position model placed 97.3% of images correctly on average across 321 US exams; a warning caught 27 of 35 large misses.",
     data: "Public capsule videos from Galar (Germany), Rhode Island (US) and SEE-AI still images (Japan).",
@@ -138,6 +148,8 @@ export const work: Work[] = [
       "A tool that compares two versions of a classifier case by case, in the browser, on the command line or in CI, and finds the groups of cases that got worse.",
     finding:
       "When Google updated Gemini 1.5 Flash, its accuracy on 1,000 medical exam questions moved by 1.2 points, yet 226 answers changed and 88 right answers became wrong. On 1,011 other medical questions it lost 9.7 points, while six reruns with no update changed none of 6,000 answers.",
+    plain:
+      "After a Gemini update, accuracy on medical exam questions barely moved, yet 226 answers changed underneath.",
     headline:
       "When Google updated Gemini 1.5 Flash, accuracy on 1,000 medical exam questions moved 1.2 points, yet 226 answers changed and 88 right ones became wrong.",
     code: "https://github.com/Kushrishi/prediction-diff",
@@ -163,6 +175,8 @@ export const work: Work[] = [
       "A C++ and Python tool that replays recorded camera data through a model to check that a code change keeps every output the same, plus a separate browser route-planning demo.",
     finding:
       "The new code cut image preparation time by 80.1% on a public driving recording and by 58.2% on 300 skin-lesion images, over 40 randomized pairs of runs each, and the model outputs were bit-for-bit identical in every run.",
+    plain:
+      "New image-preparation code took 80.1% less time on a driving recording, and the model's outputs stayed bit-for-bit identical.",
     headline:
       "The new code cut image preparation time by 80.1%, and whole-run time by 13.0%, on a public driving recording, with bit-for-bit identical model outputs.",
     code: "https://github.com/Kushrishi/frameparity",

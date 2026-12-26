@@ -42,7 +42,9 @@ test.describe("screen readers", () => {
     test(`${route} has a clean outline for screen readers`, async ({ page }) => {
       await page.goto(route);
       const facts = await page.evaluate(() => {
-        const visible = (el: Element) => !!(el as HTMLElement).offsetParent || getComputedStyle(el).position === "fixed";
+        // Content folded inside a closed <details> is not shown or read until opened.
+        const folded = (el: Element) => { const d = el.closest("details:not([open])"); return !!d && !el.closest("summary"); };
+        const visible = (el: Element) => !folded(el) && (!!(el as HTMLElement).offsetParent || getComputedStyle(el).position === "fixed");
         const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(h => visible(h) && !h.closest("[aria-hidden='true']"));
         const levels = headings.map(h => Number(h.tagName[1]));
         const skips: string[] = [];
@@ -162,16 +164,13 @@ test.describe("reduced motion and dark mode", () => {
 
   test("nothing moves on its own when motion is reduced", async ({ page }) => {
     await page.goto("/");
-    const field = page.locator("figure.field");
-    await field.scrollIntoViewIfNeeded();
-    const before = await field.locator(".field-readout").innerText();
-    await page.waitForTimeout(1500);
-    expect(await field.locator(".field-readout").innerText()).toBe(before);
     const running = await page.evaluate(() => document.getAnimations().filter(a => a.playState === "running" && (a.effect?.getTiming().iterations ?? 1) === Infinity).length);
     expect(running).toBe(0);
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe("auto");
-    // The pause button only appears when there is motion to pause.
-    await expect(field.getByRole("button", { name: "Pause the animation" })).toHaveCount(0);
+    // The TrueMargin lead image shows every layer at once instead of stepping.
+    await page.goto("/research/truemargin");
+    await expect(page.locator(".lead-figure .ct-steps")).toHaveAttribute("data-step", "3");
+    await expect(page.locator(".lead-figure img.layer-warn")).toHaveCSS("opacity", "1");
   });
 
   test("dark mode turns the page dark and keeps the field readable", async ({ page }) => {

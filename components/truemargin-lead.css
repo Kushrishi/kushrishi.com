@@ -1,0 +1,51 @@
+/* TrueMargin lead image: the CT, the warning layer, vector dots and squares, two labels. */
+.ct-lead { width: 100%; position: relative; background: #0b0f0f; border-radius: 6px; line-height: 0; container-type: inline-size; }
+.ct-lead img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.ct-lead img.layer-warn, .ct-lead svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ct-label { position: absolute; margin: 0; font: 600 clamp(.8rem, 2.6cqi, .95rem)/1.25 var(--sans); width: max-content; max-width: 60cqi; color: #fff; background: rgb(8 12 12 / .85); padding: .3em .6em; border-radius: 5px; pointer-events: none; }
+.ct-steps .layer-warn, .ct-steps .layer-miss { transition: opacity .45s ease; }
+.ct-steps[data-step="1"] p.layer-warn { visibility: hidden; }
+.ct-steps[data-step="1"] line.layer-warn, .ct-steps[data-step="1"] line.layer-miss, .ct-steps[data-step="2"] line.layer-miss { opacity: 0; }
+.ct-steps[data-step="1"] .layer-warn, .ct-steps[data-step="1"] .layer-miss, .ct-steps[data-step="2"] .layer-miss { opacity: 0; }
+.ct-step-bar { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
+.ct-step-bar button { font: 600 .95rem/1 var(--sans); min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.ct-step-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ct-step-count { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ct-key { list-style: none; padding: 0; margin: .75rem 0 0; display: grid; gap: .35rem; font-size: .9rem; line-height: 1.35; color: var(--ink); }
+.ct-steps[data-step="1"] .key-2, .ct-steps[data-step="1"] .key-3, .ct-steps[data-step="2"] .key-3 { display: none; }
+.ct-key li { display: flex; align-items: flex-start; gap: .6rem; }
+.ct-key li i { margin-top: .2em; }
+.ct-key i { flex: none; width: .8rem; height: .8rem; border-radius: 50%; }
+.ct-key .k-warn { background: rgb(92 200 255); border-radius: 2px; }
+.ct-key .k-err { background: linear-gradient(90deg, #fff0de, #e86014); width: 1.4rem; border-radius: 999px; }
+.ct-key .k-miss { border-radius: 0; border: 2px solid currentColor; }
+@media (prefers-reduced-motion: reduce) { .ct-steps .layer-warn, .ct-steps .layer-miss { transition: none; } }
+.ct-steps[data-step="1"] span.layer-warn { display: none; }
+@media print { .ct-step-bar { display: none; } .ct-key li { display: flex !important; } .ct-steps .layer-warn, .ct-steps .layer-miss { opacity: 1 !important; } .ct-steps span.layer-warn { display: inline !important; } }
+.ct-lead svg.ct-leaders line { stroke: #fff; stroke-width: 3; }
+.ct-label.end-up { transform: translate(-100%, -100%); text-align: right; }
+.ct-label.start-down { transform: translate(-12%, 0); }
+.ct-scale rect { fill: rgb(8 12 12 / .8); }
+.ct-scale line { stroke: #fff; stroke-width: 6; }
+.ct-scale text { fill: #fff; font: 600 30px var(--sans); }
+.ct-key.on-dark { color: #ecede8; }
+/* Numbered callouts: full text on a wide image; on a narrow one the labels keep
+   only their number and the text is listed under the image. */
+.ct-label b { display: none; }
+.ct-callouts { display: none; }
+.ct-steps { container-type: inline-size; }
+@container (max-width: 520px) {
+  .ct-label { padding: 0; background: none; }
+  .ct-label .t { display: none; }
+  .ct-label b { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; color: #0b0f0f; font: 700 .85rem/1 var(--sans); }
+  .ct-label.end-up { transform: translate(-50%, -100%); }
+  .ct-label.start-down { transform: translate(-50%, 0); }
+  .ct-callouts { display: grid; gap: .4rem; list-style: none; margin: .75rem 0 0; padding: 0; }
+  .ct-callouts li { display: flex; gap: .55rem; align-items: baseline; }
+  .ct-callouts b { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 .75rem/1 var(--sans); }
+  .ct-callouts { font-size: .9rem; line-height: 1.35; color: var(--ink); }
+  .home-lead .ct-callouts { color: #ecede8; margin-bottom: .5rem; }
+  .home-lead .ct-callouts b { background: #ecede8; color: #0b0f0f; }
+  .ct-steps[data-step="1"] .ct-callouts li.layer-warn, .ct-steps[data-step="1"] .ct-callouts li.layer-miss, .ct-steps[data-step="2"] .ct-callouts li.layer-miss { display: none; }
+  .home-lead .ct-label.peak, .home-lead .ct-callouts .peak { display: flex; }
+}
