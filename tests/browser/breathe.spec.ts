@@ -19,3 +19,24 @@ test("/breathe opens the phone-camera page with its files", async ({ page }) => 
   await page.goto("/research/breathlens");
   await expect(page.getByRole("main").locator('a[href="/breathe"]').first()).toBeVisible();
 });
+
+test("stopping while the camera is still opening leaves no camera on", async ({ page }) => {
+  await page.addInitScript(() => {
+    const streams: MediaStream[] = [];
+    Object.assign(window, { streams });
+    const open = async () => {
+      await new Promise(resolve => setTimeout(resolve, 400));
+      const stream = document.createElement("canvas").captureStream();
+      streams.push(stream);
+      return stream;
+    };
+    Object.defineProperty(navigator, "mediaDevices", { value: { getUserMedia: open, enumerateDevices: async () => [] } });
+  });
+  await page.goto("/breathe");
+  await expect(page.locator("body[data-ready=true]")).toHaveCount(1);
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.locator("#guide")).toContainText("Stopped before the first reading");
+  await expect.poll(() => page.evaluate(() =>
+    (window as unknown as { streams: MediaStream[] }).streams.map(s => s.getTracks().map(t => t.readyState).join()).join())).toBe("ended");
+});
