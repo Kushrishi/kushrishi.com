@@ -109,10 +109,11 @@ function TrueMarginFigure({ label }: { label: string }) {
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How well each warning ranks lung CT error</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="84">Ringed: case 24, shown above (0.61), and the weakest, case 29 (0.33)</text>
       <text className="fig-text fig-small fig-muted" x="40" y={470}>rank correlation</text>
       {[-0.4, 0, 0.5, 1].map(v => (
         <g key={v}>
-          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={84} y2={450} />
+          <line className={v === 0 ? "fig-axis" : "fig-grid"} x1={x(v)} x2={x(v)} y1={100} y2={450} />
           <text className="fig-text fig-small fig-muted" x={x(v)} y={470} textAnchor="middle">{fmt(v)}</text>
         </g>
       ))}
@@ -130,6 +131,11 @@ function TrueMarginFigure({ label }: { label: string }) {
                 <circle key={c.id} className={`${row.cls} fig-dot fig-soft`} cx={x(v)} cy={cy + (((j * 37) % 11) - 5) * 3} r="7"
                   data-tip={`${row.set} case ${c.id.replace("case", "")}: ${row.name.toLowerCase()} ${fmt(v, 2)}. Mean landmark error ${err} mm.`} />
               );
+            })}
+            {i === 1 && ldq.map((c, j) => {
+              // Ring the case the lead image shows and the weakest case (named in the caption).
+              if (c.id !== "case24" && c.id !== "case29") return null;
+              return <circle key={`r-${c.id}`} className="fig-ring fig-case-ring" cx={x(c.spread)} cy={cy + (((j * 37) % 11) - 5) * 3} r="12" />;
             })}
             <line className="fig-ink fig-mean" x1={x(row.median)} x2={x(row.median)} y1={cy - 26} y2={cy + 26} />
             <text className="fig-text fig-small" x={x(row.median) + 8} y={cy - 18}>{fmt(row.median, 2)}</text>

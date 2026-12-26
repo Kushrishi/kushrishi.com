@@ -59,13 +59,14 @@ test("every project card has the same parts, in the same order", async ({ page }
   for (const [i, p] of projects.entries()) {
     const card = cards.nth(i);
     await expect(card.getByRole("heading", { level: 3 })).toHaveText(p.title);
-    // The three medical studies carry a chart; the two engineering tools get a
-    // compact row without one (fresh-eyes review, 25 Dec 2026, item 10).
+    // The three medical studies carry one real picture with a note saying what
+    // it is; the full charts live on the project pages. The two engineering
+    // tools get a compact row without one (fresh-eyes review, 25 Dec 2026, item 10).
     if (i < 3) {
-      await expect(card.locator(".thumb > .tips > a svg.fig")).toHaveCount(1);
-      await expect(card.getByRole("button", { name: `Enlarge the ${p.title} figure` })).toBeVisible();
+      await expect(card.locator(".tile-pic .frame")).toHaveCount(1);
+      await expect(card.locator(".tile-pic .tile-note")).not.toBeEmpty();
     } else {
-      await expect(card.locator("svg.fig")).toHaveCount(0);
+      await expect(card.locator(".tile-pic, svg.fig")).toHaveCount(0);
     }
     await expect(card.locator(".question")).not.toBeEmpty();
     // The result reads as a plain sentence: no bold run-in label.
@@ -91,8 +92,8 @@ test("the home page stays short", async ({ page }) => {
 });
 
 test("the magnifier opens each figure full size and closes from the keyboard", async ({ page }) => {
-  await page.goto("/");
   for (const p of projects.slice(0, 3)) {
+    await page.goto(p.path);
     const button = page.getByRole("button", { name: `Enlarge the ${p.title} figure` });
     await button.focus();
     await page.keyboard.press("Enter");
@@ -125,7 +126,7 @@ test("content and navigation work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
-  await expect(page.locator("#work .thumb > .tips > a svg.fig")).toHaveCount(3);
+  await expect(page.locator("#work .tile-pic .frame")).toHaveCount(3);
   // Without script the TrueMargin lead image shows every layer at once.
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin");
   await expect(page.locator(".lead-figure .ct-steps")).not.toHaveAttribute("data-step", /./);
@@ -247,14 +248,14 @@ test("CV downloads are served as PDFs", async ({ request }) => {
 });
 
 test("figure marks explain themselves on hover", async ({ page }) => {
-  await page.goto("/");
-  const mark = page.locator("#truemargin .thumb [data-tip]").first();
+  await page.goto("/research/truemargin");
+  const mark = page.locator("#result .thumb [data-tip]").first();
   await mark.scrollIntoViewIfNeeded();
   // Smooth scrolling can still be moving the figure when the pointer arrives,
   // so the first hover may land beside the mark. A person just moves again.
   await expect(async () => {
     await mark.hover({ force: true });
-    await expect(page.locator("#truemargin .tip")).not.toBeEmpty({ timeout: 1000 });
+    await expect(page.locator("#result .tip")).not.toBeEmpty({ timeout: 1000 });
   }).toPass({ timeout: 10_000 });
 });
 

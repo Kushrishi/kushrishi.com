@@ -176,6 +176,7 @@ code { font: .9em var(--mono); }
 .fig-line { stroke-width: 4; fill: none; stroke-linecap: round; }
 .fig-mean { stroke-width: 4; stroke-linecap: round; }
 .fig-ring { fill: none; stroke-width: 3; }
+.fig-case-ring { stroke: var(--ink); }
 .fig-cell { fill: var(--quiet); }
 .fig-soft { fill-opacity: .82; }
 .fig-accent { fill: var(--accent); stroke: var(--accent); }
