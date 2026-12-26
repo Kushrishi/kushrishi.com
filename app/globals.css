@@ -114,8 +114,8 @@ code { font: .9em var(--mono); }
 @media (max-width: 760px) {
   /* Phones: a small portrait beside the name, so the work starts sooner. */
   .intro { grid-template-columns: minmax(0, 1fr); position: relative; padding-top: 2rem; }
-  .portrait { position: absolute; top: 2rem; right: 0; width: 5.5rem; aspect-ratio: 1; }
-  .intro .eyebrow { max-width: calc(100% - 6.5rem); }
+  .portrait { position: absolute; top: 2rem; right: var(--gutter); width: 5.5rem; aspect-ratio: 1; }
+  .intro .eyebrow { max-width: calc(100% - 6.5rem - var(--gutter)); }
 }
 
 /* Work list: one consistent row per project */
