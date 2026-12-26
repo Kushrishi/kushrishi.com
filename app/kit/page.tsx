@@ -31,7 +31,7 @@ function ProjectCard({ p, w, h }: { p: Work; w: number; h: number }) {
         <p className="kit-url">kushrishi.com</p>
       </div>
       {/* Every card uses the project's one shared picture (components/ProjectPicture). */}
-      <div className="kit-fig" style={{ width: figW }}><ProjectPicture id={p.id} /></div>
+      <div className="kit-fig" style={{ width: figW }}><ProjectPicture id={p.id} tag /></div>
     </div>
   );
 }

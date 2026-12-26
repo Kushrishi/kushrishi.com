@@ -8,7 +8,7 @@
 .bl-min.missed rect { fill: rgb(232 96 20 / .25); stroke: #f08a4b; stroke-width: 3; }
 .bl-ref { stroke: #f2b35c; stroke-width: 6; stroke-linecap: round; }
 .bl-label { position: absolute; margin: 0; font: 600 clamp(.72rem, 2.3cqi, .95rem)/1.25 var(--sans); color: #e9eef0; width: max-content; max-width: 62cqi; }
-.bl-label.miss { background: rgb(8 12 16 / .85); padding: .3em .55em; border-radius: 5px; border: 1px solid #f08a4b; transform: translateY(-50%); max-width: 34cqi; }
+.bl-label.miss { background: rgb(8 12 16 / .85); padding: .3em .55em; border-radius: 5px; border: 1px solid #f08a4b; transform: translateY(-100%); max-width: 40cqi; }
 .bl-axis { position: absolute; margin: 0; transform: translateY(-120%); font: 500 clamp(.65rem, 1.8cqi, .8rem)/1 var(--sans); color: rgb(233 238 240 / .75); }
 .bl-key .k-range { background: rgb(143 184 224 / .6); border: 2px solid #2b5a86; border-radius: 3px; height: 1rem; width: .7rem; }
 .bl-key .k-ref { background: #d08a2a; height: .25rem; width: 1.2rem; border-radius: 2px; margin-top: .5em; }
