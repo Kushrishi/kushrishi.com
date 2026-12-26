@@ -8,6 +8,7 @@ import { work, workById, type WorkId } from "@/lib/work";
 import { trustById } from "@/lib/trust";
 import { TrustSection } from "./trust/Trust";
 import { OpenOnHash } from "./OpenOnHash";
+import "./project-page.css";
 
 export type Section = { id: string; title: string; body: ReactNode };
 
