@@ -49,3 +49,17 @@
   .ct-steps[data-step="1"] .ct-callouts li.layer-warn, .ct-steps[data-step="1"] .ct-callouts li.layer-miss, .ct-steps[data-step="2"] .ct-callouts li.layer-miss { display: none; }
   .home-lead .ct-label.peak, .home-lead .ct-callouts .peak { display: flex; }
 }
+/* Motion that explains the steps (only when the reader steps through; without
+   script, in print and with reduced motion every layer simply shows). The
+   warning sweeps down the scan like a read-out, each missed error is drawn in
+   with a ring that settles onto it, and the labels rise into place. */
+@media (prefers-reduced-motion: no-preference) {
+  .ct-steps[data-step] img.layer-warn { clip-path: inset(0 0 0 0); transition: opacity .3s ease, clip-path .8s cubic-bezier(.2, .7, .2, 1); }
+  .ct-steps[data-step="1"] img.layer-warn { clip-path: inset(0 0 100% 0); }
+  .ct-steps[data-step] .layer-miss > g { transform-box: fill-box; transform-origin: center; transition: transform .55s cubic-bezier(.2, 1.5, .4, 1) .1s; }
+  .ct-steps[data-step="1"] .layer-miss > g, .ct-steps[data-step="2"] .layer-miss > g { transform: scale(1.8); }
+  .ct-steps[data-step] p.ct-label { transition: opacity .35s ease .25s, translate .45s cubic-bezier(.2, .7, .2, 1) .25s; }
+  .ct-steps[data-step="1"] p.ct-label.layer-warn, .ct-steps[data-step="1"] p.ct-label.layer-miss, .ct-steps[data-step="2"] p.ct-label.layer-miss { translate: 0 .5rem; }
+  .ct-step-bar button { transition: transform .12s ease, background-color .2s ease; }
+  .ct-step-bar button:active { transform: scale(.96); }
+}

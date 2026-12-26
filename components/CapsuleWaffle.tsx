@@ -1,3 +1,5 @@
+import "./truemargin-lead.css";
+import "./capsule-waffle.css";
 import capsule from "@/data/figures/capsule.json";
 
 /* Capsule home picture: one square per US exam in the held-out test (321),
@@ -44,3 +46,18 @@ export function CapsuleWaffle() {
     </svg>
   );
 }
+
+export function CapsuleKey() {
+  const f = capsuleWaffleFacts;
+  return (
+    <ul className="ct-key cap-key" aria-label="How to read the image">
+      <li><i className="k-caught" />Filled: a large miss the warning flagged ({f.caught})</li>
+      <li><i className="k-silent" />Outline: a large miss with no warning ({f.silent})</li>
+      <li><i className="k-alarm" />Dot: flagged, but no large miss ({f.alarms})</li>
+      <li><i className="k-fine" />Plain: no large miss, no flag ({f.exams - f.large - f.alarms})</li>
+    </ul>
+  );
+}
+
+export const capsuleLeadSource =
+  "Every exam in the locked test, one square each: 321 Rhode Island exams the model had never seen (CC BY 4.0), scored once with the frozen model. A large miss puts a gut-section boundary more than 5% of the recording away from the doctors' labels. No exam images are shown.";

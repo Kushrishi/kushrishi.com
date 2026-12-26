@@ -10,6 +10,7 @@ import { TrustSection } from "./trust/Trust";
 import { OpenOnHash } from "./OpenOnHash";
 import { TrueMarginLead, truemarginLeadSource, truemarginLeadMore } from "./TrueMarginLead";
 import { BreathLensLead, BreathLensKey, breathlensLeadSource } from "./BreathLensLead";
+import { CapsuleWaffle, CapsuleKey, capsuleLeadSource } from "./CapsuleWaffle";
 import "./project-page.css";
 
 export type Section = { id: string; title: string; body: ReactNode };
@@ -34,6 +35,9 @@ const tint: Record<WorkId, string> = {
   truemargin: "tint-truemargin", breathlens: "tint-breathlens", capsule: "tint-capsule", mrf: "tint-mrf", navigation: "tint-navigation",
 };
 const shown = new Set(["found", "limits", "try"]);
+/** Projects whose first screen has its own real picture; their chart moves to the result. */
+const LEADS: string[] = ["truemargin", "breathlens", "capsule"];
+
 export function ProjectPage({ id, languages, links, sections, cite }: {
   id: WorkId;
   languages: string[];
@@ -61,8 +65,8 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
             The full result, with its losses and limits, is one tap below. */}
         <div className="lead-grid">
           <figure className="lead-figure">
-            {id === "truemargin" ? <TrueMarginLead priority /> : id === "breathlens" ? <><BreathLensLead /><BreathLensKey /></> : <WorkFigure project={p} link={false} />}
-            {id !== "truemargin" && id !== "breathlens" && <Caption text={p.figure.caption} />}
+            {id === "truemargin" ? <TrueMarginLead priority /> : id === "breathlens" ? <><BreathLensLead /><BreathLensKey /></> : id === "capsule" ? <><div className="cap-lead"><CapsuleWaffle /></div><CapsuleKey /></> : <WorkFigure project={p} link={false} />}
+            {!LEADS.includes(id) && <Caption text={p.figure.caption} />}
           </figure>
           <div className="lead-side">
             <p className="crumbs"><Link href="/#work">Work</Link> / {p.field}</p>
@@ -78,13 +82,14 @@ export function ProjectPage({ id, languages, links, sections, cite }: {
               </div>
             )}
             {id === "breathlens" && <div className="lead-source"><p>{breathlensLeadSource}</p></div>}
+            {id === "capsule" && <div className="lead-source"><p>{capsuleLeadSource}</p></div>}
             <a className="lead-more" href="#result">Full result, losses and limits</a>
           </div>
         </div>
         <section id="result" aria-labelledby="result-h" className="result">
           <h2 id="result-h">The result</h2>
           <p className="callout">{p.finding}</p>
-          {(id === "truemargin" || id === "breathlens") && (
+          {LEADS.includes(id) && (
             <figure className="result-figure">
               <WorkFigure project={p} link={false} />
               <Caption text={p.figure.caption} />

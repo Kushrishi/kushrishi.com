@@ -50,9 +50,9 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
   return (
     <LeadSteps fixed={fixed} keys={labels ? keys : undefined}>
       <div className="ct-lead">
-        <Image src={ct} alt={truemarginLeadAlt} sizes="(max-width: 760px) 100vw, 48rem" quality={60} priority={priority} />
+        <Image src={ct} alt={truemarginLeadAlt} sizes="(max-width: 760px) 100vw, 48rem" quality={50} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="layer-warn" src={warning.src} alt="" width={warning.width} height={warning.height} fetchPriority={priority ? "high" : "auto"} loading={priority ? "eager" : "lazy"} />
+        <img className="layer-warn" src={warning.src} alt="" width={warning.width} height={warning.height} loading={priority ? "eager" : "lazy"} />
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
           <g className="layer-err">
             {lead.marks.map((m, i) => (

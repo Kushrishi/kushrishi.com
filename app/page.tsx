@@ -54,7 +54,7 @@ export default function Home() {
             </div>
           </div>
           <div className="portrait">
-            <Image src={portrait} alt="Portrait of Kush Rishi." sizes="(max-width: 760px) 15rem, 17rem" priority placeholder="blur" />
+            <Image src={portrait} alt="Portrait of Kush Rishi." sizes="(max-width: 760px) 6rem, 17rem" loading="eager" placeholder="blur" />
           </div>
         </section>
 
