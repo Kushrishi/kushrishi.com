@@ -17,24 +17,7 @@ const int = (n: number) => n.toLocaleString("en-US");
 const f = (v: number, d: number) => v.toFixed(d);
 // Signed, with a real minus sign, for interval ends that can fall below zero.
 const fs = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2));
-const med = (values: number[]) => {
-  const s = [...values].sort((a, b) => a - b), m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
-
-// The pair whose disagreement correlation is the median of the 29 opens every figure.
-const middle = [...index.cases].sort((a, b) => a.published.elastix.spread.rho - b.published.elastix.spread.rho)[index.cases.length >> 1];
-
-export const facts = {
-  pairs: index.cases.length,
-  landmarks: index.landmarks,
-  minPoints: Math.min(...index.cases.map(c => c.landmarks)),
-  maxPoints: Math.max(...index.cases.map(c => c.landmarks)),
-  before: med(index.cases.map(c => c.mean_error_mm.before)),
-  after: med(index.cases.map(c => c.mean_error_mm.after)),
-  pairsWithCentimetreMiss: index.cases.filter(c => c.points_10mm_or_more_after > 0).length,
-  coarseNegative: index.cases.filter(c => c.published.coarse.spread.rho < 0).length,
-};
+import { facts, middle } from "./facts";
 
 export function Explainer() {
   const initial = JSON.parse(readFileSync(path.join(process.cwd(), "public", "data", "truemargin", `${middle.id}.json`), "utf8")) as CaseData;

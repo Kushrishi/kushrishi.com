@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, noteGraph } from "@/components/structured-data";
 import { notes, formatNoteDate } from "@/components/notes/notes";
+import { Explainer } from "@/components/explainer/Explainer";
 import { workById } from "@/lib/work";
 import styles from "@/components/notes/Notes.module.css";
 
@@ -49,7 +50,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
           <h1 className={styles.title}>{note.title}</h1>
           {note.interactive && <p className={`${styles.deck} ${styles.standfirst}`}>{note.description}</p>}
           <p className={styles.meta}>Kush Rishi · <time dateTime={note.published}>{formatNoteDate(note.published)}</time> · From <Link href={project.href}>{project.title}</Link></p>
-          <div className={styles.article}>{note.body}</div>
+          <div className={styles.article}>{note.interactive ? <Explainer /> : note.body}</div>
         </article>
         <nav className={styles.footer} aria-label="Related">
           <Link href={project.href}>Read the full {project.title} study</Link>
