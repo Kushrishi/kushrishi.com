@@ -53,6 +53,8 @@ if (extra) {
     jobs2x.push([`social-${id}`, join(extra, "share", `${slug}.png`)]);
     jobs2x.push([`github-${id}`, join(extra, "github", `${slug}.png`)]);
   }
+  // README heroes at 1600x1000 (800x500 at 2x), the size every repository's docs/assets/overview.png uses.
+  await shoot(2, Object.entries(routes).map(([id, [, slug]]) => [`hero-${id}`, join(extra, "hero", `${slug}.png`)]));
   await shoot(2, jobs2x);
   mkdirSync(join(extra, "figures"), { recursive: true });
   for (const [, path] of figures) copyFileSync(path, join(extra, "figures", path.split("/").pop()));

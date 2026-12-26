@@ -1,0 +1,18 @@
+/* The shared project picture frame: 8:5, rounded, picture filling it. */
+.pp { position: relative; aspect-ratio: 8 / 5; border-radius: 6px; overflow: hidden; background: var(--panel); container-type: inline-size; }
+.pp-truemargin, .pp-breathlens { background: #0b0f0f; }
+.pp-breathlens { background: #0f1a22; }
+.pp-ct .ct-lead { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-52%); border-radius: 0; }
+.pp-ct .ct-lead img { border-radius: 0; }
+.pp-bl { position: absolute; inset: 0; display: flex; justify-content: center; }
+.pp-bl .bl-lead { border-radius: 0; height: 100%; width: auto; max-width: 100%; }
+.pp-cap { position: absolute; inset: 0; display: grid; place-items: center; padding: 5cqi 0 7cqi; }
+.pp-cap .cap-waffle { width: auto; height: 100%; }
+.pp-cap .cap-bg { fill: none; }
+.pp-fig { position: absolute; inset: 0; display: grid; align-items: center; }
+.pp-fig svg { width: 100%; height: 100%; }
+.pp-body { position: absolute; inset: 0; overflow: hidden; }
+/* Standing alone, the picture keeps a label band of its own below it, so the
+   label never covers the data. */
+.pp-tagged .pp-body { bottom: 8cqi; }
+.pp-tag { position: absolute; left: 0; right: 0; bottom: 0; height: 8cqi; margin: 0; display: flex; align-items: center; padding: 0 3cqi; font: 600 2.3cqi/1.2 var(--sans); color: #ecede8; background: #16201d; }

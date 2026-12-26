@@ -63,8 +63,9 @@ test("every project card has the same parts, in the same order", async ({ page }
     // it is; the full charts live on the project pages. The two engineering
     // tools get a compact row without one (fresh-eyes review, 25 Dec 2026, item 10).
     if (i < 3) {
-      await expect(card.locator(".tile-pic .frame")).toHaveCount(1);
-      await expect(card.locator(".tile-pic .tile-note")).not.toBeEmpty();
+      // TrueMargin leads as the full-width band with its labelled CT.
+      await expect(card.locator(".tile-pic .frame, .feature-img")).toHaveCount(1);
+      if (i > 0) await expect(card.locator(".tile-pic .tile-note")).not.toBeEmpty();
     } else {
       await expect(card.locator(".tile-pic, svg.fig")).toHaveCount(0);
     }
@@ -126,7 +127,7 @@ test("content and navigation work without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/");
   await expect(page.getByRole("heading", { level: 1, name: "Kush Rishi" })).toBeVisible();
-  await expect(page.locator("#work .tile-pic .frame")).toHaveCount(3);
+  await expect(page.locator("#work .tile-pic .frame, #work .feature-img")).toHaveCount(3);
   // Without script the TrueMargin lead image shows every layer at once.
   await page.goto((process.env.BASE_URL || "http://127.0.0.1:3012") + "/research/truemargin");
   await expect(page.locator(".lead-figure .ct-steps")).not.toHaveAttribute("data-step", /./);

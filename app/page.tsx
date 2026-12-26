@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Header, Footer } from "@/components/SiteChrome";
 import { JsonLd, homeGraph } from "@/components/structured-data";
-import { BreathLensLead } from "@/components/BreathLensLead";
-import { CapsuleWaffle, capsuleWaffleFacts as cw } from "@/components/CapsuleWaffle";
+import { capsuleWaffleFacts as cw } from "@/components/CapsuleWaffle";
+import { ProjectPicture } from "@/components/ProjectPicture";
 import { TrueMarginLead, truemarginLeadKeys, truemarginLeadFacts as tm } from "@/components/TrueMarginLead";
 import "./home-tiles.css";
 import { notesByDate, formatNoteDate } from "@/components/notes/notes";
@@ -13,21 +13,15 @@ import portrait from "@/public/images/kush-rishi-portrait-4x5.jpg";
 
 /* One real picture per medical project, each labelled as one example. */
 function TilePicture({ id, href }: { id: string; href: string }) {
-  if (id === "truemargin") return (
-    <div className="tile-pic tm">
-      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed labels={false} /></Link>
-      <p className="tile-note">Detail of case 24: the largest error ({tm.largest.toFixed(1)} mm) sits in the blue warning.</p>
-    </div>
-  );
   if (id === "breathlens") return (
     <div className="tile-pic bl">
-      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><BreathLensLead /></Link>
+      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><ProjectPicture id="breathlens" /></Link>
       <p className="tile-note">One recording, 8 minutes: the range held the reference in 7 and missed minute 2.</p>
     </div>
   );
   if (id === "capsule") return (
     <div className="tile-pic cap">
-      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><CapsuleWaffle /></Link>
+      <Link href={href} className="frame" tabIndex={-1} aria-hidden="true"><ProjectPicture id="capsule" /></Link>
       <p className="tile-note">All {cw.exams} held-out US exams, one square each. Of {cw.large} large errors, <i className="k-caught" />{cw.caught} were flagged and <i className="k-silent" />{cw.silent} were not; <i className="k-alarm" />{cw.alarms} flags had no large error.</p>
     </div>
   );
@@ -58,20 +52,6 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="wrap">
-          <figure className="home-lead">
-            <Link href="/research/truemargin" className="home-lead-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed priority /></Link>
-            <figcaption>
-              <p className="eyebrow">TrueMargin</p>
-              <h2 className="home-lead-title">Where is a scan alignment wrong?</h2>
-              <p className="home-lead-text">One real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
-              <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
-              <p className="home-lead-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Picked by a set rule: the case with the middle result of the 29.</p>
-              <Link href="/research/truemargin">See what was found</Link>
-            </figcaption>
-          </figure>
-        </div>
-
         <div id="work">
           {groups.map((group, g) => (
             <section key={group.id} id={group.id} className="section" aria-labelledby={`${group.id}-title`}>
@@ -79,6 +59,25 @@ export default function Home() {
                 <div className="section-head"><h2 id={`${group.id}-title`}><span className="num" aria-hidden="true">{String(g + 1).padStart(2, "0")}</span>{group.title}</h2></div>
                 <ul className={group.id === "medicine" ? "work-list tiles" : "work-list"}>
                   {workIn(group.id).map(project => (
+                    project.id === "truemargin" ? (
+                    // TrueMargin leads: its real CT, labelled, full width.
+                    <li key={project.id} id={project.id} className="work-item feature">
+                      <Link href={project.href} className="feature-img" tabIndex={-1} aria-hidden="true"><TrueMarginLead fixed priority /></Link>
+                      <div>
+                        <p className="eyebrow"><span className="index">01</span>{project.field} · {project.year}</p>
+                        <h3><Link href={project.href}>{project.title}</Link></h3>
+                        <p className="question">{project.question}</p>
+                        <p className="finding">{project.headline}</p>
+                        <p className="feature-text">The scan: one real lung CT, lined up nine slightly different ways. Of {tm.landmarks} landmarks near this slice, the median error was {tm.median} mm; the warning caught the largest ({tm.largest.toFixed(1)} mm) and missed {tm.blind}.</p>
+                        <ul className="ct-key on-dark">{truemarginLeadKeys().map((k, i) => <li key={i}>{k}</li>)}</ul>
+                        <p className="feature-credit">Lung-DIR-QA case 24, a TCGA-LUSC scan from The Cancer Imaging Archive, CC BY 3.0. Picked by a set rule: the case with the middle result of the 29.</p>
+                        <div className="links">
+                          <Link href={project.href}>Project page</Link>
+                          <a href={project.code}>Code</a>
+                        </div>
+                      </div>
+                    </li>
+                    ) : (
                     <li key={project.id} id={project.id} className={group.id === "medicine" ? "work-item reveal" : "work-item compact reveal"}>
                       {group.id === "medicine" && <TilePicture id={project.id} href={project.href} />}
                       <div>
@@ -93,6 +92,7 @@ export default function Home() {
                         </div>
                       </div>
                     </li>
+                    )
                   ))}
                 </ul>
               </div>
