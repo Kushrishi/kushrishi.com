@@ -29,6 +29,9 @@ async function shoot(scale, jobs) {
     // Clip to whole CSS pixels so a 1200x630 card is exactly 1200x630.
     const el = page.locator(`#${id}`);
     await el.scrollIntoViewIfNeeded();
+    // Layered images (the TrueMargin CT) need a moment to paint once in view.
+    await page.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 10_000 }).catch(() => {});
+    await page.waitForTimeout(300);
     const b = await el.boundingBox();
     await page.screenshot({ path, clip: { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) } });
   }
