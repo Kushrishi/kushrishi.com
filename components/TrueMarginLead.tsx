@@ -44,7 +44,7 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
       <div className="ct-lead">
         <Image src={ct} alt={truemarginLeadAlt} sizes="(max-width: 760px) 100vw, 48rem" priority={priority} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="layer-warn" src={warning.src} alt="" width={warning.width} height={warning.height} decoding="async" />
+        <img className="layer-warn" src={warning.src} alt="" width={warning.width} height={warning.height} fetchPriority={priority ? "high" : "auto"} />
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
           <g className="layer-err">
             {lead.marks.map((m, i) => (
@@ -53,8 +53,9 @@ export function TrueMarginLead({ priority = false, labels = true, fixed = false 
           </g>
           {/* 50 mm scale bar: 8 output pixels per 2 mm voxel. */}
           <g className="ct-scale">
-            <line x1={40} x2={40 + 50 * 4} y1={70} y2={70} />
-            <text x={40 + 25 * 4} y={52} textAnchor="middle">50 mm</text>
+            <rect x={24} y={H - 100} width={232} height={76} rx={10} />
+            <line x1={40} x2={40 + 50 * 4} y1={H - 42} y2={H - 42} />
+            <text x={40 + 25 * 4} y={H - 58} textAnchor="middle">50 mm</text>
           </g>
           <g className="layer-miss">
             {lead.marks.filter(m => m.blind).map((m, i) => (

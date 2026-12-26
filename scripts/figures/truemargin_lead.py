@@ -72,7 +72,9 @@ def main(tm: Path) -> None:
     alpha = np.where((dis >= high) & lungs, 150 + 95 * t, 0)
     shade = np.zeros((h, w, 4), np.uint8)
     shade[..., :3] = WARN
-    shade[..., 3] = alpha[::-1].astype(np.uint8)
+    # Few alpha levels keep the lossless file small (about 6 KB): it is the
+    # page's largest image, so its size sets how fast the first screen paints.
+    shade[..., 3] = (alpha[::-1] // 24 * 24).astype(np.uint8)
     smooth = np.where(lungs, ndimage.uniform_filter(dis, 7), 0)
     zp, xp = np.unravel_index(np.argmax(smooth), dis.shape)
     peak = {"x": round(float((xp + 0.5) / w), 4), "y": round(float(1 - (zp + 0.5) / h), 4)}
@@ -81,7 +83,9 @@ def main(tm: Path) -> None:
     img.convert("RGB").save(folder / "case24-ct.webp", quality=82, method=6)
     # The shading is smooth, so half resolution is enough.
     half = (size[0] // 2, size[1] // 2)
-    Image.fromarray(shade).resize(half, Image.BICUBIC).save(folder / "case24-warning.webp", quality=75, method=6)
+    small = np.array(Image.fromarray(shade).resize(half, Image.NEAREST))
+    small[..., :3] = np.where(small[..., 3:] > 0, WARN, 0)
+    Image.fromarray(small).save(folder / "case24-warning.webp", lossless=True, method=6)
     pct = lambda v: float((all_dis[ok] < v).mean() * 100)
     marks = [
         {
