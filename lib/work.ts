@@ -93,7 +93,7 @@ export const work: Work[] = [
       "An experimental 90% range held the reference rate in 89.9% of readings for 171 new ICU recordings, but it is ±15 breaths/min wide.",
     data: "Public recordings from CapnoBase, BIDMC, VitalDB, MIMIC PERform, Auricle and MIMIC-IV Waveform, plus PPG-DaLiA and WESAD for wrist checks.",
     compared: {
-      text: "On BIDMC (53 ICU recordings, 60-second windows), its network, trained without BIDMC, had a lower mean error per patient than the published networks trained on it, including RRWaveNet (1.23 against 1.66 breaths/min). This is development evidence, not a fresh test. Its hand-built estimator had the highest error (2.63).",
+      text: "On BIDMC (53 ICU recordings, 60-second windows), its network, trained without BIDMC, had a lower mean error per patient than the published networks trained on it, including RRWaveNet (1.23 against 1.66 breaths/min). This is development evidence, not a fresh test. Its hybrid estimator had the highest error (2.63).",
       href: "https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md",
     },
     code: "https://github.com/Kushrishi/breathlens",

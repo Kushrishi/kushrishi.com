@@ -11,11 +11,11 @@
       "profile_card": {
         "repo": "Kushrishi",
         "path": "assets/card-truemargin.jpg",
-        "sha256": "da6b0815b795a9872acc3c4b2b621287732d006111ab20db7c9916448da6952e"
+        "sha256": "4008ac35730e19f96562a8f5bd4b696b93e7a3a3120543c72ab93a8167dedca7"
       },
       "site_share": {
         "path": "app/research/truemargin/opengraph-image.png",
-        "sha256": "3be4d9bbd1151e49027ede377849c6548e78193c39d1e34517e7a822fd669f7f"
+        "sha256": "a5f9451da310612dc1fa9956464fa92bacbb4a7de17c2092fc4cd91af8ad0d87"
       },
       "upload_by_hand": [
         "GitHub social preview of truemargin = profile card",
@@ -27,16 +27,16 @@
       "readme_hero": {
         "repo": "breathlens",
         "path": "docs/assets/overview.png",
-        "sha256": "c8a1bede2da7385d6dfd0435649e297cb606c4a3c9bcbf87b383a239d426697e"
+        "sha256": "a9a2718c0e40a848c3dc6d6d441b6cf5c5632f49c3edee01a726d62d45da7483"
       },
       "profile_card": {
         "repo": "Kushrishi",
         "path": "assets/card-breathlens.jpg",
-        "sha256": "3fc038d4fa0bd4ac8bff786cf779ea1b09ebadc385aeb4cc1e9a0564d9a5ade6"
+        "sha256": "9ae8c9af81fae036c98bff2b85d5e26dc310b17c21bc1981f5d0776ec9c3a5ee"
       },
       "site_share": {
         "path": "app/research/breathlens/opengraph-image.png",
-        "sha256": "a6971f38257c2db10c5ad52a2cd01d047083aa9c34d350acbe758317127acf6b"
+        "sha256": "d5c4bde195aaf99de4b5bbc7ad8772970eb6c07646b1306aa29899a98d92543e"
       },
       "upload_by_hand": [
         "GitHub social preview of breathlens = profile card",
@@ -53,11 +53,11 @@
       "profile_card": {
         "repo": "Kushrishi",
         "path": "assets/card-capsule-review-public.jpg",
-        "sha256": "c859b85ba25f3bf2f4ff39d6f73c7030271d52d17726755d46183d7e58e9c5a9"
+        "sha256": "28b5a3e25e6bd86347adc2315ea2208db7a0f9bca4ce9d4da6fae6e83e152d30"
       },
       "site_share": {
         "path": "app/research/capsule-review/opengraph-image.png",
-        "sha256": "93b4aab52ace0f962bf92596f15cb7a7a5e09c4a81858fd5279275b64e118363"
+        "sha256": "7b2de4e3930422cfe224215566d16dce17ad059df7eb62de62eac284547bd2c1"
       },
       "upload_by_hand": [
         "GitHub social preview of capsule-review-public = profile card",
@@ -74,11 +74,11 @@
       "profile_card": {
         "repo": "Kushrishi",
         "path": "assets/card-prediction-diff.jpg",
-        "sha256": "a75a2116052b0186b6ca4c8314ebf1e3b096e155168a8f562ac05520608ad5a0"
+        "sha256": "815da9df5975e94761ec8ed436a7813be3bbe389b816fc32e630412cc9507dd0"
       },
       "site_share": {
         "path": "app/research/prediction-diff/opengraph-image.png",
-        "sha256": "1df8d90c66ca89aa6bb264fcfd36c17ca5b23883b73242753d98af4b89f6ed5f"
+        "sha256": "fb5f3ef24cebd794a846c53e0b4cf04acf5a6fe9d0d16819e1740831b71e90c5"
       },
       "upload_by_hand": [
         "GitHub social preview of prediction-diff = profile card",
@@ -95,11 +95,11 @@
       "profile_card": {
         "repo": "Kushrishi",
         "path": "assets/card-frameparity.jpg",
-        "sha256": "b2bd4a923337cc44039b204c500b609b55eb51e8ebfd0c9c403e81990cfedb6b"
+        "sha256": "11a3ad45f1f6ec4849dba81a5311e593ab59797653f7f86264df0c2945231215"
       },
       "site_share": {
         "path": "app/projects/frameparity/opengraph-image.png",
-        "sha256": "e0ef79d1be739deb194a376e6ecddde137a2c37e541ed361831ca058ac07c352"
+        "sha256": "6796c8f97e1317627e793f5f9c738c2b35df68f97bb1a65522d74d9dd66ba50a"
       },
       "upload_by_hand": [
         "GitHub social preview of frameparity = profile card",

@@ -109,7 +109,7 @@ function TrueMarginFigure({ label }: { label: string }) {
   return (
     <Frame label={label}>
       <text className="fig-text fig-title" x="40" y="52">How well each warning ranks lung CT error</text>
-      <text className="fig-text fig-small fig-muted" x="40" y="84">Ringed: case 24, shown above (0.61), and the weakest, case 29 (0.33)</text>
+      <text className="fig-text fig-small fig-muted" x="40" y="84">Ringed: case 24 (0.61) and the weakest, 29 (0.33)</text>
       <text className="fig-text fig-small fig-muted" x="40" y={470}>rank correlation</text>
       {[-0.4, 0, 0.5, 1].map(v => (
         <g key={v}>

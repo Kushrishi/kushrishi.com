@@ -45,7 +45,7 @@ export function BreathLensLead() {
       <p className="bl-label" style={{ left: "1%", top: pct(PPG.top - 22, H) }} aria-hidden="true">Fingertip pulse, 8 minutes</p>
       <p className="bl-label" style={{ left: "1%", top: pct(RATE.top - 52, H) }} aria-hidden="true">Breaths per minute, each minute</p>
       {[10, 20].map(r => <p key={r} className="bl-axis" style={{ left: "1.2%", top: pct(y(r), H) }} aria-hidden="true">{r}</p>)}
-      {m && <p className="bl-label miss" style={{ left: pct(x(m.end) + 8, W), top: pct(y(m.low) - 10, H) }} aria-hidden="true">
+      {m && <p className="bl-label miss" style={{ left: pct(x(m.end) + 8, W), top: pct(y(m.low) + 4, H) }} aria-hidden="true">
         Minute {miss + 1}: reference {m.reference?.toFixed(0)}, range {m.low.toFixed(0)} to {m.high.toFixed(0)}. Missed.</p>}
     </div>
   );

@@ -116,7 +116,7 @@ export default function Home() {
             <div className="section-head"><h2 id="about-title"><span className="num" aria-hidden="true">04</span>About</h2></div>
             <div className="about">
             <div className="prose">
-              <p>I trained in geomatics engineering, where measurements are reported with an error estimate. My projects ask the same of medical data: how much to rely on an alignment between two scans, a breathing rate from a fingertip sensor, or a model’s choice of which images a reviewer sees first.</p>
+              <p>I trained in geomatics engineering, where measurements are reported with an error estimate. My projects ask the same of medical data: how much to rely on an alignment between two scans, a breathing rate from a fingertip sensor, or where a capsule is in the gut.</p>
               <h3 className="off-title">Off the clock</h3>
               <p>I swam at the provincial level in high school, still stay active and am a big Lakers fan.</p>
             </div>
