@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
       { source: "/research/model-regression-forensics/:path*", destination: "/research/prediction-diff/:path*", permanent: true },
       { source: "/projects/autonomy-simulation-lab/:path*", destination: "/projects/frameparity/:path*", permanent: true },
       { source: "/projects/navigation-replay/:path*", destination: "/projects/frameparity/:path*", permanent: true },
+      // Addresses people guess, or shorten from a real one.
+      { source: "/:section(projects|work)/:project(truemargin|breathlens|capsule-review|prediction-diff)", destination: "/research/:project", permanent: false },
+      { source: "/:project(truemargin|breathlens|capsule-review|prediction-diff)", destination: "/research/:project", permanent: false },
+      { source: "/research/:project(frameparity|navigation-replay)", destination: "/projects/frameparity", permanent: false },
+      { source: "/frameparity", destination: "/projects/frameparity", permanent: false },
+      { source: "/:index(research|projects|work)", destination: "/#work", permanent: false },
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+      { source: "/resume", destination: "/cv", permanent: false },
       // The old CV file had out-of-date results; keep its links working.
       { source: "/Kush-Rishi-CV.pdf", destination: "/Kush-Rishi-Academic-CV.pdf", permanent: true },
       // The phone-camera page loads its scripts relative to its own file.

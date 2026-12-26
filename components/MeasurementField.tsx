@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { svgPoint } from "@/lib/svg-point";
@@ -158,7 +159,7 @@ export function MeasurementField() {
       </div>
       <figcaption id="field-caption" className="field-caption">
         <div>
-          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them. It shows how much simulated alignments vary, not a calibrated bound on the true error; whether that spread tracks real error is what TrueMargin tests. Tap to add your own.</p>
+          <p>A real chest CT, with the boxed area enlarged. Each dot is where one alignment of two scans puts the marked vessel branch (+), and the ring holds 95% of them. It shows how much simulated alignments vary, not a calibrated bound on the true error; whether that spread tracks <Link href="/notes/how-far-to-trust-an-alignment">real error</Link> is what TrueMargin tests. Tap to add your own.</p>
           <p className="field-credit">Alignments are simulated. Scan: <a href="https://doi.org/10.5281/zenodo.8200423">Lung-DIR-QA</a> case 20 (Criscuolo et al., 2024, CC BY 4.0), originally from <a href="https://doi.org/10.7937/K9/TCIA.2016.JGNIHEP5">TCGA-LUAD</a> (The Cancer Imaging Archive, CC BY 3.0), shown in a lung window. The enlarged view is the brightest voxel through a {ct.zoom.slabMm} mm slab, smoothly resampled.</p>
         </div>
         {!reduced && (

@@ -63,3 +63,28 @@ test("every link, anchor and image on the site works", async ({ page, request, b
   // A floor, so a crawl that silently stops early cannot pass.
   expect(seen.size).toBeGreaterThan(15);
 });
+
+test("addresses people guess lead to the right page", async ({ page }) => {
+  const guesses = {
+    "/projects/truemargin": "/research/truemargin",
+    "/breathlens": "/research/breathlens",
+    "/work/capsule-review": "/research/capsule-review",
+    "/research/frameparity": "/projects/frameparity",
+    "/research/navigation-replay": "/projects/frameparity",
+    "/research": "/#work",
+    "/projects": "/#work",
+    "/about": "/#about",
+    "/resume": "/cv",
+  };
+  for (const [guess, target] of Object.entries(guesses)) {
+    const response = await page.goto(guess);
+    expect(response?.status(), guess).toBe(200);
+    const url = new URL(page.url());
+    expect(url.pathname + url.hash, guess).toBe(target);
+  }
+  // The real pages under the same folders still open.
+  for (const path of ["/research/truemargin", "/projects/frameparity"]) {
+    await page.goto(path);
+    expect(new URL(page.url()).pathname).toBe(path);
+  }
+});
