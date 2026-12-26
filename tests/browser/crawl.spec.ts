@@ -78,7 +78,8 @@ test("addresses people guess lead to the right page", async ({ page }) => {
   };
   for (const [guess, target] of Object.entries(guesses)) {
     const response = await page.goto(guess);
-    expect(response?.status(), guess).toBe(200);
+    // A page already visited can come back from the browser cache as 304.
+    expect([200, 304], guess).toContain(response?.status());
     const url = new URL(page.url());
     expect(url.pathname + url.hash, guess).toBe(target);
   }
