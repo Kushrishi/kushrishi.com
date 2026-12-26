@@ -12,3 +12,5 @@
 .bl-axis { position: absolute; margin: 0; transform: translateY(-120%); font: 500 clamp(.65rem, 1.8cqi, .8rem)/1 var(--sans); color: rgb(233 238 240 / .75); }
 .bl-key .k-range { background: rgb(143 184 224 / .6); border: 2px solid #2b5a86; border-radius: 3px; height: 1rem; width: .7rem; }
 .bl-key .k-ref { background: #d08a2a; height: .25rem; width: 1.2rem; border-radius: 2px; margin-top: .5em; }
+/* Too small to hold the miss label without covering readings (home share strip); the orange bar still marks the miss. */
+@container (max-width: 320px) { .bl-label.miss { display: none; } }
